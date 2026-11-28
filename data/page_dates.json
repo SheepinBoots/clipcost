@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-11-28",
-  "hash": "9532ee0d49ee4c1731b80c3468f98ab0dbf5cd5fd9a36f7eaffd5693d8d92867"
+  "hash": "49db3b11529981ac6998fc83b786e6046247e0a4f2c8e78d625c64801177e10a"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,7 +17,7 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-11-28",
-  "hash": "d88ebf0041a33cb7563c0d33753ca1620aa9bd77d5a6e602188af0717d0d7fba"
+  "hash": "d6378f2b5d75e52c15f00be6d3f75f0a741fb3e7ea09f01df784a83abf2cf1ea"
  },
  "/changes/": {
   "published": "2026-10-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-11-28",
-  "hash": "6ff96d8a2ba692f42cf2b26e9220461311712b98e7a1dd5087902614e53099ff"
+  "hash": "00257faea622c3af89c4c344f29f9e158ca85fb65aaf933a5e5f62a0e344e917"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-11-28",
-  "hash": "ea0a7edc32433f8629e30e08f03c9f8445e977b6107bc3ac266ebb91ab0685ba"
+  "hash": "9f4e937182e485989da4d2beb47ae5baee68bdf82db197837ca133a9791d7c0e"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -267,7 +267,7 @@
  "/models/seedance-2-5/": {
   "published": "2026-10-20",
   "modified": "2026-11-28",
-  "hash": "2e999ed7f4e52b98132016c3ff2925013ad70f1b130050db4f35d1bda0037d2e"
+  "hash": "4f5c225cc9699645610d608f798e55b62dd49d1483470f08ab3ecce4dda82140"
  },
  "/models/veo-3-1/": {
   "published": "2026-10-20",
@@ -292,7 +292,7 @@
  "/platforms/krea/": {
   "published": "2026-11-20",
   "modified": "2026-11-28",
-  "hash": "2fbc0a6ac180d1860f86a4d167c7c29eada4d07f7df2c884da58d59e26345321"
+  "hash": "b58520bc75c3aee6572d0b72c7224b43db33ee7e1b2c32ffa6cdafaf3489ca00"
  },
  "/platforms/magnific/": {
   "published": "2026-11-20",
@@ -302,7 +302,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-11-28",
-  "hash": "ce715fdc7a58d2f11a47daf91ae54217e79fc2f663adadad33ce2a04a0823c77"
+  "hash": "43c7825e4f3ad75353ba980136aabe3e741af32ad4a0603046f9c4448b105f26"
  },
  "/reports/": {
   "published": "2026-10-30",
