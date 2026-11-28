@@ -1,9 +1,9 @@
 {
- "run": "2026-11-28T15:49:00Z",
+ "run": "2026-11-28T22:09:54Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15283
+   "chars": 14974
   },
   "hf_api": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4454
+   "chars": 4452
   },
   "runway": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 19585
+   "chars": 18973
   },
   "magnific": {
    "status": "fetched",
@@ -243,112 +243,70 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started BIG SATURDAY 75% OFF The best prices in GenAI industry 0 8 : 0 9 :"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started BIG SATURDAY 75% OFF The best prices in GenAI industry 0 1 : 4 8 :"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "2 1 All plans Don’t miss your chance to get up to 75% OFF. Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Up to"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started BIG SATURDAY 75% OFF The best prices in GenAI industry 0 8 : 0 9 :"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "1 2 All plans Don’t miss your chance to get up to 75% OFF. Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Up to"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started BIG SATURDAY 75% OFF The best prices in GenAI industry 0 8 : 1 1 :"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "1 1 All plans Don’t miss your chance to get up to 75% OFF. Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Up to"
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 07 Hours 48 Minutes 20 Seconds Final hours, up to 75% off Black Friday"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "arket Expiring in 01 Days 07 Hours 48 Minutes 20 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "deo concurrency Unlimited Images per LoRA Custom Final hours, up to 75% off Black Friday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 0"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 13 Hours 09 Minutes 11 Seconds Final hours, up to 75% off Black Friday"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "snippet": "arket Expiring in 01 Days 13 Hours 09 Minutes 11 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "GPT Image 2.6 -20% Nano Banana Pro -45% Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Limited model tr"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "GPT Image 2.6 -45% Nano Banana Pro -65% Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model"
-  },
-  {
-   "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 13 Hours 11 Minutes 10 Seconds Seedance 2.5 up to 75% off 01 Days 13 Ho"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "urs 11 Minutes 10 Seconds Final hours, up to 75% off Black Friday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 1"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "3 Hours 11 Minutes 10 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "Friday model prices Seedance 2.5 Kling 4.0 Krea 3 GPT Image 2.6 Nano Banana Pro Unlimited Pro & Max Nano Banana Pro Nano Banana 2.1 Nano Banana 2 offer terms Included in"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "nce 2.5 -60% Kling 4.0 -20% Krea 3 -25% GPT Image 2.6 -20% Nano Banana Pro -45% Unlimited 7 days Nano Banana Pro Nano Banana 2.1 Nano Banana 2 offer terms Included in pl"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "an Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Limited model tr"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "nce 2.5 -75% Kling 4.0 -50% Krea 3 -50% GPT Image 2.6 -45% Nano Banana Pro -65% Unlimited 7 days Nano Banana Pro Nano Banana 2.1 Nano Banana 2 offer terms Included in pl"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "an Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model"
+   "snippet": "deo concurrency Unlimited Images per LoRA Custom Final hours, up to 75% off Black Friday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 1"
   }
  ],
  "deal_scan": {
@@ -389,7 +347,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 16
+  "candidates": 10
  },
  "counts": {
   "ok": 414,
