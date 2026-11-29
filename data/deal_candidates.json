@@ -14,7 +14,7 @@
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "status": "fetched",
-   "snippets": 28
+   "snippets": 25
   },
   {
    "id": "magnific",
@@ -43,12 +43,28 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "sha": "f53fd3f3c0123f10",
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started MEGA SUNDAY 75% OFF The best prices in GenAI industry 0 1 : 4 6 : 4",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "a6fc10dcb3523a2d",
+   "snippet": "6 All plans Don’t miss your chance to get up to 75% OFF. Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Up to",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "sha": "597685a50076a1be",
    "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started MEGA SUNDAY 75% OFF The best prices in GenAI industry 0 8 : 0 8 : 2",
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "sha": "21b44b88be310035",
@@ -56,23 +72,159 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "4fe1186efa7df3b2",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 75% OFF Get started BIG SATURDAY 75% OFF The best prices in GenAI industry 0 1 : 4 8 :",
-   "seen": "2026-11-29"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "998acf0c7e5ac441",
-   "snippet": "2 1 All plans Don’t miss your chance to get up to 75% OFF. Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Up to",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "e9e672a8d187274c",
+   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 07 Hours 46 Minutes 45 Seconds Seedance 2.5 up to 75% off 07 Hours 46 Minutes 4",
    "seen": "2026-11-29"
   },
   {
    "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "2dc6d1ac885aa223",
+   "snippet": "5 Seconds Final hours, up to 75% off Black Friday Â· The best Seedance 2.5 price on the market Expiring in 07 Hours",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "58ad15111270c0b3",
+   "snippet": "46 Minutes 45 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "f0c945cb91a762c9",
+   "snippet": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Basic 4",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "f743b179396d5143",
+   "snippet": "0% off 5,000 units / month ~200 Nano Banana 2.1 generations ~16 Seedance 2.5 videos $9",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "2916306af30e4055",
+   "snippet": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Most po",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "f66b82e6f7c1129b",
+   "snippet": "pular Pro 50% off 20,000 units / month ~803 Nano Banana 2.1 generations ~65 Seedance 2.5 videos $",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "90619f6ef80b5d29",
+   "snippet": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Max 70%",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "5f92114cc3a0efee",
+   "snippet": "3 NEW Krea Agent NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "5c1face2ceb5ab95",
+   "snippet": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder See all",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "214c98fc16fc41f5",
+   "snippet": "features For Teams and Enterprises SOC 2 Business 52% off 80k units /month ~3,214 Nano Banana 2.1 generations ~262 Seedance 2.5 videos 20",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "f6b6639343ddfe78",
+   "snippet": "roles and permissions Fine-grained controls for model access Commercial license Unlimited relaxed generations Unlimited LoRA training (2,000 images) Custom Terms of Serv",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "d8ce1947e85d964e",
+   "snippet": "upport with SLA Per-member spend limits Indemnification SOC 2 Image concurrency Unlimited Video concurrency Unlimited Images per LoRA 2000 Enterprise Custom pricing Cont",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "c7b46bfa07bcbbf0",
+   "snippet": "roles and permissions Fine-grained controls for model access Commercial license Unlimited relaxed generations Custom Terms of Service SAML Single Sign-On (SSO) Priority",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "375488ae32419462",
+   "snippet": "n SOC 2 Slack connect Custom compute packages Audit logs SOON Image concurrency Unlimited Video concurrency Unlimited Images per LoRA Custom Final hours, up to 75% off B",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "edbcb30267627815",
+   "snippet": "features For Teams and Enterprises SOC 2 Business 52% off Secure and collaborative workspace for growing teams 80k units /month ~3,214 Na",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "54652b8c522edb0e",
+   "snippet": "upport with SLA Per-member spend limits Indemnification SOC 2 Image concurrency Unlimited Video concurrency Unlimited Images per LoRA 2000 Enterprise Enterprise-grade se",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "87f2c2fe2177b305",
+   "snippet": "n SOC 2 Slack connect Custom compute packages Audit logs SOON Image concurrency Unlimited Video concurrency Unlimited Images per LoRA Custom Have an offer code? Enter it",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "0077a455c7a703e2",
+   "snippet": "to see your discount before checkout. Redeem Find the best plan for you Tell us what you make and ho",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "12d8001878f1cc27",
@@ -80,7 +232,7 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "3254d08e4eaa3435",
@@ -88,7 +240,7 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "cae53b81d421aaa9",
@@ -96,7 +248,7 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "31c2880eec52507a",
@@ -104,7 +256,31 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "df293c344369a0c6",
+   "snippet": "all Seedance models Access to selected models & features Limited model training Unlimited relaxed generations Early access to new features Promo placeholder Basic 40% of",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "19597fa1f7f751f4",
+   "snippet": "all Seedance models Access to selected models & features Limited model training Unlimited relaxed generations Early access to new features Promo placeholder Most popular",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "0e52db860d401e18",
+   "snippet": "Pro 50% off 20,000 units / month ~803 Nano Banana 2.1 generations ~65 Seedance 2.5 videos $",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "e9398fb897d2eb62",
@@ -112,7 +288,7 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "837fa34c50711291",
@@ -120,7 +296,15 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "98eab36162a8dc29",
+   "snippet": "aining Unlimited relaxed generations Early access to new features Promo placeholder Max 70% off 60,000 units / month ~2,410 Nano Banana 2.1 generations",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "3b2393c204c92973",
@@ -128,7 +312,7 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "8f647b4c422420e6",
@@ -136,7 +320,47 @@
    "seen": "2026-11-29"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "621ea487d0913d85",
+   "snippet": "training Unlimited relaxed generations Early access to new features Promo placeholder See all features For Teams and Enterprises SOC 2 Business 52% off 8",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "e918e85a0005401c",
+   "snippet": "0k 1M 1.5M $200 $96 /month Try Business Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "651b74cb5616f779",
+   "snippet": "training Unlimited relaxed generations Early access to new features Image concurrency Unlimited Vi",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "77b427873f1959bc",
+   "snippet": "deo concurrency Unlimited Images per LoRA 2000 Enterprise Custom pricing Contact Sales Included in plan C",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "d1dd371115d05091",
+   "snippet": "ompute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model",
+   "seen": "2026-11-29"
+  },
+  {
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "sha": "065d8ef18116192b",
@@ -147,40 +371,32 @@
    "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "sha": "eae7b5c3ed832072",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 07 Hours 48 Minutes 20 Seconds Final hours, up to 75% off Black Friday",
+   "sha": "e98d6e2ea188ac3c",
+   "snippet": "training Unlimited relaxed generations Early access to new features Promo placeholder See all features For Teams and Enterprises SOC 2 Business 52% off S",
    "seen": "2026-11-29"
   },
   {
    "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "sha": "0e3143b0dab0636b",
-   "snippet": "arket Expiring in 01 Days 07 Hours 48 Minutes 20 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free",
+   "sha": "50fdb37bb98c0dd7",
+   "snippet": "deo concurrency Unlimited Images per LoRA 2000 Enterprise Enterprise-grade security with dedicated suppor",
    "seen": "2026-11-29"
   },
   {
    "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "sha": "5cdcb77e8a5a5a89",
-   "snippet": "GPT Image 2.6 -20% Nano Banana Pro -45% Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Limited model tr",
+   "sha": "4d09e778aec85bad",
+   "snippet": "for scale Custom pricing Contact Sales Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model",
    "seen": "2026-11-29"
   },
   {
    "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "sha": "9bea17f97cc12ed5",
-   "snippet": "GPT Image 2.6 -45% Nano Banana Pro -65% Included in plan Compute pack discounts Unlimited concurrency Access to all Seedance models Access to all models Unlimited model",
-   "seen": "2026-11-29"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "sha": "2da455fc60f3fd7a",
-   "snippet": "deo concurrency Unlimited Images per LoRA Custom Final hours, up to 75% off Black Friday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 0",
+   "sha": "8c7db893ded82879",
+   "snippet": "deo concurrency Unlimited Images per LoRA Custom Have an offer code? Enter it to see your discount before",
    "seen": "2026-11-29"
   }
  ]
