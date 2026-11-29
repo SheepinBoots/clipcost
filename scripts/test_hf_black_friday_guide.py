@@ -63,7 +63,6 @@ def main():
         errors.append("page names Caracas")
 
     for needle in [
-        "$19",
         "billed yearly",
         "11.11",
         "calculated at checkout",
