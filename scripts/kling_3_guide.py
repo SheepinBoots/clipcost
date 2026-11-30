@@ -319,8 +319,8 @@ def render(g):
         f"720p without audio) is undercut by the Higgsfield API at {rate_money(HF_API_STD_720)}, and "
         f"by credit plans on Higgsfield and Magnific if you use every credit. It is cheaper than "
         f"fal Pro ({rate_money(r015['usd_per_second'])}) and Runway’s Pro variants. The official Kling "
-        "app sells monthly credits, but Kling does not publish how many credits a Kling 3.0 clip uses, "
-        "so this page cannot turn an app plan into a cost per second. "
+        "app sells monthly credits, and Kling’s model guide prices a clip at 6 credits a second (720p, no audio) "
+        "to 12 (1080p, native audio), about $0.080 to $0.160 a second on Standard at its ongoing $8.80 price if you use every credit. "
         + ("Higgsfield’s annual plan rows use its current Black Friday sale prices, which its pricing page "
            f"says end {deal_copy.hf_bf(g)['end']}, unless the sale is extended."
            if deal_copy.hf_bf(g)["live"] else
@@ -374,7 +374,7 @@ def render(g):
 <ul>
 <li><b>Cheapest if you use every credit.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}), {e(shown_resolution(cheapest))}, {e(_audio_word(g, cheapest))}, checked {e(checked_pt(cheapest.get('checked')))}. {e(cheapest_plan_note)}</li>
 <li><b>Cheapest pay as you go.</b> {e(rate_money(HF_API_STD_720))}/s on the Higgsfield API, Kling 3.0 Standard, 720p, audio not stated. At 1080p, Higgsfield API Pro is {e(rate_money(HF_API_PRO_1080))}/s.</li>
-<li><b>Kling direct.</b> The official API is {e(rate_money(r059['usd_per_second']))}/s at 720p without audio and {e(rate_money(r062['usd_per_second']))}/s with audio. App credits per clip are not published.</li>
+<li><b>Kling direct.</b> The official API is {e(rate_money(r059['usd_per_second']))}/s at 720p without audio and {e(rate_money(r062['usd_per_second']))}/s with audio. App clips use 6 to 12 credits a second, per Kling’s model guide (checked Nov 30, 2026).</li>
 <li><b>Cheapest with audio included.</b> {e(rate_money(cheapest_audio['usd_per_second']))}/s for {e(cheapest_audio['variant'])} at {e(shown_resolution(cheapest_audio))} on {e(cheapest_audio['platform'])}.</li>
 <li><b>Image to video.</b> fal and the Higgsfield API list the same per-second rate for image-to-video as for text-to-video.</li>
 </ul>

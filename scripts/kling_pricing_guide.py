@@ -17,6 +17,20 @@ TERMS_CHECKED = "2026-11-18"
 MODEL_PATH = "/models/kling-3-0/"
 CALC_PATH = "/calculator/?model=kling-3-0&seconds=10"
 CHECKED = "2026-11-14"
+# Official per-second credit rates for Kling VIDEO 3.0, from Kling's model
+# user guide, and the 4K rate from Kling's credit cost guide (Jul 28, 2026).
+# Both read 2026-11-30.
+CREDITS_CHECKED = "2026-11-30"
+KLING_V3_GUIDE = "https://kling.ai/quickstart/klingai-video-3-model-user-guide"
+KLING_CREDIT_GUIDE = "https://kling.ai/blog/kling-video-3-0-credit-cost-guide"
+CREDIT_RATES = [
+    # mode, credits per second, source
+    ("720p, no native audio", 6, KLING_V3_GUIDE),
+    ("1080p, no native audio", 8, KLING_V3_GUIDE),
+    ("720p, native audio", 9, KLING_V3_GUIDE),
+    ("1080p, native audio", 12, KLING_V3_GUIDE),
+    ("Native 4K", 30, KLING_CREDIT_GUIDE),
+]
 
 # Official membership prices from the membership-plan page and the
 # memberships-by-duration payload that page loaded on 2026-11-14.
@@ -125,7 +139,7 @@ def render(g):
     deal_badges = g["deal_badges"]
     assumption_html = g["assumption_html"]
 
-    dates = [CHECKED]
+    dates = [CHECKED, CREDITS_CHECKED]
     kling_rows = guide_tables.active_rows(g, model="kling-3-0")
     for r in kling_rows:
         if r.get("checked"):
@@ -201,6 +215,36 @@ def render(g):
         "</tr></thead><tbody>" + "".join(yearly_body) + "</tbody></table></div>"
     )
 
+    credits_body = []
+    for mode, cps, url in CREDIT_RATES:
+        credits_body.append(
+            "<tr>"
+            f"<td>{e(mode)}</td>"
+            f'<td class="num">{cps}</td>'
+            f'<td class="num">{cps * 5}</td>'
+            f'<td class="num">{cps * 10}</td>'
+            f'<td class="num">{cps * 15}</td>'
+            f'<td class="small">{src(url, "source")}, checked {e(checked_pt(CREDITS_CHECKED))}</td>'
+            "</tr>"
+        )
+    credits_table = (
+        '<div class="tblwrap fit"><table><thead><tr>'
+        "<th>Kling VIDEO 3.0 mode</th><th>Credits / second</th><th>5 s clip</th><th>10 s clip</th>"
+        "<th>15 s clip</th><th>Source and date checked</th>"
+        "</tr></thead><tbody>" + "".join(credits_body) + "</tbody></table></div>"
+    )
+    rate_body = []
+    for name, credits, first, then, list_p, p100_first, p100_then in MONTHLY_PLANS:
+        cells = "".join(
+            f'<td class="num">{usd(then / credits * cps, 3)}</td>' for _, cps, _ in CREDIT_RATES
+        )
+        rate_body.append(f"<tr><td>{e(name)}</td>{cells}</tr>")
+    plan_rate_table = (
+        '<div class="tblwrap fit"><table><thead><tr><th>Plan (ongoing monthly)</th>'
+        + "".join(f"<th>{e(m)} $/s</th>" for m, _, _ in CREDIT_RATES)
+        + "</tr></thead><tbody>" + "".join(rate_body) + "</tbody></table></div>"
+    )
+
     pack_body = []
     for bought, bonus, price, p100 in CREDIT_PACKS:
         total = bought + bonus
@@ -274,10 +318,13 @@ def render(g):
     )
     q_credits = "What do official Kling credits buy per second or per clip?"
     a_credits = (
-        "That number is unknown. The official membership page lists how many credits "
-        "each plan includes, and the cost per 100 credits, but it does not publish how "
-        "many credits a Kling 3.0 or Kling 4.0 clip uses at a given resolution, with or "
-        "without audio. This guide does not invent that conversion. Official API billing "
+        "Kling publishes Kling VIDEO 3.0 credits per second in its model user guide: "
+        "6 credits a second at 720p and 8 at 1080p without native audio, 9 at 720p and 12 at "
+        "1080p with native audio, and 2 more a second for voice control. Its credit cost guide "
+        "lists native 4K at 30 credits a second. A 5-second silent 720p clip is 30 credits. "
+        "The membership page's figure of 33 720p videos on Standard (150 on Pro, 400 on Premier "
+        "8,000) works out to 20 credits a video, about 3.3 seconds at 6 credits a second; at "
+        "30 credits, 5-second silent 720p clips come to 22, 100 and 266. Official API billing "
         "uses a separate resource-package unit priced in dollars on the API document, "
         "not the app credit packs."
     )
@@ -311,8 +358,9 @@ def render(g):
         "prices, credit packs, and the official API dollar rates for Kling 3.0 (and the "
         "other official API rows on the same document, which are not in this catalog). "
         "Confirmed in our catalog the same day: the third-party $/s rows in the comparison "
-        "table, each with its vendor URL. Unknown: how many official app credits a clip "
-        "uses, so an app-credit cost per second or per clip is not shown; whether the "
+        "table, each with its vendor URL. Confirmed {cc} on Kling's model user guide and credit "
+        "cost guide: Kling VIDEO 3.0 credits per second, shown in the credits-per-clip table. "
+        "Unknown: whether the "
         f"marketing page at {KLING_MARKETING} lists a different regional price (that URL "
         "rendered as a product page, not a plan table); and a Replicate Kling 3.0 rate, "
         "because we do not have one in the catalog."
@@ -335,7 +383,7 @@ def render(g):
         "Credits that come with a paid plan are distributed each month and, as of those terms, are valid for 1 month from the date they are added to your account. "
         "Credits you buy (including auto-recharge purchases) are valid for 2 years from the date they are added. "
         "Credits with the shorter remaining validity period are used first. "
-        "The official membership page still does not publish how many credits a Kling 3.0 clip uses, so this guide does not invent a cost per second from app credits."
+        "Kling VIDEO 3.0 uses 6 to 12 credits a second depending on resolution and audio (30 for native 4K); see the credits-per-clip table on this page."
     )
     q_vs_seedance = "How does Kling 3.0 compare with Seedance 2.5 on price?"
     if cheapest_seedance:
@@ -358,7 +406,7 @@ def render(g):
     a_free = (
         "Kling sells paid Standard, Pro, Premier, and Ultra+ plans, which are listed on this page from the official membership page. "
         f"The Terms of Paid Service, re-read {checked_pt(TERMS_CHECKED)}, describe those paid plans and do not describe a free plan. "
-        "How many clips you can make without paying is not published as a credits-per-clip figure, so this guide does not invent a free-clip count. "
+        "Kling publishes credits per second for paid clips, but not how many credits a free account gets, so this guide does not invent a free-clip count. "
         "A short dedicated page on whether Kling is free is planned."
     )
 
@@ -389,7 +437,7 @@ def render(g):
         f"Those API figures match our catalog. The cheapest Kling 3.0 rate we track is "
         f"{rate_money(cheapest['usd_per_second'])}/s on {e(cheapest['platform'])} "
         f"({e(guide_tables.plan_label(cheapest))}, {e(shown_resolution(cheapest))}, {e(guide_tables.audio_label(g, cheapest))}). "
-        "How many official app credits a clip uses is not published, so that conversion is not shown."
+        f"Kling's own guide prices app clips at 6 credits a second (720p, no audio), about {usd(8.80 / 660 * 6, 3)}/s on Standard at the ongoing price if you use every credit."
     )
 
     takeaways = f"""<div class="card" id="takeaways">
@@ -398,7 +446,7 @@ def render(g):
 <li><b>Cheapest catalog route.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}, tier {e(g['shown_tier'](cheapest))}, {e(shown_resolution(cheapest))}, {e(guide_tables.audio_label(g, cheapest))}), checked {e(checked_pt(cheapest.get('checked')))}.</li>
 <li><b>Cheapest verified pay-as-you-go rate.</b> {e(rate_money(cheapest_verified['usd_per_second']))}/s on {e(cheapest_verified['platform'])} ({e(shown_resolution(cheapest_verified))}, {e(guide_tables.audio_label(g, cheapest_verified))}), checked {e(checked_pt(cheapest_verified.get('checked')))}.</li>
 <li><b>Official Kling API.</b> {e(rate_money(r059['usd_per_second']))}/s at 720p without audio ({e(ten_no)} per 10s) and {e(rate_money(r062['usd_per_second']))}/s with audio ({e(ten_yes)} per 10s), checked {e(checked_pt(r059.get('checked') or CHECKED))}.</li>
-<li><b>Official app plans.</b> From {usd(6.99)} first month ({usd(8.80)}/mo ongoing) for Standard (660 credits/mo), checked {e(checked_pt(CHECKED))}. Credits-per-clip is not published, so app plans are not converted to $/s.</li>
+<li><b>Official app plans.</b> From {usd(6.99)} first month ({usd(8.80)}/mo ongoing) for Standard (660 credits/mo), checked {e(checked_pt(CHECKED))}. At Kling's published 6 credits a second (720p, no audio), that is {usd(8.80 / 660 * 6, 3)}/s if you use every credit; see <a href="#credits-per-clip">credits per clip</a>.</li>
 </ul>
 </div>"""
 
@@ -427,8 +475,12 @@ def render(g):
 <p>The same membership page also sells credit packs. Larger packs include bonus credits. Kling's {terms} (effective Oct 10, 2026) say purchased credits are valid for 2 years. These packs are not the official API resource packages.</p>
 {pack_table}
 
-<h2>{e(q_credits)}</h2>
-<p>{e(a_credits)} Benefits the page does list for paid plans include a generation queue, 1080p/4K video generation, watermark removal, and commercial use of generated content. It also mentions daily free credits for members and, during promotional periods, discounts that use fewer credits on eligible models, without a credits-per-clip table.</p>
+<h2 id="credits-per-clip">{e(q_credits)}</h2>
+<p>{e(a_credits)} Sources: {src(KLING_V3_GUIDE, "Kling VIDEO 3.0 model user guide")} and {src(KLING_CREDIT_GUIDE, "Kling credit cost guide")}, checked {e(checked_pt(CREDITS_CHECKED))}.</p>
+{credits_table}
+<p class="small">Voice control adds 2 credits a second (10 per 5-second clip). Kling's guide lists durations from 3 to 15 seconds.</p>
+{plan_rate_table}
+<p class="small">$/s is the ongoing monthly price ÷ monthly credits × credits per second, from the plan table above. It assumes you use every credit you pay for; unused credits make the real cost higher. First-month and yearly prices are lower.</p>
 <h2>{e(q_credits_how)}</h2>
 <p>{e(a_credits_how)} Source: {terms}, re-read {e(checked_pt(TERMS_CHECKED))}.</p>
 
@@ -459,7 +511,8 @@ def render(g):
 <p>{e(a_unknown)}</p>
 <p><b>Confirmed {e(checked_pt(CHECKED))} on official Kling pages:</b> Standard, Pro, Premier (four credit tiers), and Ultra+ monthly and yearly prices, first-month and ongoing monthly prices, credits per month, credit packs, the Business seat prices above, and the official API dollar rates for Kling 3.0. The membership page loaded without a login. Purchased-credit validity of 2 years is in the paid-service terms dated Oct 10, 2026.</p>
 <p><b>Confirmed in the catalog the same day:</b> every third-party and official API $/s row in the comparison table, each with its vendor URL and checked date.</p>
-<p><b>Unknown:</b> how many official app credits a Kling 3.0 or 4.0 clip uses, at any resolution, with or without audio, so an app-plan cost per second is not shown; a regional price, if any, that appears only after sign-in; a Replicate Kling 3.0 rate; and whether official API resource-package units can be mixed with app credits (the two price lists are presented as separate products).</p>
+<p><b>Confirmed {e(checked_pt(CREDITS_CHECKED))}:</b> Kling VIDEO 3.0 credits per second, from {src(KLING_V3_GUIDE, "Kling's VIDEO 3.0 model user guide")} and {src(KLING_CREDIT_GUIDE, "Kling's credit cost guide")} (native 4K).</p>
+<p><b>Unknown:</b> a regional price, if any, that appears only after sign-in; a Replicate Kling 3.0 rate; and whether official API resource-package units can be mixed with app credits (the two price lists are presented as separate products).</p>
 <p class="small">Affiliate links never change this price order.</p>
 {g["how_block"]()}
 """

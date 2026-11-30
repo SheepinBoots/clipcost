@@ -318,7 +318,7 @@ def render(g):
         tr([
             "Kling AI",
             f'A $0 Basic plan is listed, with no monthly credits. “Daily Free Credits for Subscribers” is marked as not included on Basic. {kling_src}.',
-            "Unknown. The membership page does not publish how many credits, if any, a Basic account can spend, or how many credits a Kling 3.0 clip costs in the app. A “Sign In to Claim Gift” / limited-time free credits prompt is on the page, with no amount.",
+            "Unknown. The membership page does not publish how many credits, if any, a Basic account can spend. Kling’s model guide prices Kling 3.0 clips at 6 to 12 credits a second. A “Sign In to Claim Gift” / limited-time free credits prompt is on the page, with no amount.",
             "Unknown on Basic.",
             "Not 1080p or 4K. Those outputs are listed as paid benefits. The exact Basic max resolution is not published.",
             "Likely yes. “Brand watermark removal” is a paid-plan benefit, marked as not included on Basic.",
