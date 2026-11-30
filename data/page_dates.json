@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "3db225a4adc048f66b71e6e48403c42b6ec9a8da86e1171010e9078db9dbef6e"
+  "hash": "28a8da4c8f6a6aa903f9f96d1efa24be818f591df501a68fb1a151aa51982e00"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,12 +17,12 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "5ae78f9515721294e1e629931327b4e1d36073f8bb2e587be214b9032e5ebd4b"
+  "hash": "e2a194ba3ece8af0d0f27f7487a376a5e2a589681b0055085e56486c5bb75df4"
  },
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "9dc065f93803133ac8a757cfef16e1dfc821b349dd2faee497902edba2f6b777"
+  "hash": "5bb89b8132b7b1b2909ca3391ba32d2c5de02af2d862f1eea2c103ef3a95aed8"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "2d39289699abf5940a4dc359f02e7dfb6ca2e47bdd721b7efca91aaeaa4f7547"
+  "hash": "32e6b1d7bc0b60151c179615ef369c334b11e4a22a853cb2be83e6e4e5861508"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "e37bd56dadb38a864d1fae694198f540e43c0731d2d31cad7be73d8160c65ab9"
+  "hash": "aebecec7f3550a3b87429b472303f34a0e760fd9a98aa894593c8355660e75db"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -267,7 +267,7 @@
  "/models/seedance-2-5/": {
   "published": "2026-10-20",
   "modified": "2026-11-29",
-  "hash": "4f5c225cc9699645610d608f798e55b62dd49d1483470f08ab3ecce4dda82140"
+  "hash": "34b75acce75d02c107ea98522ef944600a744c4fde4935c029ea8d57d64a6efa"
  },
  "/models/veo-3-1/": {
   "published": "2026-10-20",
@@ -292,7 +292,7 @@
  "/platforms/krea/": {
   "published": "2026-11-20",
   "modified": "2026-11-29",
-  "hash": "b58520bc75c3aee6572d0b72c7224b43db33ee7e1b2c32ffa6cdafaf3489ca00"
+  "hash": "986c1d755fcf2069b9956c6526eb3c84d7dfb7f94345d3a62ced20b2d1d8d814"
  },
  "/platforms/magnific/": {
   "published": "2026-11-20",
@@ -302,7 +302,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-11-29",
-  "hash": "03311143005254f0c0c60d92225951783aa373ca371d199b5cae1b8c0b992e66"
+  "hash": "c1feb8df2b049aa2ffa3a25891444c4c1d051d8991a91826d9bc3b3206f047f1"
  },
  "/reports/": {
   "published": "2026-10-30",
