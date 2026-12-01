@@ -489,3 +489,119 @@ export function bestCombo(
   });
   return best;
 }
+
+export type BudgetCandidate = {
+  model: string;
+  model_name: string;
+  resolution: string;
+  audio: string | null;
+  input: string | null;
+  priced_count: number;
+  cheapest_total: number;
+  cheapest_platform: string;
+  cheapest_row_id: string | null;
+};
+
+function resolutionIs1080(text: string): boolean {
+  return rankResolution(text) === 1080;
+}
+
+function cheapestPriced(rows: Dict[]): Dict | null {
+  let cheapest: Dict | null = null;
+  for (const row of rows) {
+    if (row.priced !== true || typeof row.total_usd !== "number") continue;
+    if (!cheapest || typeof cheapest.total_usd !== "number") {
+      cheapest = row;
+      continue;
+    }
+    const id = String(row.row_id || "");
+    const bestId = String(cheapest.row_id || "");
+    if (row.total_usd < cheapest.total_usd || (row.total_usd === cheapest.total_usd && id < bestId)) cheapest = row;
+  }
+  return cheapest;
+}
+
+function comboSort(a: BudgetCandidate, b: BudgetCandidate): number {
+  const audioOrder: Record<string, number> = { without: 1, with: 2 };
+  const inputOrder: Record<string, number> = { i2v: 1, t2v: 2 };
+  const rank = (item: BudgetCandidate): Array<number | string> => [
+    -item.priced_count,
+    item.cheapest_total,
+    item.model,
+    rankResolution(item.resolution) || 0,
+    item.audio == null ? 0 : (audioOrder[item.audio] ?? 9),
+    item.input == null ? 0 : (inputOrder[item.input] ?? 9),
+  ];
+  const left = rank(a);
+  const right = rank(b);
+  for (let i = 0; i < left.length; i++) {
+    if (left[i] < right[i]) return -1;
+    if (left[i] > right[i]) return 1;
+  }
+  return 0;
+}
+
+export function budgetCandidates(
+  catalog: PlanCatalog,
+  fixed: { model?: string; audio?: string | null; input?: string | null } = {},
+): BudgetCandidate[] {
+  const models = catalog.models || {};
+  const slugs = fixed.model ? [fixed.model] : Object.keys(models);
+  const lockAudio = Object.prototype.hasOwnProperty.call(fixed, "audio");
+  const lockInput = Object.prototype.hasOwnProperty.call(fixed, "input");
+  const found: BudgetCandidate[] = [];
+  for (const slug of slugs) {
+    if (!models[slug]) continue;
+    const options = controlsFor(catalog, slug);
+    const resolutions = options.resolution.filter(resolutionIs1080);
+    const audios = lockAudio ? [fixed.audio ?? null] : [null, ...options.audio];
+    const inputs = lockInput ? [fixed.input ?? null] : [null, ...options.input];
+    for (const resolution of resolutions) {
+      for (const audio of audios) {
+        for (const input of inputs) {
+          const result = planVideo(catalog, {
+            model: slug,
+            resolution,
+            audio,
+            input,
+            finished_minutes: 3,
+            tries: 3,
+          });
+          if (!result.ok) continue;
+          const cheapest = cheapestPriced(result.rows || []);
+          if (!cheapest || typeof cheapest.total_usd !== "number") continue;
+          found.push({
+            model: slug,
+            model_name: models[slug]?.name || slug,
+            resolution,
+            audio,
+            input,
+            priced_count: (result.rows || []).filter((row) => row.priced === true).length,
+            cheapest_total: cheapest.total_usd,
+            cheapest_platform: str(cheapest.platform),
+            cheapest_row_id: cheapest.row_id == null ? null : str(cheapest.row_id),
+          });
+        }
+      }
+    }
+  }
+  found.sort(comboSort);
+  return found;
+}
+
+export function defaultModelQuery(catalog: PlanCatalog) {
+  const ranked = budgetCandidates(catalog);
+  if (!ranked.length) return null;
+  const top = ranked[0];
+  return {
+    finished_minutes: 3,
+    tries: 3,
+    model: top.model,
+    resolution: top.resolution,
+    audio: top.audio,
+    input: top.input,
+    priced_count: top.priced_count,
+    cheapest_total: top.cheapest_total,
+  };
+}
+

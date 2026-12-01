@@ -6,7 +6,7 @@
 
 import { calculatorMap, type Deal, type PlanDeal, type PlanRecord, unlimitedHit } from "./deals.ts";
 import { stampVidfareLinks, withUtm } from "./links.ts";
-import { bestCombo, ERR_AUDIO, ERR_INPUT, planVideo, type PlanCatalog } from "./plan-budget.ts";
+import { bestCombo, budgetCandidates, defaultModelQuery, ERR_AUDIO, ERR_INPUT, planVideo, type PlanCatalog } from "./plan-budget.ts";
 import { clipCount, currentRow, isNum, money, quote, type PriceRow } from "./quote.ts";
 
 export const PRICES_URL = "https://vidfare.com/data/prices.json";
@@ -609,8 +609,9 @@ function costDisplay(value: number): string {
 
 function planVideoBudget(args: Record<string, unknown>, catalog: Catalog): ToolResult {
   const page = sitePage("/guides/ai-video-project-budget/");
-  const model = resolveModel(catalog, args.model);
-  if (!model) return fail(catalog, "That model is not in the VidFare catalog. No cost is estimated.", page);
+  const named = textOpt(args.model);
+  const model = named ? resolveModel(catalog, named) : null;
+  if (named && !model) return fail(catalog, "That model is not in the VidFare catalog. No cost is estimated.", page);
   const plans = plansOf(catalog);
   const planCatalog: PlanCatalog = {
     rows: (catalog.prices.rows ?? []) as PlanCatalog["rows"],
@@ -634,12 +635,33 @@ function planVideoBudget(args: Record<string, unknown>, catalog: Catalog): ToolR
     if (key !== "t2v" && key !== "i2v") return fail(catalog, ERR_INPUT, page);
     fixed.input = key;
   }
-  const chosen = bestCombo(planCatalog, model.slug, fixed);
+  let modelSlug = model?.slug || "";
+  let chosen: { resolution: string; audio: string | null; input: string | null } | null = null;
+  if (!model) {
+    const opened = defaultModelQuery(planCatalog);
+    if (!opened) return fail(catalog, "VidFare has no current price at 1080p. No cost is estimated.", page);
+    modelSlug = opened.model;
+    chosen = {
+      resolution: fixed.resolution || opened.resolution,
+      audio: Object.prototype.hasOwnProperty.call(fixed, "audio") ? (fixed.audio ?? null) : opened.audio,
+      input: Object.prototype.hasOwnProperty.call(fixed, "input") ? (fixed.input ?? null) : opened.input,
+    };
+  } else if (!fixed.resolution) {
+    const lock: { model: string; audio?: string | null; input?: string | null } = { model: model.slug };
+    if (Object.prototype.hasOwnProperty.call(fixed, "audio")) lock.audio = fixed.audio ?? null;
+    if (Object.prototype.hasOwnProperty.call(fixed, "input")) lock.input = fixed.input ?? null;
+    const top = budgetCandidates(planCatalog, lock)[0];
+    chosen = top
+      ? { resolution: top.resolution, audio: top.audio, input: top.input }
+      : bestCombo(planCatalog, model.slug, fixed);
+  } else {
+    chosen = bestCombo(planCatalog, model.slug, fixed);
+  }
   if (!chosen) return fail(catalog, "VidFare has no current price for this model. No cost is estimated.", page);
   const result = planVideo(planCatalog, {
     finished_minutes: args.finished_minutes,
     tries: args.tries,
-    model: model.slug,
+    model: modelSlug,
     resolution: chosen.resolution,
     audio: chosen.audio,
     input: chosen.input,

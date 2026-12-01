@@ -3834,7 +3834,7 @@ def write_llms():
         f"- [deals.json]({SITE_URL}/deals.json): the live and archived deals. The same file is also at {SITE_URL}/data/deals.json.",
         "- JSON files at those URLs are data downloads for scripts and agents, not HTML pages.",
         f"- [Connect an agent]({SITE_URL}/mcp/): the live read-only MCP server at {MCP_ENDPOINT} for ChatGPT, Claude, and Cursor. An agent can check current prices and deals before it recommends or generates a video. It reads prices.json and deals.json and does not invent a price.",
-        "- MCP tools: list_models (each model and its cheapest current dollars per second); get_model_prices (one model, with an optional provider and resolution); estimate_cost (one clip, using the credit calculator's inputs); cheapest_options (lowest stated price for a length and resolution); list_deals (live deals, or upcoming, ended, or all); plan_video_budget (finished minutes, tries per clip, and a model; resolution, audio, and input default to the combo that prices the most platform rows).",
+        "- MCP tools: list_models (each model and its cheapest current dollars per second); get_model_prices (one model, with an optional provider and resolution); estimate_cost (one clip, using the credit calculator's inputs); cheapest_options (lowest stated price for a length and resolution); list_deals (live deals, or upcoming, ended, or all); plan_video_budget (finished minutes and tries per clip; with no model, the 1080p combo with the most priced rows, then the cheapest 3 minute by 3 tries total).",
         price_index.llms_line(globals()),
         f"- [feed.xml]({SITE_URL}/feed.xml): RSS of price changes, weekly reports, and live deals.",
         "",
@@ -4216,7 +4216,7 @@ mcp_body = f"""<h1>{e(AGENT_H1)}</h1>
 <li><code>estimate_cost</code> takes a model and seconds, plus the calculator inputs: resolution, audio, input, plan, provider, and percent of credits used.</li>
 <li><code>cheapest_options</code> takes seconds and a resolution.</li>
 <li><code>list_deals</code> lists live deals. Ask for upcoming, ended, or all to see the other groups.</li>
-<li><code>plan_video_budget</code> takes finished minutes, tries per clip, and a model. Resolution, audio, and text-to-video or image-to-video are optional. When one is omitted, the tool uses the combination that prices the most platform rows for that model. It returns the same ranked list as the project budget page, cheapest total first. A missing price stays missing.</li>
+<li><code>plan_video_budget</code> takes finished minutes and tries per clip. With no model, it uses the 1080p combo with the most priced platform rows, then the cheapest total at 3 finished minutes and 3 tries. Audio and input stay unselected when that is how the winning rows are priced. With a model and no resolution, it uses that model's best 1080p combo, or its best-covered combo when 1080p is not priced. A missing price stays missing.</li>
 </ul>
 <p class="small">{MCP_PRIVACY} The question and argument values are not stored.</p>
 <h2>The price file is still here</h2>
