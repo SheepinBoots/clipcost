@@ -25,8 +25,8 @@ OG_IMAGE = SITE_URL + "/og.png"
 LOGO_URL = SITE_URL + "/logo-512.png"
 ORG_ID = SITE_URL + "/#organization"
 OG_ALT = BRAND + ". " + TAGLINE
-# The Kit form is live. The header nav stays as it is on the live site, so a
-# Newsletter item is not added. /newsletter/ is a normal page and is in the sitemap.
+# The Kit form is live. /newsletter/ is in the sitemap, the header nav, and the footer.
+# Kit's form config (KIT_FORM_ID / UID / ACTION) has no publication or archive URL.
 CONTACT_EMAIL = "hello@vidfare.com"
 NEWSLETTER_ENABLED = True
 # Kit (ConvertKit) signup. Every page renders news_box() from these three
@@ -676,6 +676,8 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
     navs = [("/", "Prices"), ("/deals/", "Deals"), ("/calculator/", "Credit calculator"), ("/guides/", "Guides"), ("/changes/", "Price changes"), ("/data/", "Data")]
     if show_reports:
         navs.append(("/reports/", "Reports"))
+    if NEWSLETTER_ENABLED:
+        navs.append(("/newsletter/", "Newsletter"))
     navs.append(("/about/", "About"))
     nav = "".join(f'<a href="{root(h)}"{" class=on" if h==active else ""}>{t}</a>' for h, t in navs)
     modlinks = " · ".join(f'<a href="{root(f"/models/{s}/")}">{e(m["name"])}</a>' for s, m in models.items())
@@ -699,7 +701,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
 <footer><div class="wrap"><p><b>Models:</b> {modlinks}</p>
 <p><b>Guides:</b> {guidelinks}</p>
 <p>Prices are copied from each vendor's own pricing page, with the date we checked. Always confirm on the vendor's page before you buy. Some links are affiliate links (<a class="disc" href="{root("/about/#disclosure")}">disclosure</a>).</p>
-<p>© {today.year} {BRAND} · Data last checked {LAST} · <a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
+<p>© {today.year} {BRAND} · Data last checked {LAST} · {f'<a href="{root("/newsletter/")}">Newsletter</a> · ' if NEWSLETTER_ENABLED else ''}<a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
 {before_count}<script data-goatcounter="https://vidfare.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 {analytics.script_tag(path, root)}
@@ -2008,6 +2010,7 @@ home = f"""<h1>{e(AGENT_H1)}</h1>
 <label class="chk" for="fPromo"><input type="checkbox" id="fPromo"> hide promos</label>
 <label class="chk" for="fEst"><input type="checkbox" id="fEst"> hide estimates</label>
 <span class="small" id="count"></span></div>
+<p class="small" id="hf-guides">Higgsfield rows in this table: <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a> · <a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a>.</p>
 {wide_table(THEAD + "<tbody>" + "".join(row_html(r) for r in sorted(rows, key=lambda r: r["usd_per_second"])) + "</tbody>", ' id="prices"')}
 <p class="small"><span class="tag verified">published rate</span> = the vendor states this dollars per second, or states an API credit count and a credit price (Runway credits are $0.01). <span class="tag verified">from credit plan</span> = plan price ÷ credits × credits per clip ÷ seconds, using a credit count the vendor stated exactly. It is not a list price per second. <span class="tag estimate">estimated from credit plan</span> = the same credit-plan math when the vendor marks the count with "~", "roughly", or "estimated". <span class="tag estimate">estimated rate</span> = an API price the vendor calls approximate. <span class="tag promo">promo</span> = a temporary discount, with the end date when the vendor gave one. <span class="tag discontinued">discontinued</span> = the vendor has shut the endpoint down; the last recorded rate is not a current price. Of {len(rows)} live rows: {n_published} published rates, {n_plan} from a credit plan, {n_plan_est} estimated from a credit plan, {n_api_est} estimated API rates, {n_promo} promos.</p>
 {data_links_html()}
@@ -2423,6 +2426,10 @@ for slug, m in models.items():
             f'<p class="small">Higgsfield versus official Runway plans and API rates: '
             f'<a href="{root("/guides/higgsfield-vs-runway/")}">Higgsfield vs Runway</a></p>'
         )
+    if slug == "veo-3-1":
+        deals_html += (
+            f'<p class="small"><a href="{root("/guides/veo-3-1-pricing/")}">Veo 3.1 pricing per second</a></p>'
+        )
     if slug in (
         "wan-3-0",
         "wan-3-0-prime",
@@ -2625,6 +2632,12 @@ calc = f"""<h1>AI video credit calculator</h1>
 <div class="small" style="margin-top:8px">Cost per credit</div><div class="kpi" id="kPer">{calc_seed["per"]}</div></div>
 <p class="small" id="pNote">{e(calc_seed["note"])}</p><p id="pLink">{calc_seed["link"]}</p></div>
 <div><div class="tblwrap"><table id="ct"><thead><tr><th>Model</th><th>Plan tier</th><th>Resolution</th><th>Audio</th><th>Clip</th><th>Credits/clip</th><th>Clips / month</th><th>$ / clip</th><th>$ / sec</th></tr></thead><tbody>{calc_seed["rows"]}</tbody></table></div>
+<aside id="cheapestDeal" class="card cheapest-deal" hidden>
+<h2>Cheapest current deal</h2>
+<p id="cheapestDealPrice"></p>
+<p class="small" id="cheapestDealWhen"></p>
+<p><a id="cheapestDealLink" href="{root("/deals/")}">Current AI video deals</a></p>
+</aside>
 <p class="small" id="modelNote"></p>
 <p><button type="button" class="btn" id="copyLink">Copy link to this result</button> <span class="small" id="copyMsg" role="status"></span></p>
 <p class="small" id="calcNotes">{calc_seed["notes"]}</p>
@@ -2632,6 +2645,7 @@ calc = f"""<h1>AI video credit calculator</h1>
 <script>
 const BASE={json.dumps(BASE)};const AFF={json.dumps(AFF)};const MODELS={json.dumps({k:v["name"] for k,v in models.items()})};
 const DEALMAP={json.dumps(CALC_DEALS)};
+const DEALOFFERS={json.dumps(dealmod.calculator_offers(deal_doc["deals"], TODAY), separators=(",", ":"))};
 const EMBED={json.dumps({"plans": {k: v for k, v in plans.items() if calc_plan_ok(v)}, "rows": [r for r in db["rows"] if r.get("plan")]}, separators=(",", ":"))};
 let render=()=>{{}};
 function start(d){{
@@ -2711,8 +2725,62 @@ function start(d){{
   }}
   return unknown?{{status:'unknown'}}:{{status:'match'}};
  }}
+ function dealMoney(v){{
+  const n=Math.round(Number(v)*100)/100;
+  if(!Number.isFinite(n)) return '';
+  let s=n.toFixed(2);
+  if(s.endsWith('.00')) s=s.slice(0,-3);
+  else if(s.endsWith('0')) s=s.slice(0,-1);
+  return '$'+s;
+ }}
+ function planNameMatches(name, wanted){{
+  name=name||'';
+  return (wanted||[]).some(label=>name===label||name.startsWith(label+' ')||name.startsWith(label+'('));
+ }}
+ function offerPast(endsAt){{
+  if(!endsAt) return false;
+  const t=Date.parse(endsAt);
+  return Number.isFinite(t)&&Date.now()>=t;
+ }}
+ function cheapestOffer(planId, plan, model){{
+  let best=null, bestPrice=null, bestPair=null;
+  (DEALOFFERS||[]).forEach(o=>{{
+   if(!plan||(o.platforms||[]).indexOf(plan.platform)<0) return;
+   if(offerPast(o.ends_at)) return;
+   const ids=o.plan_ids||[], names=o.plans||[];
+   if(ids.length){{ if(ids.indexOf(planId)<0) return; }}
+   else if(names.length&&!planNameMatches(plan.plan, names)) return;
+   if(model&&o.models&&o.models.length&&o.models.indexOf(model)<0) return;
+   (o.prices||[]).forEach(pr=>{{
+    if(pr.plan_id&&planId&&pr.plan_id!==planId) return;
+    if(typeof pr.price_after!=='number') return;
+    if(bestPrice==null||pr.price_after<bestPrice||(pr.price_after===bestPrice&&o.id<best.id)){{
+     best=o; bestPrice=pr.price_after; bestPair=pr;
+    }}
+   }});
+  }});
+  return best?{{offer:best, pair:bestPair}}:null;
+ }}
+ function paintCheapest(planId, plan, model){{
+  const box=$('cheapestDeal');
+  if(!box) return;
+  const hit=cheapestOffer(planId, plan, model);
+  if(!hit){{ box.hidden=true; return; }}
+  const o=hit.offer, pr=hit.pair;
+  let line=dealMoney(pr.price_after)+'/mo';
+  if(typeof pr.price_before==='number') line+=' instead of '+dealMoney(pr.price_before)+'/mo';
+  const pct=typeof pr.percent==='number'?pr.percent:(typeof o.percent==='number'?o.percent:null);
+  if(pct!=null) line+=' ('+pct+'% off)';
+  $('cheapestDealPrice').textContent=line;
+  $('cheapestDealWhen').textContent=o.end_label?('Ends '+o.end_label+'.'):'';
+  const link=$('cheapestDealLink');
+  link.href=BASE+'/deals/#'+o.id;
+  link.textContent=o.title;
+  box.hidden=false;
+ }}
  let picksRead=false;
  render=function(){{const k=$('plan').value,p=d.plans[k],u=readUsed();
+  paintCheapest(k, p, modelFilter);
   const map=$('applyDeals').checked?DEALMAP[k]:null;
   const price=map&&map.price!=null?map.price:p.usd_month;
   const credits=p.credits_month+(map&&map.bonus_credits?map.bonus_credits:0);
@@ -2827,7 +2895,7 @@ for c in sorted(changes, key=lambda c: c["date"], reverse=True):
 page("/changes/", f"AI Video Price Changes Log ({MONTH}) | {BRAND}",
      "Every AI video price change we detect, with dates and sources: Wan, Kling, Veo, Seedance, Runway, Higgsfield and more.",
      f"""<h1>Price changes log</h1><p class="lead">A daily script re-checks every source and logs each price change here with the date and a link to the source.</p>
-<p class="small">For the median and cheapest $/s over time, see the <a href="{root("/price-index/")}">AI Video Price Index</a>.</p>
+<p class="small">For the median and cheapest $/s over time, see the <a href="{root("/price-index/")}">AI Video Price Index</a>. Weekly write-ups of these changes are in the <a href="{root("/reports/")}">AI video price change reports</a>.</p>
 <ul class="log" style="padding-left:0;list-style:none">{items}</ul>{news_box()}""", "/changes/")
 
 # ---------- Newsletter ----------
@@ -2914,6 +2982,7 @@ archive_sorted = sorted(ARCHIVED, key=lambda d: d.get("end") or "", reverse=True
 archive_html = "".join(deal_card(d, archive=True) for d in archive_sorted) or "<p class='small'>No tracked deal has expired yet. Older holiday sales are on the Black Friday page, labeled 2025.</p>"
 deals_body = f"""<h1>AI video deals</h1>
 <p class="lead">Offers copied from vendor pricing pages and official accounts. Countdowns use your clock, so they stay right between daily builds. A deal with no end date is not given a guessed one. An offer that starts later is listed under Starting soon and is not a current price.</p>
+<p class="small"><a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a></p>
 {sponsor_slot("deals", featured=True)}
 <div class="disclose"><b>Disclosure.</b> Higgsfield links on this page are affiliate links (parameter <code>fpr=emmanuel-bbfe0e</code>) and use <code>rel="sponsored nofollow"</code>. If you sign up through them, {BRAND} may earn a commission, at no extra cost to you. Links to Krea, Magnific, Runway, fal, and other vendors are the official URLs, with no affiliate tag. Deals are listed only when the vendor's own page or official account is the source. Order is the end date, not who pays us. See the <a class="tap" href="{root("/about/#disclosure")}">full disclosure</a>.</div>
 <div class="filters">
@@ -3361,7 +3430,7 @@ bf_body = (
     "<h1>AI video Black Friday and holiday deals</h1>"
     f'<p class="lead">{e(lead)}</p>'
     f"<p>{e(updated_line)}</p>"
-    f'<p>How Higgsfield’s Black Friday prices converted to dollars per second, and whether the sale is still on: <a href="{root("/guides/higgsfield-black-friday/")}">Higgsfield Black Friday 2026: what you save per second</a>. Every current plan price: <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a>.</p>'
+    f'<p>How Higgsfield’s Black Friday prices converted to dollars per second, and whether the sale is still on: <a href="{root("/guides/higgsfield-black-friday/")}">Higgsfield Black Friday 2026: what you save per second</a>. Every current plan price: <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a>. Promo codes and the offers Higgsfield is running now: <a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a>.</p>'
     "<h2>Holiday-sale wording in the current deals</h2>"
     + "".join(holiday_html)
     + "<h2>Other live deals with an end date</h2>"
@@ -4901,6 +4970,12 @@ def audit_site():
         errors.append("nav is missing Guides")
     if f'href="{root("/data/")}">Data</a>' not in home_nav:
         errors.append("nav is missing Data")
+    if NEWSLETTER_ENABLED:
+        if f'href="{root("/newsletter/")}">Newsletter</a>' not in home_nav:
+            errors.append("nav is missing Newsletter")
+        home_foot = home_html.split("<footer>", 1)[-1]
+        if f'href="{root("/newsletter/")}">Newsletter</a>' not in home_foot:
+            errors.append("footer is missing Newsletter")
     if "<b>Guides:</b>" not in home_html:
         errors.append("footer is missing Guides")
     budget_html = open(os.path.join(DIST, "guides", "ai-video-project-budget", "index.html"), encoding="utf-8").read()

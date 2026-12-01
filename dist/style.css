@@ -192,6 +192,10 @@ a.fn:hover::after,a.fn:focus-visible::after{content:attr(title);position:absolut
  #ct td.num{white-space:nowrap}
 }
 .calc{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:18px}
+.cheapest-deal{margin-top:12px;max-width:100%;overflow-wrap:anywhere}
+.cheapest-deal h2{font-size:16px;margin:0 0 6px}
+.cheapest-deal p{margin:0 0 6px}
+.cheapest-deal p:last-child{margin:0}
 .calc .field{display:block;margin:0 0 12px}
 .calc .field>label{display:block;margin:0 0 4px}
 .calc .field select,.calc .field input{display:block;width:100%;max-width:100%}

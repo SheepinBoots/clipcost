@@ -108,8 +108,21 @@ def _canonicalize_ld(html):
     return pat.sub(canon, html)
 
 
+def strip_chrome(html):
+    """Drop the shared header and footer.
+
+    A nav or footer link is on every page. It must not move dateModified,
+    sitemap lastmod, or the visible Last updated line. Page content is
+    everything between those two regions.
+    """
+    html = re.sub(r'<header class="top">.*?</header>', "", html, count=1, flags=re.S)
+    html = re.sub(r"<footer>.*?</footer>", "", html, count=1, flags=re.S)
+    return html
+
+
 def strip_volatile(html):
     """Remove check/update/lastmod stamps so a re-check alone does not change the hash."""
+    html = strip_chrome(html)
     html = _canonicalize_ld(html)
     html = re.sub(rf'"(dateModified|datePublished|temporalCoverage)":\s*"{ISO}"', r'"\1":""', html)
     html = re.sub(rf"Data last checked {ISO}", "Data last checked", html)

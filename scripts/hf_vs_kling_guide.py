@@ -19,6 +19,7 @@ HF_API = "https://open.higgsfield.ai/pricing"
 KLING_PLANS = "https://kling.ai/app/membership/membership-plan"
 KLING_API = "https://kling.ai/document-api/pricing/base/video.md"
 KLING_GUIDE = "/guides/kling-ai-pricing/"
+KLING_FREE = "/guides/is-kling-ai-free/"
 HF_PRICING = "/guides/higgsfield-pricing/"
 HF_WORTH = "/guides/is-higgsfield-worth-it/"
 ALTS = "/guides/higgsfield-alternatives/"
@@ -101,6 +102,7 @@ def render(g):
     kling_plans = src(KLING_PLANS, "Kling membership plans")
     kling_api = src(KLING_API, "official Kling API pricing")
     kling_guide = root(KLING_GUIDE)
+    kling_free = root(KLING_FREE)
     hf_price = root(HF_PRICING)
     hf_worth = root(HF_WORTH)
     alts = root(ALTS)
@@ -226,6 +228,7 @@ def render(g):
         f"{e(a_q)} Official Kling membership prices below are from "
         f"{e(checked_pt(KLING_PLANS_CHECKED))}. Catalog rows were checked {e(checked_pt(CHECKED))}. "
         f"Related: <a href=\"{e(kling_guide)}\">Kling AI pricing and credits</a> · "
+        f"<a href=\"{e(kling_free)}\">Is Kling AI free?</a> · "
         f"<a href=\"{e(hf_price)}\">Higgsfield pricing explained</a> · "
         f"<a href=\"{e(hf_worth)}\">Is Higgsfield worth it?</a> · "
         f"<a href=\"{e(alts)}\">Higgsfield alternatives</a> · "
@@ -250,6 +253,7 @@ def render(g):
 <li><b>Check the vendor page.</b> Confirm the current rates on {hf_src}, {kling_plans}, or {kling_api} before you buy.</li>
 <li><b>Try the calculator.</b> Put your clip length into the <a href="{e(calc)}">credit calculator for Kling 3.0 at 5 seconds</a>.</li>
 <li><b>Open the model page.</b> Every current Kling 3.0 rate, with its source and date: <a href="{e(kling_model)}">Kling 3.0</a>.</li>
+<li><b>See current deals.</b> <a href="{e(root("/deals/"))}">See current AI video deals</a>.</li>
 </ul>
 </div>"""
 

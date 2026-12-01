@@ -520,6 +520,115 @@ def calculator_map(deals, plans, today):
     return out
 
 
+def _price_num(value):
+    """A dollar or percent already stored on a deal. Booleans are not prices."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def calculator_offers(deals, today):
+    """Live deals the calculator can show. Prices are copied from deals.json.
+
+    Ended deals are left out via is_current (end, ends_at, and the build date).
+    A deal with no price_after still ships, so the page can hide the box instead
+    of inventing a dollar amount.
+    """
+    offers = []
+    for deal in deals:
+        if not is_current(deal, today):
+            continue
+        prices = []
+        for pair in pairs(deal):
+            after = _price_num(pair.get("price_after"))
+            if after is None:
+                continue
+            prices.append({
+                "plan": pair.get("plan") or "",
+                "plan_id": pair.get("deal_plan_id") or pair.get("full_plan_id") or "",
+                "price_before": _price_num(pair.get("price_before")),
+                "price_after": after,
+                "percent": _price_num(pair.get("percent")),
+            })
+        offers.append({
+            "id": deal["id"],
+            "title": deal.get("title") or deal["id"],
+            "vendor": deal.get("vendor") or "",
+            "platforms": list(vendor_platforms(deal.get("vendor"))),
+            "models": list(deal.get("models") or []),
+            "plans": list(deal.get("plans") or []),
+            "plan_ids": sorted(pair_ids(deal)),
+            "percent": _price_num(deal.get("percent")),
+            "ends_at": deal.get("ends_at") or "",
+            "end": deal.get("end") or "",
+            "end_label": format_end_display(deal, short=True) or "",
+            "prices": prices,
+        })
+    return offers
+
+
+def offer_matches(offer, plan_id, plan, model=None, now=None):
+    """True when this live offer applies to the calculator's selected plan.
+
+    `now` hides a deal whose ends_at has passed, even if the page was built earlier.
+    """
+    platform = (plan or {}).get("platform") or ""
+    if platform not in (offer.get("platforms") or []):
+        return False
+    if offer.get("ends_at") and now is not None and ends_at_passed({"ends_at": offer["ends_at"]}, now=now):
+        return False
+    ids = offer.get("plan_ids") or []
+    names = offer.get("plans") or []
+    if ids:
+        if plan_id not in ids:
+            return False
+    elif names and not plan_name_matches((plan or {}).get("plan"), names):
+        return False
+    models = offer.get("models") or []
+    if model and models and model not in models:
+        return False
+    return True
+
+
+def cheapest_calculator_deal(offers, plan_id, plan, model=None, now=None):
+    """The applicable deal with the lowest price_after already in deals.json.
+
+    Returns None when no live deal applies, or when the applicable deals do not
+    store a price_after. The box must not invent a price.
+    """
+    best = None
+    best_price = None
+    best_pair = None
+    for offer in offers:
+        if not offer_matches(offer, plan_id, plan, model, now):
+            continue
+        for pair in offer.get("prices") or []:
+            pid = pair.get("plan_id") or ""
+            if pid and plan_id and pid != plan_id:
+                continue
+            price = pair.get("price_after")
+            if price is None:
+                continue
+            if best_price is None or price < best_price or (price == best_price and offer["id"] < best["id"]):
+                best = offer
+                best_price = price
+                best_pair = pair
+    if best is None:
+        return None
+    percent = best_pair.get("percent")
+    if percent is None:
+        percent = best.get("percent")
+    return {
+        "id": best["id"],
+        "title": best["title"],
+        "price_after": best_pair["price_after"],
+        "price_before": best_pair.get("price_before"),
+        "percent": percent,
+        "ends_at": best.get("ends_at") or "",
+        "end_label": best.get("end_label") or "",
+    }
+
+
 def normalize_snippet(text):
     return re.sub(r"\s+", " ", text).strip()
 

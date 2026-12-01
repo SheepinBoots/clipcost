@@ -842,7 +842,7 @@ def render(g):
 <h1>Is Higgsfield worth it? Every plan's real cost per second</h1>
 <p class="lead">{e(lead)}</p>
 {checked_line()}
-<p>Related: <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a> · <a href="{root("/guides/higgsfield-black-friday/")}">Higgsfield Black Friday 2026: what you save per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a>.</p>
+<p>Related: <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a> · <a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a> · <a href="{root("/guides/higgsfield-black-friday/")}">Higgsfield Black Friday 2026: what you save per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a>.</p>
 {cards}
 <h2>{e(q_worth)}</h2><p>{e(a_worth)}</p>
 {thousand_html}
