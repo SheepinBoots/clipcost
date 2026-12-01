@@ -348,20 +348,101 @@ def controls_for(rows, model, today):
     }
 
 
-def default_query(rows, picked, today):
-    """Build-time inputs. Audio and input default only when a row states them."""
-    model = picked["model"]
+def best_combo(rows, plans, deals, models, today, model, now=None, fixed=None):
+    """Resolution, audio, and input with the most priced platform rows.
+
+    `fixed` locks any of resolution, audio, and input. An omitted dimension is
+    searched. Audio and input are only the values a row states; a model with
+    no stated audio is left unfiltered. Ties keep the earlier resolution, then
+    with-audio before without, then text-to-video before image-to-video.
+    """
+    fixed = fixed or {}
     options = controls_for(rows, model, today)
-    resolution = shown_resolution(picked)
-    if resolution not in options["resolution"] and options["resolution"]:
-        resolution = options["resolution"][0]
+    if "resolution" in fixed:
+        resolutions = [fixed["resolution"]]
+    else:
+        resolutions = options["resolution"]
+    if "audio" in fixed:
+        audios = [fixed["audio"]]
+    else:
+        audios = options["audio"] or [None]
+    if "input" in fixed:
+        inputs = [fixed["input"]]
+    else:
+        inputs = options["input"] or [None]
+    best = None
+    best_rank = None
+    for ri, resolution in enumerate(resolutions):
+        for ai, audio in enumerate(audios):
+            for ii, input_type in enumerate(inputs):
+                result = plan(rows, plans, deals or [], models, today, {
+                    "model": model,
+                    "resolution": resolution,
+                    "audio": audio,
+                    "input": input_type,
+                    "finished_minutes": 0,
+                    "tries": 0,
+                }, now=now)
+                if not result.get("ok"):
+                    continue
+                rank = (-result["priced_count"], ri, ai, ii)
+                if best_rank is None or rank < best_rank:
+                    best_rank = rank
+                    best = {
+                        "resolution": resolution,
+                        "audio": audio,
+                        "input": input_type,
+                        "priced_count": result["priced_count"],
+                    }
+    return best
+
+
+def default_model_query(rows, plans, deals, models, today, now=None):
+    """The model and combo whose best coverage prices the most platform rows."""
+    winner = None
+    winner_rank = None
+    for slug in models:
+        combo = best_combo(rows, plans, deals, models, today, slug, now=now)
+        if not combo:
+            continue
+        rank = (-combo["priced_count"], slug)
+        if winner_rank is None or rank < winner_rank:
+            winner_rank = rank
+            winner = (slug, combo)
+    if not winner:
+        return None
+    slug, combo = winner
     return {
         "finished_minutes": 3,
         "tries": 3,
-        "model": model,
-        "resolution": resolution,
-        "audio": options["audio"][0] if options["audio"] else None,
-        "input": options["input"][0] if options["input"] else None,
+        "model": slug,
+        "resolution": combo["resolution"],
+        "audio": combo["audio"],
+        "input": combo["input"],
+        "priced_count": combo["priced_count"],
+    }
+
+
+def default_query(rows, picked, today):
+    """Kept for callers that already chose a model. Prefer default_model_query."""
+    combo = best_combo(rows, {}, [], {picked["model"]: {"name": picked["model"]}}, today, picked["model"])
+    if not combo:
+        return {
+            "finished_minutes": 3,
+            "tries": 3,
+            "model": picked["model"],
+            "resolution": shown_resolution(picked),
+            "audio": None,
+            "input": None,
+        }
+    return {
+        "finished_minutes": 3,
+        "tries": 3,
+        "model": picked["model"],
+        "resolution": combo["resolution"],
+        "audio": combo["audio"],
+        "input": combo["input"],
+        "priced_count": combo["priced_count"],
     }
 
 

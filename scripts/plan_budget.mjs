@@ -419,6 +419,43 @@ export function planVideo(catalog, query) {
   };
 }
 
+export function bestCombo(catalog, model, fixed) {
+  const opts = controlsFor(catalog, model);
+  const lockRes = fixed && fixed.resolution != null && fixed.resolution !== "";
+  const lockAudio = fixed && Object.prototype.hasOwnProperty.call(fixed, "audio");
+  const lockInput = fixed && Object.prototype.hasOwnProperty.call(fixed, "input");
+  const resolutions = lockRes ? [fixed.resolution] : opts.resolution;
+  const audios = lockAudio ? [fixed.audio] : (opts.audio.length ? opts.audio : [null]);
+  const inputs = lockInput ? [fixed.input] : (opts.input.length ? opts.input : [null]);
+  let best = null;
+  let bestRank = null;
+  resolutions.forEach((resolution, ri) => {
+    audios.forEach((audio, ai) => {
+      inputs.forEach((input, ii) => {
+        const result = planVideo(catalog, {
+          model,
+          resolution,
+          audio,
+          input,
+          finished_minutes: 0,
+          tries: 0,
+        });
+        if (!result.ok) return;
+        const rank = [-result.priced_count, ri, ai, ii];
+        const better = !bestRank || rank[0] < bestRank[0]
+          || (rank[0] === bestRank[0] && rank[1] < bestRank[1])
+          || (rank[0] === bestRank[0] && rank[1] === bestRank[1] && rank[2] < bestRank[2])
+          || (rank[0] === bestRank[0] && rank[1] === bestRank[1] && rank[2] === bestRank[2] && rank[3] < bestRank[3]);
+        if (better) {
+          bestRank = rank;
+          best = { resolution, audio, input, priced_count: result.priced_count };
+        }
+      });
+    });
+  });
+  return best;
+}
+
 export function controlsFor(catalog, model) {
   const rows = (catalog && catalog.rows) || [];
   const today = (catalog && catalog.today) || "";

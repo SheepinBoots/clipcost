@@ -286,7 +286,7 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
   assert.ok(missing);
   assert.equal(missing?.priced, false);
   assert.equal(missing?.total_usd, null);
-  assert.equal(missing?.message, "No published price for 1080p with audio");
+  assert.equal(missing?.message, "No published price for 1080p with audio, text-to-video");
   assert.equal(missing?.tier, "Ultra (annual)");
   assert.equal(missing?.deals.length, 0);
   assert.equal(JSON.stringify(missing).includes("0.05"), false);
@@ -310,6 +310,27 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
     },
   });
   const after = runTool("plan_video_budget", { model: "kling-3-0", resolution: "1080p", audio: "with" }, expired);
+  const covered = runTool("plan_video_budget", {
+    model: "kling-3-0",
+    finished_minutes: 1,
+    tries: 1,
+  }, catalog({
+    today: "2026-12-01",
+    prices: {
+      models: { "kling-3-0": { name: "Kling 3.0" } },
+      plans: {},
+      rows: [
+        { id: "low", model: "kling-3-0", platform: "fal", kind: "api", resolution: "720p", usd_per_second: 0.1, status: "verified", source_url: "https://fal.ai/low", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+        { id: "hi-a", model: "kling-3-0", platform: "Runway API", kind: "api", resolution: "1080p", usd_per_second: 0.2, status: "verified", source_url: "https://docs.dev.runwayml.com/hi", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+        { id: "hi-b", model: "kling-3-0", platform: "Kling API", kind: "api", resolution: "1080p", usd_per_second: 0.3, status: "verified", source_url: "https://kling.ai/hi", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+      ],
+    },
+    deals: { deals: [] },
+  }));
+  assert.equal(covered.data.resolution, "1080p");
+  assert.equal(covered.data.audio, "with");
+  assert.equal(covered.data.input, "t2v");
+  assert.equal(covered.data.priced_count, 2);
   const fal = (after.data.rows as Array<{ platform: string; deals: unknown[] }>).find((row) => row.platform === "fal");
   assert.deepEqual(fal?.deals, []);
 });

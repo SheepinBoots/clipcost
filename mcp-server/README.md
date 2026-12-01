@@ -22,7 +22,7 @@ Responses are cached for 5 minutes. If a fetch fails, or the catalog does not st
 | `estimate_cost` | `model`, `seconds` (required). Optional: `resolution`, `audio` (`with`, `without`, `on`, `off`), `input` (`t2v`, `i2v`, `ref2v`, `v2v`, `extend`, `lip-sync`), `plan`, `provider`, `used` (1–100, default 100), `apply_deals` (default false), `window_seconds` (default 60) |
 | `cheapest_options` | `seconds`, `resolution` (both required). Optional: `audio`, `input`, `used`, `apply_deals` |
 | `list_deals` | `status`: `live` (default), `upcoming`, `ended`, or `all` |
-| `plan_video_budget` | `model`, `resolution` (both required). Optional: `finished_minutes` (default 3), `tries` (default 3, the caller's guess), `audio` (`with`, `without`, `on`, `off`), `input` (`t2v` or `i2v`) |
+| `plan_video_budget` | `model` (required). Optional: `finished_minutes` (default 3), `tries` (default 3, the caller's guess), `resolution`, `audio` (`with`, `without`, `on`, `off`), `input` (`t2v` or `i2v`). Omitted resolution, audio, or input uses the combination that prices the most platform rows for that model. |
 
 `plan_video_budget` ranks platform and plan totals for a finished video. Billed seconds are finished minutes times 60 times tries per clip. Audio and text-to-video or image-to-video are used only when a price row states them. A platform or plan with no stated price is listed without a total. The same ranking is on `/guides/ai-video-project-budget/`.
 

@@ -938,7 +938,7 @@ def render(g):
         picked = overall_pick()
         today = g["TODAY"]
         deals = g["deal_doc"]["deals"]
-        query = plan_budget.default_query(rows, picked, today)
+        query = plan_budget.default_model_query(rows, plans, deals, models, today)
         result = plan_budget.plan(rows, plans, deals, models, today, query)
         default_model = query["model"]
         default_res = query["resolution"]
@@ -1262,8 +1262,18 @@ $('preset3').addEventListener('click',()=>{$('minutes').value='3';render();});
 $('preset10').addEventListener('click',()=>{$('minutes').value='10';render();});
 ['minutes','retries','model','resolution','audio','inputMode'].forEach(id=>{
   const el=$(id); if(!el) return;
-  el.addEventListener('input',()=>{if(id==='model'){fillResolutions(true);fillExtras(true);}render();});
+  el.addEventListener('input',()=>{if(id==='model')snapCombo();render();});
 });
+function snapCombo(){
+  const combo=bestCombo(PLAN_CATALOG, $('model').value);
+  if(!combo) return;
+  fillResolutions(true);
+  const sel=$('resolution');
+  if(sel && [...sel.options].some(o=>o.value===combo.resolution)) sel.value=combo.resolution;
+  const opts=controlsFor(PLAN_CATALOG, $('model').value);
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, false, combo.audio||'');
+  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, false, combo.input||'');
+}
 fillResolutions(false);
 fillExtras(false);
 render();

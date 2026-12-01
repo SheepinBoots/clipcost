@@ -74,6 +74,19 @@ def main():
             if diff:
                 errors.append(f"{label} case {i} {cases[i]}: {diff}")
 
+    opened = P.default_model_query(db["rows"], db["plans"], deals, db["models"], TODAY, now=NOW)
+    if not opened or opened["model"] != "veo-3-1" or opened["resolution"] != "4K" or opened["audio"] != "with" or opened["input"] is not None:
+        errors.append(f"default combo: {opened}")
+    elif opened["priced_count"] < 2:
+        errors.append(f"default combo prices too few rows: {opened['priced_count']}")
+    js_combos = _run_node(db, deals, [], combos=list(db["models"]))
+    ts_combos = _run_ts(db, deals, [], combos=list(db["models"]))
+    for slug in db["models"]:
+        expect = P.best_combo(db["rows"], db["plans"], deals, db["models"], TODAY, slug, now=NOW)
+        for label, got in (("js", js_combos), ("mcp", ts_combos)):
+            if got.get(slug) != expect:
+                errors.append(f"{label} best combo {slug}: {got.get(slug)} != {expect}")
+
     grok = py[0]
     if grok["tries_label"] != "3 tries per clip (your guess)":
         errors.append(f"tries label: {grok['tries_label']}")
@@ -200,23 +213,30 @@ def _payload(db, deals, cases):
     }
 
 
-def _run_node(db, deals, cases):
+def _run_node(db, deals, cases, combos=None):
+    payload = _payload(db, deals, cases)
+    if combos is not None:
+        payload["combos"] = combos
     proc = subprocess.run(
         ["node", os.path.join(ROOT, "scripts", "plan_budget_cli.mjs")],
-        input=json.dumps(_payload(db, deals, cases)),
+        input=json.dumps(payload),
         text=True,
         capture_output=True,
         check=False,
     )
     if proc.returncode != 0:
         raise SystemExit(proc.stderr or "plan_budget.mjs failed")
-    return json.loads(proc.stdout)
+    data = json.loads(proc.stdout)
+    return data["combos"] if combos is not None else data["results"] if isinstance(data, dict) else data
 
 
-def _run_ts(db, deals, cases):
+def _run_ts(db, deals, cases, combos=None):
+    payload = _payload(db, deals, cases)
+    if combos is not None:
+        payload["combos"] = combos
     proc = subprocess.run(
         ["npx", "tsx", "src/plan-budget-cli.ts"],
-        input=json.dumps(_payload(db, deals, cases)),
+        input=json.dumps(payload),
         text=True,
         capture_output=True,
         check=False,
@@ -224,7 +244,8 @@ def _run_ts(db, deals, cases):
     )
     if proc.returncode != 0:
         raise SystemExit(proc.stderr or proc.stdout or "plan-budget-cli failed")
-    return json.loads(proc.stdout)
+    data = json.loads(proc.stdout)
+    return data["combos"] if combos is not None else data["results"] if isinstance(data, dict) else data
 
 
 def _check_built_page(errors):
@@ -235,7 +256,10 @@ def _check_built_page(errors):
     for needle in (
         "3 tries per clip (your guess)",
         "Subscription dollars per second assume every credit you pay for is used.",
-        "No published price for 480p with audio, text-to-video",
+        "No published price for 4K with audio",
+        "Veo 3.1",
+        'value="4K" selected',
+        'value="veo-3-1" selected',
         'id="planResult"',
         'id="budget"',
         "1-minute explainer video",
@@ -244,6 +268,8 @@ def _check_built_page(errors):
     ):
         if needle not in raw:
             errors.append(f"built budget page missing {needle}")
+    if raw.count('class="plan-total"') < 4:
+        errors.append(f"default result shows {raw.count('class=\"plan-total\"')} priced rows")
     if re.search(r"\bsora\b", raw, re.I):
         errors.append("budget page names Sora")
     if 'content="noindex' in raw:

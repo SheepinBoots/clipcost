@@ -406,3 +406,86 @@ export function planVideo(catalog: PlanCatalog, query: PlanQuery) {
     message: priced.length ? "" : ERR_NONE,
   };
 }
+
+function rankResolution(text: string): number | null {
+  const match = /^(\d+(?:\.\d+)?)(p|k)$/i.exec(text || "");
+  if (!match) return null;
+  const number = Number(match[1]);
+  return match[2].toLowerCase() === "k" ? number * 1000 : number;
+}
+
+export function controlsFor(catalog: PlanCatalog, model: string) {
+  const rows = catalog.rows || [];
+  const today = catalog.today || "";
+  const audio = new Set<string>();
+  const inputs = new Set<string>();
+  const resolutions: string[] = [];
+  const seen = new Set<string>();
+  for (const row of rows) {
+    if (row.model !== model || !currentRow(row, today) || !isNum(row.usd_per_second)) continue;
+    const heard = shownAudio(row);
+    if (heard === "with" || heard === "without") audio.add(heard);
+    for (const item of shownInputs(row)) {
+      if (INPUT_WORDS.indexOf(item) >= 0) inputs.add(item);
+    }
+    const res = shownResolution(row);
+    if (!seen.has(res)) {
+      seen.add(res);
+      resolutions.push(res);
+    }
+  }
+  resolutions.sort((a, b) => {
+    const ra = rankResolution(a);
+    const rb = rankResolution(b);
+    if (ra != null && rb != null && ra !== rb) return ra - rb;
+    if (ra != null && rb == null) return -1;
+    if (rb != null && ra == null) return 1;
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
+  return {
+    audio: ["with", "without"].filter((item) => audio.has(item)),
+    input: INPUT_WORDS.filter((item) => inputs.has(item)),
+    resolution: resolutions,
+  };
+}
+
+export function bestCombo(
+  catalog: PlanCatalog,
+  model: string,
+  fixed: { resolution?: string | null; audio?: string | null; input?: string | null } = {},
+): { resolution: string; audio: string | null; input: string | null; priced_count: number } | null {
+  const opts = controlsFor(catalog, model);
+  const lockRes = fixed.resolution != null && fixed.resolution !== "";
+  const lockAudio = Object.prototype.hasOwnProperty.call(fixed, "audio");
+  const lockInput = Object.prototype.hasOwnProperty.call(fixed, "input");
+  const resolutions = lockRes ? [fixed.resolution as string] : opts.resolution;
+  const audios = lockAudio ? [fixed.audio ?? null] : (opts.audio.length ? opts.audio : [null]);
+  const inputs = lockInput ? [fixed.input ?? null] : (opts.input.length ? opts.input : [null]);
+  let best: { resolution: string; audio: string | null; input: string | null; priced_count: number } | null = null;
+  let bestRank: number[] | null = null;
+  resolutions.forEach((resolution, ri) => {
+    audios.forEach((audio, ai) => {
+      inputs.forEach((input, ii) => {
+        const result = planVideo(catalog, {
+          model,
+          resolution,
+          audio,
+          input,
+          finished_minutes: 0,
+          tries: 0,
+        });
+        if (!result.ok) return;
+        const rank = [-result.priced_count, ri, ai, ii];
+        const better = !bestRank || rank[0] < bestRank[0]
+          || (rank[0] === bestRank[0] && rank[1] < bestRank[1])
+          || (rank[0] === bestRank[0] && rank[1] === bestRank[1] && rank[2] < bestRank[2])
+          || (rank[0] === bestRank[0] && rank[1] === bestRank[1] && rank[2] === bestRank[2] && rank[3] < bestRank[3]);
+        if (better) {
+          bestRank = rank;
+          best = { resolution, audio, input, priced_count: result.priced_count };
+        }
+      });
+    });
+  });
+  return best;
+}

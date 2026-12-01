@@ -6,7 +6,7 @@
 
 import { calculatorMap, type Deal, type PlanDeal, type PlanRecord, unlimitedHit } from "./deals.ts";
 import { stampVidfareLinks, withUtm } from "./links.ts";
-import { planVideo, type PlanCatalog } from "./plan-budget.ts";
+import { bestCombo, ERR_AUDIO, ERR_INPUT, planVideo, type PlanCatalog } from "./plan-budget.ts";
 import { clipCount, currentRow, isNum, money, quote, type PriceRow } from "./quote.ts";
 
 export const PRICES_URL = "https://vidfare.com/data/prices.json";
@@ -612,20 +612,37 @@ function planVideoBudget(args: Record<string, unknown>, catalog: Catalog): ToolR
   const model = resolveModel(catalog, args.model);
   if (!model) return fail(catalog, "That model is not in the VidFare catalog. No cost is estimated.", page);
   const plans = plansOf(catalog);
-  const result = planVideo({
+  const planCatalog: PlanCatalog = {
     rows: (catalog.prices.rows ?? []) as PlanCatalog["rows"],
     plans: Object.fromEntries(Object.entries(plans).map(([id, plan]) => [id, { plan: plan.plan }])),
-    models: Object.fromEntries(Object.entries(modelsOf(catalog)).map(([slug, model]) => [slug, { name: model.name }])),
+    models: Object.fromEntries(Object.entries(modelsOf(catalog)).map(([slug, entry]) => [slug, { name: entry.name }])),
     deals: (catalog.deals.deals ?? []) as PlanCatalog["deals"],
     today: catalog.today,
     now: new Date().toISOString(),
-  }, {
+  };
+  const fixed: { resolution?: string; audio?: string | null; input?: string | null } = {};
+  const resolutionText = textOpt(args.resolution);
+  if (resolutionText) fixed.resolution = resolutionText;
+  if (args.audio != null && String(args.audio).trim() !== "") {
+    const key = String(args.audio).trim().toLowerCase();
+    const audioMap: Record<string, string> = { with: "with", without: "without", on: "with", off: "without" };
+    if (!audioMap[key]) return fail(catalog, ERR_AUDIO, page);
+    fixed.audio = audioMap[key];
+  }
+  if (args.input != null && String(args.input).trim() !== "") {
+    const key = String(args.input).trim().toLowerCase();
+    if (key !== "t2v" && key !== "i2v") return fail(catalog, ERR_INPUT, page);
+    fixed.input = key;
+  }
+  const chosen = bestCombo(planCatalog, model.slug, fixed);
+  if (!chosen) return fail(catalog, "VidFare has no current price for this model. No cost is estimated.", page);
+  const result = planVideo(planCatalog, {
     finished_minutes: args.finished_minutes,
     tries: args.tries,
     model: model.slug,
-    resolution: args.resolution,
-    audio: args.audio,
-    input: args.input,
+    resolution: chosen.resolution,
+    audio: chosen.audio,
+    input: chosen.input,
   });
   if (!result.ok) return fail(catalog, result.message, page);
   const rows = result.rows.map((row) => {
