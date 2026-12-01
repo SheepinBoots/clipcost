@@ -1850,5 +1850,12 @@
   "platform": "Krea",
   "source_url": "https://www.krea.ai/pricing",
   "text": "Krea extended its Black Friday sale into Cyber Monday (yearly coupon and Seedance 2.5 up to 75% off). Krea's page now puts the deadline at Dec 3, 2026, 3:00 AM ET (12:00 AM PT). Prices are unchanged."
+ },
+ {
+  "date": "2026-11-30",
+  "type": "notice",
+  "platform": "Runway API",
+  "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
+  "text": "Runway API's 20% off Kling 4.0 ended as scheduled at the end of Nov 30, 2026 UTC (7:00 PM ET, 4:00 PM PT). Kling 4.0 is back to list price: 15.7 credits a second at 720p and 23.5 at 1080p without an input video ($0.157 and $0.235 a second)."
  }
 ]
