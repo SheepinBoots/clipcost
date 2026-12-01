@@ -279,7 +279,7 @@ def render(g):
             f"<h2>The sale has ended</h2>\n<p>{e(sale_sentence)} {e(prices_sentence)} Source: {pricing}. "
             "A price Higgsfield’s page does not show is marked unknown. Prices exclude VAT and local taxes.</p>"
         )
-        ann_word = "current billed-yearly price"
+        ann_word = "current price, billed yearly,"
 
     q_sale = "Is the Higgsfield Black Friday 2026 sale still on?"
     a_sale = sale_sentence

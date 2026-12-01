@@ -201,6 +201,12 @@ def description(g):
             f"Pay as you go from {money(api['usd_per_second'])}/s on Runway API. "
             f"Checked {last}."
         )
+    if cheapest.get("platform") != "Higgsfield":
+        text = (
+            f"Cheapest Veo 3.1 is {money(cheapest['usd_per_second'])}/s "
+            f"({cheapest.get('variant')}, {cheapest.get('platform')}, pay as you go). "
+            f"Higgsfield credit plans are estimates. Checked {last}."
+        )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is {len(text)} characters: {text}")
     return text

@@ -13,8 +13,8 @@ LABEL = "Higgsfield promo codes"
 PHRASE = "Higgsfield promo code and current deals"
 import timefmt as _tf
 QUESTION = "Is there a Higgsfield promo code in " + _tf.us_today().strftime("%B %Y") + "?"
-CHECKED = "2026-11-27"
-CHECKED_WHEN = "Nov 27, 2026, 7:25 PM ET (4:25 PM PT)"
+CHECKED = "2026-11-30"
+CHECKED_WHEN = "Nov 30, 2026, 7:15 PM ET (4:15 PM PT)"
 RECHECK_WHEN = CHECKED_WHEN
 # Help center, changelog, and X posts were last read on this earlier check.
 EARLIER_WHEN = "Nov 19, 2026, 7:20 PM ET (4:20 PM PT)"
@@ -39,7 +39,7 @@ CURRENT = [
     {
         "id": "business-monthly",
         "title": "Business plans, monthly",
-        "offer": "Monthly billing: Team $55 per seat a month (list $79), Scale $119.99 per seat a month (list $215). Annual billing: Team $45 per seat a month, billed $539.98 yearly, and Scale $80 per seat a month, billed $960.02 yearly (list $79 and $215).",
+        "offer": "Monthly billing: Team $69 per seat for the first month, then $79 (list $79); Scale $169.01 per seat a month (list $215). Annual billing: Team $65 per seat a month, billed $780.01 yearly, and Scale $150.01 per seat a month, billed $1,800.07 yearly (list $79 and $215).",
         "code": "No code. The price is on the plan card.",
         "ends": "End date not stated.",
         "source": ("https://higgsfield.ai/pricing.md", "Higgsfield pricing.md, Business plans"),

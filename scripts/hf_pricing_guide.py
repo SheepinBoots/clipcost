@@ -28,15 +28,15 @@ CHECKED = "2026-11-13"
 # The live sale_11_11 record on 2026-11-17 is the Black Friday window below.
 SALE_ENDS_UTC = "2026-11-15T00:00:00Z"
 SALE_ENDS_PT = "Nov 14, 2026, 7:00 PM ET (4:00 PM PT)"
-BF_CHECKED = "2026-11-27"
-BF_CHECKED_WHEN = "Nov 27, 2026, 7:25 PM ET (4:25 PM PT)"
+BF_CHECKED = "2026-11-30"
+BF_CHECKED_WHEN = "Nov 30, 2026, 7:15 PM ET (4:15 PM PT)"
 from timefmt import et_pt  # noqa: E402,F401
 import deal_copy  # noqa: E402
 
 # Ultra 6K / 9K annual monthly-equivalent prices after the sale. Not in the
 # catalog; None means "unknown" until read on Higgsfield's own page.
-POST_SALE_6K_ANNUAL = None
-POST_SALE_9K_ANNUAL = None
+POST_SALE_6K_ANNUAL = 162
+POST_SALE_9K_ANNUAL = 220
 
 # Official credits per clip from the pricing-page compare table (annual payload
 # the page loads), checked 2026-11-13; Wan 3.0 and Wan 3.0 Prime re-read
@@ -218,10 +218,10 @@ def render(g):
         + sale_part +
         f"The 11.11 sale ended at {SALE_ENDS_PT}. "
         "Checkout totals are unknown (VAT and local taxes are calculated at checkout). "
-        "Business, shown per seat: Team annual $45/seat/mo billed yearly (list $79, 1,000 credits/seat); "
-        "Team monthly $55/seat (list $79); "
-        "Scale annual $80/seat/mo billed yearly (list $215, 2,500 credits/seat); "
-        "Scale monthly $119.99/seat/mo (list $215). Enterprise is custom. Prices exclude VAT and local taxes."
+        "Business, shown per seat: Team annual $65/seat/mo billed $780.01 yearly (list $79, 1,000 credits/seat); "
+        "Team monthly $69 first month, then $79/seat; "
+        "Scale annual $150.01/seat/mo billed $1,800.07 yearly (list $215, 2,500 credits/seat); "
+        "Scale monthly $169.01/seat/mo (list $215). Enterprise is custom. Prices exclude VAT and local taxes."
     )
     q2 = "What do credits buy for the models we track?"
     a2 = (
@@ -338,9 +338,9 @@ def render(g):
         "<th>List</th><th>Sale / first payment</th><th>Renews at</th><th>Source</th></tr></thead>"
     )
     # Hand-built official plan rows (visible page + plans API), not invented.
-    def sale_cell(deal_id, unit="/mo billed yearly"):
+    def sale_cell(deal_id, unit="/mo billed yearly", after=None):
         v = deal_copy.price_after(st, deal_id) if live else None
-        return f"{money(v)}{unit} until {st['end']}" if v is not None else "no sale"
+        return f"{money(v)}{unit} until {st['end']}" if v is not None else (after or "no sale")
     when = f"pricing page, {BF_CHECKED_WHEN}"
     official_plan_rows = [
         ("Starter", "monthly", f"{starter_c:,}", money(starter_m), "no sale", money(starter_m), when),
@@ -349,14 +349,14 @@ def render(g):
         ("Plus", "annual", f"{plus_c:,}", f"{money(plus_m)}/mo (${plus_m*12:,}/yr)", sale_cell("hf-plus-annual"), "unknown after the sale" if live else f"{money(pa)}/mo billed yearly", when),
         ("Ultra 3K", "monthly", f"{ultra_c:,}", money(ultra_m), sale_cell("hf-ultra-monthly-first", " first month"), money(ultra_m), when),
         ("Ultra 3K", "annual", f"{ultra_c:,}", f"{money(ultra_m)}/mo (${ultra_m*12:,}/yr)", sale_cell("hf-ultra-annual"), "unknown after the sale" if live else f"{money(ua)}/mo billed yearly", when),
-        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month"), "$250", when),
+        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month", "$220 first month"), "$250", when),
         ("Ultra 6K", "annual", "6,000", "$258/mo billed yearly", sale_cell("hf-ultra-6k-annual"), "unknown after the sale" if live else f"{money(six_a)}/mo billed yearly", when),
-        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month"), "$375", when),
+        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month", "$310 first month"), "$375", when),
         ("Ultra 9K", "annual", "9,000", "$387/mo billed yearly", sale_cell("hf-ultra-9k-annual"), "unknown after the sale" if live else f"{money(nine_a)}/mo billed yearly", when),
-        ("Team (per seat)", "monthly", "1,000 / seat", "$79", "$55", "$55", "pricing.md, " + BF_CHECKED_WHEN),
-        ("Team (per seat)", "annual", "1,000 / seat", "$79/seat/mo", "$45/seat/mo billed yearly", "$45/seat/mo billed yearly", "pricing.md; 2–9 members"),
-        ("Scale (per seat)", "monthly", "2,500 / seat", "$215", "$119.99 / seat/mo", "$119.99", "pricing.md; after business verification"),
-        ("Scale (per seat)", "annual", "2,500 / seat", "$215/seat/mo", "$80/seat/mo billed yearly", "$80/seat/mo billed yearly", "pricing.md; 5–15 members"),
+        ("Team (per seat)", "monthly", "1,000 / seat", "$79", "$69 first month", "$79", "pricing.md, " + BF_CHECKED_WHEN),
+        ("Team (per seat)", "annual", "1,000 / seat", "$79/seat/mo", "$65/seat/mo billed yearly", "$65/seat/mo billed yearly", "pricing.md, " + BF_CHECKED_WHEN + "; 2–9 members"),
+        ("Scale (per seat)", "monthly", "2,500 / seat", "$215", "$169.01 / seat/mo", "$169.01", "pricing.md, " + BF_CHECKED_WHEN + "; after business verification"),
+        ("Scale (per seat)", "annual", "2,500 / seat", "$215/seat/mo", "$150.01/seat/mo billed yearly", "$150.01/seat/mo billed yearly", "pricing.md, " + BF_CHECKED_WHEN + "; 5–15 members"),
         ("Enterprise", "custom", "custom", "Contact sales", "custom", "custom", "no public $/seat"),
     ]
     plan_body = "".join(
