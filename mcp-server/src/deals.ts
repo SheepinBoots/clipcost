@@ -32,6 +32,7 @@ export type Deal = {
   price_pairs?: Array<Record<string, unknown>> | null;
   start?: string | null;
   end?: string | null;
+  ends_at?: string | null;
   end_is_estimate?: boolean;
   status?: string;
   math?: string | null;

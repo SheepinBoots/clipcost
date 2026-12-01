@@ -230,3 +230,9 @@ details.more > summary{cursor:pointer;font-weight:650}
 .promptbox pre,.snippet{display:block;max-width:100%;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#10141c;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--txt)}
 .snippet{margin:8px 0 16px}
 .promptbox .btn{min-height:40px}
+.calc .card > label.small{display:block;margin-top:10px}
+.plan-list{list-style:decimal;margin:8px 0 18px;padding-left:1.4rem;max-width:100%}
+.plan-list li{margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.plan-list .plan-total{font-weight:800;color:var(--acc);font-size:20px;line-height:1.2}
+.plan-list .plan-miss{color:var(--warn)}
+.plan-list a.plan-deal{display:inline-block;margin-top:4px}

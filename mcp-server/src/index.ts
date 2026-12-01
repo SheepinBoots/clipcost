@@ -130,6 +130,24 @@ export function createServer(): McpServer {
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   }, async (args) => call("list_deals", args));
+
+  mcp.registerTool("plan_video_budget", {
+    title: "Plan a video budget",
+    description: "Rank platform and plan totals for a finished video. Tries per clip are the caller's guess. A missing price stays missing. Billed seconds are finished minutes times 60 times tries per clip. Audio and text-to-video or image-to-video are used only when a price row states them. A platform or plan with no stated price for that combination is listed without a total. Subscription dollars per second assume every credit is used.",
+    inputSchema: {
+      model: z.string().describe("Model slug, such as wan-3-0 or kling-3-0, or the model name."),
+      resolution: z.string().optional()
+        .describe("Resolution such as 480p, 720p, 1080p, or 4K. Use 'not listed' when the vendor page does not list one. Omit to use the resolution, audio, and input that price the most platform rows for this model."),
+      finished_minutes: z.number().min(0).optional()
+        .describe("Finished minutes of video. Defaults to 3. Must be 0 or more."),
+      tries: z.number().min(0).optional()
+        .describe("Tries per clip, the caller's own guess. Defaults to 3. Must be 0 or more."),
+      audio,
+      input: z.enum(["t2v", "i2v"]).optional()
+        .describe("text-to-video (t2v) or image-to-video (i2v). Omit to use the input that prices the most platform rows. Other input modes are not guessed."),
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  }, async (args) => call("plan_video_budget", args));
   return mcp;
 }
 

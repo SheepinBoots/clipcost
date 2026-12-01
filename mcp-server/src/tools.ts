@@ -6,6 +6,7 @@
 
 import { calculatorMap, type Deal, type PlanDeal, type PlanRecord, unlimitedHit } from "./deals.ts";
 import { stampVidfareLinks, withUtm } from "./links.ts";
+import { bestCombo, ERR_AUDIO, ERR_INPUT, planVideo, type PlanCatalog } from "./plan-budget.ts";
 import { clipCount, currentRow, isNum, money, quote, type PriceRow } from "./quote.ts";
 
 export const PRICES_URL = "https://vidfare.com/data/prices.json";
@@ -49,6 +50,7 @@ export function runTool(name: string, args: Record<string, unknown>, catalog: Ca
     estimate_cost: estimateCost,
     cheapest_options: cheapestOptions,
     list_deals: listDeals,
+    plan_video_budget: planVideoBudget,
   };
   const handler = handlers[name];
   if (!handler) {
@@ -593,6 +595,82 @@ function cheapestOptions(args: Record<string, unknown>, catalog: Catalog): ToolR
         ? "Cheapest is the lowest stated total. Rows the vendor did not state for this length or resolution are omitted."
         : "VidFare does not state a price for this length and resolution. Nothing is ranked.",
       citation: citation(catalog, catalog.pricesUrl, priced.length && priced[0].model ? modelPage(String(priced[0].model)) : page, lastChecked(catalog)),
+    },
+  };
+}
+
+function costDisplay(value: number): string {
+  const neg = value < 0;
+  const cents = Math.round(Math.abs(value) * 100 + 1e-8);
+  const whole = Math.floor(cents / 100);
+  const frac = String(cents % 100).padStart(2, "0");
+  return `${neg ? "-" : ""}$${whole}.${frac}`;
+}
+
+function planVideoBudget(args: Record<string, unknown>, catalog: Catalog): ToolResult {
+  const page = sitePage("/guides/ai-video-project-budget/");
+  const model = resolveModel(catalog, args.model);
+  if (!model) return fail(catalog, "That model is not in the VidFare catalog. No cost is estimated.", page);
+  const plans = plansOf(catalog);
+  const planCatalog: PlanCatalog = {
+    rows: (catalog.prices.rows ?? []) as PlanCatalog["rows"],
+    plans: Object.fromEntries(Object.entries(plans).map(([id, plan]) => [id, { plan: plan.plan }])),
+    models: Object.fromEntries(Object.entries(modelsOf(catalog)).map(([slug, entry]) => [slug, { name: entry.name }])),
+    deals: (catalog.deals.deals ?? []) as PlanCatalog["deals"],
+    today: catalog.today,
+    now: new Date().toISOString(),
+  };
+  const fixed: { resolution?: string; audio?: string | null; input?: string | null } = {};
+  const resolutionText = textOpt(args.resolution);
+  if (resolutionText) fixed.resolution = resolutionText;
+  if (args.audio != null && String(args.audio).trim() !== "") {
+    const key = String(args.audio).trim().toLowerCase();
+    const audioMap: Record<string, string> = { with: "with", without: "without", on: "with", off: "without" };
+    if (!audioMap[key]) return fail(catalog, ERR_AUDIO, page);
+    fixed.audio = audioMap[key];
+  }
+  if (args.input != null && String(args.input).trim() !== "") {
+    const key = String(args.input).trim().toLowerCase();
+    if (key !== "t2v" && key !== "i2v") return fail(catalog, ERR_INPUT, page);
+    fixed.input = key;
+  }
+  const chosen = bestCombo(planCatalog, model.slug, fixed);
+  if (!chosen) return fail(catalog, "VidFare has no current price for this model. No cost is estimated.", page);
+  const result = planVideo(planCatalog, {
+    finished_minutes: args.finished_minutes,
+    tries: args.tries,
+    model: model.slug,
+    resolution: chosen.resolution,
+    audio: chosen.audio,
+    input: chosen.input,
+  });
+  if (!result.ok) return fail(catalog, result.message, page);
+  const rows = result.rows.map((row) => {
+    const total = typeof row.total_usd === "number" ? row.total_usd : null;
+    const rate = typeof row.usd_per_second === "number" ? row.usd_per_second : null;
+    return {
+      ...row,
+      usd_per_second_display: rate == null ? null : money(rate) + "/s",
+      total_display: total == null ? null : costDisplay(total),
+    };
+  });
+  return {
+    data: {
+      model: result.model,
+      model_name: result.model_name,
+      finished_minutes: result.finished_minutes,
+      tries: result.tries,
+      tries_label: result.tries_label,
+      billed_seconds: result.billed_seconds,
+      resolution: result.resolution,
+      audio: result.audio,
+      input: result.input,
+      usage_assumption: result.usage_assumption,
+      priced_count: result.priced_count,
+      missing: result.priced_count === 0,
+      message: result.message || undefined,
+      rows,
+      citation: citation(catalog, catalog.pricesUrl, page, lastChecked(catalog)),
     },
   };
 }
