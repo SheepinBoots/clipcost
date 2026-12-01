@@ -916,14 +916,17 @@ def render(g):
             "</tr>"
         )
 
-    def choice_select(field_id, field_wrap, label, choices, selected, labels):
-        if not choices:
+    def choice_select(field_id, field_wrap, label, choices, selected, labels, blank=None):
+        if not choices and not blank:
             return (
                 f'<div class="field" id="{field_wrap}" hidden>'
                 f'<label class="small" for="{field_id}">{e(label)}</label><br>'
                 f'<select id="{field_id}" style="width:100%"></select></div>'
             )
         opts = []
+        if blank:
+            sel = " selected" if not selected else ""
+            opts.append(f'<option value=""{sel}>{e(blank)}</option>')
         for choice in choices:
             sel = " selected" if choice == selected else ""
             opts.append(f'<option value="{e(choice)}"{sel}>{e(labels.get(choice, choice))}</option>')
@@ -967,7 +970,7 @@ def render(g):
         })
         input_html = choice_select("inputMode", "inputField", "Text or image", options["input"], query.get("input"), {
             "t2v": "text-to-video", "i2v": "image-to-video",
-        })
+        }, blank="Input not selected")
         q1 = "How much does a 1-minute AI explainer video cost?"
         q3 = "How much does a 3-minute AI music video cost?"
         q10 = "How much does a 10-minute AI short film cost?"
@@ -989,6 +992,10 @@ def render(g):
             + result["tries_label"] + ". "
             + result["usage_assumption"]
         )
+        if not query.get("input") and options["input"]:
+            open_line += (
+                " Text-to-video is not selected: the priced 1080p audio-off row does not state an input."
+            )
         faqs = [
             (q1, a1),
             (q3, a3),
@@ -1192,22 +1199,26 @@ function hidePlanDeals(root){
     if(Number.isFinite(t)&&Date.now()>=t) a.hidden=true;
   });
 }
-function fillChoice(id, fieldId, choices, labels, keep, fallback){
+function fillChoice(id, fieldId, choices, labels, keep, fallback, blank){
   const field=$(fieldId), sel=$(id);
   if(!field||!sel) return;
-  if(!choices.length){ field.hidden=true; sel.innerHTML=''; return; }
+  if(!choices.length && !blank){ field.hidden=true; sel.innerHTML=''; return; }
   field.hidden=false;
   const prev=keep?sel.value:'';
-  let want=choices[0];
-  if(keep&&choices.indexOf(prev)>=0) want=prev;
-  else if(!keep&&fallback&&choices.indexOf(fallback)>=0) want=fallback;
-  sel.innerHTML=choices.map(c=>'<option value="'+esc(c)+'">'+esc(labels[c]||c)+'</option>').join('');
+  let want=blank?'':(choices[0]||'');
+  if(keep && (prev==='' || choices.indexOf(prev)>=0)) want=prev;
+  else if(!keep && fallback && choices.indexOf(fallback)>=0) want=fallback;
+  else if(!keep && !fallback && blank) want='';
+  else if(!blank) want=choices[0]||'';
+  let html=blank?'<option value="">'+esc(blank)+'</option>':'';
+  html+=choices.map(c=>'<option value="'+esc(c)+'">'+esc(labels[c]||c)+'</option>').join('');
+  sel.innerHTML=html;
   sel.value=want;
 }
 function fillExtras(keep){
   const opts=controlsFor(PLAN_CATALOG, $('model').value);
-  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, keep, DEFAULTS.audio);
-  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, keep, DEFAULTS.input);
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, keep, keep?'':DEFAULTS.audio, '');
+  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, keep, keep?'':DEFAULTS.input, 'Input not selected');
 }
 function renderPlanRow(row){
   const where=row.source_url?(function(){ const link=withFpr(row.source_url); return '<a href="'+esc(link.href)+'" rel="'+esc(link.rel)+'" target="_blank">'+esc(row.platform)+'</a>'; })():esc(row.platform);
@@ -1271,8 +1282,8 @@ function snapCombo(){
   const sel=$('resolution');
   if(sel && [...sel.options].some(o=>o.value===combo.resolution)) sel.value=combo.resolution;
   const opts=controlsFor(PLAN_CATALOG, $('model').value);
-  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, false, combo.audio||'');
-  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, false, combo.input||'');
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, false, combo.audio||'', '');
+  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, false, combo.input||'', 'Input not selected');
 }
 fillResolutions(false);
 fillExtras(false);

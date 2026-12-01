@@ -489,3 +489,66 @@ export function bestCombo(
   });
   return best;
 }
+
+type Opening = { resolution: string; audio: string | null; input: string | null; priced_count: number };
+
+function pricedAt(catalog: PlanCatalog, model: string, resolution: string, audio: string | null, input: string | null): Opening | null {
+  const result = planVideo(catalog, {
+    model,
+    resolution,
+    audio,
+    input,
+    finished_minutes: 0,
+    tries: 0,
+  });
+  if (!result.ok || !result.priced_count) return null;
+  return { resolution, audio, input, priced_count: result.priced_count };
+}
+
+export function openingCombo(
+  catalog: PlanCatalog,
+  model: string,
+  fixed: { input?: string | null } = {},
+  lockInput = false,
+): Opening | null {
+  if (lockInput) return pricedAt(catalog, model, "1080p", "without", fixed.input ?? null);
+  return pricedAt(catalog, model, "1080p", "without", "t2v")
+    || pricedAt(catalog, model, "1080p", "without", null);
+}
+
+function fallbackCombo(catalog: PlanCatalog, model: string): Opening | null {
+  return pricedAt(catalog, model, "720p", "without", "t2v")
+    || pricedAt(catalog, model, "720p", "without", null);
+}
+
+export function defaultModelQuery(catalog: PlanCatalog) {
+  const models = catalog.models || {};
+  let winner: (Opening & { model: string }) | null = null;
+  let winnerRank: [number, number, string] | null = null;
+  const consider = (combo: Opening | null, slug: string) => {
+    if (!combo) return;
+    const rank: [number, number, string] = [-combo.priced_count, combo.input === "t2v" ? 0 : 1, slug];
+    const better = !winnerRank || rank[0] < winnerRank[0]
+      || (rank[0] === winnerRank[0] && rank[1] < winnerRank[1])
+      || (rank[0] === winnerRank[0] && rank[1] === winnerRank[1] && rank[2] < winnerRank[2]);
+    if (better) {
+      winnerRank = rank;
+      winner = { model: slug, ...combo };
+    }
+  };
+  for (const slug of Object.keys(models)) consider(openingCombo(catalog, slug), slug);
+  if (!winner) {
+    for (const slug of Object.keys(models)) consider(fallbackCombo(catalog, slug), slug);
+  }
+  const picked = winner as (Opening & { model: string }) | null;
+  if (!picked) return null;
+  return {
+    finished_minutes: 3,
+    tries: 3,
+    model: picked.model,
+    resolution: picked.resolution,
+    audio: picked.audio,
+    input: picked.input,
+    priced_count: picked.priced_count,
+  };
+}

@@ -397,18 +397,73 @@ def best_combo(rows, plans, deals, models, today, model, now=None, fixed=None):
     return best
 
 
+def _priced_at(rows, plans, deals, models, today, model, resolution, audio, input_type, now):
+    result = plan(rows, plans, deals or [], models, today, {
+        "model": model,
+        "resolution": resolution,
+        "audio": audio,
+        "input": input_type,
+        "finished_minutes": 0,
+        "tries": 0,
+    }, now=now)
+    if not result.get("ok") or not result["priced_count"]:
+        return None
+    return {
+        "resolution": resolution,
+        "audio": audio,
+        "input": input_type,
+        "priced_count": result["priced_count"],
+    }
+
+
+def opening_combo(rows, plans, deals, models, today, model, now=None, input_type=None, lock_input=False):
+    """1080p with audio off. Text-to-video is added only when that is also priced.
+
+    A locked input is kept. Otherwise text-to-video is used when a 1080p
+    audio-off row states it, and left unset when the priced rows do not state
+    an input. Returns None when this model has no priced 1080p audio-off row.
+    """
+    if lock_input:
+        return _priced_at(rows, plans, deals, models, today, model, "1080p", "without", input_type, now)
+    stated = _priced_at(rows, plans, deals, models, today, model, "1080p", "without", "t2v", now)
+    if stated:
+        return stated
+    return _priced_at(rows, plans, deals, models, today, model, "1080p", "without", None, now)
+
+
+def _fallback_combo(rows, plans, deals, models, today, model, now):
+    """720p with audio off, used only when no model prices 1080p with audio off."""
+    stated = _priced_at(rows, plans, deals, models, today, model, "720p", "without", "t2v", now)
+    if stated:
+        return stated
+    return _priced_at(rows, plans, deals, models, today, model, "720p", "without", None, now)
+
+
 def default_model_query(rows, plans, deals, models, today, now=None):
-    """The model and combo whose best coverage prices the most platform rows."""
+    """1080p, audio off, for the model with the most priced platform rows.
+
+    Text-to-video is selected only when a priced row states it. 720p with
+    audio off is the fallback when 1080p with audio off prices nothing.
+    """
     winner = None
     winner_rank = None
     for slug in models:
-        combo = best_combo(rows, plans, deals, models, today, slug, now=now)
+        combo = opening_combo(rows, plans, deals, models, today, slug, now=now)
         if not combo:
             continue
-        rank = (-combo["priced_count"], slug)
+        rank = (-combo["priced_count"], 0 if combo["input"] == "t2v" else 1, slug)
         if winner_rank is None or rank < winner_rank:
             winner_rank = rank
             winner = (slug, combo)
+    if not winner:
+        for slug in models:
+            combo = _fallback_combo(rows, plans, deals, models, today, slug, now)
+            if not combo:
+                continue
+            rank = (-combo["priced_count"], 0 if combo["input"] == "t2v" else 1, slug)
+            if winner_rank is None or rank < winner_rank:
+                winner_rank = rank
+                winner = (slug, combo)
     if not winner:
         return None
     slug, combo = winner

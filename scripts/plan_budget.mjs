@@ -456,6 +456,62 @@ export function bestCombo(catalog, model, fixed) {
   return best;
 }
 
+function pricedAt(catalog, model, resolution, audio, input) {
+  const result = planVideo(catalog, {
+    model,
+    resolution,
+    audio,
+    input,
+    finished_minutes: 0,
+    tries: 0,
+  });
+  if (!result.ok || !result.priced_count) return null;
+  return { resolution, audio, input, priced_count: result.priced_count };
+}
+
+export function openingCombo(catalog, model, fixed) {
+  const lockInput = fixed && Object.prototype.hasOwnProperty.call(fixed, "input");
+  if (lockInput) return pricedAt(catalog, model, "1080p", "without", fixed.input);
+  return pricedAt(catalog, model, "1080p", "without", "t2v")
+    || pricedAt(catalog, model, "1080p", "without", null);
+}
+
+function fallbackCombo(catalog, model) {
+  return pricedAt(catalog, model, "720p", "without", "t2v")
+    || pricedAt(catalog, model, "720p", "without", null);
+}
+
+export function defaultModelQuery(catalog) {
+  const models = (catalog && catalog.models) || {};
+  let winner = null;
+  let winnerRank = null;
+  const consider = (combo, slug) => {
+    if (!combo) return;
+    const rank = [-combo.priced_count, combo.input === "t2v" ? 0 : 1, slug];
+    const better = !winnerRank || rank[0] < winnerRank[0]
+      || (rank[0] === winnerRank[0] && rank[1] < winnerRank[1])
+      || (rank[0] === winnerRank[0] && rank[1] === winnerRank[1] && rank[2] < winnerRank[2]);
+    if (better) {
+      winnerRank = rank;
+      winner = { model: slug, ...combo };
+    }
+  };
+  for (const slug of Object.keys(models)) consider(openingCombo(catalog, slug), slug);
+  if (!winner) {
+    for (const slug of Object.keys(models)) consider(fallbackCombo(catalog, slug), slug);
+  }
+  if (!winner) return null;
+  return {
+    finished_minutes: 3,
+    tries: 3,
+    model: winner.model,
+    resolution: winner.resolution,
+    audio: winner.audio,
+    input: winner.input,
+    priced_count: winner.priced_count,
+  };
+}
+
 export function controlsFor(catalog, model) {
   const rows = (catalog && catalog.rows) || [];
   const today = (catalog && catalog.today) || "";

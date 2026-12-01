@@ -75,12 +75,18 @@ def main():
                 errors.append(f"{label} case {i} {cases[i]}: {diff}")
 
     opened = P.default_model_query(db["rows"], db["plans"], deals, db["models"], TODAY, now=NOW)
-    if not opened or opened["model"] != "veo-3-1" or opened["resolution"] != "4K" or opened["audio"] != "with" or opened["input"] is not None:
+    if not opened or opened["model"] != "kling-3-0" or opened["resolution"] != "1080p" or opened["audio"] != "without" or opened["input"] is not None:
         errors.append(f"default combo: {opened}")
-    elif opened["priced_count"] < 2:
-        errors.append(f"default combo prices too few rows: {opened['priced_count']}")
-    js_combos = _run_node(db, deals, [], combos=list(db["models"]))
-    ts_combos = _run_ts(db, deals, [], combos=list(db["models"]))
+    elif opened["priced_count"] != 1:
+        errors.append(f"default combo priced count: {opened['priced_count']}")
+    js_pack = _run_node(db, deals, [], combos=list(db["models"]))
+    ts_pack = _run_ts(db, deals, [], combos=list(db["models"]))
+    js_combos = js_pack["combos"]
+    ts_combos = ts_pack["combos"]
+    for label, pack in (("js", js_pack), ("mcp", ts_pack)):
+        got = pack.get("opening") or {}
+        if got.get("model") != opened["model"] or got.get("resolution") != "1080p" or got.get("audio") != "without" or got.get("input") is not None:
+            errors.append(f"{label} opening default: {got}")
     for slug in db["models"]:
         expect = P.best_combo(db["rows"], db["plans"], deals, db["models"], TODAY, slug, now=NOW)
         for label, got in (("js", js_combos), ("mcp", ts_combos)):
@@ -227,7 +233,7 @@ def _run_node(db, deals, cases, combos=None):
     if proc.returncode != 0:
         raise SystemExit(proc.stderr or "plan_budget.mjs failed")
     data = json.loads(proc.stdout)
-    return data["combos"] if combos is not None else data["results"] if isinstance(data, dict) else data
+    return data if combos is not None else data["results"] if isinstance(data, dict) else data
 
 
 def _run_ts(db, deals, cases, combos=None):
@@ -245,7 +251,7 @@ def _run_ts(db, deals, cases, combos=None):
     if proc.returncode != 0:
         raise SystemExit(proc.stderr or proc.stdout or "plan-budget-cli failed")
     data = json.loads(proc.stdout)
-    return data["combos"] if combos is not None else data["results"] if isinstance(data, dict) else data
+    return data if combos is not None else data["results"] if isinstance(data, dict) else data
 
 
 def _check_built_page(errors):
@@ -256,10 +262,12 @@ def _check_built_page(errors):
     for needle in (
         "3 tries per clip (your guess)",
         "Subscription dollars per second assume every credit you pay for is used.",
-        "No published price for 4K with audio",
-        "Veo 3.1",
-        'value="4K" selected',
-        'value="veo-3-1" selected',
+        "No published price for 1080p without audio",
+        "Kling 3.0",
+        'value="1080p" selected',
+        'value="kling-3-0" selected',
+        'value="without" selected',
+        "Text-to-video is not selected",
         'id="planResult"',
         'id="budget"',
         "1-minute explainer video",
@@ -268,8 +276,8 @@ def _check_built_page(errors):
     ):
         if needle not in raw:
             errors.append(f"built budget page missing {needle}")
-    if raw.count('class="plan-total"') < 4:
-        errors.append(f"default result shows {raw.count('class=\"plan-total\"')} priced rows")
+    if raw.count('class="plan-total"') < 1:
+        errors.append("default result shows no priced row")
     if re.search(r"\bsora\b", raw, re.I):
         errors.append("budget page names Sora")
     if 'content="noindex' in raw:

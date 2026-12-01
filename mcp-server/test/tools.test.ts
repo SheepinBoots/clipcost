@@ -331,6 +331,41 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
   assert.equal(covered.data.audio, "with");
   assert.equal(covered.data.input, "t2v");
   assert.equal(covered.data.priced_count, 2);
+  const opened = runTool("plan_video_budget", { finished_minutes: 3, tries: 3 }, catalog({
+    today: "2026-12-01",
+    prices: {
+      models: {
+        "wan-3-0": { name: "Wan 3.0" },
+        "kling-3-0": { name: "Kling 3.0" },
+      },
+      plans: {},
+      rows: [
+        { id: "wan", model: "wan-3-0", platform: "fal", kind: "api", resolution: "1080p", usd_per_second: 0.2, status: "verified", source_url: "https://fal.ai/wan", checked: "2026-12-01", variation: { audio: "not stated", input: ["t2v"] } },
+        { id: "kling-off", model: "kling-3-0", platform: "Kling API", kind: "api", resolution: "1080p", usd_per_second: 0.112, status: "verified", source_url: "https://kling.ai/off", checked: "2026-12-01", variation: { audio: "without", input: "not stated" } },
+        { id: "kling-hi", model: "kling-3-0", platform: "fal", kind: "api", resolution: "720p", usd_per_second: 0.05, status: "verified", source_url: "https://fal.ai/kling", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+      ],
+    },
+    deals: { deals: [] },
+  }));
+  assert.equal(opened.data.model, "kling-3-0");
+  assert.equal(opened.data.resolution, "1080p");
+  assert.equal(opened.data.audio, "without");
+  assert.equal(opened.data.input, null);
+  assert.equal(opened.data.priced_count, 1);
+  const named = runTool("plan_video_budget", { model: "wan-3-0" }, catalog({
+    today: "2026-12-01",
+    prices: {
+      models: { "wan-3-0": { name: "Wan 3.0" } },
+      plans: {},
+      rows: [
+        { id: "wan", model: "wan-3-0", platform: "fal", kind: "api", resolution: "1080p", usd_per_second: 0.2, status: "verified", source_url: "https://fal.ai/wan", checked: "2026-12-01", variation: { audio: "not stated", input: ["t2v"] } },
+      ],
+    },
+    deals: { deals: [] },
+  }));
+  assert.equal(named.data.resolution, "1080p");
+  assert.equal(named.data.audio, null);
+  assert.equal(named.data.input, "t2v");
   const fal = (after.data.rows as Array<{ platform: string; deals: unknown[] }>).find((row) => row.platform === "fal");
   assert.deepEqual(fal?.deals, []);
 });
