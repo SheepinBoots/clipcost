@@ -2264,5 +2264,26 @@
   "platform": "Higgsfield",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield's Black Friday sale (sale_11_11, \"Cyber Monday: Up to 75% off Premium plans\") ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT), per the sale record's ends_at of 2026-12-01T00:00:00Z. The pricing page, pricing.md and the US plans API now show annual billing at Plus $45/mo ($540/yr), Ultra 3K $90/mo ($1,080/yr), Ultra 6K $162/mo ($1,944/yr) and Ultra 9K $220/mo ($2,640/yr). Monthly billing is Plus $59, Ultra 3K $129, Ultra 6K $220 first month then $250, Ultra 9K $310 first month then $375. The old sale prices (Plus $30, Ultra 3K $40, Ultra 6K $75, Ultra 9K $99 annual) no longer apply."
+ },
+ {
+  "date": "2026-12-01",
+  "type": "notice",
+  "platform": "Runway",
+  "source_url": "https://runway.com/pricing",
+  "text": "Runway's 25% off Kling 4.0 generations on its plans ended as scheduled on Dec 1, 2026, 12:00 AM ET (Nov 30, 9:00 PM PT). Kling 4.0 1080p is back to 118 credits per 5 seconds."
+ },
+ {
+  "date": "2026-12-01",
+  "type": "notice",
+  "platform": "Magnific",
+  "source_url": "https://www.magnific.com/pricing",
+  "text": "Magnific's Black Friday sale (up to 62% off annual plans, plus gift credits) ended as scheduled on Dec 1, 2026, 2:00 AM ET (Nov 30, 11:00 PM PT). The standing annual discount stays: Premium $14.50, Plus $33.75, Pro $82.50 a month billed yearly."
+ },
+ {
+  "date": "2026-12-01",
+  "type": "notice",
+  "platform": "Runway",
+  "source_url": "https://runway.com/pricing",
+  "text": "Runway has a Black Friday sale on yearly plans: 30% off the first year, so Standard $8.40, Pro $19.60 and Max $53.20 a month (regular yearly $12 / $28 / $76). It ends Dec 2, 2026, 3:00 AM ET (12:00 AM PT)."
  }
 ]

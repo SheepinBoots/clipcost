@@ -5,7 +5,39 @@
     <title>VidFare</title>
     <link>https://vidfare.com/</link>
     <description>Price changes, weekly reports, and live deals.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Black Friday: Runway yearly plans 30% off the first year, Pro $28 to $19.60/mo</title>
+      <link>https://vidfare.com/deals/#runway-bfcm-yearly-30</link>
+      <guid isPermaLink="true">https://vidfare.com/deals/#runway-bfcm-yearly-30</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Black Friday: save 44% on your first year vs. a monthly plan. Ends Dec 1. Ends 2026-12-01.</description>
+      <category>deal</category>
+    </item>
+    <item>
+      <title>Runway has a Black Friday sale on yearly plans: 30% off the first year, so Standard $8.40, Pro $19.60 and Max $53.20 a month (regular yearly $12 / $28 / $76). It ends Dec 2, 2026, 3:00 AM ET (12:00 AM PT).</title>
+      <link>https://vidfare.com/changes/#change-fe630b2113a298ab</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-fe630b2113a298ab</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Runway has a Black Friday sale on yearly plans: 30% off the first year, so Standard $8.40, Pro $19.60 and Max $53.20 a month (regular yearly $12 / $28 / $76). It ends Dec 2, 2026, 3:00 AM ET (12:00 AM PT).</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Runway's 25% off Kling 4.0 generations on its plans ended as scheduled on Dec 1, 2026, 12:00 AM ET (Nov 30, 9:00 PM PT). Kling 4.0 1080p is back to 118 credits per 5 seconds.</title>
+      <link>https://vidfare.com/changes/#change-d3ba546fa0aa1fe7</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-d3ba546fa0aa1fe7</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Runway's 25% off Kling 4.0 generations on its plans ended as scheduled on Dec 1, 2026, 12:00 AM ET (Nov 30, 9:00 PM PT). Kling 4.0 1080p is back to 118 credits per 5 seconds.</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Magnific's Black Friday sale (up to 62% off annual plans, plus gift credits) ended as scheduled on Dec 1, 2026, 2:00 AM ET (Nov 30, 11:00 PM PT). The standing annual discount stays: Premium $14.50, Plus $33.75, Pro $82.50 a month billed yearly.</title>
+      <link>https://vidfare.com/changes/#change-23e03d6d3a2cdce4</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-23e03d6d3a2cdce4</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Magnific's Black Friday sale (up to 62% off annual plans, plus gift credits) ended as scheduled on Dec 1, 2026, 2:00 AM ET (Nov 30, 11:00 PM PT). The standing annual discount stays: Premium $14.50, Plus $33.75, Pro $82.50 a month billed yearly.</description>
+      <category>price change</category>
+    </item>
     <item>
       <title>Seedance 2.5 unlimited for 30 days on Business Scale (annual)</title>
       <link>https://vidfare.com/deals/#hf-seedance-business-30d</link>
@@ -444,14 +476,6 @@
       <guid isPermaLink="true">https://vidfare.com/deals/#runway-annual-20</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
       <description>Annual saves 20% (Standard $15 → $12, Pro $35 → $28, Max $95 → $76). No end date given.</description>
-      <category>deal</category>
-    </item>
-    <item>
-      <title>Black Friday: up to 62% off Magnific annual plans, plus gift credits</title>
-      <link>https://vidfare.com/deals/#mag-bf-annual-62</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#mag-bf-annual-62</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Black Friday Up to 62% off and gift credits on annual plans. Business plans are also on sale - up to 40% off from 3 seats. Offer ends Dec 1 - 08:00 CET Ends 2026-11-30.</description>
       <category>deal</category>
     </item>
     <item>
@@ -1653,14 +1677,6 @@
       <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
       <description>Veo 3.1 Standard, Fast, and Lite on the Gemini API are discontinued. Google shut those preview endpoints down on October 22, 2026. The last recorded rates stay in the discontinued table and are not used for cheapest picks.</description>
       <category>price change</category>
-    </item>
-    <item>
-      <title>Kling 4 25% off on all Runway plans</title>
-      <link>https://vidfare.com/deals/#runway-kling4-25</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#runway-kling4-25</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
-      <description>Plus 25% off Kling 4 on all plans. Ends 2026-11-30.</description>
-      <category>deal</category>
     </item>
     <item>
       <title>Replicate's pricing page banner says 'Wan 3.0 is 30% off this week'; the model page still lists $0.05-$0.20/s, so VidFare shows list prices.</title>

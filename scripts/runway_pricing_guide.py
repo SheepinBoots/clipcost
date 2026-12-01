@@ -431,6 +431,12 @@ def render(g):
         "or $55 per seat per month billed yearly, with 6,900 credits per seat per month for groups "
         "of two to nine. Enterprise pricing is custom and is not listed as a public dollar amount. "
         f"Sources: {RUNWAY_PLANS} and {TEAM_PLAN}."
+        + (
+            " Until " + deal_copy.end_label(deal_copy.deal(g, "runway-bfcm-yearly-30"))
+            + ", a Black Friday coupon takes 30% off the first year of a yearly plan: "
+            "Standard $8.40, Pro $19.60, and Max $53.20 a month, then the yearly prices above."
+            if deal_copy.is_live(g, "runway-bfcm-yearly-30") else ""
+        )
     )
     q_credits = "What do credits buy per second, and what does that cost on each plan?"
     a_credits = (

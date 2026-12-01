@@ -1,79 +1,67 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "deals": [
   {
-   "id": "mag-bf-annual-62",
-   "vendor": "Magnific",
-   "type": "percent_off",
-   "title": "Black Friday: up to 62% off Magnific annual plans, plus gift credits",
+   "id": "runway-bfcm-yearly-30",
+   "vendor": "Runway",
+   "type": "plan_sale",
+   "title": "Black Friday: Runway yearly plans 30% off the first year, Pro $28 to $19.60/mo",
    "models": [],
    "plans": [
-    "Premium",
-    "Premium+",
-    "Pro"
+    "Standard",
+    "Pro",
+    "Max"
    ],
    "conditions": {
     "new_users_only": false,
     "annual_only": true,
-    "first_months": null,
+    "first_months": 12,
     "max_resolution": null,
     "web_only": false,
     "code": null,
     "standing": false
    },
-   "percent": 62,
+   "percent": 30,
    "bonus_credits": null,
    "price_before": null,
    "price_after": null,
-   "price_pairs": null,
+   "price_pairs": [
+    {
+     "plan": "Standard",
+     "price_before": 12,
+     "price_after": 8.4,
+     "percent": 30
+    },
+    {
+     "plan": "Pro",
+     "price_before": 28,
+     "price_after": 19.6,
+     "percent": 30
+    },
+    {
+     "plan": "Max",
+     "price_before": 76,
+     "price_after": 53.2,
+     "percent": 30
+    }
+   ],
    "full_plan_id": null,
    "deal_plan_id": null,
-   "math": "none",
+   "math": "plan_price",
    "variants": [],
    "start": null,
-   "end": "2026-11-30",
+   "end": "2026-12-01",
    "end_is_estimate": false,
    "status": "live",
-   "source_url": "https://www.magnific.com/pricing",
-   "source_quote": "Black Friday Up to 62% off and gift credits on annual plans. Business plans are also on sale - up to 40% off from 3 seats. Offer ends Dec 1 - 08:00 CET",
-   "verified_date": "2026-11-24",
-   "notes": "Checked Nov 24, 2026, 3:22 PM ET (12:22 PM PT) on magnific.com/pricing; the same banner was on the page in the Nov 23 daily check. Ends Dec 1, 08:00 CET, which is Dec 1, 2026, 2:00 AM ET (Nov 30, 2026, 11:00 PM PT). Applies to annual plans, new purchases and monthly-to-annual switches; Premium+ and Pro add gift credits (+50K and +125K). The Premium card shows an extra 50% off for the first year, then the regular annual price. Per-plan US dollar prices were not readable on this check (the page served another currency), so no plan price or $/s is changed. Catalog $/s keeps the regular annual rates.",
-   "examples": []
-  },
-  {
-   "id": "runway-kling4-25",
-   "vendor": "Runway",
-   "type": "percent_off",
-   "title": "Kling 4 25% off on all Runway plans",
-   "models": [],
-   "plans": [],
-   "conditions": {
-    "new_users_only": false,
-    "annual_only": false,
-    "first_months": null,
-    "max_resolution": null,
-    "web_only": false,
-    "code": null,
-    "standing": false
-   },
-   "percent": 25,
-   "bonus_credits": null,
-   "price_before": null,
-   "price_after": null,
-   "price_pairs": null,
-   "full_plan_id": null,
-   "deal_plan_id": null,
-   "math": "none",
-   "variants": [],
-   "start": "2026-10-21",
-   "end": "2026-11-30",
-   "end_is_estimate": false,
-   "status": "live",
-   "source_url": "https://x.com/runwayml/status/2112925874144030784",
-   "source_quote": "Plus 25% off Kling 4 on all plans.",
-   "verified_date": "2026-11-24",
-   "notes": "The end date comes from runwayml.com/pricing, which says \"25% off Kling 4.0 generations until November 30.\" Kling 4 is not in the price catalog, so the 25% is not turned into a $/s. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): runwayml.com/pricing plan cards still say \"25% off Kling 4.0 generations until November 30.\"",
-   "examples": []
+   "source_url": "https://runwayml.com/pricing",
+   "source_quote": "Black Friday: save 44% on your first year vs. a monthly plan. Ends Dec 1.",
+   "verified_date": "2026-12-01",
+   "notes": "Checked Dec 1, 2026, 12:20 AM PT on runway.com/pricing: offer bfcm-broad-yearly-2026-11 is a 30% off coupon on yearly plans for the first 12 months, deadline 2026-12-02T08:00:00Z (Dec 2, 3:00 AM ET / 12:00 AM PT). First-year yearly prices are Standard $8.40, Pro $19.60, Max $53.20 per month, against $12 / $28 / $76 yearly list ($15 / $35 / $95 monthly; the banner's 44% is vs monthly). Terms: runway.com/code-terms/bf2-yearly-30off-terms. After the first year the regular yearly rate (runway-annual-20) applies. Runway subscription credits are not in the catalog, so this is not turned into a video $/s.",
+   "examples": [
+    "Standard: $12 → $8.4/mo",
+    "Pro: $28 → $19.6/mo",
+    "Max: $76 → $53.2/mo"
+   ]
   },
   {
    "id": "fal-seedance25-free",
@@ -745,6 +733,41 @@
    "examples": []
   },
   {
+   "id": "runway-kling4-25",
+   "vendor": "Runway",
+   "type": "percent_off",
+   "title": "Kling 4 25% off on all Runway plans",
+   "models": [],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 25,
+   "bonus_credits": null,
+   "price_before": null,
+   "price_after": null,
+   "price_pairs": null,
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "math": "none",
+   "variants": [],
+   "start": "2026-10-21",
+   "end": "2026-11-30",
+   "end_is_estimate": false,
+   "status": "ended",
+   "source_url": "https://x.com/runwayml/status/2112925874144030784",
+   "source_quote": "Plus 25% off Kling 4 on all plans.",
+   "verified_date": "2026-12-01",
+   "notes": "The end date comes from runwayml.com/pricing, which says \"25% off Kling 4.0 generations until November 30.\" Kling 4 is not in the price catalog, so the 25% is not turned into a $/s. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): runwayml.com/pricing plan cards still say \"25% off Kling 4.0 generations until November 30.\" Ended as scheduled: runway.com/pricing, re-read Dec 1, 2026, 12:20 AM PT, has the Kling 4.0 banner expiry at 2026-12-01T05:00:00Z (Dec 1, 12:00 AM ET / Nov 30, 9:00 PM PT), not extended; Kling 4.0 1080p is back to 118 credits per 5 seconds.",
+   "examples": []
+  },
+  {
    "id": "runway-api-kling4-20",
    "vendor": "Runway API",
    "type": "api_promo",
@@ -777,6 +800,45 @@
    "source_quote": "Build with Kling 4.0 on Runway Dev. ... Get 20% off Kling 4 through November 30.",
    "verified_date": "2026-11-30",
    "notes": "The 20% discount is from the official Runway Dev post. The pricing page at docs.dev.runwayml.com/guides/pricing/ does not list a Kling 4 rate or this discount yet. Kling 4 is not in the price catalog, so the 20% is not turned into a $/s. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): docs.dev.runwayml.com/guides/pricing still says \"Kling 4.0 is on Runway Dev 20% off Through November 30\" (kling_4 720p 12.56 credits/s vs list 15.7). Ended on schedule: docs.dev.runwayml.com/guides/pricing, re-read Nov 30, 2026, 4:15 PM PT, says the 20% runs through November 30, 2026 UTC and list prices apply from December 1, 2026 UTC (kling_4 720p 15.7 credits/s, 1080p 23.5; with input video 9.4 and 14.1 credits/s of output plus the same per second of the greater of input and output duration). The 64-credit promo rounding no longer applies.",
+   "examples": []
+  },
+  {
+   "id": "mag-bf-annual-62",
+   "vendor": "Magnific",
+   "type": "percent_off",
+   "title": "Black Friday: up to 62% off Magnific annual plans, plus gift credits",
+   "models": [],
+   "plans": [
+    "Premium",
+    "Premium+",
+    "Pro"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 62,
+   "bonus_credits": null,
+   "price_before": null,
+   "price_after": null,
+   "price_pairs": null,
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "math": "none",
+   "variants": [],
+   "start": null,
+   "end": "2026-11-30",
+   "end_is_estimate": false,
+   "status": "ended",
+   "source_url": "https://www.magnific.com/pricing",
+   "source_quote": "Black Friday Up to 62% off and gift credits on annual plans. Business plans are also on sale - up to 40% off from 3 seats. Offer ends Dec 1 - 08:00 CET",
+   "verified_date": "2026-12-01",
+   "notes": "Checked Nov 24, 2026, 3:22 PM ET (12:22 PM PT) on magnific.com/pricing; the same banner was on the page in the Nov 23 daily check. Ends Dec 1, 08:00 CET, which is Dec 1, 2026, 2:00 AM ET (Nov 30, 2026, 11:00 PM PT). Applies to annual plans, new purchases and monthly-to-annual switches; Premium+ and Pro add gift credits (+50K and +125K). The Premium card shows an extra 50% off for the first year, then the regular annual price. Per-plan US dollar prices were not readable on this check (the page served another currency), so no plan price or $/s is changed. Catalog $/s keeps the regular annual rates. Ended as scheduled: magnific.com/pricing, re-read Dec 1, 2026, 12:20 AM PT, after the Dec 1, 08:00 CET deadline; the page data has isBlackFridayPerksActive false. The standing annual discount (mag-annual-25) stays.",
    "examples": []
   },
   {
