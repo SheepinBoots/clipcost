@@ -407,7 +407,7 @@ def render(g):
         "Kling sells paid Standard, Pro, Premier, and Ultra+ plans, which are listed on this page from the official membership page. "
         f"The Terms of Paid Service, re-read {checked_pt(TERMS_CHECKED)}, describe those paid plans and do not describe a free plan. "
         "Kling publishes credits per second for paid clips, but not how many credits a free account gets, so this guide does not invent a free-clip count. "
-        "A short dedicated page on whether Kling is free is planned."
+        "The Is Kling AI free guide covers the free Basic tier and what the official pages do and do not state."
     )
 
     faqs = [
@@ -505,7 +505,7 @@ def render(g):
 <p>{e(a_vs_seedance)} Related: <a href="{root("/models/seedance-2-5/")}">Seedance 2.5 model page</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5 rates we track</a> · <a href="{root("/guides/seedance-2-5-unlimited/")}">Unlimited Seedance 2.5 plans</a> · <a href="{e(model_href)}">Kling 3.0 model page</a>.</p>
 
 <h2>{e(q_free)}</h2>
-<p>{e(a_free)}</p>
+<p>{e(a_free)} <a href="{root("/guides/is-kling-ai-free/")}">Is Kling AI free?</a></p>
 
 <h2>{e(q_unknown)}</h2>
 <p>{e(a_unknown)}</p>

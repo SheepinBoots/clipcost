@@ -261,6 +261,7 @@ def render(g):
 <li><b>Check the vendor page.</b> Confirm the current plan or API rate on {rw_src}, {rw_api}, or {hf_src} before you buy.</li>
 <li><b>Try the calculator.</b> Put your clip length into the <a href="{e(calc)}">credit calculator for Runway Gen-4 at 5 seconds</a>.</li>
 <li><b>Open the model page.</b> Every current rate, with its source and date: <a href="{e(rw_model)}">Runway Gen-4</a> · <a href="{e(wan_model)}">Wan 3.0</a> · <a href="{e(veo_model)}">Veo 3.1</a>.</li>
+<li><b>See current deals.</b> <a href="{e(root("/deals/"))}">See current AI video deals</a>.</li>
 </ul>
 </div>"""
 

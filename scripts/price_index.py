@@ -539,6 +539,7 @@ def render(g):
     body = f"""<h1>{e(H1)}</h1>
 <p class="lead">{lead}</p>
 <p class="small">{e(DESCRIPTION)} Series since {day_text(start["date"])}. {e(week_note)}</p>
+<p class="small">Week-by-week write-ups of the price changes are in the <a href="{root("/reports/")}">AI video price change reports</a>.</p>
 {g["page_sponsor_html"](PATH)}
 {g["partner_lines_html"](PATH)}
 <h2 id="headline">Median and cheapest $/s by resolution</h2>

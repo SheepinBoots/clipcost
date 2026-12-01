@@ -55,6 +55,27 @@ def test_strip_leaves_content_dates():
     return errors
 
 
+def test_hash_ignores_shared_chrome():
+    """A Newsletter link in the nav or footer is not a content change."""
+    errors = []
+    page = (
+        '<header class="top"><div class="wrap"><nav>'
+        '<a href="/deals/">Deals</a><a href="/about/">About</a>'
+        "</nav></div></header><main><p>Price is $0.12 per second.</p></main>"
+        '<footer><p><a href="/data/">Price data</a></p></footer>'
+    )
+    nav = page.replace('href="/about/">About</a>', 'href="/newsletter/">Newsletter</a>')
+    foot = page.replace('href="/data/">Price data</a>', 'href="/newsletter/">Newsletter</a>')
+    priced = page.replace("$0.12 per second", "$0.24 per second")
+    assert_ok(page_dates.content_hash(page) == page_dates.content_hash(nav),
+              "hash changed when only the nav changed", errors)
+    assert_ok(page_dates.content_hash(page) == page_dates.content_hash(foot),
+              "hash changed when only the footer changed", errors)
+    assert_ok(page_dates.content_hash(page) != page_dates.content_hash(priced),
+              "hash ignored a price change inside main", errors)
+    return errors
+
+
 def test_hash_ignores_volatile_dates():
     errors = []
     other = SAMPLE.replace("2026-11-27", "2026-11-28").replace("Nov 27, 2026", "Nov 28, 2026").replace("Dec 4, 2026", "Dec 5, 2026")
@@ -213,6 +234,7 @@ def main():
     errors = []
     for fn in (
         test_strip_leaves_content_dates,
+        test_hash_ignores_shared_chrome,
         test_hash_ignores_volatile_dates,
         test_apply_seeds_then_bumps_only_changed_pages,
         test_dist_apply_twice_is_stable,

@@ -11,7 +11,19 @@ const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const artifacts = '/opt/cursor/artifacts';
 const liveOrigin = 'https://vidfare.com';
 
-const unchanged = ['/', '/deals/', '/calculator/', '/guides/', '/about/', '/changes/', '/models/wan-3-0/'];
+const unchanged = [
+  '/',
+  '/deals/',
+  '/calculator/',
+  '/guides/',
+  '/about/',
+  '/changes/',
+  '/models/wan-3-0/',
+  '/newsletter/',
+  '/deals/black-friday/',
+  '/guides/higgsfield-vs-kling/',
+  '/price-index/',
+];
 const shots = [
   { path: '/mcp/', name: 'mcp' },
   { path: '/data/', name: 'data' },
@@ -126,7 +138,15 @@ try {
         liveFits: live ? live.scroll <= live.client + 1 : false,
         calcMatch: !live || local.calcDisplay === live.calcDisplay,
       };
-      row.pass = row.navMatch && row.h1Match && row.headerClose && row.localFits && row.liveFits && row.calcMatch && !liveError;
+      const localNav = row.local.nav || [];
+      const liveNav = (row.live && row.live.nav) || [];
+      const added = localNav.filter((item) => !liveNav.includes(item));
+      const removed = liveNav.filter((item) => !localNav.includes(item));
+      // The shared nav gained one Newsletter item. That is the only allowed difference.
+      row.navOk = row.navMatch || (added.length === 1 && added[0] === 'Newsletter' && removed.length === 0);
+      const headerSlack = row.navOk && !row.navMatch ? 72 : 4;
+      row.headerOk = row.live ? Math.abs(row.local.headerHeight - row.live.headerHeight) <= headerSlack : false;
+      row.pass = row.navOk && row.h1Match && row.headerOk && row.localFits && row.liveFits && row.calcMatch && !liveError;
       report.pages.push(row);
       if (!row.localFits) report.overflow.push(`${rel} local at ${spec.width}`);
     }
@@ -157,8 +177,9 @@ if (failed.length || report.overflow.length) {
   for (const row of failed) {
     console.log('FAIL', row.path, row.width, {
       navMatch: row.navMatch,
+      navOk: row.navOk,
       h1Match: row.h1Match,
-      headerClose: row.headerClose,
+      headerClose: row.headerOk,
       localFits: row.localFits,
       liveFits: row.liveFits,
       calcMatch: row.calcMatch,

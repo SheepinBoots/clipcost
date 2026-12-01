@@ -262,6 +262,7 @@ def render(g):
 <li><b>Check the vendor page.</b> Confirm the current plan or API rate on {hf_src}, {krea_src}, or the source link in each row before you buy.</li>
 <li><b>Try the calculator.</b> Put your clip length into the <a href="{e(calc_wan)}">credit calculator for Wan 3.0 at 5 seconds</a>.</li>
 <li><b>Open the model page.</b> Every current rate, with its source and date: <a href="{e(wan_model)}">Wan 3.0</a> · <a href="{e(veo_model)}">Veo 3.1</a> · <a href="{e(kling_model)}">Kling 3.0</a> · <a href="{e(hailuo_model)}">MiniMax Hailuo</a> · <a href="{e(seed_model)}">Seedance 2.5</a>.</li>
+<li><b>See current deals.</b> <a href="{e(root("/deals/"))}">See current AI video deals</a>.</li>
 </ul>
 </div>"""
 
