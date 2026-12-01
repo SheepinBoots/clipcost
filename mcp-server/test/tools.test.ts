@@ -328,8 +328,8 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
     deals: { deals: [] },
   }));
   assert.equal(covered.data.resolution, "1080p");
-  assert.equal(covered.data.audio, "with");
-  assert.equal(covered.data.input, "t2v");
+  assert.equal(covered.data.audio, null);
+  assert.equal(covered.data.input, null);
   assert.equal(covered.data.priced_count, 2);
   const opened = runTool("plan_video_budget", { finished_minutes: 3, tries: 3 }, catalog({
     today: "2026-12-01",
@@ -349,7 +349,7 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
   }));
   assert.equal(opened.data.model, "kling-3-0");
   assert.equal(opened.data.resolution, "1080p");
-  assert.equal(opened.data.audio, "without");
+  assert.equal(opened.data.audio, null);
   assert.equal(opened.data.input, null);
   assert.equal(opened.data.priced_count, 1);
   const named = runTool("plan_video_budget", { model: "wan-3-0" }, catalog({
@@ -365,7 +365,37 @@ test("plan_video_budget ranks published prices and refuses a missing combo", () 
   }));
   assert.equal(named.data.resolution, "1080p");
   assert.equal(named.data.audio, null);
-  assert.equal(named.data.input, "t2v");
+  assert.equal(named.data.input, null);
+  assert.equal(named.data.priced_count, 1);
+  const above = runTool("plan_video_budget", { model: "veo-3-1" }, catalog({
+    today: "2026-12-01",
+    prices: {
+      models: { "veo-3-1": { name: "Veo 3.1" } },
+      plans: {},
+      rows: [
+        { id: "four-a", model: "veo-3-1", platform: "Magnific", kind: "plan", resolution: "4K", usd_per_second: 0.1, status: "verified", source_url: "https://magnific.com/a", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+        { id: "four-b", model: "veo-3-1", platform: "fal", kind: "api", resolution: "4K", usd_per_second: 0.2, status: "verified", source_url: "https://fal.ai/b", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+        { id: "hd", model: "veo-3-1", platform: "Runway API", kind: "api", resolution: "1080p", usd_per_second: 0.5, status: "verified", source_url: "https://docs.dev.runwayml.com/hd", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+      ],
+    },
+    deals: { deals: [] },
+  }));
+  assert.equal(above.data.resolution, "1080p");
+  assert.equal(above.data.priced_count, 1);
+  const only4k = runTool("plan_video_budget", { model: "veo-3-1" }, catalog({
+    today: "2026-12-01",
+    prices: {
+      models: { "veo-3-1": { name: "Veo 3.1" } },
+      plans: {},
+      rows: [
+        { id: "four", model: "veo-3-1", platform: "fal", kind: "api", resolution: "4K", usd_per_second: 0.4, status: "verified", source_url: "https://fal.ai/4k", checked: "2026-12-01", variation: { audio: "with", input: ["t2v"] } },
+      ],
+    },
+    deals: { deals: [] },
+  }));
+  assert.equal(only4k.data.resolution, "4K");
+  assert.equal(only4k.data.audio, "with");
+  assert.equal(only4k.data.input, "t2v");
   const fal = (after.data.rows as Array<{ platform: string; deals: unknown[] }>).find((row) => row.platform === "fal");
   assert.deepEqual(fal?.deals, []);
 });

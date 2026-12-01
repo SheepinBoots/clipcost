@@ -456,62 +456,6 @@ export function bestCombo(catalog, model, fixed) {
   return best;
 }
 
-function pricedAt(catalog, model, resolution, audio, input) {
-  const result = planVideo(catalog, {
-    model,
-    resolution,
-    audio,
-    input,
-    finished_minutes: 0,
-    tries: 0,
-  });
-  if (!result.ok || !result.priced_count) return null;
-  return { resolution, audio, input, priced_count: result.priced_count };
-}
-
-export function openingCombo(catalog, model, fixed) {
-  const lockInput = fixed && Object.prototype.hasOwnProperty.call(fixed, "input");
-  if (lockInput) return pricedAt(catalog, model, "1080p", "without", fixed.input);
-  return pricedAt(catalog, model, "1080p", "without", "t2v")
-    || pricedAt(catalog, model, "1080p", "without", null);
-}
-
-function fallbackCombo(catalog, model) {
-  return pricedAt(catalog, model, "720p", "without", "t2v")
-    || pricedAt(catalog, model, "720p", "without", null);
-}
-
-export function defaultModelQuery(catalog) {
-  const models = (catalog && catalog.models) || {};
-  let winner = null;
-  let winnerRank = null;
-  const consider = (combo, slug) => {
-    if (!combo) return;
-    const rank = [-combo.priced_count, combo.input === "t2v" ? 0 : 1, slug];
-    const better = !winnerRank || rank[0] < winnerRank[0]
-      || (rank[0] === winnerRank[0] && rank[1] < winnerRank[1])
-      || (rank[0] === winnerRank[0] && rank[1] === winnerRank[1] && rank[2] < winnerRank[2]);
-    if (better) {
-      winnerRank = rank;
-      winner = { model: slug, ...combo };
-    }
-  };
-  for (const slug of Object.keys(models)) consider(openingCombo(catalog, slug), slug);
-  if (!winner) {
-    for (const slug of Object.keys(models)) consider(fallbackCombo(catalog, slug), slug);
-  }
-  if (!winner) return null;
-  return {
-    finished_minutes: 3,
-    tries: 3,
-    model: winner.model,
-    resolution: winner.resolution,
-    audio: winner.audio,
-    input: winner.input,
-    priced_count: winner.priced_count,
-  };
-}
-
 export function controlsFor(catalog, model) {
   const rows = (catalog && catalog.rows) || [];
   const today = (catalog && catalog.today) || "";
@@ -544,6 +488,107 @@ export function controlsFor(catalog, model) {
     audio: ["with", "without"].filter((item) => audio.has(item)),
     input: INPUT_WORDS.filter((item) => inputs.has(item)),
     resolution: resolutions,
+  };
+}
+
+function resolutionIs1080(text) {
+  return rankResolution(text) === 1080;
+}
+
+function cheapestPriced(rows) {
+  let cheapest = null;
+  for (const row of rows) {
+    if (!row.priced) continue;
+    if (!cheapest) {
+      cheapest = row;
+      continue;
+    }
+    const id = String(row.row_id || "");
+    const bestId = String(cheapest.row_id || "");
+    if (row.total_usd < cheapest.total_usd || (row.total_usd === cheapest.total_usd && id < bestId)) cheapest = row;
+  }
+  return cheapest;
+}
+
+function comboSort(a, b) {
+  const audioOrder = { without: 1, with: 2 };
+  const inputOrder = { i2v: 1, t2v: 2 };
+  const rank = (item) => [
+    -item.priced_count,
+    item.cheapest_total,
+    item.model,
+    rankResolution(item.resolution) || 0,
+    item.audio == null ? 0 : (audioOrder[item.audio] ?? 9),
+    item.input == null ? 0 : (inputOrder[item.input] ?? 9),
+  ];
+  const left = rank(a);
+  const right = rank(b);
+  for (let i = 0; i < left.length; i++) {
+    if (left[i] < right[i]) return -1;
+    if (left[i] > right[i]) return 1;
+  }
+  return 0;
+}
+
+export function budgetCandidates(catalog, fixed) {
+  const models = (catalog && catalog.models) || {};
+  const slugs = fixed && fixed.model ? [fixed.model] : Object.keys(models);
+  const lockAudio = !!(fixed && Object.prototype.hasOwnProperty.call(fixed, "audio"));
+  const lockInput = !!(fixed && Object.prototype.hasOwnProperty.call(fixed, "input"));
+  const found = [];
+  for (const slug of slugs) {
+    if (!models[slug]) continue;
+    const options = controlsFor(catalog, slug);
+    const resolutions = options.resolution.filter(resolutionIs1080);
+    const audios = lockAudio ? [fixed.audio ?? null] : [null].concat(options.audio);
+    const inputs = lockInput ? [fixed.input ?? null] : [null].concat(options.input);
+    for (const resolution of resolutions) {
+      for (const audio of audios) {
+        for (const input of inputs) {
+          const result = planVideo(catalog, {
+            model: slug,
+            resolution,
+            audio,
+            input,
+            finished_minutes: 3,
+            tries: 3,
+          });
+          if (!result.ok) continue;
+          const cheapest = cheapestPriced(result.rows || []);
+          if (!cheapest) continue;
+          const pricedCount = (result.rows || []).filter((row) => row.priced).length;
+          found.push({
+            model: slug,
+            model_name: (models[slug] && models[slug].name) || slug,
+            resolution,
+            audio,
+            input,
+            priced_count: pricedCount,
+            cheapest_total: cheapest.total_usd,
+            cheapest_platform: cheapest.platform,
+            cheapest_row_id: cheapest.row_id,
+          });
+        }
+      }
+    }
+  }
+  found.sort(comboSort);
+  return found;
+}
+
+export function defaultModelQuery(catalog) {
+  const ranked = budgetCandidates(catalog);
+  if (!ranked.length) return null;
+  const top = ranked[0];
+  return {
+    finished_minutes: 3,
+    tries: 3,
+    model: top.model,
+    resolution: top.resolution,
+    audio: top.audio,
+    input: top.input,
+    priced_count: top.priced_count,
+    cheapest_total: top.cheapest_total,
   };
 }
 

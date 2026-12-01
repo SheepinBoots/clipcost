@@ -6,7 +6,7 @@
 
 import { calculatorMap, type Deal, type PlanDeal, type PlanRecord, unlimitedHit } from "./deals.ts";
 import { stampVidfareLinks, withUtm } from "./links.ts";
-import { bestCombo, defaultModelQuery, ERR_AUDIO, ERR_INPUT, openingCombo, planVideo, type PlanCatalog } from "./plan-budget.ts";
+import { bestCombo, budgetCandidates, defaultModelQuery, ERR_AUDIO, ERR_INPUT, planVideo, type PlanCatalog } from "./plan-budget.ts";
 import { clipCount, currentRow, isNum, money, quote, type PriceRow } from "./quote.ts";
 
 export const PRICES_URL = "https://vidfare.com/data/prices.json";
@@ -639,16 +639,21 @@ function planVideoBudget(args: Record<string, unknown>, catalog: Catalog): ToolR
   let chosen: { resolution: string; audio: string | null; input: string | null } | null = null;
   if (!model) {
     const opened = defaultModelQuery(planCatalog);
-    if (!opened) return fail(catalog, "VidFare has no current price for a 1080p audio-off video. No cost is estimated.", page);
+    if (!opened) return fail(catalog, "VidFare has no current price at 1080p. No cost is estimated.", page);
     modelSlug = opened.model;
     chosen = {
       resolution: fixed.resolution || opened.resolution,
       audio: Object.prototype.hasOwnProperty.call(fixed, "audio") ? (fixed.audio ?? null) : opened.audio,
       input: Object.prototype.hasOwnProperty.call(fixed, "input") ? (fixed.input ?? null) : opened.input,
     };
-  } else if (!fixed.resolution && fixed.audio !== "with") {
-    const opened = openingCombo(planCatalog, model.slug, fixed, Object.prototype.hasOwnProperty.call(fixed, "input"));
-    chosen = opened || bestCombo(planCatalog, model.slug, fixed);
+  } else if (!fixed.resolution) {
+    const lock: { model: string; audio?: string | null; input?: string | null } = { model: model.slug };
+    if (Object.prototype.hasOwnProperty.call(fixed, "audio")) lock.audio = fixed.audio ?? null;
+    if (Object.prototype.hasOwnProperty.call(fixed, "input")) lock.input = fixed.input ?? null;
+    const top = budgetCandidates(planCatalog, lock)[0];
+    chosen = top
+      ? { resolution: top.resolution, audio: top.audio, input: top.input }
+      : bestCombo(planCatalog, model.slug, fixed);
   } else {
     chosen = bestCombo(planCatalog, model.slug, fixed);
   }

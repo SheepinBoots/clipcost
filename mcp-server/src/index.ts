@@ -136,16 +136,16 @@ export function createServer(): McpServer {
     description: "Rank platform and plan totals for a finished video. Tries per clip are the caller's guess. A missing price stays missing. Billed seconds are finished minutes times 60 times tries per clip. Audio and text-to-video or image-to-video are used only when a price row states them. A platform or plan with no stated price for that combination is listed without a total. Subscription dollars per second assume every credit is used.",
     inputSchema: {
       model: z.string().optional()
-        .describe("Model slug, such as wan-3-0 or kling-3-0, or the model name. Omit for the default: 1080p with audio off, on the model with the most priced rows at that combo."),
+        .describe("Model slug, such as wan-3-0 or kling-3-0, or the model name. Omit for the default: the 1080p combo with the most priced platform rows, then the cheapest 3 minute by 3 tries total."),
       resolution: z.string().optional()
-        .describe("Resolution such as 480p, 720p, 1080p, or 4K. Use 'not listed' when the vendor page does not list one. Omit, with a model, to use that model's best-covered combo unless 1080p with audio off is priced."),
+        .describe("Resolution such as 480p, 720p, 1080p, or 4K. Use 'not listed' when the vendor page does not list one. Omit, with a model, to use that model's best 1080p combo, or its best-covered combo when 1080p is not priced."),
       finished_minutes: z.number().min(0).optional()
         .describe("Finished minutes of video. Defaults to 3. Must be 0 or more."),
       tries: z.number().min(0).optional()
         .describe("Tries per clip, the caller's own guess. Defaults to 3. Must be 0 or more."),
       audio,
       input: z.enum(["t2v", "i2v"]).optional()
-        .describe("text-to-video (t2v) or image-to-video (i2v). Omit to use the input that prices the most platform rows. Other input modes are not guessed."),
+        .describe("text-to-video (t2v) or image-to-video (i2v). Omit to leave input unselected unless a stated input is part of the chosen combo. Other input modes are not guessed."),
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   }, async (args) => call("plan_video_budget", args));

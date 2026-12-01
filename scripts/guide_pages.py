@@ -967,7 +967,7 @@ def render(g):
             res_opts.append(f'<option value="{e(res)}"{sel}>{e(res)}</option>')
         audio_html = choice_select("audio", "audioField", "Audio", options["audio"], query.get("audio"), {
             "with": "with audio", "without": "without audio",
-        })
+        }, blank="Audio not selected" if options["audio"] else None)
         input_html = choice_select("inputMode", "inputField", "Text or image", options["input"], query.get("input"), {
             "t2v": "text-to-video", "i2v": "image-to-video",
         }, blank="Input not selected")
@@ -992,10 +992,13 @@ def render(g):
             + result["tries_label"] + ". "
             + result["usage_assumption"]
         )
+        notes = []
+        if not query.get("audio") and options["audio"]:
+            notes.append("Audio is not selected.")
         if not query.get("input") and options["input"]:
-            open_line += (
-                " Text-to-video is not selected: the priced 1080p audio-off row does not state an input."
-            )
+            notes.append("Input is not selected.")
+        if notes:
+            open_line += " " + " ".join(notes)
         faqs = [
             (q1, a1),
             (q3, a3),
@@ -1217,7 +1220,7 @@ function fillChoice(id, fieldId, choices, labels, keep, fallback, blank){
 }
 function fillExtras(keep){
   const opts=controlsFor(PLAN_CATALOG, $('model').value);
-  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, keep, keep?'':DEFAULTS.audio, '');
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, keep, keep?'':DEFAULTS.audio, opts.audio.length?'Audio not selected':'');
   fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, keep, keep?'':DEFAULTS.input, 'Input not selected');
 }
 function renderPlanRow(row){
@@ -1282,7 +1285,7 @@ function snapCombo(){
   const sel=$('resolution');
   if(sel && [...sel.options].some(o=>o.value===combo.resolution)) sel.value=combo.resolution;
   const opts=controlsFor(PLAN_CATALOG, $('model').value);
-  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, false, combo.audio||'', '');
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, false, combo.audio||'', opts.audio.length?'Audio not selected':'');
   fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, false, combo.input||'', 'Input not selected');
 }
 fillResolutions(false);

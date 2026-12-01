@@ -397,84 +397,87 @@ def best_combo(rows, plans, deals, models, today, model, now=None, fixed=None):
     return best
 
 
-def _priced_at(rows, plans, deals, models, today, model, resolution, audio, input_type, now):
-    result = plan(rows, plans, deals or [], models, today, {
-        "model": model,
-        "resolution": resolution,
-        "audio": audio,
-        "input": input_type,
-        "finished_minutes": 0,
-        "tries": 0,
-    }, now=now)
-    if not result.get("ok") or not result["priced_count"]:
-        return None
-    return {
-        "resolution": resolution,
-        "audio": audio,
-        "input": input_type,
-        "priced_count": result["priced_count"],
-    }
+def resolution_is_1080(text):
+    """True only for a single stated 1080p. 720p, 4K, and combined labels stay out."""
+    return _rank_resolution(text) == 1080
 
 
-def opening_combo(rows, plans, deals, models, today, model, now=None, input_type=None, lock_input=False):
-    """1080p with audio off. Text-to-video is added only when that is also priced.
+def _combo_rank(item):
+    audio_order = {None: 0, "without": 1, "with": 2}
+    input_order = {None: 0, "i2v": 1, "t2v": 2}
+    return (
+        -item["priced_count"],
+        item["cheapest_total"],
+        item["model"],
+        _rank_resolution(item["resolution"]) or 0,
+        audio_order.get(item["audio"], 9),
+        input_order.get(item["input"], 9),
+    )
 
-    A locked input is kept. Otherwise text-to-video is used when a 1080p
-    audio-off row states it, and left unset when the priced rows do not state
-    an input. Returns None when this model has no priced 1080p audio-off row.
+
+def budget_candidates(rows, plans, deals, models, today, now=None, model=None, audio=None, input_type=None, lock_audio=False, lock_input=False):
+    """Every priced 1080p combo.
+
+    Rank is priced platform rows descending, then the cheapest 3 min × 3 tries
+    total ascending. Audio and input include on, off, and unstated (no filter).
+    A row counts only when prices.json states its rate. 720p and lower are not candidates.
     """
-    if lock_input:
-        return _priced_at(rows, plans, deals, models, today, model, "1080p", "without", input_type, now)
-    stated = _priced_at(rows, plans, deals, models, today, model, "1080p", "without", "t2v", now)
-    if stated:
-        return stated
-    return _priced_at(rows, plans, deals, models, today, model, "1080p", "without", None, now)
-
-
-def _fallback_combo(rows, plans, deals, models, today, model, now):
-    """720p with audio off, used only when no model prices 1080p with audio off."""
-    stated = _priced_at(rows, plans, deals, models, today, model, "720p", "without", "t2v", now)
-    if stated:
-        return stated
-    return _priced_at(rows, plans, deals, models, today, model, "720p", "without", None, now)
+    slugs = [model] if model else list(models)
+    found = []
+    for slug in slugs:
+        if slug not in models:
+            continue
+        options = controls_for(rows, slug, today)
+        resolutions = [item for item in options["resolution"] if resolution_is_1080(item)]
+        audios = [audio] if lock_audio else [None] + options["audio"]
+        inputs = [input_type] if lock_input else [None] + options["input"]
+        for resolution in resolutions:
+            for heard in audios:
+                for mode in inputs:
+                    result = plan(rows, plans, deals or [], models, today, {
+                        "model": slug,
+                        "resolution": resolution,
+                        "audio": heard,
+                        "input": mode,
+                        "finished_minutes": 3,
+                        "tries": 3,
+                    }, now=now)
+                    if not result.get("ok"):
+                        continue
+                    priced = [row for row in result["rows"] if row["priced"]]
+                    if not priced:
+                        continue
+                    cheapest = min(priced, key=lambda row: (row["total_usd"], row["row_id"] or ""))
+                    found.append({
+                        "model": slug,
+                        "model_name": (models.get(slug) or {}).get("name") or slug,
+                        "resolution": resolution,
+                        "audio": heard,
+                        "input": mode,
+                        "priced_count": len(priced),
+                        "cheapest_total": cheapest["total_usd"],
+                        "cheapest_platform": cheapest["platform"],
+                        "cheapest_row_id": cheapest["row_id"],
+                    })
+    found.sort(key=_combo_rank)
+    return found
 
 
 def default_model_query(rows, plans, deals, models, today, now=None):
-    """1080p, audio off, for the model with the most priced platform rows.
-
-    Text-to-video is selected only when a priced row states it. 720p with
-    audio off is the fallback when 1080p with audio off prices nothing.
-    """
-    winner = None
-    winner_rank = None
-    for slug in models:
-        combo = opening_combo(rows, plans, deals, models, today, slug, now=now)
-        if not combo:
-            continue
-        rank = (-combo["priced_count"], 0 if combo["input"] == "t2v" else 1, slug)
-        if winner_rank is None or rank < winner_rank:
-            winner_rank = rank
-            winner = (slug, combo)
-    if not winner:
-        for slug in models:
-            combo = _fallback_combo(rows, plans, deals, models, today, slug, now)
-            if not combo:
-                continue
-            rank = (-combo["priced_count"], 0 if combo["input"] == "t2v" else 1, slug)
-            if winner_rank is None or rank < winner_rank:
-                winner_rank = rank
-                winner = (slug, combo)
-    if not winner:
+    """Page and no-model MCP default: the top 1080p combo."""
+    ranked = budget_candidates(rows, plans, deals, models, today, now=now)
+    if not ranked:
         return None
-    slug, combo = winner
+    top = ranked[0]
     return {
         "finished_minutes": 3,
         "tries": 3,
-        "model": slug,
-        "resolution": combo["resolution"],
-        "audio": combo["audio"],
-        "input": combo["input"],
-        "priced_count": combo["priced_count"],
+        "model": top["model"],
+        "resolution": top["resolution"],
+        "audio": top["audio"],
+        "input": top["input"],
+        "priced_count": top["priced_count"],
+        "cheapest_total": top["cheapest_total"],
     }
 
 
