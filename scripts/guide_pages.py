@@ -5,6 +5,7 @@ figure is rendered from the current price rows. This module does not hard-code
 rates, plans, or counts.
 """
 import json
+import os
 import flow_guide
 import guide_tables
 import timefmt
@@ -915,11 +916,38 @@ def render(g):
             "</tr>"
         )
 
+    def choice_select(field_id, field_wrap, label, choices, selected, labels):
+        if not choices:
+            return (
+                f'<div class="field" id="{field_wrap}" hidden>'
+                f'<label class="small" for="{field_id}">{e(label)}</label><br>'
+                f'<select id="{field_id}" style="width:100%"></select></div>'
+            )
+        opts = []
+        for choice in choices:
+            sel = " selected" if choice == selected else ""
+            opts.append(f'<option value="{e(choice)}"{sel}>{e(labels.get(choice, choice))}</option>')
+        return (
+            f'<div class="field" id="{field_wrap}">'
+            f'<label class="small" for="{field_id}">{e(label)}</label><br>'
+            f'<select id="{field_id}" style="width:100%">{"".join(opts)}</select></div>'
+        )
+
     def write_budget():
+        import plan_budget
         picked = overall_pick()
-        default_model = picked["model"]
-        default_res = shown_resolution(picked)
+        today = g["TODAY"]
+        deals = g["deal_doc"]["deals"]
+        query = plan_budget.default_query(rows, picked, today)
+        result = plan_budget.plan(rows, plans, deals, models, today, query)
+        default_model = query["model"]
+        default_res = query["resolution"]
         seconds = 3 * 60 * 3
+        desc = (
+            f"3 finished minutes at 3x is {cost_money(picked['usd_per_second'] * seconds)} "
+            f"at the lowest tracked rate. Last checked {LAST}."
+        )
+        options = plan_budget.controls_for(rows, default_model, today)
         records = budget_records()
         opening = [
             rec for rec in records
@@ -930,6 +958,16 @@ def render(g):
         for slug, meta in models.items():
             sel = " selected" if slug == default_model else ""
             model_opts.append(f'<option value="{e(slug)}"{sel}>{e(meta["name"])}</option>')
+        res_opts = ['<option value="">All resolutions</option>']
+        for res in options["resolution"]:
+            sel = " selected" if res == default_res else ""
+            res_opts.append(f'<option value="{e(res)}"{sel}>{e(res)}</option>')
+        audio_html = choice_select("audio", "audioField", "Audio", options["audio"], query.get("audio"), {
+            "with": "with audio", "without": "without audio",
+        })
+        input_html = choice_select("inputMode", "inputField", "Text or image", options["input"], query.get("input"), {
+            "t2v": "text-to-video", "i2v": "image-to-video",
+        })
         q1 = "How much does a 1-minute AI explainer video cost?"
         q3 = "How much does a 3-minute AI music video cost?"
         q10 = "How much does a 10-minute AI short film cost?"
@@ -937,11 +975,19 @@ def render(g):
         a3 = project_cost_sentence(3)
         a10 = project_cost_sentence(10)
         lead = (
-            a3 + " The table prices every tracked platform for the model and resolution you pick."
+            "Plan a finished video from published prices. "
+            "The list ranks each platform and plan, cheapest total first. "
+            + a3
         )
+        combo = [models[default_model]["name"], default_res]
+        if query.get("audio"):
+            combo.append(plan_budget.audio_label(query["audio"]))
+        if query.get("input"):
+            combo.append(plan_budget.input_label(query["input"]))
         open_line = (
-            f"The table opens on {models[default_model]['name']} at {default_res}, "
-            f"the lowest rate we track ({rate_money(picked['usd_per_second'])}/s on {picked['platform']})."
+            "The list opens on " + ", ".join(combo) + ". "
+            + result["tries_label"] + ". "
+            + result["usage_assumption"]
         )
         faqs = [
             (q1, a1),
@@ -953,10 +999,27 @@ def render(g):
             "<thead><tr><th>Where</th><th>Variant</th><th>Tier</th><th>Res</th><th>Audio</th>"
             "<th>$/s</th><th>Total</th><th>Status</th><th>Source</th></tr></thead>"
         )
-        script = budget_script(g, records, {"model": default_model, "resolution": default_res})
+        catalog = {
+            "rows": [
+                plan_budget.normalize_row(r) for r in rows
+                if isinstance(r.get("usd_per_second"), (int, float)) and not isinstance(r.get("usd_per_second"), bool)
+            ],
+            "plans": {pid: {"plan": (p.get("plan") or "")} for pid, p in plans.items()},
+            "models": {slug: {"name": meta["name"]} for slug, meta in models.items()},
+            "deals": [plan_budget.deal_view(d) for d in deals],
+            "today": today,
+        }
+        script = budget_script(g, records, {
+            "model": default_model,
+            "resolution": default_res,
+            "audio": query.get("audio") or "",
+            "input": query.get("input") or "",
+        }, catalog)
+        plan_list = plan_budget.result_html(result, e, plat_link, outbound, cost_money)
         body = f"""{crumb("Project budget")}
 <h1>AI video project budget</h1>
 <p class="lead">{e(lead)}</p>
+<p>{e(desc)}</p>
 {checked_line()}
 <p>{e(open_line)}</p>
 <div class="filters">
@@ -967,32 +1030,38 @@ def render(g):
 <div class="calc"><div class="card">
 <label class="small" for="minutes">Finished minutes</label><br>
 <input id="minutes" type="number" min="0" step="any" value="3" style="width:120px">
-<label class="small" for="retries">Retries / re-rolls</label><br>
-<input id="retries" type="number" min="0" step="any" value="3" style="width:120px">
-<p class="small">Billed seconds = finished minutes × 60 × this multiplier. The default is 3.</p>
+<label class="small" for="retries">Tries per clip (your guess)</label><br>
+<input id="retries" type="number" min="0" step="any" value="3" style="width:120px" aria-describedby="triesNote">
+<p class="small" id="triesNote">3 tries per clip (your guess). Billed seconds = finished minutes × 60 × tries.</p>
 <label class="small" for="model">Model</label><br>
 <select id="model" style="width:100%">{"".join(model_opts)}</select>
 <label class="small" for="resolution">Resolution</label><br>
-<select id="resolution" style="width:100%"></select>
+<select id="resolution" style="width:100%">{"".join(res_opts)}</select>
+{audio_html}
+{input_html}
+<p class="small">Audio and text-to-video or image-to-video appear only when a price row states them.</p>
 <p class="small" id="budgetMsg" role="status"></p>
 <div class="small" style="margin-top:8px">Seconds billed</div><div class="kpi" id="kSecs">{format_seconds(seconds)}</div>
 </div></div>
+<h2>What this video will cost</h2>
+<p class="small" id="planGuess">{e(result["tries_label"])}. Billed seconds are finished minutes × 60 × tries.</p>
+<p class="small" id="planAssume">{e(result["usage_assumption"])}</p>
+{plan_list}
+<h2>Tracked rates for this model</h2>
+<p class="small">Every tracked row for the model and resolution, including rows that do not state the audio or input selected above. The list above leaves those rows without a total.</p>
 <div class="tblwrap fit"><table id="budget">{head}<tbody>{"".join(budget_tr(rec, seconds) for rec in opening)}</tbody></table></div>
-<p class="small">Each row prices the whole billed length at that row's rate. Credit-plan totals assume every credit you pay for is used. The total is that rate times billed seconds.</p>
-<noscript><p>Turn on JavaScript to change the minutes, multiplier, model, or resolution. The rates are embedded in this page. The examples below are already filled in from the price data.</p></noscript>
-<h2>{e(q1)}</h2><p>{e(a1)} The preset sets finished length to 1 minute (60 seconds) and leaves the multiplier, model, and resolution as they are.</p>
-<h2>{e(q3)}</h2><p>{e(a3)} The preset sets finished minutes to 3 and leaves the multiplier, model, and resolution as they are.</p>
-<h2>{e(q10)}</h2><p>{e(a10)} The preset sets finished minutes to 10 and leaves the multiplier, model, and resolution as they are.</p>
+<p class="small">Each row in the table prices the whole billed length at that row's rate. Credit-plan totals assume every credit you pay for is used. The total is that rate times billed seconds.</p>
+<noscript><p>The list above is the default result: 3 finished minutes and 3 tries per clip (your guess). Turn on JavaScript to change the minutes, tries, model, resolution, audio, or input. The rates are embedded in this page.</p></noscript>
+<h2>{e(q1)}</h2><p>{e(a1)} The preset sets finished length to 1 minute (60 seconds) and leaves the tries, model, and resolution as they are.</p>
+<h2>{e(q3)}</h2><p>{e(a3)} The preset sets finished minutes to 3 and leaves the tries, model, and resolution as they are.</p>
+<h2>{e(q10)}</h2><p>{e(a10)} The preset sets finished minutes to 10 and leaves the tries, model, and resolution as they are.</p>
 {how_block(BUDGET_HOW)}
 {script}
 {tick_script()}"""
         guide_page(
             "/guides/ai-video-project-budget/",
             f"AI video project budget calculator | {BRAND}",
-            (
-                f"3 finished minutes at 3x is {cost_money(picked['usd_per_second'] * seconds)} "
-                f"at the lowest tracked rate. Last checked {LAST}."
-            ),
+            desc,
             body,
             faqs,
         )
@@ -1004,15 +1073,31 @@ def render(g):
     write_budget()
 
 
-def budget_script(g, records, defaults):
+def planner_source():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan_budget.mjs")
+    lines = []
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("export function "):
+            lines.append("function " + line[len("export function "):])
+        elif line.startswith("export "):
+            continue
+        else:
+            lines.append(line)
+    return "".join(lines)
+
+
+def budget_script(g, records, defaults, catalog):
     payload = json.dumps(records, ensure_ascii=False).replace("<", "\\u003c")
     models_json = json.dumps({k: v["name"] for k, v in g["models"].items()}, ensure_ascii=False).replace("<", "\\u003c")
     defaults_json = json.dumps(defaults, ensure_ascii=False).replace("<", "\\u003c")
+    catalog_json = json.dumps(catalog, ensure_ascii=False).replace("<", "\\u003c")
     return (
         "<script>\n"
-        "const ROWS=" + payload + ";\n"
-        "const MODELS=" + models_json + ";\n"
-        "const DEFAULTS=" + defaults_json + ";\n"
+        + planner_source()
+        + "const ROWS=" + payload + ";\n"
+        + "const MODELS=" + models_json + ";\n"
+        + "const DEFAULTS=" + defaults_json + ";\n"
+        + "const PLAN_CATALOG=" + catalog_json + ";\n"
         + BUDGET_JS
         + "\n</script>"
     )
@@ -1060,9 +1145,10 @@ function render(){
   const mult=readNum('retries');
   const msg=$('budgetMsg');
   if(minutes==null||mult==null){
-    msg.textContent='Enter a finished length and a retry multiplier, each 0 or more.';
+    msg.textContent='Enter a finished length and tries per clip, each 0 or more.';
     $('kSecs').textContent='\u2014';
-    $('budget').querySelector('tbody').innerHTML='<tr><td colspan="9">Enter a finished length and a retry multiplier, each 0 or more.</td></tr>';
+    $('budget').querySelector('tbody').innerHTML='<tr><td colspan="9">Enter a finished length and tries per clip, each 0 or more.</td></tr>';
+    renderPlan();
     return;
   }
   msg.textContent='';
@@ -1075,6 +1161,7 @@ function render(){
   rs.sort((a,b)=>a.usd-b.usd||a.id.localeCompare(b.id));
   if(!rs.length){
     $('budget').querySelector('tbody').innerHTML='<tr><td colspan="9">No tracked rate for that model and resolution.</td></tr>';
+    renderPlan();
     return;
   }
   $('budget').querySelector('tbody').innerHTML=rs.map(r=>{
@@ -1083,14 +1170,102 @@ function render(){
     const assume=r.assumption?'<div class="assume">'+esc(r.assumption)+'</div>':'';
     return '<tr data-price-id="'+esc(r.id)+'"><td>'+r.platform_html+'</td><td>'+esc(r.variant)+'</td><td>'+esc(r.tier)+'</td><td>'+esc(r.resolution)+'</td><td>'+esc(r.audio)+'</td><td class="num">'+rateMoney(r.usd)+assume+'</td><td class="num">'+costMoney(total)+'</td><td><span class="badges">'+tag(r)+promo+r.badges+'</span></td><td>'+r.source_html+'</td></tr>';
   }).join('');
+  renderPlan();
   if(window.clipTick) clipTick();
+}
+function withFpr(url){
+  try{
+    const u=new URL(url);
+    const h=u.hostname.toLowerCase();
+    if(h!=='higgsfield.ai'&&!h.endsWith('.higgsfield.ai')) return {href:url, rel:'nofollow noopener'};
+    if(h==='higgsfield.ai'&&(u.pathname===''||u.pathname==='/')) return {href:'https://higgsfield.ai?fpr=emmanuel-bbfe0e', rel:'sponsored nofollow noopener'};
+    u.searchParams.delete('ref');
+    u.searchParams.set('fpr','emmanuel-bbfe0e');
+    return {href:u.toString(), rel:'sponsored nofollow noopener'};
+  }catch(err){ return {href:url, rel:'nofollow noopener'}; }
+}
+function hidePlanDeals(root){
+  (root||document).querySelectorAll('a.plan-deal').forEach(function(a){
+    const ends=a.getAttribute('data-ends-at')||'';
+    if(!ends) return;
+    const t=Date.parse(ends);
+    if(Number.isFinite(t)&&Date.now()>=t) a.hidden=true;
+  });
+}
+function fillChoice(id, fieldId, choices, labels, keep, fallback){
+  const field=$(fieldId), sel=$(id);
+  if(!field||!sel) return;
+  if(!choices.length){ field.hidden=true; sel.innerHTML=''; return; }
+  field.hidden=false;
+  const prev=keep?sel.value:'';
+  let want=choices[0];
+  if(keep&&choices.indexOf(prev)>=0) want=prev;
+  else if(!keep&&fallback&&choices.indexOf(fallback)>=0) want=fallback;
+  sel.innerHTML=choices.map(c=>'<option value="'+esc(c)+'">'+esc(labels[c]||c)+'</option>').join('');
+  sel.value=want;
+}
+function fillExtras(keep){
+  const opts=controlsFor(PLAN_CATALOG, $('model').value);
+  fillChoice('audio','audioField', opts.audio, {with:'with audio', without:'without audio'}, keep, DEFAULTS.audio);
+  fillChoice('inputMode','inputField', opts.input, {t2v:'text-to-video', i2v:'image-to-video'}, keep, DEFAULTS.input);
+}
+function renderPlanRow(row){
+  const where=row.source_url?(function(){ const link=withFpr(row.source_url); return '<a href="'+esc(link.href)+'" rel="'+esc(link.rel)+'" target="_blank">'+esc(row.platform)+'</a>'; })():esc(row.platform);
+  let meta=where+' · '+esc(row.tier)+' · '+esc(row.resolution)+' · '+esc(row.audio_label);
+  if(row.variant) meta+='<div class="small">'+esc(row.variant)+'</div>';
+  let body;
+  if(row.priced){
+    const src=row.source_url?withFpr(row.source_url):null;
+    const checked=row.checked?'<div class="small">Checked '+esc(row.checked)+'. '+(src?'<a href="'+esc(src.href)+'" rel="'+esc(src.rel)+'" target="_blank">source</a>':'source')+'.</div>':'';
+    const assume=row.assumption?'<div class="assume">'+esc(row.assumption)+'</div>':'';
+    body='<div class="plan-total">'+costMoney(row.total_usd)+'</div>'+assume+checked;
+  }else body='<div class="plan-miss">'+esc(row.message)+'</div>';
+  const deals=(row.deals||[]).filter(d=>d.url).map(function(deal){
+    const href=withFpr(deal.url);
+    if(deal.ends_at && Number.isFinite(Date.parse(deal.ends_at)) && Date.now()>=Date.parse(deal.ends_at)) return '';
+    return '<a class="plan-deal" href="'+esc(href.href)+'" rel="'+esc(href.rel)+'" target="_blank" data-ends-at="'+esc(deal.ends_at||'')+'" data-deal-end="'+esc(deal.end||'')+'">'+esc(deal.title||deal.id)+'</a>';
+  }).filter(Boolean).join(' ');
+  return '<li><div>'+meta+'</div>'+body+(deals?' '+deals:'')+'</li>';
+}
+function renderPlan(){
+  const list=$('planResult');
+  if(!list) return;
+  const minutes=readNum('minutes');
+  const mult=readNum('retries');
+  const guess=$('planGuess');
+  if(minutes==null||mult==null){
+    if(guess) guess.textContent='Enter a finished length and tries per clip, each 0 or more.';
+    list.innerHTML='<li>Enter a finished length and tries per clip, each 0 or more.</li>';
+    return;
+  }
+  const audioField=$('audioField'), inputField=$('inputField');
+  const audio=audioField&&!audioField.hidden&&$('audio')?$('audio').value:null;
+  const input=inputField&&!inputField.hidden&&$('inputMode')?$('inputMode').value:null;
+  const catalog=Object.assign({}, PLAN_CATALOG, {now:new Date().toISOString()});
+  const result=planVideo(catalog, {
+    finished_minutes:minutes, tries:mult, model:$('model').value,
+    resolution:$('resolution').value, audio:audio||null, input:input||null
+  });
+  if(!result.ok){
+    if(guess) guess.textContent=result.message;
+    list.innerHTML='<li>'+esc(result.message)+'</li>';
+    return;
+  }
+  if(guess) guess.textContent=result.tries_label+'. Billed seconds are finished minutes × 60 × tries.';
+  const assume=$('planAssume');
+  if(assume) assume.textContent=result.usage_assumption;
+  list.innerHTML=result.rows.length?result.rows.map(renderPlanRow).join(''):'<li>'+esc(result.message||'VidFare has no current price for this model.')+'</li>';
+  hidePlanDeals(list);
 }
 $('preset1').addEventListener('click',()=>{$('minutes').value='1';render();});
 $('preset3').addEventListener('click',()=>{$('minutes').value='3';render();});
 $('preset10').addEventListener('click',()=>{$('minutes').value='10';render();});
-['minutes','retries','model','resolution'].forEach(id=>{
-  $(id).addEventListener('input',()=>{if(id==='model')fillResolutions(true);render();});
+['minutes','retries','model','resolution','audio','inputMode'].forEach(id=>{
+  const el=$(id); if(!el) return;
+  el.addEventListener('input',()=>{if(id==='model'){fillResolutions(true);fillExtras(true);}render();});
 });
 fillResolutions(false);
+fillExtras(false);
 render();
+setInterval(function(){hidePlanDeals();}, 30000);
 """

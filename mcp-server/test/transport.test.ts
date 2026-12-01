@@ -44,7 +44,7 @@ test("streamable http smoke test against wrangler dev", { timeout: 180000 }, asy
     const listed = await post({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }, headers);
     const listBody = await readBody(listed);
     const names = listBody.result.tools.map((tool: { name: string }) => tool.name);
-    assert.deepEqual(names, ["list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals"]);
+    assert.deepEqual(names, ["list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals", "plan_video_budget"]);
 
     const request = {
       jsonrpc: "2.0",

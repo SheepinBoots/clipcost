@@ -40,6 +40,10 @@ export const TOOLS = [
     name: "list_deals",
     description: "List VidFare deals copied from vendor pages and official accounts.",
   },
+  {
+    name: "plan_video_budget",
+    description: "Rank platform and plan totals for a finished video. Tries per clip are the caller's guess. A missing price stays missing.",
+  },
 ] as const;
 
 export const KNOWN_TOOLS = TOOLS.map((tool) => tool.name);

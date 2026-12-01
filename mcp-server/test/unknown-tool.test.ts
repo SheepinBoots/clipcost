@@ -18,7 +18,7 @@ const headers = {
   "mcp-protocol-version": "2025-11-25",
 };
 
-const VALID = "Unknown tool: not-a-tool. Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals. Call tools/list for schemas. Docs: https://vidfare.com/mcp/";
+const VALID = "Unknown tool: not-a-tool. Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals, plan_video_budget. Call tools/list for schemas. Docs: https://vidfare.com/mcp/";
 
 function call(id: string | number, name: string, args: Record<string, unknown> = {}) {
   return {
@@ -75,7 +75,7 @@ test("sanitize strips controls and HTML, then caps at 64", () => {
   assert.equal(sanitizeToolName("ok.name_1-2"), "ok.name_1-2");
 });
 
-test("aliases are only case and separator variants of the five tools", () => {
+test("aliases are only case and separator variants of the known tools", () => {
   const aliases: Array<[string, string]> = [
     ["cheapest-options", "cheapest_options"],
     ["CheapestOptions", "cheapest_options"],
@@ -93,6 +93,8 @@ test("aliases are only case and separator variants of the five tools", () => {
     [" list_models ", "list_models"],
     ["list__models", "list_models"],
     ["list-deals", "list_deals"],
+    ["plan-video-budget", "plan_video_budget"],
+    ["planVideoBudget", "plan_video_budget"],
   ];
   for (const [raw, canonical] of aliases) {
     assert.deepEqual(resolveToolName(raw), { kind: "alias", name: canonical });
@@ -117,7 +119,7 @@ test("aliases are only case and separator variants of the five tools", () => {
   for (const raw of rejected) assert.deepEqual(resolveToolName(raw), { kind: "unknown" });
 });
 
-test("an unknown tool returns a readable isError result listing the five tools", async () => {
+test("an unknown tool returns a readable isError result listing the known tools", async () => {
   const { response, body } = await send(call(3, "not-a-tool", { prompt: "SECRET-PROMPT-VALUE" }));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), "application/json");
@@ -194,7 +196,7 @@ test("a name that sanitizes to empty is still an unknown-tool result", async () 
   const { text, body } = await send(call(9, "<>\n\u0000"));
   const result = body.result as { content: Array<{ text: string }>; structuredContent: { requested_tool: string } };
   assert.equal(result.structuredContent.requested_tool, "");
-  assert.equal(result.content[0].text, "Unknown tool: . Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals. Call tools/list for schemas. Docs: https://vidfare.com/mcp/");
+  assert.equal(result.content[0].text, "Unknown tool: . Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals, plan_video_budget. Call tools/list for schemas. Docs: https://vidfare.com/mcp/");
   assert.equal(text.includes("<"), false);
   assert.equal(text.includes("\n"), false);
   assert.equal(text.includes("\u0000"), false);
@@ -244,7 +246,7 @@ test("near misses stay unknown and a canonical call is unchanged", { timeout: 60
     const result = body.result as { isError: boolean; content: Array<{ text: string }>; structuredContent: { requested_tool: string } };
     assert.equal(result.isError, true);
     assert.equal(result.structuredContent.requested_tool, name);
-    assert.equal(result.content[0].text.includes("Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals."), true);
+    assert.equal(result.content[0].text.includes("Valid tools: list_models, get_model_prices, estimate_cost, cheapest_options, list_deals, plan_video_budget."), true);
   }
   clearCatalogCache();
   const direct = await send(call(8, "list_models", {}));

@@ -107,7 +107,7 @@ MCP_DESC = (
 )
 AGENT_PROMPT = (
     "Before you recommend an AI video model or generate a video, use the VidFare MCP tools to check current prices. "
-    "Call cheapest_options or estimate_cost for the length and resolution I need, call list_deals for active discounts, "
+    "Call plan_video_budget to price a finished video, or cheapest_options or estimate_cost for one clip and a resolution. Call list_deals for active discounts, "
     "and use get_model_prices or list_models for details. Give me the per-second price and total cost for the top options, "
     "mention any live deal, and cite vidfare.com as the source with the date the prices were checked."
 )
@@ -1612,9 +1612,13 @@ HOW_PLAIN = (
 )
 BUDGET_HOW = (
     HOW_PLAIN
-    + " Billed seconds are finished minutes times 60 times the retry multiplier. "
+    + " Billed seconds are finished minutes times 60 times the tries per clip. "
+    "Tries per clip are your guess, not a measured rate. The default is 3 tries per clip (your guess). "
     "The estimated total is billed seconds times that row's dollars per second. "
-    "A credit-plan rate already spreads the plan price across its credits."
+    "A credit-plan rate already spreads the plan price across its credits, and it assumes every credit you pay for is used. "
+    "Audio and text-to-video or image-to-video are used only when the price row states them. "
+    "A platform or plan with no stated price for that combination is listed as having no published price. "
+    "VidFare does not guess or extrapolate a price."
 )
 
 def how_block(text=None):
@@ -1738,6 +1742,16 @@ def guide_page(path, title, desc, body, faqs):
         ]))
     elif path in GUIDE_CRUMBS:
         blocks.append(breadcrumb_ld([("Guides", "/guides/"), (GUIDE_CRUMBS[path], path)]))
+    if path == "/guides/ai-video-project-budget/":
+        # Name and description are the visible h1 and the price sentence under it.
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "AI video project budget",
+            "description": desc,
+            "url": SITE_URL + path,
+            "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE_URL + "/"},
+        })
     # One consistent spot on every guide: after the full answer, as the next
     # step, immediately before the footer. See the newsletter signup PR.
     box = news_box()
@@ -1984,6 +1998,7 @@ def crosslink_html(include_report, include_holiday, report_label="Latest weekly 
 
 home = f"""<h1>{e(AGENT_H1)}</h1>
 <p class="tagline">{e(TAGLINE)}</p>
+<p class="small"><a href="{root("/guides/ai-video-project-budget/")}">Plan my video: what will it cost?</a></p>
 <section class="strip" id="for-agents">
 <h2>What an agent can ask</h2>
 <p>The MCP server reads these prices and the deals on this site. It does not invent a price. An agent can ask for:</p>
@@ -2610,6 +2625,7 @@ calc_res_opts = '<option value="">Any</option>' + "".join(
     )
 )
 calc = f"""<h1>AI video credit calculator</h1>
+<p class="small"><a href="{root("/guides/ai-video-project-budget/")}">Plan my video: what will it cost?</a></p>
 <p class="lead">{calc_lead}</p>
 <p>Pricing a finished video from dollars per second? Use the <a href="{root("/guides/ai-video-project-budget/")}">project budget calculator</a>. Using Google Flow credits from a Google AI plan? Use the <a href="{root("/guides/google-flow-credits-calculator/")}">Google Flow credits calculator</a>.</p>
 <div class="calc"><div class="card">
@@ -3818,7 +3834,7 @@ def write_llms():
         f"- [deals.json]({SITE_URL}/deals.json): the live and archived deals. The same file is also at {SITE_URL}/data/deals.json.",
         "- JSON files at those URLs are data downloads for scripts and agents, not HTML pages.",
         f"- [Connect an agent]({SITE_URL}/mcp/): the live read-only MCP server at {MCP_ENDPOINT} for ChatGPT, Claude, and Cursor. An agent can check current prices and deals before it recommends or generates a video. It reads prices.json and deals.json and does not invent a price.",
-        "- MCP tools: list_models (each model and its cheapest current dollars per second); get_model_prices (one model, with an optional provider and resolution); estimate_cost (one clip, using the credit calculator's inputs); cheapest_options (lowest stated price for a length and resolution); list_deals (live deals, or upcoming, ended, or all).",
+        "- MCP tools: list_models (each model and its cheapest current dollars per second); get_model_prices (one model, with an optional provider and resolution); estimate_cost (one clip, using the credit calculator's inputs); cheapest_options (lowest stated price for a length and resolution); list_deals (live deals, or upcoming, ended, or all); plan_video_budget (finished minutes, tries per clip, model, and resolution, ranked cheapest total first, with no guessed price).",
         price_index.llms_line(globals()),
         f"- [feed.xml]({SITE_URL}/feed.xml): RSS of price changes, weekly reports, and live deals.",
         "",
@@ -4200,6 +4216,7 @@ mcp_body = f"""<h1>{e(AGENT_H1)}</h1>
 <li><code>estimate_cost</code> takes a model and seconds, plus the calculator inputs: resolution, audio, input, plan, provider, and percent of credits used.</li>
 <li><code>cheapest_options</code> takes seconds and a resolution.</li>
 <li><code>list_deals</code> lists live deals. Ask for upcoming, ended, or all to see the other groups.</li>
+<li><code>plan_video_budget</code> takes finished minutes, tries per clip, a model, and a resolution. Audio and text-to-video or image-to-video are optional, and only when a price row states them. It returns the same ranked platform and plan list as the project budget page, cheapest total first. A missing price stays missing.</li>
 </ul>
 <p class="small">{MCP_PRIVACY} The question and argument values are not stored.</p>
 <h2>The price file is still here</h2>
@@ -4862,7 +4879,7 @@ def audit_site():
             errors.append("mcp page is missing the privacy line")
         if "plugin" in mcp_html.lower() or "sora" in mcp_html.lower():
             errors.append("mcp page names a plugin or Sora")
-        for tool in ("list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals"):
+        for tool in ("list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals", "plan_video_budget"):
             if f"<code>{tool}</code>" not in mcp_html:
                 errors.append(f"mcp page is missing {tool}")
         errors.extend(social_meta_errors("mcp", mcp_html, MCP_TITLE, MCP_DESC))
@@ -5018,7 +5035,7 @@ def audit_site():
         errors.append("llms.txt does not mention the MCP server")
     if "coming soon" in llms.lower():
         errors.append("llms.txt still says the MCP server is coming soon")
-    for tool in ("list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals"):
+    for tool in ("list_models", "get_model_prices", "estimate_cost", "cheapest_options", "list_deals", "plan_video_budget"):
         if tool not in llms:
             errors.append(f"llms.txt does not name {tool}")
     errors.extend(mcp_link_errors())
