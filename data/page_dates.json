@@ -1,8 +1,8 @@
 {
  "/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "35b398cecdf7ba4c27b2a51cbd20dd9f11a3b26ba1e0eaf1182eadf030612b76"
+  "modified": "2026-12-02",
+  "hash": "082d51ae27201670c6d5329498f94dc3bc1c9934574ba87a6b7888da5f706548"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -16,13 +16,13 @@
  },
  "/calculator/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "76584cea96d8f962732ebf7c47324acecca008d90eff490178c56fa62130825d"
+  "modified": "2026-12-02",
+  "hash": "32962db357a725ea1332be86f02bcf37e25ceda50fe13473f83e89594a1a4d34"
  },
  "/changes/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "838193078ac0b9a21027e0a54f2104382b37c286d8301683280f6bfb4365ffb2"
+  "modified": "2026-12-02",
+  "hash": "e754392390e38a5a3fc97062de51485c18d196f59f385129a84882e75c3ea9d3"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -81,13 +81,13 @@
  },
  "/deals/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "8cd050701019766c1f82fb4f9242c20af57cd5170e213ca225311c16ad65bc25"
+  "modified": "2026-12-02",
+  "hash": "37e76ca7733dcf7969af461209beaa73296a05ed98ddd3ce44c66650c9681a8e"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "f14ff998ec892711362eb3633392234ae32620063ba778125746d83305aa651c"
+  "modified": "2026-12-02",
+  "hash": "01cf8d144338df1dd091b086ffdaf0d106d808d494500b886dd60167d12766c0"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -101,8 +101,8 @@
  },
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
-  "modified": "2026-12-01",
-  "hash": "a1ddf35ff65bab7738f3cc3af1d44b629031384dab5bbf07e73e3a92b71d52a2"
+  "modified": "2026-12-02",
+  "hash": "598cda304f4cacaa623a06d0eba902fe459f41537e5b03e329436717efe2d661"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -211,13 +211,13 @@
  },
  "/guides/runway-pricing/": {
   "published": "2026-11-15",
-  "modified": "2026-12-01",
-  "hash": "95656e7a522c51d88e23b6f5489704e16e772c3d69825489897912a0e2a6ddbe"
+  "modified": "2026-12-02",
+  "hash": "87fa755ef3d0daedd1e38f3dabcbf2dceb26c143fe85307b2cc9f73906f8a3b5"
  },
  "/guides/seedance-2-5-unlimited/": {
   "published": "2026-11-11",
-  "modified": "2026-12-01",
-  "hash": "1d69a0c67d54beaa6f75deb8358d8f21641313cd19aa7c0d6fc482b267cbda35"
+  "modified": "2026-12-02",
+  "hash": "5a939b799d7a4f14c0b3d4393939b4e8a8ee6b9d06ba29d2b368b8bac4e664c7"
  },
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
@@ -266,8 +266,8 @@
  },
  "/models/seedance-2-5/": {
   "published": "2026-10-20",
-  "modified": "2026-12-01",
-  "hash": "0e0e76611bb558aeb0afdf2460c2ea142f45c9a67b35b2b1ad9206d600ba34a9"
+  "modified": "2026-12-02",
+  "hash": "07cbcee60cc5587ffb5fed33981d9dce1ad742ba15baef3a529c80d3108629c2"
  },
  "/models/veo-3-1/": {
   "published": "2026-10-20",
@@ -301,8 +301,8 @@
  },
  "/price-index/": {
   "published": "2026-11-20",
-  "modified": "2026-12-01",
-  "hash": "3a66621d1795a118edeb637a32a721768febcbdb1307e66d61b7d10b95e1efb6"
+  "modified": "2026-12-02",
+  "hash": "fc2424ebc03ba4ccd7b1108f77aa7364b7bc9ce8d84bbaab5afbd51afd204fb3"
  },
  "/reports/": {
   "published": "2026-10-30",

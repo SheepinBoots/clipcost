@@ -2285,5 +2285,19 @@
   "platform": "Runway",
   "source_url": "https://runway.com/pricing",
   "text": "Runway has a Black Friday sale on yearly plans: 30% off the first year, so Standard $8.40, Pro $19.60 and Max $53.20 a month (regular yearly $12 / $28 / $76). It ends Dec 2, 2026, 3:00 AM ET (12:00 AM PT)."
+ },
+ {
+  "date": "2026-12-02",
+  "type": "notice",
+  "platform": "Runway",
+  "source_url": "https://runway.com/pricing",
+  "text": "Runway's Black Friday sale on yearly plans (30% off the first year: Standard $8.40, Pro $19.60 and Max $53.20 a month) ended as scheduled on Dec 2, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. runway.com/pricing now shows the regular yearly rates: Standard $12, Pro $28 and Max $76 a month billed yearly."
+ },
+ {
+  "date": "2026-12-02",
+  "type": "notice",
+  "platform": "fal",
+  "source_url": "https://x.com/fal/status/2126013950521434184",
+  "text": "fal's free Seedance 2.5 generations (5 free videos for new or recent sign-ups, extended through December 1) have ended. The last official post did not name a clock time or time zone, and no later extension was found. Catalog $/s rates are unchanged."
  }
 ]

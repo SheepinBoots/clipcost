@@ -1,112 +1,6 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "deals": [
-  {
-   "id": "runway-bfcm-yearly-30",
-   "vendor": "Runway",
-   "type": "plan_sale",
-   "title": "Black Friday: Runway yearly plans 30% off the first year, Pro $28 to $19.60/mo",
-   "models": [],
-   "plans": [
-    "Standard",
-    "Pro",
-    "Max"
-   ],
-   "conditions": {
-    "new_users_only": false,
-    "annual_only": true,
-    "first_months": 12,
-    "max_resolution": null,
-    "web_only": false,
-    "code": null,
-    "standing": false
-   },
-   "percent": 30,
-   "bonus_credits": null,
-   "price_before": null,
-   "price_after": null,
-   "price_pairs": [
-    {
-     "plan": "Standard",
-     "price_before": 12,
-     "price_after": 8.4,
-     "percent": 30
-    },
-    {
-     "plan": "Pro",
-     "price_before": 28,
-     "price_after": 19.6,
-     "percent": 30
-    },
-    {
-     "plan": "Max",
-     "price_before": 76,
-     "price_after": 53.2,
-     "percent": 30
-    }
-   ],
-   "full_plan_id": null,
-   "deal_plan_id": null,
-   "math": "plan_price",
-   "variants": [],
-   "start": null,
-   "end": "2026-12-01",
-   "end_is_estimate": false,
-   "status": "live",
-   "source_url": "https://runwayml.com/pricing",
-   "source_quote": "Black Friday: save 44% on your first year vs. a monthly plan. Ends Dec 1.",
-   "verified_date": "2026-12-01",
-   "notes": "Checked Dec 1, 2026, 12:20 AM PT on runway.com/pricing: offer bfcm-broad-yearly-2026-11 is a 30% off coupon on yearly plans for the first 12 months, deadline 2026-12-02T08:00:00Z (Dec 2, 3:00 AM ET / 12:00 AM PT). First-year yearly prices are Standard $8.40, Pro $19.60, Max $53.20 per month, against $12 / $28 / $76 yearly list ($15 / $35 / $95 monthly; the banner's 44% is vs monthly). Terms: runway.com/code-terms/bf2-yearly-30off-terms. After the first year the regular yearly rate (runway-annual-20) applies. Runway subscription credits are not in the catalog, so this is not turned into a video $/s.",
-   "examples": [
-    "Standard: $12 → $8.4/mo",
-    "Pro: $28 → $19.6/mo",
-    "Max: $76 → $53.2/mo"
-   ]
-  },
-  {
-   "id": "fal-seedance25-free",
-   "vendor": "fal",
-   "type": "unlimited_window",
-   "title": "Free Seedance 2.5 generations on fal through Dec 1",
-   "models": [
-    "seedance-2-5"
-   ],
-   "plans": [],
-   "conditions": {
-    "new_users_only": true,
-    "annual_only": false,
-    "first_months": null,
-    "max_resolution": null,
-    "web_only": true,
-    "code": null,
-    "standing": false
-   },
-   "percent": null,
-   "bonus_credits": null,
-   "price_before": null,
-   "price_after": null,
-   "price_pairs": null,
-   "full_plan_id": null,
-   "deal_plan_id": null,
-   "math": "none",
-   "variants": [],
-   "start": "2026-11-21",
-   "end": "2026-12-01",
-   "end_is_estimate": true,
-   "status": "live",
-   "source_url": "https://x.com/fal/status/2126013950521434184",
-   "source_quote": "Free Seedance 2.5 generations are extended through December 1.",
-   "verified_date": "2026-11-27",
-   "notes": "Checked Nov 27, 2026, 8:45 AM PT on fal's official X account. The Nov 21 post says Seedance 2.5 is free for 5 video generations for anyone who signed up in the past week or joins now (announced as a weekend offer). The Nov 26 post, 10:03 AM PT, extends it through December 1. Neither post gives a clock time or time zone, so the Dec 1 end date is an estimate and the exact cutoff is not stated. The post does not say whether the free generations apply to the web playground or the API, so this is not turned into a $/s and no price is changed.",
-   "examples": [],
-   "sources": [
-    {
-     "url": "https://x.com/fal/status/2124230539544871333",
-     "kind": "x_post",
-     "quote": "5 free video generations for anyone who signed up in the past week or joins now."
-    }
-   ]
-  },
   {
    "id": "krea-yearly-40",
    "vendor": "Krea",
@@ -436,6 +330,108 @@
  ],
  "upcoming": [],
  "archive": [
+  {
+   "id": "runway-bfcm-yearly-30",
+   "vendor": "Runway",
+   "type": "plan_sale",
+   "title": "Black Friday: Runway yearly plans 30% off the first year, Pro $28 to $19.60/mo",
+   "models": [],
+   "plans": [
+    "Standard",
+    "Pro",
+    "Max"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": 12,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 30,
+   "bonus_credits": null,
+   "price_before": null,
+   "price_after": null,
+   "price_pairs": [
+    {
+     "plan": "Standard",
+     "price_before": 12,
+     "price_after": 8.4,
+     "percent": 30
+    },
+    {
+     "plan": "Pro",
+     "price_before": 28,
+     "price_after": 19.6,
+     "percent": 30
+    },
+    {
+     "plan": "Max",
+     "price_before": 76,
+     "price_after": 53.2,
+     "percent": 30
+    }
+   ],
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "math": "plan_price",
+   "variants": [],
+   "start": null,
+   "end": "2026-12-01",
+   "end_is_estimate": false,
+   "status": "ended",
+   "source_url": "https://runwayml.com/pricing",
+   "source_quote": "Black Friday: save 44% on your first year vs. a monthly plan. Ends Dec 1.",
+   "verified_date": "2026-12-02",
+   "notes": "Checked Dec 1, 2026, 12:20 AM PT on runway.com/pricing: offer bfcm-broad-yearly-2026-11 is a 30% off coupon on yearly plans for the first 12 months, deadline 2026-12-02T08:00:00Z (Dec 2, 3:00 AM ET / 12:00 AM PT). First-year yearly prices are Standard $8.40, Pro $19.60, Max $53.20 per month, against $12 / $28 / $76 yearly list ($15 / $35 / $95 monthly; the banner's 44% is vs monthly). Terms: runway.com/code-terms/bf2-yearly-30off-terms. After the first year the regular yearly rate (runway-annual-20) applies. Runway subscription credits are not in the catalog, so this is not turned into a video $/s. Ended as scheduled: runway.com/pricing, re-read Dec 2, 2026, 12:20 AM PT, after the 2026-12-02T08:00:00Z deadline (Dec 2, 3:00 AM ET / 12:00 AM PT). The first-year sale prices ($8.40 / $19.60 / $53.20) are no longer shown. The page shows the regular yearly 20% off rates: Standard $12, Pro $28, Max $76 a month billed yearly. The standing yearly deal (runway-annual-20) stays.",
+   "examples": []
+  },
+  {
+   "id": "fal-seedance25-free",
+   "vendor": "fal",
+   "type": "unlimited_window",
+   "title": "Free Seedance 2.5 generations on fal through Dec 1",
+   "models": [
+    "seedance-2-5"
+   ],
+   "plans": [],
+   "conditions": {
+    "new_users_only": true,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": true,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "price_before": null,
+   "price_after": null,
+   "price_pairs": null,
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "math": "none",
+   "variants": [],
+   "start": "2026-11-21",
+   "end": "2026-12-01",
+   "end_is_estimate": true,
+   "status": "ended",
+   "source_url": "https://x.com/fal/status/2126013950521434184",
+   "source_quote": "Free Seedance 2.5 generations are extended through December 1.",
+   "verified_date": "2026-12-02",
+   "notes": "Checked Nov 27, 2026, 8:45 AM PT on fal's official X account. The Nov 21 post says Seedance 2.5 is free for 5 video generations for anyone who signed up in the past week or joins now (announced as a weekend offer). The Nov 26 post, 10:03 AM PT, extends it through December 1. Neither post gives a clock time or time zone, so the Dec 1 end date is an estimate and the exact cutoff is not stated. The post does not say whether the free generations apply to the web playground or the API, so this is not turned into a $/s and no price is changed. Ended: the offer ran through December 1, and no later extension was found. Catalog $/s rates are unchanged. Status set ended Dec 2, 2026, 12:20 AM PT.",
+   "examples": [],
+   "sources": [
+    {
+     "url": "https://x.com/fal/status/2124230539544871333",
+     "kind": "x_post",
+     "quote": "5 free video generations for anyone who signed up in the past week or joins now."
+    }
+   ]
+  },
   {
    "id": "hf-plus-annual",
    "vendor": "Higgsfield",
