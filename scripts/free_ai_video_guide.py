@@ -46,6 +46,17 @@ WAN_PLANS = "https://create.wan.video/pricing?whereToMemberShip=membership_plans
 LUMA_PLANS = "https://lumalabs.ai/pricing"
 META_AI = "https://www.meta.ai/"
 META_ABOUT = "https://ai.meta.com/meta-ai/"
+# Daily-free tools read on COVERAGE_CHECKED. A tool is included only when its
+# own page states a free daily allowance. Amounts that page does not print stay unknown.
+COVERAGE_CHECKED = "2026-12-02"
+COVERAGE_CHECKED_DAY = "Dec 2, 2026"
+PIXVERSE_SUBSCRIBE = "https://app.pixverse.ai/subscribe"
+PIXVERSE_INFO = "https://pixverse.ai/en/ai-info-page"
+LEONARDO_PLANS = "https://leonardo.ai/pricing"
+LEONARDO_TOKENS = "https://intercom.help/leonardo-ai/en/articles/9044700-tokens-frequently-asked-questions"
+VIDU_PLANS = "https://www.vidu.com/pricing"
+VIDU_FAQ = "https://s.vidu.com/pricing"
+FIREFLY_HOME = "https://www.adobe.com/products/firefly.html"
 
 # Catalog row ids for the cheapest paid step we track (prices.json, last full check 2026-11-14).
 ROW_VEO = "r127"          # Higgsfield Ultra annual Veo 3.1 Fast 720p estimate $0.06/s
@@ -115,7 +126,7 @@ def _row_dates(g):
 
 def last_checked(g):
     """Newest real check date behind this page (vendor reads, catalog rows, last full check)."""
-    return max([CHECKED, SIGNUP_CHECKED, g["LAST"]] + _row_dates(g))
+    return max([CHECKED, SIGNUP_CHECKED, COVERAGE_CHECKED, g["LAST"]] + _row_dates(g))
 
 
 def _day(iso):
@@ -217,6 +228,13 @@ def render(g):
     luma_src = src(LUMA_PLANS, "Luma's pricing page")
     meta_src = src(META_AI, "meta.ai")
     meta_about_src = src(META_ABOUT, "Meta AI assistant page")
+    pix_sub = src(PIXVERSE_SUBSCRIBE, "PixVerse subscription page")
+    pix_info = src(PIXVERSE_INFO, "PixVerse AI info page")
+    leo_plans = src(LEONARDO_PLANS, "Leonardo.Ai pricing page")
+    leo_tokens = src(LEONARDO_TOKENS, "Leonardo.Ai token FAQ")
+    vidu_plans = src(VIDU_PLANS, "Vidu pricing page")
+    vidu_faq = src(VIDU_FAQ, "Vidu pricing FAQ")
+    firefly_src = src(FIREFLY_HOME, "Adobe Firefly product page")
 
     flow_href = root("/guides/google-flow-credits-calculator/")
     veo_href = root("/models/veo-3-1/")
@@ -278,6 +296,54 @@ def render(g):
             "Unknown on Free.",
             "Sign-up. No upfront payment on Free; a card is not described as required for the free daily credits.",
             e(paid_phrase(g, seedance)) + f'. {row_src(seedance)}. Official first paid Dreamina Basic lists at $15/month for 1,575 credits/month (a first-month promo was also on the page). {dreamina_plans_src}.',
+        ]),
+        tr([
+            "PixVerse",
+            f'Basic lists 60 initial credits and 30 daily credits. The subscription FAQ says daily credits renew every day at 00:00 UTC and expire at the end of the day if unused. Read {COVERAGE_CHECKED_DAY} on {pix_sub}. PixVerse’s AI info page lists that Basic plan at $0 with those same credit counts, and says its price table was checked October 15, 2026. Read {COVERAGE_CHECKED_DAY} on {pix_info}.',
+            "Unknown. The pages do not publish how many credits a Basic web clip costs, so this site does not convert 60 or 30 credits into a clip count.",
+            "Unknown on Basic.",
+            f'Up to 540p. The subscription plan table lists Basic video resolution as up to 540P. Read {COVERAGE_CHECKED_DAY} on {pix_sub}.',
+            f'Likely yes. Watermark-free is listed as a subscription benefit, and the Basic column is blank for watermark-free. {pix_sub}.',
+            "Unknown. The pages read do not state a Basic commercial-use rule.",
+            "Unknown on Basic.",
+            f'An account is required. The subscription FAQ says you collect daily credits by logging in. Whether a card is required for Basic is not stated. {pix_sub}.',
+            f'PixVerse is not a row in our catalog. The subscription page read {COVERAGE_CHECKED_DAY} did not include a dollar price for the first paid plan in the text that loaded. The AI info page lists Standard at $10/month for 1,200 membership credits per 30-day cycle, and says that price was checked October 15, 2026. {pix_info}.',
+        ]),
+        tr([
+            "Leonardo.Ai",
+            f'Free is $0/month with 150 fast tokens a day. The pricing page says free-plan tokens reset daily, and video generation is included on Free. Read {COVERAGE_CHECKED_DAY} on {leo_plans}. The token FAQ says free users get 150 tokens a day, unused tokens expire and do not carry over, and the allowance resets every 24 hours. The same FAQ says a free user who has used the day’s tokens waits for the next reset before generating more images or videos. Read {COVERAGE_CHECKED_DAY} on {leo_tokens}.',
+            "Unknown. The pages do not publish how many tokens a video costs, so this site does not convert 150 tokens into a clip count.",
+            "Unknown on Free.",
+            "Unknown on Free. The pricing comparison lists Free model access as Auto only.",
+            f'Unknown. Neither page mentions a watermark. {leo_plans} · {leo_tokens}.',
+            f'The pricing FAQ grants free-tier users a non-exclusive, royalty-free licence to use the images they generate commercially. It does not state a separate rule for video. {leo_plans}.',
+            "Unknown on Free.",
+            f'The Free card is $0/month and offers Subscribe. Whether a card is required to open that plan is not stated. Creations on Free are public. {leo_plans}.',
+            f'Leonardo.Ai is not a row in our catalog. The first paid plan on the pricing page is Essential at $12/month, excluding tax, with 8,500 fast tokens a month. Read {COVERAGE_CHECKED_DAY} on {leo_plans}.',
+        ]),
+        tr([
+            "Vidu",
+            f'Free is $0/month. The pricing FAQ says new users receive trial credits when they register, and that logging in every day earns credits. Neither amount is published. The Free card also showed 10 references a month. Read {COVERAGE_CHECKED_DAY} on {vidu_plans} · {vidu_faq}.',
+            "Unknown. The daily login amount and the credits a clip costs are not published, so this site does not invent a clip count.",
+            "Unknown on Free. Paid plan cards mention 3–16 second videos. That length is not stated for Free.",
+            f'The Free card showed “Q4 model usage: 540P 2 credits/sec.” That is a model rate on the card, not a published free-tier resolution cap beyond that line. {vidu_plans}.',
+            "Unknown on Free. The compare table includes “Download without watermark,” and the text that loaded did not say whether that cell is on for Free.",
+            "Unknown on Free. Paid plan cards say generated content can be used commercially. The Free card did not.",
+            "Unknown on Free.",
+            f'Sign-up. Daily credits require logging in. Whether a card is required for the $0 plan is not stated. {vidu_plans} · {vidu_faq}.',
+            f'Vidu is not a row in our catalog. With yearly billing selected, the pricing page showed Standard at $8.25/month, billed yearly as $99, next to an unlabeled $10, and 800 credits a month. Read {COVERAGE_CHECKED_DAY} on {vidu_plans}.',
+        ]),
+        tr([
+            "Adobe Firefly",
+            f'The product page says you get free daily generations for images, video, and audio, and the FAQ says the free plan provides free daily generations. The page does not publish how many. Read {COVERAGE_CHECKED_DAY} on {firefly_src}.',
+            "Unknown. The daily count is not published, so this site does not invent a clip count.",
+            "Unknown on the free plan.",
+            "Unknown on the free plan.",
+            "Unknown. The page does not mention a watermark on the free plan.",
+            f'The page says Firefly models are commercially safe. It does not publish a separate limit for the free plan. {firefly_src}.',
+            "The free daily generations include audio as well as video. Whether a given video clip includes a soundtrack is not stated.",
+            f'A free plan is offered. Whether a card is required is not stated. {firefly_src}.',
+            f'Adobe Firefly is not a row in our catalog. The product page did not print a paid plan price in the text that loaded on {COVERAGE_CHECKED_DAY}. {firefly_src}.',
         ]),
         tr([
             "Runway",
@@ -416,7 +482,12 @@ def render(g):
         "a day, which is about five Veo 3.1 Lite clips at 720p if you spend every "
         "credit on Lite. Krea gives 100 compute units a day with no card required, "
         "but does not publish a clip conversion on Free. Dreamina gives free daily "
-        "credits (a Dreamina guide says 120 a day in the US). Runway gives 125 "
+        "credits (a Dreamina guide says 120 a day in the US). "
+        f"Read {COVERAGE_CHECKED_DAY}: PixVerse Basic lists 60 initial credits and 30 daily credits that renew at 00:00 UTC. "
+        "Leonardo.Ai’s Free plan lists 150 fast tokens a day, and video generation is included. "
+        "Vidu’s pricing FAQ says a daily login earns credits, and the amount is not published. "
+        "Adobe Firefly’s product page says the free plan includes free daily generations for video, and does not publish how many. "
+        "Runway gives 125 "
         "one-time credits. Pika’s Free plan includes all models and no watermark, "
         "but 0 monthly credits. Wan’s Free plan uses daily check-in credits whose "
         "amount is not published. Kling Basic, Higgsfield Free, and Hailuo Free "
@@ -524,7 +595,12 @@ def render(g):
         "Hailuo’s welcome-credit amount; Wan’s check-in credit amount; which "
         "models Runway Free actually includes; Meta AI’s video free tier, which "
         "was not published on the pages that loaded; and any login-gated or "
-        "region-gated figure we could not read. Re-checked "
+        "region-gated figure we could not read. "
+        f"Confirmed {COVERAGE_CHECKED_DAY} on each vendor’s own page: PixVerse Basic at 60 initial credits and 30 daily credits that renew at 00:00 UTC and expire if unused, with the $0 price stated on PixVerse’s AI info page (that page dates its price table to October 15, 2026); "
+        "Leonardo.Ai Free at $0/month with 150 fast tokens a day, unused tokens expiring, and video generation included; "
+        "Vidu Free at $0/month, with trial credits and daily login credits whose amounts are not published; "
+        "Adobe Firefly’s free plan, with free daily generations for images, video, and audio and no published count. "
+        "Re-checked "
         + SIGNUP_CHECKED_WHEN +
         " for sign-up and card rules: no official free video tier published a "
         "no-account path; only Krea Free stated that no credit card is required; "
@@ -592,7 +668,7 @@ def render(g):
 <p>{e(a_table)}</p>
 <p>One row per tool. “Clips that equals” is filled only when the official page publishes both the free allotment and the credits (or seconds) a named clip costs. Paid-step rates are the cheapest matching row in our catalog, except where we have no catalog row and quote the official first paid plan instead.</p>
 {table}
-<p class="small">Sources and check time {e(CHECKED_WHEN)}: {flow_src} · {plans_src} · {krea_src} · {runway_src} · {dreamina_plans_src} · {dreamina_free_src} · {dreamina_price_src} · {kling_src} · {hf_src} · {pika_src} · {hailuo_terms_src} · {hailuo_plans_src} · {xai_src} · {grok_src} · {wan_src} · {luma_src} · {meta_src} · {meta_about_src}. Catalog rows are dated on each paid-step cell.</p>
+<p class="small">Sources and check time {e(CHECKED_WHEN)} for the earlier rows: {flow_src} · {plans_src} · {krea_src} · {runway_src} · {dreamina_plans_src} · {dreamina_free_src} · {dreamina_price_src} · {kling_src} · {hf_src} · {pika_src} · {hailuo_terms_src} · {hailuo_plans_src} · {xai_src} · {grok_src} · {wan_src} · {luma_src} · {meta_src} · {meta_about_src}. PixVerse, Leonardo.Ai, Vidu, and Adobe Firefly were read {e(COVERAGE_CHECKED_DAY)}: {pix_sub} · {pix_info} · {leo_plans} · {leo_tokens} · {vidu_plans} · {vidu_faq} · {firefly_src}. Catalog rows are dated on each paid-step cell.</p>
 
 <h2>{e(q_best)}</h2>
 <p>{e(a_best)}</p>
