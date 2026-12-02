@@ -265,6 +265,9 @@ def page_errors():
     line = next((l for l in llms.splitlines() if "/price-index/" in l), "")
     if not line or rate_money(statistics.median(anyv)) not in line or rate_money(min(anyv)) not in line:
         errors.append("llms.txt line missing or numbers differ")
+    for url in ("https://vidfare.com/data/price-index.csv", "https://vidfare.com/data/price-index.json"):
+        if f"]({url})" not in line:
+            errors.append(f"llms.txt should markdown-link {url}")
     for rel in ("index.html", "changes/index.html", "reports/index.html", "deals/index.html", "models/wan-3-0/index.html"):
         body = open(os.path.join(DIST, rel), encoding="utf-8").read()
         foot = body[body.find("<footer"):]
