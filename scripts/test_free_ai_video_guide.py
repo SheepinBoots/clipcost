@@ -50,23 +50,43 @@ def main():
     if "sora" in text.lower() or "sora" in raw.lower():
         errors.append("names Sora")
 
-    # Catalog paid-step rates must appear.
-    for rid in (
-        free_ai_video_guide.ROW_VEO,
-        free_ai_video_guide.ROW_KLING,
-        free_ai_video_guide.ROW_WAN,
-        free_ai_video_guide.ROW_HAILUO,
-        free_ai_video_guide.ROW_GROK,
-        free_ai_video_guide.ROW_RUNWAY,
-        free_ai_video_guide.ROW_SEEDANCE,
-    ):
+    # The paid table quotes the cheapest current catalog row for each model.
+    # Those rows move when prices.json does, so check the rows the page renders.
+    paid_m = re.search(r'<div class="tblwrap" id="prices">(.*?)</table>', raw, re.S)
+    if not paid_m:
+        errors.append("paid price table missing")
+        paid_ids = []
+    else:
+        paid_ids = re.findall(r'data-price-id="(r\d+)"', paid_m.group(1))
+    if len(paid_ids) < 8:
+        errors.append(f"paid table has {len(paid_ids)} rows, expected at least 8")
+    for rid in paid_ids:
         match = [r for r in db["rows"] if r.get("id") == rid]
         if not match:
-            errors.append(f"catalog is missing {rid}")
+            errors.append(f"paid table row {rid} is not in the catalog")
             continue
         money = rate_money(match[0]["usd_per_second"])
         if money + "/s" not in text and money not in text:
             errors.append(f"{rid} rate {money} missing")
+
+    main_m = re.search(r"<main[\s\S]*?</main>", raw)
+    main = main_m.group(0) if main_m else raw.split("<footer>", 1)[0]
+    free_at = main.find('id="free-tier-table"')
+    best_at = main.find("Which free option is best for each use?")
+    paid_at = main.find('id="prices"')
+    if not (free_at >= 0 and best_at > free_at and paid_at > best_at):
+        errors.append(
+            f"free table and best-for answers are not above the paid table "
+            f"(free={free_at}, best={best_at}, paid={paid_at})"
+        )
+    take_m = re.search(r'id="takeaways"(.*?)</div>', main, re.S)
+    labels = re.findall(r"<b>(.*?)</b>", take_m.group(1) if take_m else "")
+    if labels[:3] != ["Google Flow.", "Krea.", "Dreamina."]:
+        errors.append(f"takeaways do not lead with Flow, Krea, Dreamina: {labels[:4]}")
+    if "No account at all." in labels[:3]:
+        errors.append("takeaways still lead with no account")
+    if 'href="/guides/free-text-to-video-ai/"' not in main:
+        errors.append("body related list is missing /guides/free-text-to-video-ai/")
 
     haystack = (text + " " + raw).lower()
     for needle in (
