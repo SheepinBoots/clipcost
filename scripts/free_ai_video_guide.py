@@ -547,11 +547,11 @@ def render(g):
     )
 
     faqs = [
-        (QUESTION, a_intro),
-        (q_paid_table, a_paid_table),
         (q_table, a_table),
-        (q_nosignup, a_nosignup),
         (q_best, a_best),
+        (q_paid_table, a_paid_table),
+        (QUESTION, a_intro),
+        (q_nosignup, a_nosignup),
         (q_catches, a_catches),
         (q_pay, a_pay),
         (q_unknown, a_unknown),
@@ -580,34 +580,19 @@ def render(g):
 <div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
+<li><b>Google Flow.</b> 50 daily credits, about 5 Veo 3.1 Lite 720p clips a day if every credit goes to Lite ({flow_src}).</li>
+<li><b>Krea.</b> 100 units a day on the free plan, no credit card required ({krea_src}).</li>
+<li><b>Dreamina.</b> Free daily credits. A Dreamina guide says 120 a day in the US, and other regions can differ ({dreamina_plans_src} · {dreamina_free_src}).</li>
 <li><b>No account at all.</b> None of the official free video tiers checked {e(SIGNUP_CHECKED_DAY)} published a no-account path.</li>
-<li><b>Free account, no card.</b> Krea Free gives 100 units/day with no credit card required ({krea_src}).</li>
-<li><b>Countable daily clips.</b> Google Flow gives 50 daily credits, about 5 Veo 3.1 Lite 720p clips/day if every credit goes to Lite ({flow_src}).</li>
 <li><b>Cheapest paid step we track.</b> {e(g["rate_money"](cheapest_all["usd_per_second"]))}/s for {e(cheapest_all_name)} on {e(cheapest_all["platform"])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g["shown_resolution"](cheapest_all))}, {e(guide_tables.audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
 </ul>
 </div>
-
-<h2>{e(q_paid_table)}</h2>
-<p>{e(a_paid_table)}</p>
-{paid_table}
-<p class="small">All {len(paid_picks)} rows come from data/prices.json, sorted by dollars per second only. Affiliate links never change this price order.</p>
-
-<h2>{e(QUESTION)}</h2>
-<p>{e(a_intro)}</p>
 
 <h2>{e(q_table)}</h2>
 <p>{e(a_table)}</p>
 <p>One row per tool. “Clips that equals” is filled only when the official page publishes both the free allotment and the credits (or seconds) a named clip costs. Paid-step rates are the cheapest matching row in our catalog, except where we have no catalog row and quote the official first paid plan instead.</p>
 {table}
 <p class="small">Sources and check time {e(CHECKED_WHEN)}: {flow_src} · {plans_src} · {krea_src} · {runway_src} · {dreamina_plans_src} · {dreamina_free_src} · {dreamina_price_src} · {kling_src} · {hf_src} · {pika_src} · {hailuo_terms_src} · {hailuo_plans_src} · {xai_src} · {grok_src} · {wan_src} · {luma_src} · {meta_src} · {meta_about_src}. Catalog rows are dated on each paid-step cell.</p>
-
-<h2 id="no-signup">{e(q_nosignup)}</h2>
-<p>{e(a_nosignup)} These sign-up and card facts were read {e(SIGNUP_CHECKED_WHEN)}.</p>
-<ul>
-<li><b>No account / no sign-up.</b> None confirmed. No official free video tier we opened on {e(SIGNUP_CHECKED_DAY)} published a way to generate video without creating or signing into an account. {e(SIGNUP_CHECKED_WHEN)}.</li>
-<li><b>Account, no card.</b> Confirmed: Krea Free, “Sign up for free” and “No credit card required,” 100 units a day. {krea_src}. <a href="{e(flow_href)}">Google Flow</a>’s free daily credits require a Google account; the help page does not say a card is required for the 50-credit no-plan allowance.</li>
-<li><b>Account required; card unknown or paid.</b> Sign-up or sign-in is offered, and a card is not clearly required or waived on the public page, for Runway Free ({runway_src}), Pika Free ({pika_src}), Dreamina ({dreamina_plans_src}), Wan Free ({wan_src}), Kling Basic ({kling_src}), Higgsfield Free ({hf_src}), and Hailuo ({hailuo_terms_src} · {hailuo_plans_src}). Pika credit packs and Luma’s first listed plan are paid. Whether Grok Imagine video works with no account is unknown ({grok_src}; {xai_src} returned 403). Meta AI video limits are unknown ({meta_src} returned 403; {meta_about_src}).</li>
-</ul>
 
 <h2>{e(q_best)}</h2>
 <p>{e(a_best)}</p>
@@ -619,12 +604,28 @@ def render(g):
 <li><b>A one-time trial, not a daily allowance.</b> Runway Free: 125 credits once. {runway_src}. <a href="{e(runway_guide)}">Runway pricing per second</a>.</li>
 </ul>
 
+<h2>{e(q_paid_table)}</h2>
+<p>{e(a_paid_table)}</p>
+{paid_table}
+<p class="small">All {len(paid_picks)} rows come from data/prices.json, sorted by dollars per second only. Affiliate links never change this price order.</p>
+
+<h2>{e(QUESTION)}</h2>
+<p>{e(a_intro)}</p>
+
+<h2 id="no-signup">{e(q_nosignup)}</h2>
+<p>{e(a_nosignup)} These sign-up and card facts were read {e(SIGNUP_CHECKED_WHEN)}.</p>
+<ul>
+<li><b>No account / no sign-up.</b> None confirmed. No official free video tier we opened on {e(SIGNUP_CHECKED_DAY)} published a way to generate video without creating or signing into an account. {e(SIGNUP_CHECKED_WHEN)}.</li>
+<li><b>Account, no card.</b> Confirmed: Krea Free, “Sign up for free” and “No credit card required,” 100 units a day. {krea_src}. <a href="{e(flow_href)}">Google Flow</a>’s free daily credits require a Google account; the help page does not say a card is required for the 50-credit no-plan allowance.</li>
+<li><b>Account required; card unknown or paid.</b> Sign-up or sign-in is offered, and a card is not clearly required or waived on the public page, for Runway Free ({runway_src}), Pika Free ({pika_src}), Dreamina ({dreamina_plans_src}), Wan Free ({wan_src}), Kling Basic ({kling_src}), Higgsfield Free ({hf_src}), and Hailuo ({hailuo_terms_src} · {hailuo_plans_src}). Pika credit packs and Luma’s first listed plan are paid. Whether Grok Imagine video works with no account is unknown ({grok_src}; {xai_src} returned 403). Meta AI video limits are unknown ({meta_src} returned 403; {meta_about_src}).</li>
+</ul>
+
 <h2>{e(q_catches)}</h2>
 <p>{e(a_catches)}</p>
 
 <h2>{e(q_pay)}</h2>
 <p>{e(a_pay)}</p>
-<p>Related model and pricing pages: <a href="{root("/guides/free-ai-video-generator-no-sign-up/")}">free AI video generators, no sign-up</a> · <a href="{root("/guides/free-image-to-video-ai/")}">free image to video AI</a> · <a href="{e(cheap_href)}">cheapest rate we track for each model</a> · <a href="{e(kling_guide)}">Kling AI pricing and credits</a> · <a href="{e(runway_guide)}">Runway pricing per second</a> · <a href="{e(hf_guide)}">Higgsfield pricing explained</a> · <a href="{e(grok_guide)}">Grok Imagine video cost</a> · <a href="{e(wan_guide)}">cheapest Wan 3.0</a> · <a href="{e(seedance_guide)}">cheapest Seedance 2.5</a> · <a href="{e(budget_href)}">project budget calculator</a> · <a href="{e(calc_href)}">credit calculator</a> · <a href="{e(hailuo_model)}">MiniMax Hailuo model page</a> · <a href="{e(kling_model)}">Kling 3.0 model page</a> · <a href="{e(runway_model)}">Runway Gen-4 model page</a> · <a href="{e(wan_model)}">Wan 3.0 model page</a> · <a href="{e(grok_model)}">Grok Imagine model page</a>.</p>
+<p>Related model and pricing pages: <a href="{root("/guides/free-ai-video-generator-no-sign-up/")}">free AI video generators, no sign-up</a> · <a href="{root("/guides/free-text-to-video-ai/")}">free text to video AI</a> · <a href="{root("/guides/free-image-to-video-ai/")}">free image to video AI</a> · <a href="{e(cheap_href)}">cheapest rate we track for each model</a> · <a href="{e(kling_guide)}">Kling AI pricing and credits</a> · <a href="{e(runway_guide)}">Runway pricing per second</a> · <a href="{e(hf_guide)}">Higgsfield pricing explained</a> · <a href="{e(grok_guide)}">Grok Imagine video cost</a> · <a href="{e(wan_guide)}">cheapest Wan 3.0</a> · <a href="{e(seedance_guide)}">cheapest Seedance 2.5</a> · <a href="{e(budget_href)}">project budget calculator</a> · <a href="{e(calc_href)}">credit calculator</a> · <a href="{e(hailuo_model)}">MiniMax Hailuo model page</a> · <a href="{e(kling_model)}">Kling 3.0 model page</a> · <a href="{e(runway_model)}">Runway Gen-4 model page</a> · <a href="{e(wan_model)}">Wan 3.0 model page</a> · <a href="{e(grok_model)}">Grok Imagine model page</a>.</p>
 
 <h2>{e(q_unknown)}</h2>
 <p>{e(a_unknown)}</p>
