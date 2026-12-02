@@ -599,5 +599,5 @@ def llms_line(g):
     return (
         f"- [{H1}]({g['SITE_URL']}{PATH}): median and cheapest $/s across the {len(g['models'])} models by resolution, "
         f"daily since {series['days'][0]['date']}. Now: median {rm(a['median'])}/s, cheapest {rm(a['cheapest'])}/s. "
-        f"Downloads: {g['SITE_URL']}{CSV_PATH} and {g['SITE_URL']}{JSON_PATH}."
+        f"Downloads: [{g['SITE_URL']}{CSV_PATH}]({g['SITE_URL']}{CSV_PATH}) and [{g['SITE_URL']}{JSON_PATH}]({g['SITE_URL']}{JSON_PATH})."
     )
