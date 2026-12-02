@@ -1,13 +1,13 @@
 {
- "run": "2026-12-01T15:55:34Z",
+ "run": "2026-12-02T13:09:19Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15503
+   "chars": 15757
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 5193
+   "chars": 2962
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -15,27 +15,27 @@
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 3203
+   "chars": 3051
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 3600
+   "chars": 3448
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 3646
+   "chars": 3494
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10384
+   "chars": 10232
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 13350
+   "chars": 13198
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 7822
+   "chars": 7855
   },
   "rep_wan3": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4454
+   "chars": 4446
   },
   "runway": {
    "status": "fetched",
@@ -51,7 +51,7 @@
   },
   "xai_imagine": {
    "status": "fetched",
-   "chars": 13191
+   "chars": 13281
   },
   "kling_api": {
    "status": "fetched",
@@ -59,15 +59,15 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 108963
+   "chars": 100326
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1684403
+   "chars": 1689019
   },
   "krea": {
    "status": "fetched",
-   "chars": 18988
+   "chars": 20652
   },
   "magnific": {
    "status": "fetched",
@@ -80,15 +80,15 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 5140
+   "chars": 4988
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 8048
+   "chars": 3941
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 3536
+   "chars": 3384
   },
   "gflow_credits": {
    "status": "fetched",
@@ -96,7 +96,7 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 21978
+   "chars": 22066
   }
  },
  "findings": [
@@ -105,42 +105,70 @@
    "status": "unconfirmed",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 16 Hours 03 Minutes 17 Seconds Seedance 2.5 up to 75% off 01 Days 16 Ho"
+   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 18 Hours 49 Minutes 28 Seconds Final hours, up to 75% off Cyber Monday Â· The b"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "on the market Expiring in 18 Hours 49 Minutes 28 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 16 Hours 03 Minutes 17 Seconds Seedance 2.5 up to 75% off 01 Days 16 Ho"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "snippet": "urs 03 Minutes 17 Seconds Final hours, up to 75% off Cyber Monday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 1"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "snippet": "6 Hours 03 Minutes 17 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 16 Hours 04 Minutes 34 Seconds Seedance 2.5 up to 75% off 01 Days 16 Ho"
+   "status": "unconfirmed",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "urs 04 Minutes 34 Seconds Final hours, up to 75% off Cyber Monday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 1"
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "lly. Save $79/year. For curious creators trying AI video $12 $8.40 /month Extra 30% off first year 625 credits /mo 625 credits monthly = 52s of Gen-4.5, 104s of Gen-4"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "6 Hours 04 Minutes 34 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "y. Save $184/year. For creators leveling up their craft $28 $19.60 /month Extra 30% off first year 2250 credits /mo 2250 credits monthly = 187s of Gen-4.5, 375s of Gen"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "nually. Save $501/year. Best value for heavy solo usage $76 $53.20 /month Extra 30% off first year 9500 credits /mo 9500 credits = 791s of Gen-4.5, 791s of Gen-4, 1900"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 $8.40 /month 7,500 credits/year Get Standard"
   }
  ],
  "deal_scan": {
@@ -157,7 +185,7 @@
     "vendor": "Krea",
     "url": "https://www.krea.ai/pricing",
     "status": "fetched",
-    "snippets": 25
+    "snippets": 24
    },
    {
     "id": "magnific",
@@ -171,7 +199,7 @@
     "vendor": "Runway",
     "url": "https://runwayml.com/pricing",
     "status": "fetched",
-    "snippets": 7
+    "snippets": 4
    },
    {
     "id": "fal_pricing",
@@ -181,7 +209,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 6
+  "candidates": 10
  },
  "counts": {
   "ok": 420,
