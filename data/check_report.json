@@ -1,9 +1,9 @@
 {
- "run": "2026-12-03T15:48:43Z",
+ "run": "2026-12-03T17:21:17Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15385
+   "chars": 15076
   },
   "hf_api": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 9655
+   "chars": 9649
   },
   "kling_app": {
    "status": "manual",
@@ -201,14 +201,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "9 : 2 5 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+   "snippet": "6 : 5 3 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "1 : 3 1 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+   "snippet": "9 : 2 5 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   }
  ],
  "deal_scan": {
@@ -252,9 +252,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 409,
+  "ok": 406,
   "changed": 3,
   "missing": 5,
-  "skipped": 6
+  "skipped": 7
  }
 }
