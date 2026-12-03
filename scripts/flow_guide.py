@@ -155,7 +155,9 @@ def render(g):
     api_veo = cheapest_api("veo-3-1")
     api_omni = cheapest_api("gemini-omni-flash")
     gemini_omni12 = next((r for r in api_rows if r["platform"] == "Google Gemini API" and r["variant"] == "gemini-omni-1.2-flash"), None)
-    gemini_omni11 = next((r for r in api_rows if r["platform"] == "Google Gemini API" and r["variant"] == "gemini-omni-1.1-flash"), None)
+    # 1.1 may be discontinued (routed to 1.2 on Dec 3, 2026); still read it for the routing note.
+    catalog_api = [r for r in g["db"]["rows"] if r.get("kind") == "api"]
+    gemini_omni11 = next((r for r in catalog_api if r["platform"] == "Google Gemini API" and r["variant"] == "gemini-omni-1.1-flash"), None)
 
     def api_clause(r):
         return (
@@ -210,7 +212,11 @@ def render(g):
     api_route = ""
     if gemini_omni11 and "December 3, 2026" in (gemini_omni11.get("note") or ""):
         note = gemini_omni11["note"]
-        start = note.find("Effective December 3, 2026")
+        start = -1
+        for prefix in ("As of December 3, 2026", "Effective December 3, 2026"):
+            start = note.find(prefix)
+            if start >= 0:
+                break
         sentence = note[start:].strip() if start >= 0 else note
         api_route = (
             f'<p class="small">Separate from Flow, on the Gemini API: {e(sentence)} '

@@ -2306,5 +2306,15 @@
   "platform": "Krea",
   "source_url": "https://www.krea.ai/pricing",
   "text": "Krea's Cyber Monday sale ended as scheduled on Dec 3, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. krea.ai/pricing no longer shows a Cyber Monday coupon or Seedance 2.5 sale discounts. The standing yearly 40% off remains: Basic $5.25, Pro $21, Max 40,000 units $42 and Max 60,000 units $63 a month billed yearly, versus monthly $9, $35, $70 and $105."
+ },
+ {
+  "date": "2026-12-03",
+  "type": "notice",
+  "model": "gemini-omni-flash",
+  "platform": "Google Gemini API",
+  "variant": "gemini-omni-1.1-flash",
+  "resolution": "720p",
+  "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+  "text": "As of December 3, 2026, Gemini API requests to gemini-omni-1.1-flash automatically route to gemini-omni-1.2-flash and are billed at gemini-omni-1.2-flash rates. The Google Gemini API 1.1 Flash row at approximately $0.10/s for 720p is retired. 1.2 Standard rates are unchanged: approximately $0.07/s at 720p ($12.00 per 1M video output tokens)."
  }
 ]

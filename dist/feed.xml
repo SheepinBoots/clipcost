@@ -23,6 +23,14 @@
       <category>price change</category>
     </item>
     <item>
+      <title>As of December 3, 2026, Gemini API requests to gemini-omni-1.1-flash automatically route to gemini-omni-1.2-flash and are billed at gemini-omni-1.2-flash rates. The Google Gemini API 1.1 Flash row at approximately $0.10/s for 720p is retired. 1.2 Standard rates are unchanged: approximately $0.07/s at 720p ($12.00 per 1M video output tokens).</title>
+      <link>https://vidfare.com/changes/#change-9b323f7b1a2f869b</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-9b323f7b1a2f869b</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>As of December 3, 2026, Gemini API requests to gemini-omni-1.1-flash automatically route to gemini-omni-1.2-flash and are billed at gemini-omni-1.2-flash rates. The Google Gemini API 1.1 Flash row at approximately $0.10/s for 720p is retired. 1.2 Standard rates are unchanged: approximately $0.07/s at 720p ($12.00 per 1M video output tokens).</description>
+      <category>price change</category>
+    </item>
+    <item>
       <title>Runway's Black Friday sale on yearly plans (30% off the first year: Standard $8.40, Pro $19.60 and Max $53.20 a month) ended as scheduled on Dec 2, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. runway.com/pricing now shows the regular yearly rates: Standard $12, Pro $28 and Max $76 a month billed yearly.</title>
       <link>https://vidfare.com/changes/#change-d0e2527e1c843e60</link>
       <guid isPermaLink="true">https://vidfare.com/changes/#change-d0e2527e1c843e60</guid>

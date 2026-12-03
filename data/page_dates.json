@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-12-03",
-  "hash": "c1cfc5ccb7e31475f2e5a51789438261e9f00dcf271d64764603444c26527f9f"
+  "hash": "e92fb25d6a2c0269430480cd31a6b1aaa6b93b7d48c458af17a3f9c95cf0eb55"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -22,7 +22,7 @@
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2026-12-03",
-  "hash": "2d04fc54030e92dd6c8b4ecad6f370eec6152f251de0fec5921d6589e4d131ff"
+  "hash": "3eb7c8e51ad46e5632f38f350c78c8810753c474cfcf326165aace68f6f42e22"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -102,7 +102,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2026-12-03",
-  "hash": "68c49fdce74e4d22d8bfc1ccc519b08844db861143129349b86684c4210f0714"
+  "hash": "d8ecc375de9f03ae13934e37437cec0d9d92c12352ae9617fd696605e5691316"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -157,7 +157,7 @@
  "/guides/google-flow-credits-calculator/": {
   "published": "2026-11-11",
   "modified": "2026-12-03",
-  "hash": "90f81b5d342555daaf658f45ce6f7672f4011005a6ed8b482ac0a1a64d97032f"
+  "hash": "b9567f85da231afc4d2aa8ea26c438f2bf5a419b87b7045852cb91113d6fe351"
  },
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
@@ -242,7 +242,7 @@
  "/models/gemini-omni-flash/": {
   "published": "2026-10-20",
   "modified": "2026-12-03",
-  "hash": "93dbc1f0e58d3c30b197707c061844da384a0866bf5ff17a2ce5b63184bf2254"
+  "hash": "95226ed70924060e2559115d2e742caa589cee348bafd9e838a14a06b06f6572"
  },
  "/models/grok-imagine/": {
   "published": "2026-10-20",
@@ -302,7 +302,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-12-03",
-  "hash": "3ed6c1ea615cbc72756df57c29b88a8de43f5724ed5a0fa4e04b3db57cd6c263"
+  "hash": "4ee430705259c87ec4f3ae32aad867ce0c3b8f6c05b3e01bce3a6af7ef72b033"
  },
  "/reports/": {
   "published": "2026-10-30",

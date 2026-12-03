@@ -4125,7 +4125,7 @@
    "resolution": "720p",
    "audio": null,
    "usd_per_second": 0.1,
-   "status": "estimate",
+   "status": "discontinued",
    "promo_until": null,
    "source": "gemini",
    "math": null,
@@ -4143,7 +4143,7 @@
      "phrase": true
     }
    ],
-   "note": "Token-billed; Google states 'approximately $0.10 per second' of 720p. Effective December 3, 2026, requests to gemini-omni-1.1-flash route to gemini-omni-1.2-flash and are billed at 1.2 rates.",
+   "note": "Token-billed; last recorded Standard rate was approximately $0.10 per second of 720p. As of December 3, 2026, requests to gemini-omni-1.1-flash route to gemini-omni-1.2-flash and are billed at 1.2 rates.",
    "id": "r072",
    "checked": "2026-12-03",
    "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
@@ -4161,7 +4161,8 @@
     "length_changes_price": false,
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "discontinued_on": "2026-12-03"
   },
   {
    "model": "gemini-omni-flash",

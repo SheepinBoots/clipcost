@@ -2,7 +2,7 @@
 
 > What every AI video second costs, everywhere.
 
-VidFare compares AI video generation prices in dollars per second of finished video, across APIs and credit plans. Figures are copied from each vendor's own pricing page. Audio, input type, and clip length are filled in only when that page states them. Otherwise the field is not stated. Last full check: 2026-12-03. 170 current prices.
+VidFare compares AI video generation prices in dollars per second of finished video, across APIs and credit plans. Figures are copied from each vendor's own pricing page. Audio, input type, and clip length are filled in only when that page states them. Otherwise the field is not stated. Last full check: 2026-12-03. 169 current prices.
 
 ## Cheapest current price by model and platform
 
