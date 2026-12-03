@@ -1,13 +1,13 @@
 {
- "run": "2026-12-02T13:09:19Z",
+ "run": "2026-12-03T15:48:43Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15757
+   "chars": 15385
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 2962
+   "chars": 5193
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -39,11 +39,11 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1614
+   "chars": 1621
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4446
+   "chars": 4453
   },
   "runway": {
    "status": "fetched",
@@ -59,19 +59,19 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 100326
+   "chars": 103205
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1689019
+   "chars": 1687919
   },
   "krea": {
    "status": "fetched",
-   "chars": 20652
+   "chars": 23034
   },
   "magnific": {
    "status": "fetched",
-   "chars": 9588
+   "chars": 9655
   },
   "kling_app": {
    "status": "manual",
@@ -96,79 +96,119 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 22066
+   "chars": 22144
   }
  },
  "findings": [
   {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 18 Hours 49 Minutes 28 Seconds Final hours, up to 75% off Cyber Monday Â· The b"
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Plus ${N}/month",
+   "old": 45,
+   "new": 30.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-plus-monthly",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "${N} $45",
+   "old": 59,
+   "new": 129.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Ultra BEST VALUE ${N}/month",
+   "old": 90,
+   "new": 45.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-monthly",
+   "source": "hf_plans",
+   "status": "missing",
+   "needle": "${N} $90",
+   "old": 129,
+   "new": null,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "mag-premium",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Premium assets {N} credits /year",
+   "old": 240000,
+   "new": null,
+   "model": null,
+   "platform": "Magnific",
+   "variant": "Premium (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "mag-premium-plus",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Relax mode generations {N} credits /year",
+   "old": 600000,
+   "new": null,
+   "model": null,
+   "platform": "Magnific",
+   "variant": "Premium+ (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "mag-pro",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "content production ${X} ${N} /month",
+   "old": 82.5,
+   "new": null,
+   "model": null,
+   "platform": "Magnific",
+   "variant": "Pro (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "mag-pro",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Everything in Plus , and: {N} credits /year",
+   "old": 1500000,
+   "new": null,
+   "model": null,
+   "platform": "Magnific",
+   "variant": "Pro (annual)"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "on the market Expiring in 18 Hours 49 Minutes 28 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "9 : 2 5 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 01 Days 16 Hours 03 Minutes 17 Seconds Seedance 2.5 up to 75% off 01 Days 16 Ho"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "urs 03 Minutes 17 Seconds Final hours, up to 75% off Cyber Monday Â· The best Seedance 2.5 price on the market Expiring in 01 Days 1"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "6 Hours 03 Minutes 17 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "lly. Save $79/year. For curious creators trying AI video $12 $8.40 /month Extra 30% off first year 625 credits /mo 625 credits monthly = 52s of Gen-4.5, 104s of Gen-4"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "y. Save $184/year. For creators leveling up their craft $28 $19.60 /month Extra 30% off first year 2250 credits /mo 2250 credits monthly = 187s of Gen-4.5, 375s of Gen"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "nually. Save $501/year. Best value for heavy solo usage $76 $53.20 /month Extra 30% off first year 9500 credits /mo 9500 credits = 791s of Gen-4.5, 791s of Gen-4, 1900"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 $8.40 /month 7,500 credits/year Get Standard"
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "1 : 3 1 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   }
  ],
  "deal_scan": {
@@ -178,14 +218,14 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 19
+    "snippets": 18
    },
    {
     "id": "krea",
     "vendor": "Krea",
     "url": "https://www.krea.ai/pricing",
     "status": "fetched",
-    "snippets": 24
+    "snippets": 20
    },
    {
     "id": "magnific",
@@ -209,12 +249,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 10
+  "candidates": 2
  },
  "counts": {
-  "ok": 420,
-  "changed": 0,
-  "missing": 0,
+  "ok": 409,
+  "changed": 3,
+  "missing": 5,
   "skipped": 6
  }
 }

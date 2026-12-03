@@ -1,47 +1,31 @@
 {
  "id": "krea",
  "url": "https://www.krea.ai/pricing",
- "saved": "2026-12-02",
+ "saved": "2026-12-03",
  "snippets": [
   {
-   "sha": "0c5cbc4f610b607a",
-   "text": "s Steer style with references Mini apps Community-made tools Seedance 2.5 up to 75% off 18 Hours 49 Minutes 28 Seconds Final hours, up to 75% off Cyber Monday \u00c2\u00b7 The b"
+   "sha": "479ba248d2c701ae",
+   "text": "lan Trusted by 40M+ creators, enterprises, agencies, and studios Monthly Yearly 40% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
   },
   {
-   "sha": "7bcdd6ee99fdac7d",
-   "text": "on the market Expiring in 18 Hours 49 Minutes 28 Seconds Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
-  },
-  {
-   "sha": "f0c945cb91a762c9",
-   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Basic 4"
-  },
-  {
-   "sha": "f743b179396d5143",
-   "text": "0% off 5,000 units / month ~200 Nano Banana 2.1 generations ~16 Seedance 2.5 videos $9"
+   "sha": "ff6fbd1e430616b1",
+   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Basic 5"
   },
   {
    "sha": "2916306af30e4055",
    "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Most po"
   },
   {
-   "sha": "f66b82e6f7c1129b",
-   "text": "pular Pro 50% off 20,000 units / month ~803 Nano Banana 2.1 generations ~65 Seedance 2.5 videos $"
+   "sha": "7caace6325106242",
+   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Max 60,"
   },
   {
-   "sha": "90619f6ef80b5d29",
-   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Max 70%"
-  },
-  {
-   "sha": "5f92114cc3a0efee",
-   "text": "3 NEW Krea Agent NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
+   "sha": "26ad3ced488ca20d",
+   "text": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
   },
   {
    "sha": "5c1face2ceb5ab95",
    "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder See all"
-  },
-  {
-   "sha": "214c98fc16fc41f5",
-   "text": "features For Teams and Enterprises SOC 2 Business 52% off 80k units /month ~3,214 Nano Banana 2.1 generations ~262 Seedance 2.5 videos 20"
   },
   {
    "sha": "f6b6639343ddfe78",
@@ -56,12 +40,8 @@
    "text": "roles and permissions Fine-grained controls for model access Commercial license Unlimited relaxed generations Custom Terms of Service SAML Single Sign-On (SSO) Priority"
   },
   {
-   "sha": "b62071c66e5561cc",
-   "text": "n SOC 2 Slack connect Custom compute packages Audit logs SOON Image concurrency Unlimited Video concurrency Unlimited Images per LoRA Custom Final hours, up to 75% off C"
-  },
-  {
-   "sha": "edbcb30267627815",
-   "text": "features For Teams and Enterprises SOC 2 Business 52% off Secure and collaborative workspace for growing teams 80k units /month ~3,214 Na"
+   "sha": "b19e22b989dad93f",
+   "text": "n SOC 2 Slack connect Custom compute packages Audit logs SOON Image concurrency Unlimited Video concurrency Unlimited Images per LoRA Custom Free 100 units / day $0 /mon"
   },
   {
    "sha": "54652b8c522edb0e",
@@ -76,12 +56,8 @@
    "text": "to see your discount before checkout. Redeem Find the best plan for you Tell us what you make and ho"
   },
   {
-   "sha": "8dedf869b33aa8eb",
-   "text": "match your workflow Add features Monthly Yearly Save up to 70% Recommended Max 70% off 40,000 units / month ~1,607 Nano Banana 2.1 generations ~131 Seedance 2.5 video"
-  },
-  {
-   "sha": "857e5facaaa6226d",
-   "text": "nce 2.5 -75% Kling 4.0 -50% Krea 3 -50% GPT Image 2.6 -45% Nano Banana Pro -65% Unlimited LoRA training (2,000 images) Bulk discounts on compute unit packs Unlimited rel"
+   "sha": "722afc38d05a36e7",
+   "text": "60k 80k 100k $70 $42 /month Get Max Save $336 compared to monthly Krea Bots NEW Unlimited LoRA training (2,000 images) Bulk discounts on compute unit packs Unlimited rel"
   },
   {
    "sha": "d28a321265a78c45",
@@ -98,6 +74,14 @@
   {
    "sha": "11df5995f2b2b26b",
    "text": "on Generation counts. Settings are shown when relevant. Image concurrency 1 4 8 Unlimited Unlimited Unlimited Krea 3 ~5 images/day ~277 images ~1,111 images ~2,222 image"
+  },
+  {
+   "sha": "1dee537c83ddefc7",
+   "text": "stions How much does each Krea plan cost? List prices in US dollars, before any discount or promotion: Free: $0, with 100 compute units per day. Basic: $9 per month bil"
+  },
+  {
+   "sha": "f003c78e039cf992",
+   "text": "cess to new features, Commercial license, Bulk discounts on compute unit packs, Unlimited relaxed generations, Expanded concurrency and queueing. How much does a Seedanc"
   }
  ]
 }
