@@ -284,7 +284,7 @@
      "expect": 100
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "source_url": "https://www.krea.ai/pricing"
   },
   "krea-basic-yearly": {
@@ -304,34 +304,12 @@
      "expect": 63
     },
     {
-     "needle": "Krea USD Basic yearly without coupon ${N}/year",
-     "expect": 84
-    },
-    {
      "needle": "Krea USD Basic {N} units / month",
      "expect": 5000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "source_url": "https://www.krea.ai/pricing",
-   "sale": {
-    "deal_id": "krea-yearly-40",
-    "ends_at": "2026-12-03T08:00:00Z",
-    "note": "Black Friday coupon S7vd5tcX, extended into Cyber Monday (page deadline 1796284800000 = Dec 3, 2026, 3:00 AM ET (12:00 AM PT), re-read Nov 29, 2026, 9:20 PM PT from krea.ai/pricing USD plansAndPrices amounts). Krea bills $63/yr ($5.25/mo; the plan card shows $5). Without the coupon Krea lists $84/yr ($7/mo).",
-    "regular": {
-     "usd_month": 7,
-     "checks": [
-      {
-       "needle": "Krea USD Basic yearly ${N}/year",
-       "expect": 84
-      },
-      {
-       "needle": "Krea USD Basic {N} units / month",
-       "expect": 5000
-      }
-     ]
-    }
-   },
    "seedance_videos": 16
   },
   "krea-pro-monthly": {
@@ -351,7 +329,7 @@
      "expect": 20000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "source_url": "https://www.krea.ai/pricing"
   },
   "krea-pro-yearly": {
@@ -369,32 +347,10 @@
     {
      "needle": "Krea USD Pro yearly ${N}/year",
      "expect": 252
-    },
-    {
-     "needle": "Krea USD Pro yearly without coupon ${N}/year",
-     "expect": 336
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "source_url": "https://www.krea.ai/pricing",
-   "sale": {
-    "deal_id": "krea-yearly-40",
-    "ends_at": "2026-12-03T08:00:00Z",
-    "note": "Black Friday coupon S7vd5tcX, extended into Cyber Monday (page deadline 1796284800000 = Dec 3, 2026, 3:00 AM ET (12:00 AM PT), re-read Nov 29, 2026, 9:20 PM PT from krea.ai/pricing USD plansAndPrices amounts). Krea bills $252/yr ($21/mo). Without the coupon Krea lists $336/yr ($28/mo).",
-    "regular": {
-     "usd_month": 28,
-     "checks": [
-      {
-       "needle": "Krea USD Pro yearly ${N}/year",
-       "expect": 336
-      },
-      {
-       "needle": "Krea USD Pro {N} units / month",
-       "expect": 20000
-      }
-     ]
-    }
-   },
    "seedance_videos": 65
   },
   "krea-max-yearly": {
@@ -411,35 +367,12 @@
      "expect": 756
     },
     {
-     "needle": "Krea USD Max yearly without coupon ${N}/year",
-     "expect": 1008
-    },
-    {
      "needle": "Krea USD Max {N} units / month",
      "expect": 60000
     }
    ],
-   "checked": "2026-12-02",
-   "source_url": "https://www.krea.ai/pricing",
-   "card_note": "Krea's plan card shows Max at $42/mo with $140 struck through, but checkout bills $63/mo ($756/yr) for the 60,000-unit plan. $42/mo is the billed yearly sale for the 40,000-unit Max plan.",
-   "sale": {
-    "deal_id": "krea-yearly-40",
-    "ends_at": "2026-12-03T08:00:00Z",
-    "note": "Black Friday coupon S7vd5tcX, extended into Cyber Monday (page deadline 1796284800000 = Dec 3, 2026, 3:00 AM ET (12:00 AM PT), re-read Nov 29, 2026, 9:20 PM PT from krea.ai/pricing USD plansAndPrices amounts). For the 60,000-unit Max plan Krea bills $756/yr ($63/mo). Without the coupon Krea lists $1,008/yr ($84/mo). The plan card shows $42/mo with $140 struck through; that $42 is the billed yearly sale for the 40,000-unit Max plan ($504/yr).",
-    "regular": {
-     "usd_month": 84,
-     "checks": [
-      {
-       "needle": "Krea USD Max yearly ${N}/year",
-       "expect": 1008
-      },
-      {
-       "needle": "Krea USD Max {N} units / month",
-       "expect": 60000
-      }
-     ]
-    }
-   }
+   "checked": "2026-12-03",
+   "source_url": "https://www.krea.ai/pricing"
   },
   "mag-premium": {
    "platform": "Magnific",

@@ -52,10 +52,10 @@ def main():
 
     pro = plans["krea-pro-yearly"]
     hit = deals.cheapest_calculator_deal(offers, "krea-pro-yearly", pro, now=_utc("2026-12-01T18:00:00Z"))
-    if not hit or hit["id"] != "krea-yearly-40" or hit["price_after"] != 21 or hit["price_before"] != 28:
+    if not hit or hit["id"] != "krea-yearly-40" or hit["price_after"] != 21 or hit["price_before"] != 35:
         errors.append(f"Krea Pro yearly should show the stored $21 deal, got {hit}")
-    elif hit["ends_at"] != "2026-12-03T08:00:00Z":
-        errors.append(f"Krea deal ends_at was not copied: {hit['ends_at']}")
+    elif hit["ends_at"]:
+        errors.append(f"Krea standing yearly deal should have no ends_at, got {hit['ends_at']}")
     basic = deals.cheapest_calculator_deal(offers, "krea-basic-yearly", plans["krea-basic-yearly"])
     if not basic or basic["price_after"] != 5.25:
         errors.append(f"Krea Basic yearly should show the stored $5.25, got {basic}")
@@ -73,8 +73,8 @@ def main():
     past = deals.cheapest_calculator_deal(
         offers, "krea-pro-yearly", pro, now=_utc("2026-12-03T08:00:00Z")
     )
-    if past is not None:
-        errors.append(f"deal should hide once ends_at has passed, got {past}")
+    if not past or past["id"] != "krea-yearly-40" or past["price_after"] != 21:
+        errors.append(f"standing Krea yearly deal should stay visible after the Cyber Monday deadline, got {past}")
     just_before = deals.cheapest_calculator_deal(
         offers, "krea-pro-yearly", pro, now=_utc("2026-12-03T07:59:59Z")
     )
@@ -136,11 +136,11 @@ def main():
                 errors.append(f"embedded offers {sorted(got_ids - live_ids)} extra, {sorted(live_ids - got_ids)} missing")
             by_id = {o["id"]: o for o in embedded}
             krea = by_id.get("krea-yearly-40")
-            if not krea or krea.get("ends_at") != "2026-12-03T08:00:00Z":
-                errors.append("embedded Krea offer is missing ends_at")
+            if not krea or krea.get("ends_at"):
+                errors.append("embedded Krea standing offer should have no ends_at")
             if krea:
                 afters = {p.get("price_after") for p in krea.get("prices") or []}
-                if afters != {5.25, 21, 63}:
+                if afters != {5.25, 21, 42, 63}:
                     errors.append(f"embedded Krea prices are not the deals.json prices: {afters}")
             if "hf-api-wan-60" in got_ids:
                 errors.append("an ended deal was embedded")

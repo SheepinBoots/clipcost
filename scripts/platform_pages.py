@@ -203,17 +203,14 @@ def render_plan_only_page(g, page):
     )
     lead = (
         f"{statement} The four lines below are Krea's Free, Basic, Pro, and Max (60,000 units) plans, "
-        f"read from Krea's pricing page. Sale prices are the amounts Krea bills for yearly plans; when the "
-        f"sale ends, the next daily check moves each plan to the regular yearly price only if Krea's page shows it. "
+        f"read from Krea's pricing page. Yearly prices are Krea's standing annual rates, 40% off the monthly price. "
         f"Prices last checked {run}."
     )
     faqs = [
         ("Does Krea publish a price per second of video?",
          "No. These are Krea's own plan figures. Krea does not publish a per-second or per-model video price or a clip length, so VidFare does not compute a cost per second for Krea."),
-        ("What do the sale and regular prices mean?",
-         "Yearly Basic, Pro, and Max lines show the billed sale price and the regular yearly price Krea lists without the coupon. The sale end comes from our deals file, which follows the deadline on Krea's page. After that time, the daily check keeps the sale price until Krea's page shows the regular amount."),
-        ("Why doesn't Max's plan card match the billed price?",
-         (plist[-1][1].get("card_note") or "The Max 60,000-unit plan is billed at the yearly amount in Krea's checkout data.")),
+        ("What do the yearly prices mean?",
+         "Yearly Basic, Pro, and Max lines are Krea's standing annual rates, billed yearly at 40% off the monthly price: Basic $5.25 vs $9, Pro $21 vs $35, and Max (60,000 units) $63 vs $105 a month. Krea also sells a 40,000-unit Max plan at $42 vs $70 a month billed yearly. There is no end date on this yearly discount."),
     ]
     faq_html = g["faq_html"](faqs)
     note_bits = []

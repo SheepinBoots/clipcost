@@ -5,7 +5,23 @@
     <title>VidFare</title>
     <link>https://vidfare.com/</link>
     <description>Price changes, weekly reports, and live deals.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Yearly billing saves 40%</title>
+      <link>https://vidfare.com/deals/#krea-yearly-40</link>
+      <guid isPermaLink="true">https://vidfare.com/deals/#krea-yearly-40</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Page data in USD: blackFriday null, blackFridayPromo null; no Cyber Monday coupon; creator yearlyDiscountPercent 40; Business yearlyDiscountPercent 20. Yearly toggle includes a 40% off label. Billed amounts: Basic monthly $9, yearly $63 (5,000 units); Pro monthly $35, yearly $252 (20,000 units); Max 40,000 units monthly $70, yearly $504; Max 60,000 units monthly $105, yearly $756; Max 80,000 units monthly $135, yearly $972; Max 100,000 units monthly $165, yearly $1,188. No end date given.</description>
+      <category>deal</category>
+    </item>
+    <item>
+      <title>Krea's Cyber Monday sale ended as scheduled on Dec 3, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. krea.ai/pricing no longer shows a Cyber Monday coupon or Seedance 2.5 sale discounts. The standing yearly 40% off remains: Basic $5.25, Pro $21, Max 40,000 units $42 and Max 60,000 units $63 a month billed yearly, versus monthly $9, $35, $70 and $105.</title>
+      <link>https://vidfare.com/changes/#change-d703b5841b482a51</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-d703b5841b482a51</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Krea's Cyber Monday sale ended as scheduled on Dec 3, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. krea.ai/pricing no longer shows a Cyber Monday coupon or Seedance 2.5 sale discounts. The standing yearly 40% off remains: Basic $5.25, Pro $21, Max 40,000 units $42 and Max 60,000 units $63 a month billed yearly, versus monthly $9, $35, $70 and $105.</description>
+      <category>price change</category>
+    </item>
     <item>
       <title>Runway's Black Friday sale on yearly plans (30% off the first year: Standard $8.40, Pro $19.60 and Max $53.20 a month) ended as scheduled on Dec 2, 2026, 3:00 AM ET (12:00 AM PT). It was not extended. runway.com/pricing now shows the regular yearly rates: Standard $12, Pro $28 and Max $76 a month billed yearly.</title>
       <link>https://vidfare.com/changes/#change-d0e2527e1c843e60</link>
@@ -341,22 +357,6 @@
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
       <description>Higgsfield extended its Black Friday sale again before the Mega Sunday phase ended, into a new phase, "Cyber Monday" ("Cyber Monday: Up to 75% off Premium plans"), now ending Nov 30, 2026, 7:00 PM ET (4:00 PM PT). Annual prices are unchanged: Plus $30/mo, Ultra 3K $40/mo, Ultra 6K $75/mo, Ultra 9K $99/mo. First-month monthly prices changed: Ultra 3K $79 to $75 (then $129/mo), Ultra 6K $150 to $140 (then $250/mo), Ultra 9K $220 to $199 (then $375/mo); Plus stays $40 then $59/mo.</description>
       <category>price change</category>
-    </item>
-    <item>
-      <title>Cyber Monday: Krea yearly plans 25% off, Pro $28 to $21/mo</title>
-      <link>https://vidfare.com/deals/#krea-yearly-40</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#krea-yearly-40</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Krea's page data: yearly amounts Basic $63, Pro $252, Max 60,000-unit plan $756 with coupon S7vd5tcX; without the coupon $84, $336 and $1,008; promo phase "black-friday", deadline 1795680000000 (Nov 26, 2026, 3:00 AM ET (12:00 AM PT)). The Max 60,000-unit plan card shows $42/mo with $140 struck through; that $42 is the billed yearly sale for the 40,000-unit Max plan ($504/yr). Rechecked Nov 28, 2026, 8:33 AM PT: Pro card $42 struck, $21/month; Basic $5/month. Ends 2026-12-02 (estimated).</description>
-      <category>deal</category>
-    </item>
-    <item>
-      <title>Cyber Monday: Seedance 2.5 up to 75% off on Krea</title>
-      <link>https://vidfare.com/deals/#krea-bf-seedance-75-final</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#krea-bf-seedance-75-final</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Seedance 2.5 up to 75% off. Final hours, up to 75% off. Cyber Monday · The best Seedance 2.5 price on the market (checked Nov 29, 2026, 9:20 PM PT). Ends 2026-12-02 (estimated).</description>
-      <category>deal</category>
     </item>
     <item>
       <title>Higgsfield extended its Black Friday sale again before the Big Saturday phase ended, into a new phase, "Mega Sunday" ("Mega Sunday: up to 75% off"), now ending Nov 29, 2026, 7:00 PM ET (4:00 PM PT). Annual prices are unchanged: Plus $30/mo, Ultra 3K $40/mo, Ultra 6K $75/mo, Ultra 9K $99/mo. First-month monthly prices changed: Ultra 3K $75 to $79 (then $129/mo), Ultra 6K $140 to $150 (then $250/mo), Ultra 9K $199 to $220 (then $375/mo); Plus stays $40 then $59/mo.</title>
