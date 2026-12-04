@@ -1,13 +1,13 @@
 {
- "run": "2026-12-04T16:36:38Z",
+ "run": "2026-12-04T21:34:39Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15560
+   "chars": 15814
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 5193
+   "chars": 3222
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4454
+   "chars": 4620
   },
   "runway": {
    "status": "fetched",
@@ -91,39 +91,15 @@
    "chars": 3384
   },
   "gflow_credits": {
-   "status": "error",
-   "error": "render returned too little text"
+   "status": "fetched",
+   "chars": 7599
   },
   "google_ai_plans": {
-   "status": "fetched",
-   "chars": 22144
+   "status": "error",
+   "error": "ready text not found: Google AI Ultra 20x"
   }
  },
  "findings": [
-  {
-   "kind": "plan",
-   "id": "hf-plus-annual",
-   "source": "hf_plans",
-   "status": "changed",
-   "needle": "Plus ${N}/month",
-   "old": 45,
-   "new": 30.0,
-   "model": null,
-   "platform": "Higgsfield",
-   "variant": "Plus (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "hf-ultra-annual",
-   "source": "hf_plans",
-   "status": "changed",
-   "needle": "Ultra BEST VALUE ${N}/month",
-   "old": 90,
-   "new": 45.0,
-   "model": null,
-   "platform": "Higgsfield",
-   "variant": "Ultra (annual)"
-  },
   {
    "kind": "plan",
    "id": "mag-premium",
@@ -177,14 +153,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 7 H 2 0 M 4 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 2 H 2 1 M 4 1 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 7 H 2 4 M 3 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 7 H 2 0 M 4 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   }
  ],
  "deal_scan": {
@@ -228,9 +204,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 374,
-  "changed": 2,
+  "ok": 400,
+  "changed": 0,
   "missing": 4,
-  "skipped": 25
+  "skipped": 12
  }
 }
