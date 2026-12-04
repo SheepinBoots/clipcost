@@ -20,7 +20,8 @@ DEALS = os.path.join(ROOT, "data", "deals.json")
 def main():
     errors = []
     db = json.load(open(PRICES, encoding="utf-8"))
-    deals = json.load(open(DEALS, encoding="utf-8"))["deals"]
+    # Isolate from real Higgsfield records so the fixture deal is the only one attached.
+    deals = [d for d in json.load(open(DEALS, encoding="utf-8"))["deals"] if str(d.get("vendor", "")).lower() != "higgsfield"]
     live = {
         "id": "fixture-live",
         "vendor": "fal",
