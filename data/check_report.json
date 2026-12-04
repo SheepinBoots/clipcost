@@ -1,13 +1,13 @@
 {
- "run": "2026-12-03T17:21:17Z",
+ "run": "2026-12-04T15:54:21Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15076
+   "chars": 15560
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 5193
+   "chars": 3222
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4453
+   "chars": 4454
   },
   "runway": {
    "status": "fetched",
@@ -63,15 +63,15 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1687919
+   "chars": 1683401
   },
   "krea": {
    "status": "fetched",
-   "chars": 23034
+   "chars": 23084
   },
   "magnific": {
    "status": "fetched",
-   "chars": 9649
+   "chars": 9797
   },
   "kling_app": {
    "status": "manual",
@@ -91,8 +91,8 @@
    "chars": 3384
   },
   "gflow_credits": {
-   "status": "fetched",
-   "chars": 7599
+   "status": "error",
+   "error": "render returned too little text"
   },
   "google_ai_plans": {
    "status": "fetched",
@@ -201,14 +201,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "6 : 5 3 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 8 H 0 3 M 0 1 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "9 : 2 5 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 8 H 0 6 M 4 4 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   }
  ],
  "deal_scan": {
@@ -252,9 +252,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 406,
+  "ok": 372,
   "changed": 3,
   "missing": 5,
-  "skipped": 7
+  "skipped": 25
  }
 }

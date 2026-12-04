@@ -29,9 +29,9 @@ BONUS_BLOG = "https://higgsfield.ai/blog/higgsfield-7-day-unlimited-bonus"
 
 # Catalog API rows used as the cheapest published Wan 3.0 / Prime rate at each res.
 CHEAP_API = {
-    ("wan-3-0", "480p"): "r025",
-    ("wan-3-0", "720p"): "r026",
-    ("wan-3-0", "1080p"): "r027",
+    ("wan-3-0", "480p"): "r005",
+    ("wan-3-0", "720p"): "r010",
+    ("wan-3-0", "1080p"): "r006",
     ("wan-3-0-prime", "480p"): "r001",
     ("wan-3-0-prime", "720p"): "r002",
     ("wan-3-0-prime", "1080p"): "r003",
@@ -173,7 +173,7 @@ def render(g):
     # Higgsfield Ultra 3K annual vs the cheapest API at 480p, for current credit pricing.
     plan_bits = []
     for model, label, prid, aid in (
-        ("wan-3-0", "Wan 3.0 480p", "r096", "r025"),
+        ("wan-3-0", "Wan 3.0 480p", "r096", "r005"),
         ("wan-3-0-prime", "Wan 3.0 Prime 480p", "r081", "r001"),
     ):
         plan_bits.append(
@@ -202,7 +202,7 @@ def render(g):
             "How would a break-even against the API work?",
             "Break-even seconds are the amount you pay for the window, divided by the cheapest Wan 3.0 API dollars per second at the same resolution in the price catalog. "
             "Higgsfield's week was a bonus on an existing Pro-or-higher plan, not a separately priced unlimited plan, and it has ended, so this page does not invent a checkout figure or a $0/s rate for it. "
-            "The cheapest Wan 3.0 API rates in the catalog, as of the last full check, are $0.035/s at 480p, $0.07/s at 720p, and $0.14/s at 1080p on Replicate.",
+            f"The cheapest Wan 3.0 API rates in the catalog, as of the last full check, are {rate('r005')}/s at 480p on {plat('r005')}, {rate('r010')}/s at 720p (tied with Replicate and Runway) on {plat('r010')}, and {rate('r006')}/s at 1080p on {plat('r006')}.",
         ),
         (
             "Does Alibaba sell unlimited Wan 3.0?",
@@ -257,7 +257,7 @@ def render(g):
 <li>{_src(g, MAGNIFIC, "Magnific pricing")}: the Unlimited tags are on Kling 2.5 and image models. Wan appears in the footer model list, but there is no Wan 3.0 unlimited row, and our catalog has no Magnific Wan 3.0 prices.</li>
 <li>{_src(g, RUNWAY, "Runway pricing")}: no Wan 3.0 listing. The Unlimited label we saw was on 4K video upscaling.</li>
 <li>{_src(g, HF_API, "Higgsfield API pricing")} and the {_src(g, HF_API_WAN, "Wan 3.0 API model page")}: standard self-serve rates, billed per output second (Wan 3.0 $0.0375 / $0.075 / $0.15 at 480p / 720p / 1080p; Prime $0.051 / $0.105 / $0.21). No unlimited plan.</li>
-<li>{_src(g, FAL_WAN, "fal Wan 3.0")} and {_src(g, REP_WAN, "Replicate alibaba/wan-3")}: pay-as-you-go API pages, not unlimited plans. Replicate is the cheapest Wan 3.0 API in our catalog, at the rates in the table below (checked {e(checked('r025'))}).</li>
+<li>{_src(g, FAL_WAN, "fal Wan 3.0")} and {_src(g, REP_WAN, "Replicate alibaba/wan-3")}: pay-as-you-go API pages, not unlimited plans. The cheapest Wan 3.0 API at each resolution in our catalog is in the table below (Replicate's Wan 3.0 rates, checked {e(checked('r025'))}, are $0.05/s at 480p, $0.10/s at 720p and $0.20/s at 1080p).</li>
 </ul>
 
 <h2>What you actually pay per second now</h2>

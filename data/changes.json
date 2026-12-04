@@ -2316,5 +2316,41 @@
   "resolution": "720p",
   "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
   "text": "As of December 3, 2026, Gemini API requests to gemini-omni-1.1-flash automatically route to gemini-omni-1.2-flash and are billed at gemini-omni-1.2-flash rates. The Google Gemini API 1.1 Flash row at approximately $0.10/s for 720p is retired. 1.2 Standard rates are unchanged: approximately $0.07/s at 720p ($12.00 per 1M video output tokens)."
+ },
+ {
+  "date": "2026-12-04",
+  "row": "r025",
+  "model": "wan-3-0",
+  "platform": "Replicate",
+  "variant": "alibaba/wan-3",
+  "resolution": "480p",
+  "old_usd_per_second": 0.035,
+  "new_usd_per_second": 0.05,
+  "source_url": "https://replicate.com/alibaba/wan-3",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-04",
+  "row": "r026",
+  "model": "wan-3-0",
+  "platform": "Replicate",
+  "variant": "alibaba/wan-3",
+  "resolution": "720p",
+  "old_usd_per_second": 0.07,
+  "new_usd_per_second": 0.1,
+  "source_url": "https://replicate.com/alibaba/wan-3",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-04",
+  "row": "r027",
+  "model": "wan-3-0",
+  "platform": "Replicate",
+  "variant": "alibaba/wan-3",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.14,
+  "new_usd_per_second": 0.2,
+  "source_url": "https://replicate.com/alibaba/wan-3",
+  "type": "price"
  }
 ]

@@ -74,7 +74,7 @@ def main():
             errors.append("ended offer title missing")
 
     rows = {r["id"]: r for r in db["rows"]}
-    for rid, needle_model in (("r025", "Replicate"), ("r026", "Replicate"), ("r027", "Replicate"),
+    for rid, needle_model in (("r005", "Higgsfield API"), ("r010", "fal"), ("r006", "Higgsfield API"),
                               ("r001", "Higgsfield API"), ("r081", "Ultra"), ("r096", "Ultra")):
         r = rows[rid]
         money = rate_money(r["usd_per_second"])
@@ -82,7 +82,7 @@ def main():
             # rate_money may already be used with /s in the page
             if money not in text:
                 errors.append(f"{rid} rate {money} missing")
-        if rid in ("r025", "r001") and needle_model not in text:
+        if rid in ("r005", "r001") and needle_model not in text:
             errors.append(f"{rid} platform {needle_model} missing")
 
     if "fpr=emmanuel-bbfe0e" not in raw:
