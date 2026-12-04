@@ -149,7 +149,7 @@ def render(g):
         rows_checked = "row check dates not stored"
     hf_state = deal_copy.hf_bf(g)
     if hf_state["live"]:
-        hf_sale = (f' Higgsfield’s Black Friday sale is live on that page until {e(hf_state["end"])}, per the '
+        hf_sale = (f' Higgsfield’s {hf_state["name"]} is live on that page until {e(hf_state["end"])}, per the '
                    f'<a href="{e(root("/deals/"))}">deals page</a>; the catalog row above already uses the plan price on record.')
     else:
         hf_sale = ""

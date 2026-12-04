@@ -111,7 +111,7 @@ def _sale_note(g, r):
     end = deal_copy.end_label(deal_copy.deal(g, deal_id))
     if not end:
         return ""
-    return f" Black Friday plan price; ends {end}."
+    return f" {deal_copy.hf_bf(g)['short']} plan price; ends {end}."
 
 
 def _sale_end(g):
@@ -378,18 +378,18 @@ def render(g):
     sale_foot = ""
     if bf_live_ultra and sale_end:
         sale_lead = (
-            f" That rate uses a Higgsfield Black Friday plan price that ends {sale_end}."
+            f" That rate uses a Higgsfield {deal_copy.hf_bf(g)['short']} plan price that ends {sale_end}."
         )
         sale_take = (
-            f" It uses a Black Friday plan price that ends {sale_end}."
+            f" It uses a {deal_copy.hf_bf(g)['short']} plan price that ends {sale_end}."
         )
         if ultra_month is not None:
             sale_section = (
-                f" It also uses Higgsfield’s Black Friday price of {_plan_dollars(ultra_month)} a month billed yearly, "
+                f" It also uses Higgsfield’s {deal_copy.hf_bf(g)['short']} price of {_plan_dollars(ultra_month)} a month billed yearly, "
                 f"which Higgsfield says ends {sale_end}."
             )
         sale_foot = (
-            f" Higgsfield’s annual-plan rows use Black Friday plan prices that end {sale_end}."
+            f" Higgsfield’s annual-plan rows use {deal_copy.hf_bf(g)['short']} plan prices that end {sale_end}."
         )
 
     last = day_label(LAST)

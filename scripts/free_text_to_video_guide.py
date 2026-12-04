@@ -74,7 +74,7 @@ FLOW_PEAK = _utc_span(14, 17)  # Google Flow's 2–5 PM UTC peak hours, ET first
 def render(g):
     _pa = deal_copy.money(deal_copy.plan_month(g, "hf-plus-annual"))
     _ua = deal_copy.money(deal_copy.plan_month(g, "hf-ultra-annual"))
-    _sale = " (Black Friday sale price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
+    _sale = " (" + deal_copy.hf_bf(g)["name"] + " price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
     e, root, LAST = g["e"], g["root"], g["LAST"]
     rate_money, rate_label = g["rate_money"], g["rate_label"]
     shown_resolution, shown_audio = g["shown_resolution"], g["shown_audio"]

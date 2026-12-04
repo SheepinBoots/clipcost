@@ -39,8 +39,32 @@ def _today(g):
     return g["TODAY"]
 
 
+# Higgsfield runs one sale after another and records each as its own deal set.
+# Guides ask for the logical Black Friday ids; resolve them to the newest set
+# that is live now (or, when none is live, the set that ended last).
+HF_DEC_PREFIX = "hf-dec-"
+
+
+def _resolve(g, deal_id):
+    by_id = _deals_by_id(g)
+    if deal_id in HF_BF_IDS:
+        newer = by_id.get(HF_DEC_PREFIX + deal_id[3:])
+        older = by_id.get(deal_id)
+        if newer is None and any(
+            by_id.get(HF_DEC_PREFIX + i[3:]) and dealmod.is_current(by_id[HF_DEC_PREFIX + i[3:]], _today(g))
+            for i in HF_BF_IDS
+        ):
+            return None  # the live December set has no record for this tier
+        cands = [d for d in (newer, older) if d]
+        for d in cands:
+            if dealmod.is_current(d, _today(g)):
+                return d
+        return max(cands, key=lambda d: str(d.get("end") or ""), default=None)
+    return by_id.get(deal_id)
+
+
 def deal(g, deal_id):
-    return _deals_by_id(g).get(deal_id)
+    return _resolve(g, deal_id)
 
 
 def is_live(g, deal_id):
@@ -60,15 +84,18 @@ def end_label(d, long_month=False):
 
 
 def hf_bf(g):
-    """State of the Higgsfield Black Friday sale from deals.json."""
-    records = [deal(g, i) for i in HF_BF_IDS]
-    records = [d for d in records if d]
-    live = [d for d in records if dealmod.is_current(d, _today(g))]
-    anchor = deal(g, "hf-plus-annual") or (records[0] if records else None)
+    """State of the current Higgsfield sale from deals.json (keyed by the logical tier ids)."""
+    by_logical = {i: deal(g, i) for i in HF_BF_IDS}
+    by_logical = {i: d for i, d in by_logical.items() if d}
+    live_ids = [i for i, d in by_logical.items() if dealmod.is_current(d, _today(g))]
+    anchor = by_logical.get("hf-plus-annual") or next(iter(by_logical.values()), None)
+    is_dec = bool(anchor) and str(anchor.get("id", "")).startswith(HF_DEC_PREFIX)
     return {
-        "live": bool(live),
-        "deals": {d["id"]: d for d in records},
-        "live_ids": [d["id"] for d in live],
+        "name": "December sale" if is_dec else "Black Friday sale",
+        "short": "December" if is_dec else "Black Friday",
+        "live": bool(live_ids),
+        "deals": by_logical,
+        "live_ids": live_ids,
         "end": end_label(anchor),
         "end_long": end_label(anchor, long_month=True),
         "ends_at": (anchor or {}).get("ends_at"),
@@ -114,11 +141,11 @@ def hf_sale_sentence(state):
     """One plain-text sentence about the Higgsfield Black Friday sale, from deals.json."""
     if state["live"]:
         pa, ua = price_after(state, "hf-plus-annual"), price_after(state, "hf-ultra-annual")
-        return (f"Higgsfield's Black Friday sale is live on its pricing page until {state['end']}: "
+        return (f"Higgsfield's {state.get('name', 'Black Friday sale')} is live on its pricing page until {state['end']}: "
                 f"Plus annual {money(pa)}/mo and Ultra 3K annual {money(ua)}/mo, billed yearly.")
     phases = hf_phases_text(state)
     tail = (" Earlier phase: " + "; ".join(phases) + ".") if phases else ""
-    return (f"Higgsfield's Black Friday sale has ended. The last sale phase ended {state['end']}, "
+    return (f"Higgsfield's {state.get('name', 'Black Friday sale')} has ended. The last sale phase ended {state['end']}, "
             f"per the sale record on Higgsfield's pricing page, rechecked {state['verified']}.{tail}")
 
 

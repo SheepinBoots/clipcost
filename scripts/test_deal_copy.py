@@ -127,7 +127,16 @@ def main():
 
     # 3. A build with the clock just past the Higgsfield Black Friday end.
     ends = [d["ends_at"] for d in records if d["id"] in deal_copy.HF_BF_IDS and d.get("ends_at")]
-    if ends:
+    dec_live = any(d["id"].startswith(deal_copy.HF_DEC_PREFIX) and dealmod.is_current(d, today) for d in records)
+    if dec_live:
+        # The December sale has only an estimated end date, which VIDFARE_NOW cannot move, so
+        # check the ended wording directly with a clock past that date.
+        g = {"DEAL_BY_ID": {d["id"]: d for d in records}, "TODAY": "2026-12-09"}
+        st = deal_copy.hf_bf(g)
+        sentence = deal_copy.hf_sale_sentence(st)
+        if st["live"] or "has ended" not in sentence or "is live" in sentence:
+            errors.append(f"December sale not shown as ended after its end date: {sentence}")
+    if ends and not dec_live:
         end = max(datetime.datetime.fromisoformat(e.replace("Z", "+00:00")) for e in ends)
         now = max(end, datetime.datetime.now(utc)) + datetime.timedelta(seconds=1)
         tmp = tempfile.mkdtemp(prefix="vidfare-ended-")

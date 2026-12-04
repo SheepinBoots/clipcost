@@ -129,7 +129,7 @@ import deal_copy  # noqa: E402
 def render(g):
     _pa = deal_copy.money(deal_copy.plan_month(g, "hf-plus-annual"))
     _ua = deal_copy.money(deal_copy.plan_month(g, "hf-ultra-annual"))
-    _sale = " (Black Friday sale price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
+    _sale = " (" + deal_copy.hf_bf(g)["name"] + " price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
     e, root, LAST = g["e"], g["root"], g["LAST"]
     rate_money, cost_money = g["rate_money"], g["cost_money"]
     shown_resolution, rate_label = g["shown_resolution"], g["rate_label"]
@@ -321,7 +321,7 @@ def render(g):
         f"fal Pro ({rate_money(r015['usd_per_second'])}) and Runway’s Pro variants. The official Kling "
         "app sells monthly credits, and Kling’s model guide prices a clip at 6 credits a second (720p, no audio) "
         "to 12 (1080p, native audio), about $0.080 to $0.160 a second on Standard at its ongoing $8.80 price if you use every credit. "
-        + ("Higgsfield’s annual plan rows use its current Black Friday sale prices, which its pricing page "
+        + (f"Higgsfield’s annual plan rows use its current {deal_copy.hf_bf(g)['name']} prices, which its pricing page "
            f"says end {deal_copy.hf_bf(g)['end']}, unless the sale is extended."
            if deal_copy.hf_bf(g)["live"] else
            "Higgsfield’s annual plan rows use its current plan prices; its Black Friday sale has ended.")
@@ -331,7 +331,7 @@ def render(g):
         "so no app-plan cost per second is shown; whether Higgsfield’s plan rates and Higgsfield API "
         "rates include native audio; which settings give the top of the Higgsfield API price range "
         "($0.1071 for Standard image-to-video, $0.1443 for Pro); Krea’s missing per-second Kling price; "
-        + ("Higgsfield’s annual price after its Black Friday sale ends; " if deal_copy.hf_bf(g)["live"] else "Higgsfield’s Ultra 6K and 9K annual prices after its Black Friday sale ended; ") + "and a Replicate Kling 3.0 rate, "
+        + (f"Higgsfield’s annual price after its {deal_copy.hf_bf(g)['name']} ends; " if deal_copy.hf_bf(g)["live"] else "Higgsfield’s Ultra 6K and 9K annual prices after its Black Friday sale ended; ") + "and a Replicate Kling 3.0 rate, "
         "since none is in our catalog."
     )
 
@@ -365,7 +365,7 @@ def render(g):
     bf_state = deal_copy.hf_bf(g)
     cheapest_plan_note = (
         f"From {deal_copy.money(cheapest_plan_usd)}/mo on {cheapest['platform']} {guide_tables.plan_label(cheapest)}"
-        + (" (Black Friday sale price)." if bf_state["live"] and cheapest.get("platform") == "Higgsfield" else ".")
+        + (f" ({bf_state['name']} price)." if bf_state["live"] and cheapest.get("platform") == "Higgsfield" else ".")
         if cheapest_plan_usd is not None
         else f"From {cheapest['platform']} ({guide_tables.plan_label(cheapest)})."
     )

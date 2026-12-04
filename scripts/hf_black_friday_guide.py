@@ -133,7 +133,7 @@ def blurb(g):
     """One plain sentence for the /guides/ index, from deals.json."""
     st = deal_copy.hf_bf(g)
     if st["live"]:
-        return (f"Higgsfield's Black Friday sale is live until {st['end']}: Plus annual "
+        return (f"Higgsfield's {st['name']} is live until {st['end']}: Plus annual "
                 f"{deal_copy.money(deal_copy.price_after(st, 'hf-plus-annual'))}/mo and Ultra 3K "
                 f"{deal_copy.money(deal_copy.price_after(st, 'hf-ultra-annual'))}/mo, billed yearly.")
     return f"Higgsfield's Black Friday sale has ended (last phase ended {st['end']}). What the sale saved per second, and current prices."
@@ -153,7 +153,7 @@ def render(g):
     pa = deal_copy.price_after(st, "hf-plus-annual")
     ua = deal_copy.price_after(st, "hf-ultra-annual")
     if st["live"]:
-        desc = (f"Higgsfield Black Friday: Plus annual {deal_copy.money(pa)}/mo and Ultra 3K {deal_copy.money(ua)}/mo, billed yearly. "
+        desc = (f"Higgsfield {st['name']}: Plus annual {deal_copy.money(pa)}/mo and Ultra 3K {deal_copy.money(ua)}/mo, billed yearly. "
                 f"Ends {st['end']}. Checkout totals are unknown.")
     else:
         desc = (f"Higgsfield's Black Friday sale ended {st['end']}. What it saved per second, "
@@ -281,12 +281,14 @@ def render(g):
         )
         ann_word = "current price, billed yearly,"
 
-    q_sale = "Is the Higgsfield Black Friday 2026 sale still on?"
-    a_sale = sale_sentence
-    q_end = "When does the Black Friday sale end?"
+    dec_live = st["live"] and st["name"] != "Black Friday sale"
+    q_sale = "Is Higgsfield running a sale now?" if dec_live else "Is the Higgsfield Black Friday 2026 sale still on?"
+    a_sale = sale_sentence + (" " + "Its Black Friday 2026 sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)." if dec_live else "")
+    q_end = "When does the current Higgsfield sale end?" if dec_live else "When does the Black Friday sale end?"
     if st["live"]:
-        a_end = (f"The sale record on Higgsfield's pricing page ends at {st['ends_at']}, which is {st['end_long']}. "
-                 "The visible banner is only a countdown. Vendors sometimes extend sales, so VidFare rechecks after that time.")
+        a_end = ((f"The sale record on Higgsfield's pricing page ends at {st['ends_at']}, which is {st['end_long']}. " if st["ends_at"]
+                  else f"No end date is printed. The pricing page countdown points to {st['end']}. ")
+                 + "The visible banner is only a countdown. Vendors sometimes extend sales, so VidFare rechecks after that time.")
     else:
         a_end = (f"It has ended. The last phase ended {st['end_long']} ({st['ends_at']}), from the sale record on "
                  f"Higgsfield's pricing page, rechecked {st['verified']}. " + " ".join(p + "." for p in deal_copy.hf_phases_text(st)))

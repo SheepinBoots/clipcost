@@ -13,8 +13,8 @@ LABEL = "Higgsfield promo codes"
 PHRASE = "Higgsfield promo code and current deals"
 import timefmt as _tf
 QUESTION = "Is there a Higgsfield promo code in " + _tf.us_today().strftime("%B %Y") + "?"
-CHECKED = "2026-11-30"
-CHECKED_WHEN = "Nov 30, 2026, 7:15 PM ET (4:15 PM PT)"
+CHECKED = "2026-12-04"
+CHECKED_WHEN = "Dec 4, 2026, 3:20 PM ET (12:20 PM PT)"
 RECHECK_WHEN = CHECKED_WHEN
 # Help center, changelog, and X posts were last read on this earlier check.
 EARLIER_WHEN = "Nov 19, 2026, 7:20 PM ET (4:20 PM PT)"
@@ -39,7 +39,7 @@ CURRENT = [
     {
         "id": "business-monthly",
         "title": "Business plans, monthly",
-        "offer": "Monthly billing: Team $69 per seat for the first month, then $79 (list $79); Scale $169.01 per seat a month (list $215). Annual billing: Team $65 per seat a month, billed $780.01 yearly, and Scale $150.01 per seat a month, billed $1,800.07 yearly (list $79 and $215).",
+        "offer": "Monthly billing: Team $60 per seat a month (list $79); Scale $119.99 per seat a month (list $215). Annual billing: Team $45 per seat a month, billed $539.98 yearly, and Scale $80 per seat a month, billed $960.02 yearly (list $79 and $215). Scale annual includes 30 days of unlimited Seedance 2.5.",
         "code": "No code. The price is on the plan card.",
         "ends": "End date not stated.",
         "source": ("https://higgsfield.ai/pricing.md", "Higgsfield pricing.md, Business plans"),
@@ -170,10 +170,10 @@ def render(g):
         bf_rows = []
         if annual_ids:
             bf_rows.append({
-                "id": "bf-annual", "title": "Black Friday sale: annual plans",
+                "id": "bf-annual", "title": st["name"][0].upper() + st["name"][1:] + ": annual plans",
                 "offer": " ".join(st["deals"][i]["source_quote"] for i in annual_ids),
                 "code": "No code. The price is on the plan card.",
-                "ends": f"Ends {st['ends_at']} ({bf_end}), the end time in the sale record on the pricing page. Vendors sometimes extend sales.",
+                "ends": (f"Ends {st['ends_at']} ({bf_end}), the end time in the sale record on the pricing page. Vendors sometimes extend sales." if st["ends_at"] else f"No end date is printed. {bf_end}, from the pricing page countdown. Vendors sometimes extend sales."),
                 "source": (PRICING, "Higgsfield pricing page"), "checked": st["verified"],
             })
         if monthly_ids:
@@ -185,6 +185,14 @@ def render(g):
                 "source": (PRICING, "Higgsfield pricing page, Monthly tab"), "checked": st["verified"],
             })
         current = bf_rows + current
+        if st["name"] != "Black Friday sale":
+            expired = [{
+                "title": "Black Friday sale (annual and first-month prices)",
+                "status": "Expired",
+                "ends": "Ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT), from the sale record on Higgsfield’s pricing page.",
+                "source": (PRICING, "Higgsfield pricing page"),
+                "checked": "2026-11-30",
+            }] + expired
     else:
         expired = [{
             "title": "Black Friday sale (annual and first-month prices)",
@@ -263,12 +271,12 @@ def render(g):
     prices_sentence = deal_copy.hf_prices_sentence(g)
     sale_sentence = deal_copy.hf_sale_sentence(st)
     if st["live"]:
-        sale_bit = (f"The current discount needs no code: Higgsfield’s Black Friday prices are on the plan cards, "
+        sale_bit = (f"The current discount needs no code: Higgsfield’s {st['name']} prices are on the plan cards, "
                     f"with Plus at {money(deal_copy.price_after(st, 'hf-plus-annual'))} a month and Ultra 3K at {money(deal_copy.price_after(st, 'hf-ultra-annual'))} a month, billed yearly, until {bf_end}.")
-        a_discount = ("Not a code. The Black Friday sale is applied on the pricing page itself. " + sale_sentence +
+        a_discount = (f"Not a code. The {st['name']} is applied on the pricing page itself. " + sale_sentence +
                       " Prices exclude VAT and local taxes, which are added at checkout.")
-        a_end = (f"The sale record on Higgsfield’s pricing page ends at {st['ends_at']}, which is {st['end_long']}. "
-                 "The page itself shows only a countdown, and vendors sometimes extend sales, so check the pricing page before you buy.")
+        a_end = ((f"The sale record on Higgsfield’s pricing page ends at {st['ends_at']}, which is {st['end_long']}. " if st["ends_at"] else f"No end date is printed. The pricing page countdown points to {bf_end}. ")
+                 + "The page itself shows only a countdown, and vendors sometimes extend sales, so check the pricing page before you buy.")
     else:
         sale_bit = f"Higgsfield’s Black Friday sale has ended (last phase ended {bf_end}). " + prices_sentence
         a_discount = ("No. There was no code: the Black Friday sale was applied on the pricing page itself, and it has ended. "
@@ -305,7 +313,7 @@ def render(g):
         "plan renews at after its first year is not confirmed."
     )
     a_old = (
-        ("" if st["live"] else "The Black Friday sale ended " + bf_end + ". ") +
+        ("" if st["live"] and st["name"] == "Black Friday sale" else ("The Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT). " if st["live"] else "The Black Friday sale ended " + bf_end + ". ")) +
         "The 11.11 sale ended, with its first-month offers ending Nov 15, 2026. The Kling 4.0 launch "
         "discount ended at 2026-10-29T00:00:00Z (Oct 28, 2026, 8:00 PM ET (5:00 PM PT)). The Wan 3.0 API 60% off "
         "ended October 31, 2026, and the Genjutsu API 50% off ended Oct 31, 2026. A free 72-hour MCP "
@@ -314,8 +322,8 @@ def render(g):
 
     faqs = [
         (QUESTION, a_q),
-        ("Is there a Higgsfield AI discount code for Black Friday?", a_discount),
-        ("When does the Higgsfield Black Friday sale end?", a_end),
+        ("Is there a Higgsfield AI discount code for the current sale?", a_discount),
+        ("When does the Higgsfield sale end?", a_end),
         ("How do I use a Higgsfield promo code?", a_how),
         ("Where do real Higgsfield promo codes come from?", a_where),
         ("Does the discount last after the first payment?", a_renew),
@@ -374,10 +382,10 @@ def render(g):
 {current_table}
 <p class="small">Per-second rates for every Higgsfield plan are in <a href="{e(bf_href)}">Higgsfield Black Friday 2026: what you save per second</a> and <a href="{e(pricing_href)}">Higgsfield pricing explained</a>.</p>
 
-<h2>Is there a Higgsfield AI discount code for Black Friday?</h2>
+<h2>Is there a Higgsfield AI discount code for the current sale?</h2>
 <p>{e(a_discount)}</p>
 
-<h2>When does the Higgsfield Black Friday sale end?</h2>
+<h2>When does the Higgsfield sale end?</h2>
 <p>{e(a_end)}</p>
 
 <h2>How do I use a Higgsfield promo code?</h2>
