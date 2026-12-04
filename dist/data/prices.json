@@ -193,23 +193,23 @@
   "hf-plus-annual": {
    "platform": "Higgsfield",
    "plan": "Plus (annual)",
-   "usd_month": 45,
+   "usd_month": 30,
    "billing": "annual",
    "credits_month": 1200,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Plus ${N}/month",
-     "expect": 45
+     "expect": 30
     },
     {
      "needle": "Credit discount 0 270 {N} 3000",
      "expect": 1200
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "Checked Nov 30, 2026, 7:15 PM ET (4:15 PM PT) after the sale_11_11 Cyber Monday sale ended (ends_at 2026-12-01T00:00:00Z, Nov 30, 2026, 7:00 PM ET / 4:00 PM PT). Visible card on higgsfield.ai/pricing (rendered) shows Plus $59 struck through, $45/mo billed yearly, -24%, 1,200 credits / month. Higgsfield's pricing.md and the US plans API (plan_set_key=ps_a3) agree. Prices exclude VAT and local taxes."
+   "note": "December sale price seen Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing, pricing.md and the plans API (deal hf-dec-plus-annual). The end is an estimate from the page countdown: about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Regular annual price before the sale: $45/mo."
   },
   "hf-plus-monthly": {
    "platform": "Higgsfield",
@@ -220,33 +220,33 @@
    "source": "hf_plans",
    "checks": [
     {
-     "needle": "${N} $45",
+     "needle": "${N} $30",
      "expect": 59
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing"
   },
   "hf-ultra-annual": {
    "platform": "Higgsfield",
    "plan": "Ultra (annual)",
-   "usd_month": 90,
+   "usd_month": 45,
    "billing": "annual",
    "credits_month": 3000,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Ultra BEST VALUE ${N}/month",
-     "expect": 90
+     "expect": 45
     },
     {
      "needle": "Credit discount 0 270 1200 {N}",
      "expect": 3000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "Checked Nov 30, 2026, 7:15 PM ET (4:15 PM PT) after the sale_11_11 Cyber Monday sale ended (ends_at 2026-12-01T00:00:00Z, Nov 30, 2026, 7:00 PM ET / 4:00 PM PT). Visible card on higgsfield.ai/pricing (rendered) shows Ultra 3K $129 struck through, $90/mo billed yearly, -30%, 3,000 credits / month. Higgsfield's pricing.md and the US plans API (plan_set_key=ps_a3) agree. Prices exclude VAT and local taxes."
+   "note": "December sale price seen Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing, pricing.md and the plans API (deal hf-dec-ultra-annual). The end is an estimate from the page countdown: about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Regular annual price before the sale: $90/mo."
   },
   "hf-ultra-monthly": {
    "platform": "Higgsfield",
@@ -257,11 +257,11 @@
    "source": "hf_plans",
    "checks": [
     {
-     "needle": "${N} $90",
+     "needle": "${N} $45",
      "expect": 129
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing"
   },
   "krea-free": {
@@ -4568,12 +4568,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.2344,
-   "usd_per_second": 0.04688,
+   "usd_per_clip": 0.1562,
+   "usd_per_second": 0.03125,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 6.2 credits/clip (5s) → $0.234/clip → $0.0469/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 6.2 credits/clip (5s) → $0.156/clip → $0.0312/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4582,7 +4582,7 @@
    ],
    "note": "",
    "id": "r079",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4598,7 +4598,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4625,7 +4628,7 @@
    ],
    "note": "",
    "id": "r080",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4641,7 +4644,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4654,12 +4660,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.1875,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.0938,
+   "usd_per_second": 0.01875,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 6.2 credits/clip (5s) → $0.188/clip → $0.0375/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 6.2 credits/clip (5s) → $0.094/clip → $0.0187/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4668,7 +4674,7 @@
    ],
    "note": "",
    "id": "r081",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4684,7 +4690,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4711,7 +4720,7 @@
    ],
    "note": "",
    "id": "r082",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4727,7 +4736,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4783,12 +4796,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.5156,
-   "usd_per_second": 0.10312,
+   "usd_per_clip": 0.3438,
+   "usd_per_second": 0.06875,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 13.8 credits/clip (5s) → $0.516/clip → $0.1031/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 13.8 credits/clip (5s) → $0.344/clip → $0.0688/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -4797,7 +4810,7 @@
    ],
    "note": "",
    "id": "r084",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4813,7 +4826,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4840,7 +4856,7 @@
    ],
    "note": "",
    "id": "r085",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4856,7 +4872,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4869,12 +4888,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.4125,
-   "usd_per_second": 0.0825,
+   "usd_per_clip": 0.2062,
+   "usd_per_second": 0.04125,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 13.8 credits/clip (5s) → $0.412/clip → $0.0825/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 13.8 credits/clip (5s) → $0.206/clip → $0.0412/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -4883,7 +4902,7 @@
    ],
    "note": "",
    "id": "r086",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4899,7 +4918,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4926,7 +4948,7 @@
    ],
    "note": "",
    "id": "r087",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4942,7 +4964,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -4998,12 +5024,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 1.0312,
-   "usd_per_second": 0.20625,
+   "usd_per_clip": 0.6875,
+   "usd_per_second": 0.1375,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 27.5 credits/clip (5s) → $1.031/clip → $0.2062/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 27.5 credits/clip (5s) → $0.688/clip → $0.1375/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5012,7 +5038,7 @@
    ],
    "note": "",
    "id": "r089",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5028,7 +5054,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -5055,7 +5084,7 @@
    ],
    "note": "",
    "id": "r090",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5071,7 +5100,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -5084,12 +5116,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 0.825,
-   "usd_per_second": 0.165,
+   "usd_per_clip": 0.4125,
+   "usd_per_second": 0.0825,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 27.5 credits/clip (5s) → $0.825/clip → $0.1650/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 27.5 credits/clip (5s) → $0.412/clip → $0.0825/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5098,7 +5130,7 @@
    ],
    "note": "",
    "id": "r091",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5114,7 +5146,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0-prime",
@@ -5141,7 +5176,7 @@
    ],
    "note": "",
    "id": "r092",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5157,7 +5192,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5213,12 +5252,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.1406,
-   "usd_per_second": 0.02813,
+   "usd_per_clip": 0.0938,
+   "usd_per_second": 0.01875,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 3.8 credits/clip (5s) → $0.141/clip → $0.0281/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 3.8 credits/clip (5s) → $0.094/clip → $0.0187/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5227,7 +5266,7 @@
    ],
    "note": "",
    "id": "r094",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5243,7 +5282,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5270,7 +5312,7 @@
    ],
    "note": "",
    "id": "r095",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5286,7 +5328,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5299,12 +5344,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.1125,
-   "usd_per_second": 0.0225,
+   "usd_per_clip": 0.0562,
+   "usd_per_second": 0.01125,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 3.8 credits/clip (5s) → $0.112/clip → $0.0225/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 3.8 credits/clip (5s) → $0.056/clip → $0.0112/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5313,7 +5358,7 @@
    ],
    "note": "",
    "id": "r096",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5329,7 +5374,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5356,7 +5404,7 @@
    ],
    "note": "",
    "id": "r097",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5372,7 +5420,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5428,12 +5480,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.2812,
-   "usd_per_second": 0.05625,
+   "usd_per_clip": 0.1875,
+   "usd_per_second": 0.0375,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 7.5 credits/clip (5s) → $0.188/clip → $0.0375/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5442,7 +5494,7 @@
    ],
    "note": "",
    "id": "r099",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5458,7 +5510,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5485,7 +5540,7 @@
    ],
    "note": "",
    "id": "r100",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5501,7 +5556,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5514,12 +5572,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.045,
+   "usd_per_clip": 0.1125,
+   "usd_per_second": 0.0225,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 7.5 credits/clip (5s) → $0.112/clip → $0.0225/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5528,7 +5586,7 @@
    ],
    "note": "",
    "id": "r101",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5544,7 +5602,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5571,7 +5632,7 @@
    ],
    "note": "",
    "id": "r102",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5587,7 +5648,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5643,12 +5708,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.5625,
-   "usd_per_second": 0.1125,
+   "usd_per_clip": 0.375,
+   "usd_per_second": 0.075,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 15.0 credits/clip (5s) → $0.562/clip → $0.1125/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 15.0 credits/clip (5s) → $0.375/clip → $0.0750/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5657,7 +5722,7 @@
    ],
    "note": "",
    "id": "r104",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5673,7 +5738,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5700,7 +5768,7 @@
    ],
    "note": "",
    "id": "r105",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5716,7 +5784,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5729,12 +5800,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.45,
-   "usd_per_second": 0.09,
+   "usd_per_clip": 0.225,
+   "usd_per_second": 0.045,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 15.0 credits/clip (5s) → $0.450/clip → $0.0900/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 15.0 credits/clip (5s) → $0.225/clip → $0.0450/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5743,7 +5814,7 @@
    ],
    "note": "",
    "id": "r106",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5759,7 +5830,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "wan-3-0",
@@ -5786,7 +5860,7 @@
    ],
    "note": "",
    "id": "r107",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5802,7 +5876,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -5858,12 +5936,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.2812,
-   "usd_per_second": 0.05625,
+   "usd_per_clip": 0.1875,
+   "usd_per_second": 0.0375,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~7.5 credits/clip (5s) → $0.188/clip → $0.0375/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -5872,7 +5950,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r109",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5888,7 +5966,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -5915,7 +5996,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r110",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5931,7 +6012,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -5944,12 +6028,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.045,
+   "usd_per_clip": 0.1125,
+   "usd_per_second": 0.0225,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~7.5 credits/clip (5s) → $0.112/clip → $0.0225/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -5958,7 +6042,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r111",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5974,7 +6058,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6001,7 +6088,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r112",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6017,7 +6104,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6030,12 +6121,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.3281,
-   "usd_per_second": 0.06563,
+   "usd_per_clip": 0.2188,
+   "usd_per_second": 0.04375,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~8.8 credits/clip (5s) → $0.328/clip → $0.0656/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~8.8 credits/clip (5s) → $0.219/clip → $0.0437/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6044,7 +6135,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r113",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6060,7 +6151,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6087,7 +6181,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r114",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6103,7 +6197,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6116,12 +6213,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.2625,
-   "usd_per_second": 0.0525,
+   "usd_per_clip": 0.1313,
+   "usd_per_second": 0.02625,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~8.8 credits/clip (5s) → $0.263/clip → $0.0525/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~8.8 credits/clip (5s) → $0.131/clip → $0.0263/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6130,7 +6227,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r115",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6146,7 +6243,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6173,7 +6273,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r116",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6189,7 +6289,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6202,12 +6306,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 1.125,
-   "usd_per_second": 0.225,
+   "usd_per_clip": 0.75,
+   "usd_per_second": 0.15,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~30.0 credits/clip (5s) → $1.125/clip → $0.2250/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~30.0 credits/clip (5s) → $0.750/clip → $0.1500/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6216,7 +6320,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r117",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6232,7 +6336,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6259,7 +6366,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r118",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6275,7 +6382,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6288,12 +6398,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 0.9,
-   "usd_per_second": 0.18,
+   "usd_per_clip": 0.45,
+   "usd_per_second": 0.09,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~30.0 credits/clip (5s) → $0.900/clip → $0.1800/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~30.0 credits/clip (5s) → $0.450/clip → $0.0900/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6302,7 +6412,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r119",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6318,7 +6428,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "kling-3-0",
@@ -6345,7 +6458,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r120",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6361,7 +6474,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6374,12 +6491,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 1.5,
-   "usd_per_second": 0.375,
+   "usd_per_clip": 1.0,
+   "usd_per_second": 0.25,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~40.0 credits/clip (4s) → $1.500/clip → $0.3750/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~40.0 credits/clip (4s) → $1.000/clip → $0.2500/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6388,7 +6505,7 @@
    ],
    "note": "",
    "id": "r121",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6404,7 +6521,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6431,7 +6551,7 @@
    ],
    "note": "",
    "id": "r122",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6447,7 +6567,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6460,12 +6583,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 1.2,
-   "usd_per_second": 0.3,
+   "usd_per_clip": 0.6,
+   "usd_per_second": 0.15,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~40.0 credits/clip (4s) → $1.200/clip → $0.3000/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~40.0 credits/clip (4s) → $0.600/clip → $0.1500/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6474,7 +6597,7 @@
    ],
    "note": "",
    "id": "r123",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6490,7 +6613,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6517,7 +6643,7 @@
    ],
    "note": "",
    "id": "r124",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6533,7 +6659,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6546,12 +6676,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.6,
-   "usd_per_second": 0.15,
+   "usd_per_clip": 0.4,
+   "usd_per_second": 0.1,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~16.0 credits/clip (4s) → $0.600/clip → $0.1500/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~16.0 credits/clip (4s) → $0.400/clip → $0.1000/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6560,7 +6690,7 @@
    ],
    "note": "",
    "id": "r125",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6576,7 +6706,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6603,7 +6736,7 @@
    ],
    "note": "",
    "id": "r126",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6619,7 +6752,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6632,12 +6768,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.48,
-   "usd_per_second": 0.12,
+   "usd_per_clip": 0.24,
+   "usd_per_second": 0.06,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~16.0 credits/clip (4s) → $0.480/clip → $0.1200/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~16.0 credits/clip (4s) → $0.240/clip → $0.0600/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6646,7 +6782,7 @@
    ],
    "note": "",
    "id": "r127",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6662,7 +6798,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "veo-3-1",
@@ -6689,7 +6828,7 @@
    ],
    "note": "",
    "id": "r128",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6705,7 +6844,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "minimax-hailuo",
@@ -6761,12 +6904,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.15,
+   "usd_per_second": 0.025,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~6.0 credits/clip (6s) → $0.225/clip → $0.0375/s",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~6.0 credits/clip (6s) → $0.150/clip → $0.0250/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
@@ -6775,7 +6918,7 @@
    ],
    "note": "",
    "id": "r130",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6791,7 +6934,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "minimax-hailuo",
@@ -6818,7 +6964,7 @@
    ],
    "note": "",
    "id": "r131",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6834,7 +6980,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-plus-annual"
+   ]
   },
   {
    "model": "minimax-hailuo",
@@ -6847,12 +6996,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.18,
-   "usd_per_second": 0.03,
+   "usd_per_clip": 0.09,
+   "usd_per_second": 0.015,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~6.0 credits/clip (6s) → $0.180/clip → $0.0300/s",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~6.0 credits/clip (6s) → $0.090/clip → $0.0150/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
@@ -6861,7 +7010,7 @@
    ],
    "note": "",
    "id": "r132",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6877,7 +7026,10 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual"
+   ]
   },
   {
    "model": "minimax-hailuo",
@@ -6904,7 +7056,7 @@
    ],
    "note": "",
    "id": "r133",
-   "checked": "2026-12-02",
+   "checked": "2026-12-04",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6920,7 +7072,11 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "deal_ids": [
+    "hf-dec-ultra-annual",
+    "hf-dec-ultra-monthly-first"
+   ]
   },
   {
    "model": "kling-3-0",

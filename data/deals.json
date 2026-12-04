@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "watch": [
   {
    "id": "hf_plans",
@@ -34,6 +34,266 @@
   }
  ],
  "deals": [
+  {
+   "id": "hf-dec-plus-annual",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Plus annual billing, $59 to $30/mo",
+   "models": [],
+   "plans": [
+    "Plus"
+   ],
+   "full_plan_id": "hf-plus-monthly",
+   "deal_plan_id": "hf-plus-annual",
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 50,
+   "bonus_credits": null,
+   "price_before": 59,
+   "price_after": 30,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Plus $59 $30 /mo, billed yearly. −50%. Save $348. 1,200 credits / month.",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "plan_price",
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Plus annual card: $59 struck through, $30/mo billed yearly ($360 per year), labeled −50%, Save $348, with \"Seedance 2.5 cashback: Get +80% of credits back\" (+80% shown on the card). Plus monthly is $59/mo with no discount."
+  },
+  {
+   "id": "hf-dec-ultra-annual",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 3K annual billing, $129 to $45/mo",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": "hf-ultra-monthly",
+   "deal_plan_id": "hf-ultra-annual",
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 65,
+   "bonus_credits": null,
+   "price_before": 129,
+   "price_after": 45,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "$129 $45 /mo, billed yearly. −65%. Save $1,008. 3,000 credits / month.",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "plan_price",
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 3K annual card: $129 struck through, $45/mo billed yearly ($540 per year), labeled −65%, Save $1,008, with \"Seedance 2.5 cashback: Get +100% of credits back\" (+100% shown on the card). The Ultra header also shows −70%, which is the top of the 3K, 6K and 9K range."
+  },
+  {
+   "id": "hf-dec-ultra-6k-annual",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 6K annual billing, $258 to $80/mo",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "credits_month": 6000,
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 68,
+   "bonus_credits": null,
+   "price_before": 258,
+   "price_after": 80,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Ultra | 6,000 | $175 first month, then $250/mo | $80/mo, billed $960 yearly (list price $258/mo)",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 6K annual from pricing.md: $80/mo billed $960 yearly, list $258/mo. The plans API gives original $258.00, final $80.00 and percent_off 68, duration forever. The 6K and 9K cards are selected in the rendered page's Ultra tier switch, so their figures are quoted from pricing.md and the API."
+  },
+  {
+   "id": "hf-dec-ultra-9k-annual",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 9K annual billing, $387 to $115/mo",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "credits_month": 9000,
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 70,
+   "bonus_credits": null,
+   "price_before": 387,
+   "price_after": 115,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Ultra | 9,000 | $259 first month, then $375/mo | $115/mo, billed $1,380 yearly (list price $387/mo)",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 9K annual from pricing.md: $115/mo billed $1,380 yearly, list $387/mo. The plans API gives original $387.00, final $115.00 and percent_off 70, duration forever."
+  },
+  {
+   "id": "hf-dec-ultra-monthly-first",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 3K monthly first month, $129 to $99",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": "hf-ultra-monthly",
+   "deal_plan_id": null,
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": 1,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 23,
+   "bonus_credits": null,
+   "price_before": 129,
+   "price_after": 99,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Ultra | 3,000 | $99 first month, then $129/mo",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "plan_price",
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 3K monthly from pricing.md: $99 for the first month, then $129/mo. The plans API gives final $99.00, renew $129.00, percent_off 23, duration once."
+  },
+  {
+   "id": "hf-dec-ultra-6k-monthly-first",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 6K monthly first month, $250 to $175",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "credits_month": 6000,
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": 1,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 30,
+   "bonus_credits": null,
+   "price_before": 250,
+   "price_after": 175,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Ultra | 6,000 | $175 first month, then $250/mo",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 6K monthly from pricing.md: $175 for the first month, then $250/mo. The plans API gives final $175.00, renew $250.00, percent_off 30, duration once."
+  },
+  {
+   "id": "hf-dec-ultra-9k-monthly-first",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "December sale: Ultra 9K monthly first month, $375 to $259",
+   "models": [],
+   "plans": [
+    "Ultra"
+   ],
+   "full_plan_id": null,
+   "deal_plan_id": null,
+   "credits_month": 9000,
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": 1,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 31,
+   "bonus_credits": null,
+   "price_before": 375,
+   "price_after": 259,
+   "start": null,
+   "end": "2026-12-07",
+   "end_is_estimate": true,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Ultra | 9,000 | $259 first month, then $375/mo",
+   "verified_date": "2026-12-04",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (rendered page), higgsfield.ai/pricing.md (\"Last updated: 2026-12-04\", US dollars) and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true, country US, special_offer null). The page shows a \"70% OFF\" banner, the headline \"UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP TO 70% OFF PLANS\" and an \"Annual 70% OFF\" toggle. No official end date or time is printed. The end here is an ESTIMATE from the banner countdown, which read 3 days, 7 hours, 28 minutes, 15 seconds at 8:31:46 AM PT on Dec 4, 2026, which points to about Dec 7, 2026, 7:00 PM ET (4:00 PM PT). Higgsfield extended its last sale several times, so treat the end as approximate. The start is not stated on the page (the earlier Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)), so start is left empty. Prices exclude VAT and local taxes. This is a new sale and not a continuation of the Black Friday records, which stay archived. Ultra 9K monthly from pricing.md: $259 for the first month, then $375/mo. The plans API gives final $259.00, renew $375.00, percent_off 31, duration once."
+  },
   {
    "id": "hf-api-wan-60",
    "vendor": "Higgsfield API",
@@ -324,7 +584,7 @@
     "price_after": 45,
     "percent": 65,
     "ends_at": "2026-11-27T00:00:00Z",
-    "source_quote": "Ultra $129 $45 /mo, billed yearly. −65%. Save $1,008. 3,000 credits / month."
+    "source_quote": "$129 $45 /mo, billed yearly. −65%. Save $1,008. 3,000 credits / month."
    }
   },
   {
@@ -950,32 +1210,32 @@
    "status": "live",
    "source_url": "https://higgsfield.ai/pricing",
    "source_kind": "pricing_page",
-   "source_quote": "Scale, annual billing: $150.01/seat/mo, billed $1,800.07 yearly (list $215). 30-day unlimited Seedance 2.5 with business verification (pricing.md).",
-   "verified_date": "2026-11-30",
+   "source_quote": "Scale | 5–15 | 2,500 | $119.99/mo (list price $215/mo) | $80/mo, billed $960.02 yearly (list price $215/mo). 30-day unlimited Seedance 2.5 on Scale annual (pricing.md).",
+   "verified_date": "2026-12-04",
    "link_url": "https://higgsfield.ai/pricing",
    "math": "none",
-   "notes": "Rechecked 2026-11-17, 7:16 PM ET (4:16 PM PT) on the Business plans tab of higgsfield.ai/pricing (Monthly and Annual toggles). Visible cards still match the earlier record: Scale annual $215 struck through, $80/seat/mo yearly, labeled −63%, Save $480, with “30-day unlimited with business verification” and “Unlimited Seedance 2.5 Special 25s, 720p.” Scale monthly $215 struck through, $120/seat/mo (the plans API lists $119.99), labeled 45% OFF, with “7-day unlimited with business verification” and Unlimited Seedance 2.5. Team annual $79 to $45/seat/mo yearly, labeled −43%, Save $120, with “14-day unlimited with business verification” and Unlimited Seedance 2.0 at 15s, 720p, not Seedance 2.5. Team monthly $79 to $55, labeled 30% OFF, with “7-day unlimited with business verification” and Unlimited Seedance 2.0. The Business tab says “Don’t miss your chance to get up to 63% OFF.” The page payload also has a business banner, “Get up to 63% off business plans & up to 30 days of unlimited Seedance 2.5.” The cards still show 5 seats; Scale says 5 to 15 members, Team says 2 to 9 members. These Business prices and windows have no separate stated end date on the cards. Unlimited models and Free Generations on plans are accessible only via higgsfield.ai and are not accessible on MCP/CLI, Canvas or Supercomputer. Unlimited usage may be subject to dynamic speed adjustments during high-traffic periods. Business plan prices are not in the price catalog, so this is not turned into a $/s. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): higgsfield.ai/pricing.md still lists Scale, annual billing, $80/seat/mo with \"30-day unlimited Seedance 2.5\" up to 720p and 25s on web. Rechecked Nov 30, 2026, 7:15 PM ET (4:15 PM PT) after the sale_11_11 sale ended: pricing.md and the US plans API (plan_set_key=ps_a3) now list Scale annual at $150.01/seat/mo (billed $1,800.07 yearly) and Scale monthly at $169.01/seat/mo; the earlier $80 and $120 sale seat prices no longer apply. The 30-day and 7-day Seedance 2.5 unlimited windows are still listed under Scale in pricing.md.",
+   "notes": "Rechecked 2026-11-17, 7:16 PM ET (4:16 PM PT) on the Business plans tab of higgsfield.ai/pricing (Monthly and Annual toggles). Visible cards still match the earlier record: Scale annual $215 struck through, $80/seat/mo yearly, labeled −63%, Save $480, with “30-day unlimited with business verification” and “Unlimited Seedance 2.5 Special 25s, 720p.” Scale monthly $215 struck through, $120/seat/mo (the plans API lists $119.99), labeled 45% OFF, with “7-day unlimited with business verification” and Unlimited Seedance 2.5. Team annual $79 to $45/seat/mo yearly, labeled −43%, Save $120, with “14-day unlimited with business verification” and Unlimited Seedance 2.0 at 15s, 720p, not Seedance 2.5. Team monthly $79 to $55, labeled 30% OFF, with “7-day unlimited with business verification” and Unlimited Seedance 2.0. The Business tab says “Don’t miss your chance to get up to 63% OFF.” The page payload also has a business banner, “Get up to 63% off business plans & up to 30 days of unlimited Seedance 2.5.” The cards still show 5 seats; Scale says 5 to 15 members, Team says 2 to 9 members. These Business prices and windows have no separate stated end date on the cards. Unlimited models and Free Generations on plans are accessible only via higgsfield.ai and are not accessible on MCP/CLI, Canvas or Supercomputer. Unlimited usage may be subject to dynamic speed adjustments during high-traffic periods. Business plan prices are not in the price catalog, so this is not turned into a $/s. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): higgsfield.ai/pricing.md still lists Scale, annual billing, $80/seat/mo with \"30-day unlimited Seedance 2.5\" up to 720p and 25s on web. Rechecked Nov 30, 2026, 7:15 PM ET (4:15 PM PT) after the sale_11_11 sale ended: pricing.md and the US plans API (plan_set_key=ps_a3) now list Scale annual at $150.01/seat/mo (billed $1,800.07 yearly) and Scale monthly at $169.01/seat/mo; the earlier $80 and $120 sale seat prices no longer apply. The 30-day and 7-day Seedance 2.5 unlimited windows are still listed under Scale in pricing.md. Rechecked Dec 4, 2026, 11:31 AM ET (8:31 AM PT) on higgsfield.ai/pricing (the page lists \"Seedance 2.5 Unlimited 30 days\" next to the Business plans tab), pricing.md (Last updated: 2026-12-04) and the US plans API (plan_set_key=ps_a3): Scale annual is $80/seat/mo (billed $960.02 yearly, list $215, 63% off) and Scale monthly is $119.99/seat/mo (list $215, 45% off); Team annual is $45/seat/mo (billed $539.98 yearly, list $79, 43% off) and Team monthly is $60 (list $79). These replace the $150.01 and $169.01 seat prices recorded Nov 30, 2026. The 30-day (annual) and 7-day (monthly) Seedance 2.5 windows are still listed under Scale in pricing.md. No end date is printed for the Business prices; they appeared at the same time as the December sale, so they may end with it, but that is not stated.",
    "show_on_rows": false,
    "windows": [
     {
      "plan": "Scale",
      "billing": "annual",
-     "usd_seat_month": 150.01,
+     "usd_seat_month": 80,
      "seats": 5,
      "days": 30,
      "max_clip_seconds": 25,
      "resolution": "720p",
-     "quote": "Scale annual billing, $150.01/seat/mo (pricing.md and plans API, Nov 30, 2026). 30-day unlimited Seedance 2.5 with business verification."
+     "quote": "Scale annual billing, $80/seat/mo, billed $960.02 yearly (pricing.md and plans API, Dec 4, 2026). 30-day unlimited Seedance 2.5 with business verification."
     },
     {
      "plan": "Scale",
      "billing": "monthly",
-     "usd_seat_month": 169.01,
+     "usd_seat_month": 119.99,
      "seats": 5,
      "days": 7,
      "max_clip_seconds": 25,
      "resolution": "720p",
-     "quote": "Scale monthly billing, $169.01/seat/mo (pricing.md and plans API, Nov 30, 2026). 7-day unlimited Seedance 2.5 with business verification."
+     "quote": "Scale monthly billing, $119.99/seat/mo (pricing.md and plans API, Dec 4, 2026). 7-day unlimited Seedance 2.5 with business verification."
     }
    ]
   },

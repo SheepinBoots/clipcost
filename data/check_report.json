@@ -1,5 +1,5 @@
 {
- "run": "2026-12-04T15:54:21Z",
+ "run": "2026-12-04T16:36:38Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 3222
+   "chars": 5193
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -114,18 +114,6 @@
   },
   {
    "kind": "plan",
-   "id": "hf-plus-monthly",
-   "source": "hf_plans",
-   "status": "changed",
-   "needle": "${N} $45",
-   "old": 59,
-   "new": 129.0,
-   "model": null,
-   "platform": "Higgsfield",
-   "variant": "Plus (monthly)"
-  },
-  {
-   "kind": "plan",
    "id": "hf-ultra-annual",
    "source": "hf_plans",
    "status": "changed",
@@ -135,18 +123,6 @@
    "model": null,
    "platform": "Higgsfield",
    "variant": "Ultra (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "hf-ultra-monthly",
-   "source": "hf_plans",
-   "status": "missing",
-   "needle": "${N} $90",
-   "old": 129,
-   "new": null,
-   "model": null,
-   "platform": "Higgsfield",
-   "variant": "Ultra (monthly)"
   },
   {
    "kind": "plan",
@@ -201,14 +177,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 8 H 0 3 M 0 1 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 7 H 2 0 M 4 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 8 H 0 6 M 4 4 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 7 H 2 4 M 3 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   }
  ],
  "deal_scan": {
@@ -252,9 +228,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 372,
-  "changed": 3,
-  "missing": 5,
+  "ok": 374,
+  "changed": 2,
+  "missing": 4,
   "skipped": 25
  }
 }
