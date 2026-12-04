@@ -175,10 +175,10 @@ def render(g):
         end = bf.get("end_long") or bf.get("end")
         if month is not None and end:
             sale_clause = (
-                f", using a Higgsfield Black Friday plan price of {deal_copy.money(month)} a month "
+                f", using a Higgsfield {bf['short']} plan price of {deal_copy.money(month)} a month "
                 f"billed yearly that Higgsfield says ends {end}"
             )
-            table_sale = f" Black Friday plan price, ends {end}."
+            table_sale = f" {bf['short']} plan price, ends {end}."
 
     def row_src(r):
         href, rel = outbound(r["source_url"])
@@ -191,7 +191,7 @@ def render(g):
         href, rel = outbound(r["source_url"])
         where = f'<a href="{e(href)}" rel="{rel}" target="_blank">{e(r["platform"])}</a>'
         how = _assumption(r)
-        if table_sale and r["id"] == cheapest["id"] and "Black Friday" not in how:
+        if table_sale and r["id"] == cheapest["id"] and bf["short"] not in how:
             how += table_sale
         return (
             "<tr>"

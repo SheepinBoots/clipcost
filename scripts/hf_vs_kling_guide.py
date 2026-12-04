@@ -79,7 +79,7 @@ def render(g):
     _pm, _pc = deal_copy.money(_P["hf-plus-monthly"]["usd_month"]), f'{_P["hf-plus-annual"]["credits_month"]:,}'
     _um, _uc = deal_copy.money(_P["hf-ultra-monthly"]["usd_month"]), f'{_P["hf-ultra-annual"]["credits_month"]:,}'
     _hf_checked = max(_P[k]["checked"] for k in ("hf-starter", "hf-plus-monthly", "hf-plus-annual", "hf-ultra-monthly", "hf-ultra-annual"))
-    _sale = " (Black Friday sale price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
+    _sale = " (" + deal_copy.hf_bf(g)["name"] + " price until " + deal_copy.hf_bf(g)["end"] + ")" if deal_copy.hf_bf(g)["live"] else ""
     e, root, LAST = g["e"], g["root"], g["LAST"]
     rate_money = g["rate_money"]
     shown_tier = g["shown_tier"]
