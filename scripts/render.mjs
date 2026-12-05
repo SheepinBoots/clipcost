@@ -11,6 +11,7 @@ const executablePath = [process.env.CHROME_PATH, process.env.CHROME_BIN, '/usr/b
 if (!executablePath) { console.error('No Chrome/Chromium binary found'); process.exit(1); }
 
 const MIN_TEXT = 4000;
+const hasReady = t => t.includes(ready) || t.replace(/\s+/g, ' ').includes(ready);
 
 async function bodyText(page) {
   return page.evaluate(() => (document.body && document.body.innerText) || '');
@@ -26,7 +27,7 @@ async function settle(page, minWait) {
     }).catch(() => {});
     await new Promise(r => setTimeout(r, 1000));
     const text = await bodyText(page);
-    const readyOk = !ready || text.includes(ready);
+    const readyOk = !ready || hasReady(text);
     if (text.length >= MIN_TEXT && readyOk && text === last) {
       stable += 1;
       if (stable >= 2) return text;
@@ -49,11 +50,11 @@ try {
   await page.setViewport({width: 1400, height: 1000});
   await page.goto(url, {waitUntil: 'networkidle2', timeout: 45000}).catch(e => console.error('goto', e.message));
   let text = await settle(page, wait);
-  if (text.length < MIN_TEXT || (ready && !text.includes(ready))) {
+  if (text.length < MIN_TEXT || (ready && !hasReady(text))) {
     await page.reload({waitUntil: 'networkidle2', timeout: 45000}).catch(e => console.error('reload', e.message));
     text = await settle(page, wait);
   }
-  if (ready && !text.includes(ready)) {
+  if (ready && !hasReady(text)) {
     console.error(`ready text not found: ${ready.slice(0, 80)}`);
     process.exit(1);
   }

@@ -1,5 +1,5 @@
 {
- "run": "2026-12-05T15:49:18Z",
+ "run": "2026-12-05T16:17:07Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -95,72 +95,24 @@
    "chars": 7599
   },
   "google_ai_plans": {
-   "status": "error",
-   "error": "ready text not found: Google AI Ultra 20x"
+   "status": "fetched",
+   "chars": 19060
   }
  },
  "findings": [
-  {
-   "kind": "plan",
-   "id": "mag-premium",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Premium assets {N} credits /year",
-   "old": 240000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Premium (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-premium-plus",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Relax mode generations {N} credits /year",
-   "old": 600000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Premium+ (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-pro",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "content production ${X} ${N} /month",
-   "old": 82.5,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Pro (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-pro",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Everything in Plus , and: {N} credits /year",
-   "old": 1500000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Pro (annual)"
-  },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 2 D 0 8 H 0 7 M 0 0 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 2 D 0 7 H 4 0 M 5 6 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ome Image Video Audio MCP Agentic Studios Community Contests Learn More Pricing 70% OFF Get started 0 3 D 0 1 H 2 0 M 2 1 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 2 D 0 7 H 4 3 M 1 0 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   }
  ],
  "deal_scan": {
@@ -204,9 +156,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 388,
+  "ok": 402,
   "changed": 0,
-  "missing": 4,
-  "skipped": 17
+  "missing": 0,
+  "skipped": 12
  }
 }

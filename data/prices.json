@@ -388,11 +388,11 @@
      "expect": 14.5
     },
     {
-     "needle": "Premium assets {N} credits /year",
+     "needle": "$20 $14 .50 /month Billed annually {N} credits per year",
      "expect": 240000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing"
   },
   "mag-premium-plus": {
@@ -409,11 +409,11 @@
      "expect": 33.75
     },
     {
-     "needle": "Relax mode generations {N} credits /year",
+     "needle": "$45 $33 .75 /month Billed annually {N} credits per year",
      "expect": 600000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing"
   },
   "mag-pro": {
@@ -426,15 +426,15 @@
    "credits_note": "1.5M credits/year (= 125,000/month avg)",
    "checks": [
     {
-     "needle": "content production ${X} ${N} /month",
+     "needle": "content production 1.5M credits 4M credits ${X} ${N} /month",
      "expect": 82.5
     },
     {
-     "needle": "Everything in Plus , and: {N} credits /year",
+     "needle": "$110 $82 .50 /month Billed annually {N} credits per year",
      "expect": 1500000
     }
    ],
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing"
   }
  },
@@ -6947,7 +6947,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r158",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -6990,7 +6990,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r159",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7033,7 +7033,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r160",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7076,7 +7076,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r161",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7119,7 +7119,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r162",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7162,7 +7162,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r163",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7205,7 +7205,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r164",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7248,7 +7248,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r165",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7291,7 +7291,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r166",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7334,7 +7334,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r167",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7377,7 +7377,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r168",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7420,7 +7420,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r169",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7463,7 +7463,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r170",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "with",
@@ -7506,7 +7506,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r171",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "with",
@@ -7549,7 +7549,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r172",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "with",
@@ -7592,7 +7592,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r173",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7635,7 +7635,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r174",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7678,7 +7678,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r175",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7721,7 +7721,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r176",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7764,7 +7764,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r177",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7807,7 +7807,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r178",
-   "checked": "2026-12-02",
+   "checked": "2026-12-05",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -8487,7 +8487,7 @@
    "reason": "official API page lists per-second rates, but input video changes the billed duration, so no single $/s is in the table"
   }
  ],
- "last_full_check": "2026-12-04",
+ "last_full_check": "2026-12-05",
  "variation_schema": {
   "audio": "with, without, or not stated. A separate price for each is a separate row.",
   "input": "not stated, or a list of t2v, i2v, ref2v, v2v, extend, lip-sync when the page names that mode for this price.",
@@ -8524,7 +8524,7 @@
       "expect": 200
      }
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro": {
@@ -8545,7 +8545,7 @@
       "expect": 1000
      }
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro-annual": {
@@ -8566,7 +8566,7 @@
       "expect": 1000
      }
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "usd_year": 199.99,
     "credits_note": "Google states Flow credits per month for Pro. The $199.99 yearly price is divided by 12."
@@ -8589,7 +8589,7 @@
       "expect": 10000
      }
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $100"
    },
@@ -8611,7 +8611,7 @@
       "expect": 25000
      }
     ],
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $200"
    }
