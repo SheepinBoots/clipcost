@@ -225,9 +225,10 @@ def retired(it, today):
     end = it.get("discontinued_on")
     if end and end < today:
         return True
-    # A Flow model Google says retires on a date is off the help page from that day.
-    gone = it.get("retiring_on")
-    return bool(gone and gone <= today)
+    # retiring_on is the announced date only. Google's help can still list a
+    # Flow model on that day (no time or zone was given), so keep re-checking
+    # until retirement is confirmed.
+    return bool(it.get("retired_confirmed") or it.get("retired_confirmed_on"))
 
 def flow_records(db):
     """Google Flow plan, credit-cost, and notice records. Each has its own source and checks."""

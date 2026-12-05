@@ -8931,7 +8931,9 @@
       "needle": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
       "phrase": true
      }
-    ]
+    ],
+    "checked_at": "2026-12-05T17:13:16Z",
+    "note": "retiring_on is the date Google announced. These models stay current until retired_confirmed is set, after Google's help no longer lists them."
    },
    {
     "id": "extend",

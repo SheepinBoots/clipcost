@@ -8,8 +8,29 @@ module does not hard-code a price, a credit amount, or a date.
 """
 import json
 from decimal import Decimal, ROUND_FLOOR
-from timefmt import utc_span as _utc_span  # noqa: E402
+from datetime import date as date_cls
+from timefmt import et_pt as _et_pt, utc_span as _utc_span  # noqa: E402
 FLOW_PEAK = _utc_span(14, 17)  # Google Flow's 2–5 PM UTC peak hours, ET first
+
+
+def _long_day(value):
+    d = date_cls.fromisoformat(str(value)[:10])
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def retirement_confirmed(rec):
+    """True only after we confirm Google's help no longer lists the models."""
+    return bool(rec.get("retired_confirmed") or rec.get("retired_confirmed_on"))
+
+
+def still_listed_note(ret):
+    """One sentence used by the banner, the FAQ, and JSON-LD."""
+    retire_day = _long_day(ret.get("retiring_on") or ret["date"])
+    checked_when = _et_pt(ret["checked_at"]) if ret.get("checked_at") else ret["checked"]
+    return (
+        f"Google says Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 retire on {retire_day}, "
+        f"but its help (checked {checked_when}) still lists them and says you can use them at standard rates until then."
+    )
 
 PATH = "/guides/google-flow-credits-calculator/"
 PHRASE = "Google Flow Credits Calculator: Veo 3.1 & Omni Flash"
@@ -21,9 +42,15 @@ def floor_int(n):
     return int(Decimal(str(n)).to_integral_value(rounding=ROUND_FLOOR))
 
 
-def is_current(rec, today):
-    gone = rec.get("retiring_on")
-    return not (gone and gone <= today)
+def is_current(rec, today=None):
+    """A Flow cost stays current until retirement is confirmed.
+
+    retiring_on is the date Google announced, not proof it has happened.
+    Google's help can still list the models on that date, and no retirement
+    time or zone was given. Drop the row only when retired_confirmed or
+    retired_confirmed_on is set, so the daily check cannot auto-drop it.
+    """
+    return not retirement_confirmed(rec)
 
 
 def plan_tier_key(plan):
@@ -199,16 +226,18 @@ def render(g):
     ret = notices.get("retirement")
     banner = ""
     if ret:
-        if TODAY < ret["date"]:
-            head = f"Changing {ret['date']}."
-            lead_in = "Google Flow Help says:"
-        else:
+        if retirement_confirmed(ret):
             head = f"Retired {ret['date']}."
             lead_in = "Before that date, Google Flow Help said:"
-        banner = (
-            f'<div class="callout" role="note"><b>{e(head)}</b> {e(lead_in)} {quote("retirement")} '
-            f'<span class="small">({help_link("source")}, checked {e(ret["checked"])})</span></div>'
-        )
+            banner = (
+                f'<div class="callout" role="note"><b>{e(head)}</b> {e(lead_in)} {quote("retirement")} '
+                f'<span class="small">({help_link("source")}, checked {e(ret["checked"])})</span></div>'
+            )
+        else:
+            banner = (
+                f'<div class="callout" role="note">{e(still_listed_note(ret))} '
+                f'<span class="small">({help_link("source")})</span></div>'
+            )
     api_route = ""
     if gemini_omni11 and "December 3, 2026" in (gemini_omni11.get("note") or ""):
         note = gemini_omni11["note"]
@@ -442,11 +471,17 @@ def render(g):
     if compare_text:
         faqs.append(("Is Google Flow cheaper than the API?", compare_text + " The Flow figure assumes you use every credit and counts the whole plan price as video spend."))
     if ret:
-        faqs.append((
-            f"What changes in Flow on {ret['date']}?",
-            f"Google says Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired on {ret['date']}, and points users to Omni Flash 1.2 or Veo 3.1 Lite. "
-            "The calculator drops those models after that date.",
-        ))
+        if retirement_confirmed(ret):
+            faq_ret = (
+                f"Google says Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired on {ret['date']}, and points users to Omni Flash 1.2 or Veo 3.1 Lite. "
+                "The calculator drops those models after that date."
+            )
+        else:
+            faq_ret = (
+                still_listed_note(ret)
+                + " Google points users to Omni Flash 1.2 or Veo 3.1 Lite."
+            )
+        faqs.append((f"What changes in Flow on {ret['date']}?", faq_ret))
     faqs.append((
         "Can I buy more Flow credits?",
         "Google says Plus, Pro, and Ultra plan members can buy AI credits in supported regions, except Japan. "
