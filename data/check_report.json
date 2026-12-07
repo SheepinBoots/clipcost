@@ -1,13 +1,13 @@
 {
- "run": "2026-12-06T22:23:58Z",
+ "run": "2026-12-07T16:05:59Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15820
+   "chars": 15566
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 3222
+   "chars": 5193
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -15,23 +15,23 @@
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 3051
+   "chars": 3073
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 3448
+   "chars": 3470
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 3494
+   "chars": 3516
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10232
+   "chars": 10254
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 13198
+   "chars": 13220
   },
   "fal_pricing": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4628
+   "chars": 4620
   },
   "runway": {
    "status": "fetched",
@@ -59,11 +59,11 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 103205
+   "chars": 103303
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1664079
+   "chars": 1665438
   },
   "krea": {
    "status": "fetched",
@@ -80,15 +80,15 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 4988
+   "chars": 5010
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 3941
+   "chars": 3963
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 3384
+   "chars": 3406
   },
   "gflow_credits": {
    "status": "fetched",
@@ -105,14 +105,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 1 D 0 1 H 3 4 M 0 5 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 0 D 0 7 H 5 2 M 0 0 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 1 D 0 8 H 0 1 M 4 7 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 0 D 0 7 H 5 7 M 0 4 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
   }
  ],
  "deal_scan": {
