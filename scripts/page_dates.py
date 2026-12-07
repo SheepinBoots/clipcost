@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 
 ISO = r"\d{4}-\d{2}-\d{2}"
 MONTH = (
@@ -205,9 +206,42 @@ def html_path(dist, path):
     return os.path.join(dist, path.lstrip("/"), "index.html")
 
 
-def apply_to_dist(root, dist, urls, today, site_url="https://vidfare.com", ld_script=None, sitemap_lastmod=None):
-    """Hash each built page, advance lastmod only when the hash is new, and write the dates back."""
+def committed_baseline(root):
+    """page_dates.json as last committed (git HEAD), or None outside a git checkout.
+
+    A build mutates data/page_dates.json in the working tree. If two builds run
+    before one commit (for example a local run with a transient fetch, then a
+    corrected rerun), the first can bump a page whose content the second puts
+    back. The committed file is the only record of what was actually published,
+    so a page whose content matches it keeps its committed date.
+    """
+    if not os.path.exists(os.path.join(root, ".git")):
+        return None
+    try:
+        raw = subprocess.run(
+            ["git", "-C", root, "show", "HEAD:data/page_dates.json"],
+            capture_output=True, check=True, timeout=30,
+        ).stdout.decode("utf-8")
+        return {k: _entry(v) for k, v in json.loads(raw).items()}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def apply_to_dist(root, dist, urls, today, site_url="https://vidfare.com", ld_script=None, sitemap_lastmod=None,
+                  baseline=False, persist=True):
+    """Hash each built page, advance lastmod only when the hash is new, and write the dates back.
+
+    baseline is the committed page_dates mapping (default: read it from git HEAD).
+    A page whose hash equals its committed hash keeps its committed date, even if
+    an earlier uncommitted build in this working tree had moved it.
+
+    persist=False computes everything in memory and leaves data/page_dates.json alone. Variant builds
+    (a temp VIDFARE_DIST, a swapped sponsors file, a shifted VIDFARE_NOW clock) use it so a test build
+    cannot overwrite the real dates and hashes.
+    """
     data = load(root)
+    if baseline is False:
+        baseline = committed_baseline(root)
     sitemap_fp = os.path.join(dist, "sitemap.xml")
     sitemap = open(sitemap_fp, encoding="utf-8").read() if os.path.isfile(sitemap_fp) else ""
     changed = False
@@ -228,6 +262,17 @@ def apply_to_dist(root, dist, urls, today, site_url="https://vidfare.com", ld_sc
             rec["modified"] = prev_mod or today
             rec["hash"] = digest
             changed = True
+        elif (
+            baseline
+            and (baseline.get(path) or {}).get("hash") == digest
+            and (baseline.get(path) or {}).get("modified")
+        ):
+            # Same content as the last commit: undo any bump from an intermediate build.
+            base_mod = baseline[path]["modified"]
+            if rec.get("modified") != base_mod or prev_hash != digest:
+                rec["modified"] = base_mod
+                rec["hash"] = digest
+                changed = True
         elif prev_hash != digest:
             rec["modified"] = today
             rec["hash"] = digest
@@ -252,7 +297,7 @@ def apply_to_dist(root, dist, urls, today, site_url="https://vidfare.com", ld_sc
                 sitemap = updated
     if sitemap:
         open(sitemap_fp, "w", encoding="utf-8").write(sitemap)
-    if changed:
+    if changed and persist:
         save(root, data)
     else:
         # Still refresh the module cache so later readers see in-memory lastmod.
@@ -262,8 +307,21 @@ def apply_to_dist(root, dist, urls, today, site_url="https://vidfare.com", ld_sc
     return data
 
 
+def is_variant_build(g):
+    """True when this build is not the real site build: another output dir, sponsors file, or clock."""
+    default_dist = os.path.abspath(os.path.join(g["ROOT"], "dist"))
+    return bool(
+        os.path.abspath(g["DIST"]) != default_dist
+        or os.environ.get("VIDFARE_SPONSORS")
+        or os.environ.get("VIDFARE_NOW")
+    )
+
+
 def apply(g, urls):
-    """Hook for build_site.py: stamp dist, sitemap, and SITEMAP_LASTMOD from content hashes."""
+    """Hook for build_site.py: stamp dist, sitemap, and SITEMAP_LASTMOD from content hashes.
+
+    Only the real build writes data/page_dates.json; variant builds leave it untouched.
+    """
     return apply_to_dist(
         g["ROOT"],
         g["DIST"],
@@ -272,4 +330,5 @@ def apply(g, urls):
         site_url=g["SITE_URL"],
         ld_script=g["ld_script"],
         sitemap_lastmod=g["SITEMAP_LASTMOD"],
+        persist=not is_variant_build(g),
     )

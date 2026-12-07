@@ -229,6 +229,73 @@ def test_dist_apply_twice_is_stable():
     return errors
 
 
+def test_intermediate_build_does_not_bump_reverted_content():
+    """A build with transient content, then a rerun that restores the committed content, keeps the committed date."""
+    errors = []
+    about = SAMPLE.replace("$0.12 per second", "About VidFare")
+    model = SAMPLE
+    urls = ["/about/", "/models/kling-3-0/"]
+    with tempfile.TemporaryDirectory() as tmp:
+        root, dist = _write_site(tmp, about, model)
+        page_dates.invalidate()
+        page_dates.apply_to_dist(str(root), str(dist), urls, TODAY, baseline=None)
+        committed = json.loads((root / "data" / "page_dates.json").read_text())
+        base = {k: dict(v) for k, v in committed.items()}
+        # Intermediate build: the model page briefly shows a different price.
+        (dist / "models" / "kling-3-0" / "index.html").write_text(model.replace("$0.12 per second", "$9.99 per second"))
+        page_dates.invalidate()
+        page_dates.apply_to_dist(str(root), str(dist), urls, TODAY, baseline=base)
+        mid = json.loads((root / "data" / "page_dates.json").read_text())
+        assert_ok(mid["/models/kling-3-0/"]["modified"] == TODAY, "transient change did not bump (setup)", errors)
+        # Corrected rerun: content is back to the committed content.
+        (dist / "models" / "kling-3-0" / "index.html").write_text(model)
+        page_dates.invalidate()
+        page_dates.apply_to_dist(str(root), str(dist), urls, TODAY, baseline=base)
+        end = json.loads((root / "data" / "page_dates.json").read_text())
+        sm = (dist / "sitemap.xml").read_text()
+        html = (dist / "models" / "kling-3-0" / "index.html").read_text()
+        assert_ok(end == committed, "reverted content did not restore the committed page_dates.json", errors)
+        assert_ok("<loc>https://vidfare.com/models/kling-3-0/</loc><lastmod>2026-10-20</lastmod>" in sm,
+                  "sitemap lastmod stayed bumped after content reverted", errors)
+        assert_ok('"dateModified": "2026-10-20"' in html and "Last updated 2026-10-20." in html,
+                  "dateModified or visible date stayed bumped after content reverted", errors)
+        # A real change after that still bumps.
+        (dist / "models" / "kling-3-0" / "index.html").write_text(model.replace("$0.12 per second", "$0.30 per second"))
+        page_dates.invalidate()
+        page_dates.apply_to_dist(str(root), str(dist), urls, TODAY, baseline=base)
+        end2 = json.loads((root / "data" / "page_dates.json").read_text())
+        assert_ok(end2["/models/kling-3-0/"]["modified"] == TODAY, "a real change no longer bumps", errors)
+        assert_ok(end2["/about/"]["modified"] == "2026-10-20", "unchanged page was bumped", errors)
+    return errors
+
+
+def test_variant_build_leaves_page_dates_alone():
+    """test_partners/test_sponsors/test_deal_copy rebuild with a temp dist; that must not rewrite the real dates."""
+    errors = []
+    about = SAMPLE.replace("$0.12 per second", "About VidFare")
+    urls = ["/about/", "/models/kling-3-0/"]
+    with tempfile.TemporaryDirectory() as tmp:
+        root, dist = _write_site(tmp, about, SAMPLE)
+        page_dates.invalidate()
+        page_dates.apply_to_dist(str(root), str(dist), urls, TODAY, baseline=None)
+        before = (root / "data" / "page_dates.json").read_text()
+        other = Path(tmp) / "variant-dist"
+        for sub in ("about", "models/kling-3-0"):
+            (other / sub).mkdir(parents=True)
+        (other / "about" / "index.html").write_text(about)
+        (other / "models" / "kling-3-0" / "index.html").write_text(SAMPLE.replace("$0.12 per second", "$7.77 per second"))
+        (other / "sitemap.xml").write_text((dist / "sitemap.xml").read_text())
+        g = {"ROOT": str(root), "DIST": str(other), "TODAY": TODAY, "SITE_URL": "https://vidfare.com",
+             "ld_script": None, "SITEMAP_LASTMOD": {}}
+        assert_ok(page_dates.is_variant_build(g), "a temp DIST was not seen as a variant build", errors)
+        assert_ok(not page_dates.is_variant_build(dict(g, DIST=str(dist))), "the real dist was seen as a variant", errors)
+        page_dates.invalidate()
+        page_dates.apply(dict(g, ld_script=page_dates._ld_script), urls)
+        assert_ok((root / "data" / "page_dates.json").read_text() == before,
+                  "a variant build rewrote data/page_dates.json", errors)
+    return errors
+
+
 def main():
     page_dates.invalidate()
     errors = []
@@ -238,6 +305,8 @@ def main():
         test_hash_ignores_volatile_dates,
         test_apply_seeds_then_bumps_only_changed_pages,
         test_dist_apply_twice_is_stable,
+        test_intermediate_build_does_not_bump_reverted_content,
+        test_variant_build_leaves_page_dates_alone,
     ):
         errors.extend(fn() or [])
         page_dates.invalidate()
