@@ -59,6 +59,12 @@ PIXVERSE_HELP_CREDITS = "https://pixverse.ai/en/help-center/credits"
 PIXVERSE_HELP_FEATURES = "https://pixverse.ai/en/help-center/models-features"
 PIXVERSE_TOS = "https://pixverse.ai/en/terms-of-service"
 
+# Fix 3: watermark and commercial-use cells for Google Flow and Krea, re-read
+# on FIX3_CHECKED from Google Flow's "Get started" help and Krea's AI video page FAQ.
+FIX3_CHECKED_DAY = "Dec 8, 2026"
+FLOW_GET_STARTED = "https://support.google.com/flow/answer/16353333?hl=en"
+KREA_VIDEO = "https://www.krea.ai/features/ai-video-generator"
+
 # Catalog row ids for the cheapest paid step we track (prices.json, last full check 2026-11-14).
 ROW_VEO = "r127"          # Higgsfield Ultra annual Veo 3.1 Fast 720p estimate $0.06/s
 ROW_KLING = "r111"        # Higgsfield Ultra annual Kling 3.0 720p estimate $0.0325/s
@@ -233,6 +239,8 @@ def render(g):
     pix_credits = src(PIXVERSE_HELP_CREDITS, "PixVerse help center, credits")
     pix_features = src(PIXVERSE_HELP_FEATURES, "PixVerse help center, watermark and commercial use")
     pix_tos = src(PIXVERSE_TOS, "PixVerse Terms of Service")
+    flow_start = src(FLOW_GET_STARTED, "Google Flow “Get started” help")
+    krea_video = src(KREA_VIDEO, "Krea’s AI video generator page")
 
     flow_href = root("/guides/google-flow-credits-calculator/")
     veo_href = root("/models/veo-3-1/")
@@ -265,7 +273,7 @@ def render(g):
             f'About 5 Veo 3.1 Lite clips a day, if every credit goes to Lite: Lite is 10 credits per 4s, 6s, or 8s clip at 720p for non-Ultra users. Or about 50s of Omni Flash 1.2 at 360p (1 credit/s), or about 16s at 720p (3 credits/s, 48 credits). During about {FLOW_PEAK}, people without a paid plan may be unable to generate video.',
             f'Veo 3.1 Lite: 4s, 6s, or 8s. Omni Flash 1.2: up to 10s for all users.',
             f'Veo 3.1 Lite: 720p. Omni Flash 1.2: 360p or 720p.',
-            "Unknown. The help article does not say.",
+            f'Invisible SynthID on every output. A visible watermark can be added, and it is applied automatically in India, South Korea, and Vietnam unless the user is on the Google One AI Ultra 20x Plan. Google’s “Get started” help says: “All outputs generated in Google Flow using Veo, Omni, or Nano Banana include invisible SynthID watermarks.” “To further help you identify AI-generated content, a visible watermark can be added to generated images and videos.” “You can control this with the “Visible watermarking” toggle in the drop-down menu under your profile picture.” “A visible watermark will be applied automatically for users in India, South Korea, and Vietnam who are not on the Google One AI Ultra 20x Plan.” {flow_start}, read {FIX3_CHECKED_DAY}.',
             "Unknown. The help article does not say.",
             "Lite and Omni Flash 1.2 are billed as video generations; the help article does not say whether those outputs include a soundtrack.",
             "A Google account is required. Whether a card is required on the free allowance is not stated.",
@@ -277,8 +285,8 @@ def render(g):
             "Unknown. The public page does not publish how many units a video clip costs on the Free plan, so this site does not convert 100 units into a clip count.",
             "Unknown on Free.",
             "Unknown on Free.",
-            "Unknown on Free.",
-            f'Not included. The plan comparison says commercial license is a feature of Basic, Pro, and Max, not Free. {krea_src}.',
+            f'No. Krea’s AI video generator page FAQ says: “No. Krea doesn’t add a watermark to the videos you generate, on the free plan or on paid plans.” {krea_video}, read {FIX3_CHECKED_DAY}.',
+            f'Not included. The plan comparison says commercial license is a feature of Basic, Pro, and Max, not Free. {krea_src}. Krea’s AI video generator page FAQ says: “Yes, on any paid plan. Paid plans include a commercial license, so you can use your AI videos in marketing, ads, products, and client work. Videos made on the free plan are for personal use.” {krea_video}, read {FIX3_CHECKED_DAY}.',
             "Unknown on Free.",
             f'Sign-up, no credit card required. {krea_src}.',
             e(paid_phrase(g, veo)) + f'. {row_src(veo)}.',
@@ -620,7 +628,7 @@ def render(g):
 <p>{e(a_table)}</p>
 <p>One row per tool. “Clips that equals” is filled only when the official page publishes both the free allotment and the credits (or seconds) a named clip costs. Paid-step rates are the cheapest matching row in our catalog, except where we have no catalog row and quote the official first paid plan instead.</p>
 {table}
-<p class="small">Sources and check time {e(CHECKED_WHEN)}: {flow_src} · {plans_src} · {krea_src} · {runway_src} · {dreamina_plans_src} · {dreamina_free_src} · {dreamina_price_src} · {kling_src} · {hf_src} · {pika_src} · {hailuo_terms_src} · {hailuo_plans_src} · {xai_src} · {grok_src} · {wan_src} · {luma_src} · {meta_src} · {meta_about_src}. PixVerse was read {e(PIXVERSE_CHECKED_DAY)}: {pix_info} · {pix_credits} · {pix_features} · {pix_tos}. Catalog rows are dated on each paid-step cell.</p>
+<p class="small">Sources and check time {e(CHECKED_WHEN)}: {flow_src} · {plans_src} · {krea_src} · {runway_src} · {dreamina_plans_src} · {dreamina_free_src} · {dreamina_price_src} · {kling_src} · {hf_src} · {pika_src} · {hailuo_terms_src} · {hailuo_plans_src} · {xai_src} · {grok_src} · {wan_src} · {luma_src} · {meta_src} · {meta_about_src}. PixVerse was read {e(PIXVERSE_CHECKED_DAY)}: {pix_info} · {pix_credits} · {pix_features} · {pix_tos}. The Google Flow and Krea watermark cells and the Krea commercial-use cell were re-read {e(FIX3_CHECKED_DAY)}: {flow_start} · {krea_video}. Catalog rows are dated on each paid-step cell.</p>
 
 <h2>{e(q_best)}</h2>
 <p>{e(a_best)}</p>
