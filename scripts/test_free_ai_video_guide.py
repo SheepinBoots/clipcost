@@ -134,6 +134,15 @@ def main():
         free_ai_video_guide.PIXVERSE_HELP_FEATURES,
         free_ai_video_guide.PIXVERSE_TOS,
         free_ai_video_guide.PIXVERSE_CHECKED_DAY,
+        free_ai_video_guide.FLOW_GET_STARTED,
+        free_ai_video_guide.KREA_VIDEO,
+        free_ai_video_guide.FIX3_CHECKED_DAY,
+        "include invisible SynthID watermarks",
+        "Visible watermarking",
+        "India, South Korea, and Vietnam",
+        "Google One AI Ultra 20x Plan",
+        "Krea doesn’t add a watermark",
+        "Videos made on the free plan are for personal use.",
         "id=\"free-tier-table\"",
         "id=\"no-signup\"",
         "Which free AI video generator works with no sign-up?",
@@ -176,6 +185,36 @@ def main():
         errors.append("free-tier table should have exactly one PixVerse row")
     if "UTC" in text:
         errors.append("guide prints UTC; site times are ET first with PT in brackets")
+
+    # Fix 3: Flow and Krea watermark cells, and Krea commercial-use cell.
+    def cell(tool_prefix, header):
+        tbl = re.search(r'id="free-tier-table".*?</table>', raw, re.S)
+        if not tbl:
+            return None
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th>(.*?)</th>", tbl.group(0), re.S)]
+        if header not in heads:
+            return None
+        for tr_html in re.findall(r"<tr>(.*?)</tr>", tbl.group(0), re.S):
+            tds = re.findall(r"<td>(.*?)</td>", tr_html, re.S)
+            if tds and html.unescape(re.sub(r"<[^>]+>", "", tds[0])).strip().startswith(tool_prefix):
+                return tds[heads.index(header)]
+        return None
+
+    for tool, header, must, must_not in (
+        ("Google Flow", "Watermark", ("SynthID", "India, South Korea, and Vietnam", "Ultra 20x", free_ai_video_guide.FLOW_GET_STARTED), "Unknown"),
+        ("Krea", "Watermark", ("Krea doesn’t add a watermark", free_ai_video_guide.KREA_VIDEO), "Unknown"),
+        ("Krea", "Commercial use", ("personal use", free_ai_video_guide.KREA_VIDEO, free_ai_video_guide.KREA_PLANS), "Unknown"),
+    ):
+        c = cell(tool, header)
+        if c is None:
+            errors.append(f"{tool} {header} cell not found")
+            continue
+        plain = html.unescape(re.sub(r"<[^>]+>", "", c))
+        for m in must:
+            if m not in c and m not in plain:
+                errors.append(f"{tool} {header} cell missing: {m}")
+        if plain.strip().startswith(must_not):
+            errors.append(f"{tool} {header} cell is still unknown")
 
     if 'id="newsletter"' not in raw:
         errors.append("newsletter signup box missing from end of guide")
