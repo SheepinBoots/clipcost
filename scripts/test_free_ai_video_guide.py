@@ -125,6 +125,15 @@ def main():
         free_ai_video_guide.WAN_PLANS,
         free_ai_video_guide.XAI_GROK,
         free_ai_video_guide.LUMA_PLANS,
+        "PixVerse",
+        "60 initial credits",
+        "30 daily credits",
+        "7:00 PM ET (4:00 PM PT)",
+        free_ai_video_guide.PIXVERSE_INFO,
+        free_ai_video_guide.PIXVERSE_HELP_CREDITS,
+        free_ai_video_guide.PIXVERSE_HELP_FEATURES,
+        free_ai_video_guide.PIXVERSE_TOS,
+        free_ai_video_guide.PIXVERSE_CHECKED_DAY,
         "id=\"free-tier-table\"",
         "id=\"no-signup\"",
         "Which free AI video generator works with no sign-up?",
@@ -160,6 +169,13 @@ def main():
     ):
         if q not in text:
             errors.append(f"visible question missing: {q}")
+
+    # PixVerse row: fix 2 adds one table row, and the page never prints UTC.
+    free_tbl = re.search(r'id="free-tier-table".*?</table>', raw, re.S)
+    if not free_tbl or free_tbl.group(0).count("<td>PixVerse</td>") != 1:
+        errors.append("free-tier table should have exactly one PixVerse row")
+    if "UTC" in text:
+        errors.append("guide prints UTC; site times are ET first with PT in brackets")
 
     if 'id="newsletter"' not in raw:
         errors.append("newsletter signup box missing from end of guide")
