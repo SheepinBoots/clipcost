@@ -65,6 +65,11 @@ FIX3_CHECKED_DAY = "Dec 8, 2026"
 FLOW_GET_STARTED = "https://support.google.com/flow/answer/16353333?hl=en"
 KREA_VIDEO = "https://www.krea.ai/features/ai-video-generator"
 
+# Fix 4: freshness. Each free-tier row says when its free allowance was last
+# re-read on the vendor's own page. Rows that could not be re-read keep Nov 15, 2026.
+FREE_VERIFIED_DAY = "Dec 8, 2026"
+FREE_OLD_DAY = "Nov 15, 2026"
+
 # Catalog row ids for the cheapest paid step we track (prices.json, last full check 2026-11-14).
 ROW_VEO = "r127"          # Higgsfield Ultra annual Veo 3.1 Fast 720p estimate $0.06/s
 ROW_KLING = "r111"        # Higgsfield Ultra annual Kling 3.0 720p estimate $0.0325/s
@@ -144,7 +149,7 @@ def _day(iso):
 def description(g):
     text = (
         "Which free AI video generators work with no sign-up, which need an "
-        f"account but no card, and what you actually get. Last checked {_day(last_checked(g))}."
+        f"account but no card, and what you actually get. Prices checked {_day(last_checked(g))}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")
@@ -216,6 +221,12 @@ def render(g):
     if missing:
         raise SystemExit(f"{PATH} missing catalog rows: {', '.join(missing)}")
     paid_table = guide_tables.price_table(g, paid_picks, table_id="prices", include_model=True, min_width=1180)
+    # Fix 4: the Gemini Omni Flash model label in this guide's paid table follows the
+    # row's own variant (r199 is gemini-omni-1.2-flash). Other pages keep the shared label.
+    if omni and str(omni.get("variant") or "").startswith("gemini-omni-1.2-flash"):
+        omni_cell_old = f'/models/gemini-omni-flash/">{e((g["models"].get("gemini-omni-flash") or {}).get("name") or "gemini-omni-flash")}</a>'
+        if omni_cell_old in paid_table:
+            paid_table = paid_table.replace(omni_cell_old, '/models/gemini-omni-flash/">Gemini Omni Flash 1.2</a>')
 
     flow_src = src(FLOW_CREDITS, "Google Flow credit help")
     plans_src = src(GOOGLE_AI_PLANS, "Google AI plans")
@@ -269,7 +280,7 @@ def render(g):
     table_rows = [
         tr([
             f'<a href="{e(flow_href)}">Google Flow</a> (Veo 3.1 Lite, Omni Flash 1.2)',
-            f'50 Flow credits each day, with or without a paid Google AI plan. Unused daily credits do not roll over. Refresh is triggered by the first generation of the day.',
+            f'50 Flow credits each day, with or without a paid Google AI plan. Unused daily credits do not roll over. Refresh is triggered by the first generation of the day. Verified {FREE_VERIFIED_DAY} on {flow_src}.',
             f'About 5 Veo 3.1 Lite clips a day, if every credit goes to Lite: Lite is 10 credits per 4s, 6s, or 8s clip at 720p for non-Ultra users. Or about 50s of Omni Flash 1.2 at 360p (1 credit/s), or about 16s at 720p (3 credits/s, 48 credits). During about {FLOW_PEAK}, people without a paid plan may be unable to generate video.',
             f'Veo 3.1 Lite: 4s, 6s, or 8s. Omni Flash 1.2: up to 10s for all users.',
             f'Veo 3.1 Lite: 720p. Omni Flash 1.2: 360p or 720p.',
@@ -281,7 +292,7 @@ def render(g):
         ]),
         tr([
             "Krea",
-            f'$0/month, 100 compute units a day, no credit card required. The daily allowance refills each day; after it is used up you wait or move to a paid plan. {krea_src}.',
+            f'$0/month, 100 compute units a day, no credit card required. The daily allowance refills each day; after it is used up you wait or move to a paid plan. {krea_src}. Verified {FREE_VERIFIED_DAY}.',
             "Unknown. The public page does not publish how many units a video clip costs on the Free plan, so this site does not convert 100 units into a clip count.",
             "Unknown on Free.",
             "Unknown on Free.",
@@ -293,7 +304,7 @@ def render(g):
         ]),
         tr([
             "Dreamina (Seedance)",
-            f'Free daily credits, with no upfront payment, on {dreamina_plans_src}. A Dreamina guide on the same domain says that includes 120 credits a day in the US, and that other regions can differ, and that this is not a fixed number of videos. {dreamina_free_src}. The plans page itself does not print the daily amount.',
+            f'Free daily credits, with no upfront payment, on {dreamina_plans_src}. A Dreamina guide on the same domain says that includes 120 credits a day in the US, and that other regions can differ, and that this is not a fixed number of videos. {dreamina_free_src}. The plans page itself does not print the daily amount. Verified {FREE_VERIFIED_DAY}.',
             "Unknown. Official pages do not publish how many credits a Seedance clip costs on the Free plan.",
             "Unknown on Free.",
             "Unknown on Free.",
@@ -317,7 +328,7 @@ def render(g):
         ]),
         tr([
             "Runway",
-            f'$0, 125 one-time credits “to explore Runway’s AI tools,” plus 5 GB storage. The credits are a one-time grant, not a monthly refill. {runway_src}.',
+            f'$0, 125 one-time credits “to explore Runway’s AI tools,” plus 5 GB storage. The credits are a one-time grant, not a monthly refill. {runway_src}. Verified {FREE_VERIFIED_DAY}.',
             "Unknown. Free includes “a selection of generative creative models.” The page does not say which video models those 125 credits can buy, so this site does not convert them into a clip count.",
             "Unknown on Free.",
             "Unknown on Free.",
@@ -329,7 +340,7 @@ def render(g):
         ]),
         tr([
             "Pika",
-            f'$0. Monthly credits: 0 (credit packs only). All models included. 2 video and 2 image+audio jobs in parallel. You can buy top-up packs on Free without starting a paid plan, at 60 credits per $1; pack credits expire 365 days after purchase. {pika_src}.',
+            f'$0. Monthly credits: 0 (credit packs only). All models included. 2 video and 2 image+audio jobs in parallel. You can buy top-up packs on Free without starting a paid plan, at 60 credits per $1; pack credits expire 365 days after purchase. {pika_src}. Verified {FREE_VERIFIED_DAY}.',
             "Zero included clips from plan credits. The page does not publish a signup bonus. “Free generations” in the FAQ are a limited-time Pika H3 Flex daily perk on Creator and Fancy, not on Free.",
             "Depends on the model; Free includes all models. A single Free max length is not published.",
             "Depends on the model. The compare table lists example clips such as Seedance 2.5 at 480p, 720p, or 1080p.",
@@ -341,7 +352,7 @@ def render(g):
         ]),
         tr([
             "Wan (create.wan.video)",
-            f'$0/month. Daily check-in to earn free credits. 1 video and 1 image at a time. Access to 6 image styles. The page does not say how many credits a check-in gives. {wan_src}.',
+            f'$0/month. Daily check-in to earn free credits. 1 video and 1 image at a time. Access to 6 image styles. The page does not say how many credits a check-in gives. {wan_src}. Last read {FREE_OLD_DAY}; not re-verified since, because the page did not load its plan details in this check.',
             "Unknown. The page does not say how many credits a Wan 3.0 clip costs, or how many credits a check-in gives.",
             "Unknown on Free. “Create longer videos (10–30s)” is listed on Pro and Premium, not on Free.",
             "Unknown on Free. “Create High-Res Videos (1080p)” is listed on Pro and Premium, not on Free.",
@@ -353,7 +364,7 @@ def render(g):
         ]),
         tr([
             "Kling AI",
-            f'A $0 Basic plan is listed, with no monthly credits. “Daily Free Credits for Subscribers” is marked as not included on Basic. {kling_src}.',
+            f'A $0 Basic plan is listed, with no monthly credits. “Daily Free Credits for Subscribers” is marked as not included on Basic. {kling_src}. Last read {FREE_OLD_DAY}; not re-verified since, because the page did not show its $0 Basic plan in this check.',
             "Unknown. The membership page does not publish how many credits, if any, a Basic account can spend. Kling’s model guide prices Kling 3.0 clips at 6 to 12 credits a second. A “Sign In to Claim Gift” / limited-time free credits prompt is on the page, with no amount.",
             "Unknown on Basic.",
             "Not 1080p or 4K. Those outputs are listed as paid benefits. The exact Basic max resolution is not published.",
@@ -365,7 +376,7 @@ def render(g):
         ]),
         tr([
             "Higgsfield",
-            f'A Free plan is listed: limited access to selected AI models, no monthly credits (the compare table prints 0), and one generation at a time. {hf_src}.',
+            f'A Free plan is listed: limited access to selected AI models, no monthly credits (the compare table prints 0), and one generation at a time. {hf_src}. Last read {FREE_OLD_DAY}; not re-verified since, because the page did not load its plan details in this check.',
             "Unknown. With 0 monthly credits, the page does not publish how many, if any, complimentary generations the Free plan actually allows, or which models are in the “selected” set.",
             "Unknown on Free.",
             "Unknown on Free.",
@@ -377,7 +388,7 @@ def render(g):
         ]),
         tr([
             "Hailuo (MiniMax)",
-            f'Free users who sign in can generate video. Downloads include a watermark. There are no recurring monthly credits. New accounts registered on or after June 18, 2025 get a one-time welcome package of free credits that expire three days after they are granted, one package per user. The terms do not state the amount. {hailuo_terms_src}. The public pricing table did not load on {CHECKED_DAY}; the homepage CTA says new users receive free credits, from {hailuo_plans_src}.',
+            f'Free users who sign in can generate video. Downloads include a watermark. There are no recurring monthly credits. New accounts registered on or after June 18, 2025 get a one-time welcome package of free credits that expire three days after they are granted, one package per user. The terms do not state the amount. {hailuo_terms_src}. The public pricing table did not load on {CHECKED_DAY}; the homepage CTA says new users receive free credits, from {hailuo_plans_src}. Verified {FREE_VERIFIED_DAY} on {hailuo_terms_src}.',
             "Unknown. The official terms do not publish the welcome-credit amount or the credits a Hailuo clip costs on Free, so this site does not invent a clip count.",
             f"Unknown on Free. The pricing table did not load on {CHECKED_DAY}.",
             "Unknown on Free.",
@@ -389,7 +400,7 @@ def render(g):
         ]),
         tr([
             "Grok Imagine",
-            f'“Free to try on the web and in the apps. Upgrade to SuperGrok for higher limits.” {xai_src}. No public free credit or daily clip allotment is printed on {xai_src} or {grok_src}.',
+            f'“Free to try on the web and in the apps. Upgrade to SuperGrok for higher limits.” {xai_src}. No public free credit or daily clip allotment is printed on {xai_src} or {grok_src}. Verified {FREE_VERIFIED_DAY} on {xai_src}.',
             "Unknown. Official pages do not publish a free clip or credit limit.",
             f'Up to 15 seconds, from the product page. {xai_src}.',
             f'The feature list says text-to-video up to 15 seconds at 720p. A separate Imagine blurb on the same page says “up to 2K resolution and 15-second videos.” Which of those applies to the free trial is not stated. {xai_src}.',
@@ -401,7 +412,7 @@ def render(g):
         ]),
         tr([
             "Luma",
-            f'No public free plan with a credit allotment is listed. Public individual plans start at Plus, $30/month, with 10,000 credits. {luma_src}.',
+            f'No public free plan with a credit allotment is listed. Public individual plans start at Plus, $30/month, with 10,000 credits. {luma_src}. Verified {FREE_VERIFIED_DAY}.',
             "None published.",
             "Not applicable; no public free plan.",
             "Not applicable.",
@@ -413,7 +424,7 @@ def render(g):
         ]),
         tr([
             "Meta AI",
-            f'Public pages describe a free assistant and image generation. They do not publish a free video-generation credit allotment, daily cap, or plan card. {meta_src} returned a 403 challenge in one check and a marketing page in another; {meta_about_src} was readable. Video limits are unknown.',
+            f'Public pages describe a free assistant and image generation. They do not publish a free video-generation credit allotment, daily cap, or plan card. {meta_src} returned a 403 challenge in one check and a marketing page in another; {meta_about_src} was readable. Video limits are unknown. Last read {FREE_OLD_DAY}; not re-verified since, because both pages returned an error in this check.',
             "Unknown. No video free-tier allotment was published on the pages that loaded.",
             "Unknown.",
             "Unknown.",
@@ -611,7 +622,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › Free AI video generators</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{lead}</p>
-<p class="small">Last checked {e(LAST)}. Official free-tier allotments were read {e(CHECKED_WHEN)}. Sign-up and card rules were re-checked {e(SIGNUP_CHECKED_WHEN)}. Catalog paid-step rows use the date on each row. Affiliate links never change this price order. Every dollar-per-second figure below states its seller, plan, tier, resolution, audio, usage assumption, and source.</p>
+<p class="small">Last checked {e(LAST)} for catalog prices. Free plans verified {e(FREE_VERIFIED_DAY)} for Google Flow, Krea, Dreamina, PixVerse, Runway, Pika, Hailuo, Grok Imagine, and Luma; Wan, Kling AI, Higgsfield, and Meta AI were last read {e(FREE_OLD_DAY)} and could not be re-verified in this check. Official free-tier allotments were first read {e(CHECKED_WHEN)}. Sign-up and card rules were re-checked {e(SIGNUP_CHECKED_WHEN)}. Catalog paid-step rows use the date on each row. Affiliate links never change this price order. Every dollar-per-second figure below states its seller, plan, tier, resolution, audio, usage assumption, and source.</p>
 
 <div class="card" id="takeaways">
 <h2>Key takeaways</h2>
