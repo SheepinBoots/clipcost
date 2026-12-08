@@ -1,9 +1,9 @@
 {
- "run": "2026-12-08T04:28:09Z",
+ "run": "2026-12-08T15:57:38Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15340
+   "chars": 15649
   },
   "hf_api": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1679979
+   "chars": 1696396
   },
   "krea": {
    "status": "fetched",
@@ -101,158 +101,66 @@
  },
  "findings": [
   {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started SPECIAL UP TO 70% OFF HAPPY WAN THE NEWEST ADVANCED VIDEO MODEL Get"
+   "kind": "deal",
+   "id": "hf-dec-plus-annual",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-annual",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-6k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-9k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-6k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-dec-ultra-9k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-07"
+  },
+  {
+   "kind": "deal",
+   "id": "fal-flux3-40",
+   "status": "deal_ended",
+   "end": "2026-12-07"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 19 Hours 19 Hours 29 Minutes 29"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Seconds All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "00 free gens Included in plan Access to New Happy Wan model Credit top-ups with discount Parallel generations 2 videos & 4 images Seedance 2.0 Fast & 2.0 Mini access Ac"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ve $348 1,200 credits / month 600 images Nano Banana Pro 80 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "00 free gens Included in plan Access to New Happy Wan model Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": ",008 3,000 credits / month 1,500 images Nano Banana Pro 200 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "arly access to advanced AI features Unlimited models and Free Generations on plans are accessible only via higgsfield.ai and"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started 0 0 D 0 7 H 5 2 M 0 0 S UP TO 100% CASHBACK ON SEEDANCE 2.5 WITH UP"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "TO 7 0 % OFF PLANS All plans For individual creators & Enterprises Individual Seedance 2.5 U"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "3 free gens Soul V2 & Cinema 300 free gens Included in plan Credit top-ups with discount Parallel generations 2 videos & 4 images Seedance 2.0 Fast & 2.0 Mini access Ac"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "deos Seedance 2.5 +80% +80% +80% Seedance 2.5 cashback Get +80% of credits back Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "V2 & Cinema 5,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features Early acces"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Seedance 2.5 +100% +100% +100% Seedance 2.5 cashback Get +100% of credits back Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "V2 & Cinema 10,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features Early acces"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "s to advanced AI features Unlimited models and Free Generations on plans are accessible only via higgsfield.ai and"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".0 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Kling 4.0 Topaz AI Upscale Unlimited Seedance"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Kling 4.0 Topaz AI Upscale Unlimited Seedance"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
   }
  ],
  "deal_scan": {
@@ -293,7 +201,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 22
+  "candidates": 2
  },
  "counts": {
   "ok": 414,

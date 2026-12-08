@@ -131,7 +131,7 @@ def main():
     if dec_live:
         # The December sale has only an estimated end date, which VIDFARE_NOW cannot move, so
         # check the ended wording directly with a clock past that date.
-        g = {"DEAL_BY_ID": {d["id"]: d for d in records}, "TODAY": "2026-12-09"}
+        g = {"DEAL_BY_ID": {d["id"]: d for d in records}, "TODAY": "2026-12-10"}
         st = deal_copy.hf_bf(g)
         sentence = deal_copy.hf_sale_sentence(st)
         if st["live"] or "has ended" not in sentence or "is live" in sentence:
