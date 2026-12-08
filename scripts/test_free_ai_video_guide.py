@@ -216,6 +216,47 @@ def main():
         if plain.strip().startswith(must_not):
             errors.append(f"{tool} {header} cell is still unknown")
 
+    # Fix 4: per-row freshness, prices-vs-free-plans wording, Omni label.
+    tbl = re.search(r'id="free-tier-table".*?</table>', raw, re.S)
+    rows_by_tool = {}
+    if tbl:
+        for tr_html in re.findall(r"<tr>(.*?)</tr>", tbl.group(0), re.S):
+            tds = re.findall(r"<td>(.*?)</td>", tr_html, re.S)
+            if tds:
+                rows_by_tool[html.unescape(re.sub(r"<[^>]+>", "", tds[0])).strip()] = html.unescape(re.sub(r"<[^>]+>", " ", tds[1]))
+    for tool, needle in (
+        ("Google Flow (Veo 3.1 Lite, Omni Flash 1.2)", "Verified Dec 8, 2026"),
+        ("Krea", "Verified Dec 8, 2026"),
+        ("Dreamina (Seedance)", "Verified Dec 8, 2026"),
+        ("PixVerse", "Read Dec 8, 2026"),
+        ("Runway", "Verified Dec 8, 2026"),
+        ("Pika", "Verified Dec 8, 2026"),
+        ("Hailuo (MiniMax)", "Verified Dec 8, 2026"),
+        ("Grok Imagine", "Verified Dec 8, 2026"),
+        ("Luma", "Verified Dec 8, 2026"),
+        ("Wan (create.wan.video)", "not re-verified"),
+        ("Kling AI", "not re-verified"),
+        ("Higgsfield", "not re-verified"),
+        ("Meta AI", "not re-verified"),
+    ):
+        cell = re.sub(r"\s+", " ", rows_by_tool.get(tool, ""))
+        if needle not in cell:
+            errors.append(f"{tool} free-allowance cell is missing freshness note: {needle}")
+        if tool in ("Wan (create.wan.video)", "Kling AI", "Higgsfield", "Meta AI") and "Verified Dec 8" in cell:
+            errors.append(f"{tool} says verified Dec 8 but was not re-read")
+    if "Last checked 2026-12-08 for catalog prices. Free plans verified Dec 8, 2026" not in text:
+        errors.append("top line does not separate prices checked from free plans verified")
+    if "Prices checked" not in desc:
+        errors.append("meta description does not say prices checked")
+    paid = re.search(r'id="prices".*?</table>', raw, re.S)
+    if paid:
+        omni_labels = re.findall(r'/models/gemini-omni-flash/">([^<]*)</a>', paid.group(0))
+        if omni_labels != ["Gemini Omni Flash 1.2"]:
+            errors.append(f"paid table Omni label is {omni_labels}, expected ['Gemini Omni Flash 1.2']")
+    omni_row = next((r for r in db["rows"] if r.get("id") == free_ai_video_guide.ROW_OMNI), None)
+    if not omni_row or not str(omni_row.get("variant") or "").startswith("gemini-omni-1.2-flash"):
+        errors.append("catalog row r199 variant is not gemini-omni-1.2-flash")
+
     if 'id="newsletter"' not in raw:
         errors.append("newsletter signup box missing from end of guide")
 
