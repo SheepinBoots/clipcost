@@ -242,7 +242,7 @@
  "/models/gemini-omni-flash/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "a6d8ca72f1e2c494ad33eb9c44d945fa528f4a444fcfe47aa6e63f28a4545402"
+  "hash": "40514025128c89a576fab26bdebc33c2f34c9895e405b2e500244e24b7ff13de"
  },
  "/models/grok-imagine/": {
   "published": "2026-10-20",
@@ -261,8 +261,8 @@
  },
  "/models/runway-gen-4/": {
   "published": "2026-10-20",
-  "modified": "2026-12-06",
-  "hash": "fc3f48371cf204753617a8ad6f1d67ae05a5f8ebc3c9e4b4c4436e20622e23ad"
+  "modified": "2026-12-08",
+  "hash": "c0cb4c86dd5850418145ea68e7fe1447a4c02f3cceb5d357c67be4f915c9fc91"
  },
  "/models/seedance-2-5/": {
   "published": "2026-10-20",

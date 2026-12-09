@@ -2354,7 +2354,8 @@ def model_spread(m, rs):
         )
     labels = ", ".join(f"{n} {label}" for label, n in counts.items())
     return (
-        f'{e(m["name"])} has {len(rs)} current prices on {len(plats)} platforms ({e(", ".join(plats))}). '
+        f'{e(m["name"])} has {len(rs)} current {"price" if len(rs) == 1 else "prices"} '
+        f'on {len(plats)} {"platform" if len(plats) == 1 else "platforms"} ({e(", ".join(plats))}). '
         f'Resolutions in the table: {e(", ".join(ress))}. {e(variant_bit)} '
         f'Lowest is {money(lo["usd_per_second"])}/s for {e(lo["variant"])} on {e(lo["platform"])}, '
         f'{e(rate_label(lo))}, checked {e(lo["checked"])}, {source_link(lo)}.{high} '
