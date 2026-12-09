@@ -21,8 +21,8 @@
  },
  "/changes/": {
   "published": "2026-10-20",
-  "modified": "2026-12-08",
-  "hash": "4abed23b0236af9e66bd0446635e941726cd2ff608fde8312dc3686e0b8d0aca"
+  "modified": "2026-12-09",
+  "hash": "05ae930c3e76b8b8a28d88a2c08719f8a6002e520625cb7b53bb719784725140"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -81,13 +81,13 @@
  },
  "/deals/": {
   "published": "2026-10-20",
-  "modified": "2026-12-08",
-  "hash": "0fcf99cdef272415eaf84522768a1f303014ed6c79682a01b401253fefef8613"
+  "modified": "2026-12-09",
+  "hash": "d157437e38b906793959fc67cb7e81b10d6115f5f78c3d9fcf11c299510f4465"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "153f185990c9f1da2b826757fdea35a3c5c1b4b6e357e099362083fd6e994b26"
+  "hash": "2be2951a714c13ec0502a91b3b6a3413970d71a278bf013edeecc7859db24f35"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -181,8 +181,8 @@
  },
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
-  "modified": "2026-12-08",
-  "hash": "96e78bf6cca97019b26a8b51553562ca2d3ef58af9a3a4d04e25e95df982c6c1"
+  "modified": "2026-12-09",
+  "hash": "52bef1a7ca6b108969b3fa592b403a3740696d4d1154850126694dc7d314314c"
  },
  "/guides/higgsfield-vs-kling/": {
   "published": "2026-11-17",
@@ -311,18 +311,18 @@
  },
  "/reports/2026-w44/": {
   "published": "2026-10-30",
-  "modified": "2026-10-30",
-  "hash": "fdde276a2e93afe3f487a1cae0d45212ac4f56d9008138041e21f2c54b6773b1"
+  "modified": "2026-12-09",
+  "hash": "de36ef1cd3762c5fe7737d0b6ab21021dc47564afcb0c554d45a378ffb9b468c"
  },
  "/reports/2026-w45/": {
   "published": "2026-11-06",
-  "modified": "2026-11-09",
-  "hash": "bd28e08b9fb4186ce09c21d6e64e7ff6f7f8c7417d8eafbbf839efbf303e0467"
+  "modified": "2026-12-09",
+  "hash": "f2bd68da3f1bec84a282efbce6e11c78ed99216f3001c6e601291298c400ce7a"
  },
  "/reports/2026-w46/": {
   "published": "2026-11-13",
-  "modified": "2026-11-13",
-  "hash": "d7b0ffde99e4c2071b2bf7ada79dc810d2b83bb8e3c2ad77ec7e608641dfb91c"
+  "modified": "2026-12-09",
+  "hash": "0169083c1d84a3e75ad47dee85d1aa4bf20f3a5ca892b4fa495e83cbf9b9550b"
  },
  "/reports/2026-w47/": {
   "published": "2026-11-20",
