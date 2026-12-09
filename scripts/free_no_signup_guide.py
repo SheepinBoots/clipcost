@@ -256,7 +256,7 @@ def render(g):
 )}
 {trow(
     model_link("gemini-omni-flash"),
-    "Yes, on the same Google Flow account as Veo 3.1. The catalog name is Gemini Omni Flash 1.1. The Flow help page read Nov 20, 2026 prices Omni Flash 1.2 and says Omni Flash 1.1 will be retired on December 5, 2026. Those are not the same version.",
+    "Yes, on the same Google Flow account as Veo 3.1. The catalog name is Gemini Omni Flash 1.2. The Flow help page read Nov 20, 2026 prices Omni Flash 1.2 and says Omni Flash 1.1 will be retired on December 5, 2026.",
     "Omni Flash 1.2 is 1 credit per second at 360p and 3 credits per second at 720p, for clips up to 10 seconds, for all users. Fifty daily credits are about 50 seconds at 360p, or 16 seconds at 720p (48 credits), if every credit goes to that one model.",
     f"{flow_credits} · {flow_start}, read {when}.",
 )}
@@ -449,7 +449,7 @@ def render(g):
     a_catalog = (
         "Where the seller page loaded, yes. Google Flow, which serves Veo 3.1 and the Omni Flash "
         "line, requires age 18 or older and a supported region, and its 50 daily credits are shared "
-        "across your account. The catalog model is Gemini Omni Flash 1.1; the Flow page read Nov 20, 2026 "
+        "across your account. The catalog model is Gemini Omni Flash 1.2; the Flow page read Nov 20, 2026 "
         "prices Omni Flash 1.2 and says Omni Flash 1.1 retires on December 5, 2026. Dreamina, the "
         "consumer seller for Seedance 2.5, ties free credits to the credits in your account and shows "
         "Sign in. Hailuo’s terms give free users video generation upon logging in. Runway’s pricing "

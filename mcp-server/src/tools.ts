@@ -217,7 +217,8 @@ function dealGroups(catalog: Catalog): { live: Deal[]; upcoming: Deal[]; ended: 
 function listModels(_args: Record<string, unknown>, catalog: Catalog): ToolResult {
   const rows = rowsOf(catalog);
   const models = Object.entries(modelsOf(catalog)).map(([slug, model]) => {
-    const mine = rows.filter((row) => row.model === slug && isNum(row.usd_per_second));
+    // Legacy model versions (reseller rows for an older version) are listed, but never a model's cheapest.
+    const mine = rows.filter((row) => row.model === slug && isNum(row.usd_per_second) && !row.legacy_version);
     const best = mine.length ? mine.reduce((a, b) => (a.usd_per_second! < b.usd_per_second! ? a : b)) : null;
     return {
       slug,
@@ -294,6 +295,9 @@ function rowPrice(catalog: Catalog, row: PriceRow, slug: string) {
     audio: row.variation?.audio ?? "not stated",
     input: row.variation?.input ?? "not stated",
     status: row.status ?? null,
+    legacy: row.legacy_version
+      ? `Legacy ${row.legacy_version}${row.model === "gemini-omni-flash" ? ", retired by Google Dec 3, 2026" : ""}; still offered by ${row.platform === "Runway API" ? "Runway" : row.platform}`
+      : undefined,
     usd_per_second: isNum(row.usd_per_second) ? row.usd_per_second : null,
     display: isNum(row.usd_per_second) ? money(row.usd_per_second) + "/s" : null,
     vendor_source_url: row.source_url ?? null,

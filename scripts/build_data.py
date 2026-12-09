@@ -34,7 +34,7 @@ MODELS = {
  "kling-3-0":{"name":"Kling 3.0","maker":"Kuaishou"},
  "seedance-2-5":{"name":"Seedance 2.5","maker":"ByteDance"},
  "veo-3-1":{"name":"Veo 3.1","maker":"Google"},
- "gemini-omni-flash":{"name":"Gemini Omni Flash 1.1","maker":"Google"},
+ "gemini-omni-flash":{"name":"Gemini Omni Flash 1.2","maker":"Google"},
  "minimax-hailuo":{"name":"MiniMax Hailuo / H3","maker":"MiniMax"},
  "runway-gen-4":{"name":"Runway Gen-4.x","maker":"Runway"},
  "grok-imagine":{"name":"Grok Imagine Video 1.5","maker":"xAI"},

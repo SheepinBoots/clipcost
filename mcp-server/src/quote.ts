@@ -41,6 +41,7 @@ export type PriceRow = {
   status?: string;
   promo_until?: string | null;
   discontinued_on?: string | null;
+  legacy_version?: string | null;
   source_url?: string;
   checked?: string;
   note?: string;
