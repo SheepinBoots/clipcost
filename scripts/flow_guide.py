@@ -129,6 +129,11 @@ def render(g):
         n = notices.get(nid)
         if not n:
             return ""
+        if nid == "peak_hours":
+            # Google writes its peak hours in UTC. Paraphrase outside quote marks, with the ET/PT conversion,
+            # so the page never presents altered words as a quotation and never prints UTC.
+            # The stored quote and its check needle in data/prices.json stay verbatim for the price check.
+            return f"Google’s Flow help says that during peak hours, roughly {e(FLOW_PEAK)}, you may not be able to generate videos without a subscription."
         return f'“{e(n["quote"])}”'
 
     def num(n):
@@ -437,7 +442,7 @@ def render(g):
     gotcha_html = (
         "<ul>" + "".join(gotchas) + "</ul>"
         f'<p class="small">Quotes from {help_link("Manage your Google Flow credits")} (Google Flow Help), checked {e(oldest if oldest == updated else updated)}. '
-        "Google’s stated peak hours are " + FLOW_PEAK + " (Google gives them as 2 PM to 5 PM UTC).</p>"
+        "Google’s stated peak hours are " + FLOW_PEAK + ".</p>"
     )
 
     # ---------- FAQ (plain text; also FAQPage JSON-LD) ----------
