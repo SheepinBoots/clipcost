@@ -260,6 +260,28 @@ def main():
     if 'id="newsletter"' not in raw:
         errors.append("newsletter signup box missing from end of guide")
 
+    # Fix 5: the "No account at all" takeaway points to the no-signup guide's
+    # Hugging Face ZeroGPU route, with the allowance quoted from HF's docs.
+    take = re.search(r'id="takeaways".*?</div>', raw, re.S)
+    if not take:
+        errors.append("takeaways card missing")
+    else:
+        item = re.search(r"<li><b>No account at all\.</b>.*?</li>", take.group(0), re.S)
+        if not item:
+            errors.append("takeaways: 'No account at all' item missing")
+        else:
+            it = item.group(0)
+            for needle in (
+                "None of the official free video tiers checked Nov 16, 2026 published a no-account path.",
+                'href="https://huggingface.co/docs/hub/spaces-zerogpu"',
+                "lists 2 minutes of GPU time a day for unauthenticated use, low queue priority",
+                'href="/guides/free-ai-video-generator-no-sign-up/"',
+            ):
+                if needle not in it:
+                    errors.append(f"fix 5 takeaway is missing: {needle}")
+    if free_ai_video_guide.HF_ZEROGPU_DOCS != "https://huggingface.co/docs/hub/spaces-zerogpu":
+        errors.append("HF ZeroGPU docs URL constant changed")
+
     sitemap = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
     if f"<loc>https://vidfare.com{PATH}</loc>" not in sitemap:
         errors.append("sitemap")

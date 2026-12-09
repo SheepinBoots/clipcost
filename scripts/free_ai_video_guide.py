@@ -68,6 +68,7 @@ KREA_VIDEO = "https://www.krea.ai/features/ai-video-generator"
 # Fix 4: freshness. Each free-tier row says when its free allowance was last
 # re-read on the vendor's own page. Rows that could not be re-read keep Nov 15, 2026.
 FREE_VERIFIED_DAY = "Dec 8, 2026"
+HF_ZEROGPU_DOCS = "https://huggingface.co/docs/hub/spaces-zerogpu"
 FREE_OLD_DAY = "Nov 15, 2026"
 
 # Catalog row ids for the cheapest paid step we track (prices.json, last full check 2026-11-14).
@@ -229,6 +230,7 @@ def render(g):
             paid_table = paid_table.replace(omni_cell_old, '/models/gemini-omni-flash/">Gemini Omni Flash 1.2</a>')
 
     flow_src = src(FLOW_CREDITS, "Google Flow credit help")
+    hf_zerogpu_src = src(HF_ZEROGPU_DOCS, "Hugging Face ZeroGPU documentation")
     plans_src = src(GOOGLE_AI_PLANS, "Google AI plans")
     krea_src = src(KREA_PLANS, "Krea's pricing page")
     runway_src = src(RUNWAY_PLANS, "Runway's pricing page")
@@ -630,7 +632,7 @@ def render(g):
 <li><b>Google Flow.</b> 50 daily credits, about 5 Veo 3.1 Lite 720p clips a day if every credit goes to Lite ({flow_src}).</li>
 <li><b>Krea.</b> 100 units a day on the free plan, no credit card required ({krea_src}).</li>
 <li><b>Dreamina.</b> Free daily credits. A Dreamina guide says 120 a day in the US, and other regions can differ ({dreamina_plans_src} · {dreamina_free_src}).</li>
-<li><b>No account at all.</b> None of the official free video tiers checked {e(SIGNUP_CHECKED_DAY)} published a no-account path.</li>
+<li><b>No account at all.</b> None of the official free video tiers checked {e(SIGNUP_CHECKED_DAY)} published a no-account path. Outside those tiers, {hf_zerogpu_src} lists 2 minutes of GPU time a day for unauthenticated use, low queue priority; our <a href="{root("/guides/free-ai-video-generator-no-sign-up/")}">free AI video generators, no sign-up</a> guide covers that route.</li>
 <li><b>Cheapest paid step we track.</b> {e(g["rate_money"](cheapest_all["usd_per_second"]))}/s for {e(cheapest_all_name)} on {e(cheapest_all["platform"])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g["shown_resolution"](cheapest_all))}, {e(guide_tables.audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
 </ul>
 </div>
