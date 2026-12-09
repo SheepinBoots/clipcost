@@ -14,7 +14,7 @@
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "status": "fetched",
-   "snippets": 20
+   "snippets": 25
   },
   {
    "id": "magnific",
@@ -43,16 +43,72 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "sha": "97bb0d8e40ec955c",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00",
+   "sha": "6816b5733ed4a12c",
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 00 Days 00 Days 22 Hours 22 Hours 37 Minutes 37",
    "seen": "2026-12-08"
   },
   {
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "sha": "6658af833e8c3427",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 19 Hours 19 Hours 29 Minutes 29",
+   "sha": "97bb0d8e40ec955c",
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "53a587c6264b929c",
+   "snippet": "y $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "358b13233bae29a0",
+   "snippet": "ons ~16 Seedance 2.5 videos $9 $5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "7599560da92bddca",
+   "snippet": "ns ~65 Seedance 2.5 videos $35 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "170bfccd90b6038e",
+   "snippet": "5 videos 40k 60k 80k 100k $105 $63 /month Get Max Save $504 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "519b695ad59627c0",
+   "snippet": "Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "b3e119e9bd0536be",
+   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K",
+   "seen": "2026-12-08"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "26ad3ced488ca20d",
+   "snippet": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E",
    "seen": "2026-12-08"
   }
  ]

@@ -1,9 +1,9 @@
 {
- "run": "2026-12-08T15:57:38Z",
+ "run": "2026-12-09T01:20:30Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15649
+   "chars": 15903
   },
   "hf_api": {
    "status": "fetched",
@@ -35,19 +35,19 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 7855
+   "chars": 7868
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1614
+   "chars": 1615
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4620
+   "chars": 4619
   },
   "runway": {
    "status": "fetched",
-   "chars": 31160
+   "chars": 31185
   },
   "xai_imagine": {
    "status": "fetched",
@@ -59,7 +59,7 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 103303
+   "chars": 106361
   },
   "atlas": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23158
+   "chars": 23642
   },
   "magnific": {
    "status": "fetched",
@@ -80,11 +80,11 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 4958
+   "chars": 3532
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 3911
+   "chars": 3493
   },
   "fal_grok15": {
    "status": "fetched",
@@ -92,75 +92,421 @@
   },
   "gflow_credits": {
    "status": "fetched",
-   "chars": 7599
+   "chars": 6110
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 19060
+   "chars": 19038
   }
  },
  "findings": [
   {
-   "kind": "deal",
-   "id": "hf-dec-plus-annual",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r022",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "standard rates are ${N} , ${X} , and ${X} per second at 480p , 768p , and 1080p",
+   "old": 0.05,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max"
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-annual",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r022",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max",
+   "phrase": true
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-6k-annual",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r023",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "standard rates are ${N} , ${X} , and ${X} per second at 480p , 768p , and 1080p",
+   "old": 0.025,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo"
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-9k-annual",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r023",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo",
+   "phrase": true
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r179",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "standard rates are ${X} , ${N} , and ${X} per second at 480p , 768p , and 1080p",
+   "old": 0.08,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max"
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-6k-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r179",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max",
+   "phrase": true
   },
   {
-   "kind": "deal",
-   "id": "hf-dec-ultra-9k-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r180",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "standard rates are ${X} , ${X} , and ${N} per second at 480p , 768p , and 1080p",
+   "old": 0.16,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max"
   },
   {
-   "kind": "deal",
-   "id": "fal-flux3-40",
-   "status": "deal_ended",
-   "end": "2026-12-07"
+   "kind": "row",
+   "id": "r180",
+   "source": "fal_h3max",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max",
+   "phrase": true
+  },
+  {
+   "kind": "row",
+   "id": "r184",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "standard rates are ${X} , ${N} , and ${X} per second at 480p , 768p , and 1080p",
+   "old": 0.04,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo"
+  },
+  {
+   "kind": "row",
+   "id": "r184",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo",
+   "phrase": true
+  },
+  {
+   "kind": "row",
+   "id": "r185",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "standard rates are ${X} , ${X} , and ${N} per second at 480p , 768p , and 1080p",
+   "old": 0.08,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo"
+  },
+  {
+   "kind": "row",
+   "id": "r185",
+   "source": "fal_h3turbo",
+   "status": "missing",
+   "needle": "Billing is calculated per second of video generated",
+   "old": null,
+   "new": null,
+   "model": "minimax-hailuo",
+   "platform": "fal",
+   "variant": "MiniMax H3 Max Turbo",
+   "phrase": true
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-veo31-lite",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Veo 3.1 - Lite 4s, 6s, 8s videos Non-Ultra subscribers: {N} Ultra subscribers: {X}",
+   "old": 10,
+   "new": null,
+   "model": "veo-3-1",
+   "platform": null,
+   "variant": "Veo 3.1 Lite"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-veo31-lite",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Veo 3.1 - Lite 4s, 6s, 8s videos Non-Ultra subscribers: {X} Ultra subscribers: {N}",
+   "old": 5,
+   "new": null,
+   "model": "veo-3-1",
+   "platform": null,
+   "variant": "Veo 3.1 Lite"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-veo31-fast",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Veo 3.1 - Fast 4s, 6s, 8s videos Non-Ultra subscribers: {N} Ultra subscribers: {X}",
+   "old": 20,
+   "new": null,
+   "model": "veo-3-1",
+   "platform": null,
+   "variant": "Veo 3.1 Fast"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-veo31-fast",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Veo 3.1 - Fast 4s, 6s, 8s videos Non-Ultra subscribers: {X} Ultra subscribers: {N}",
+   "old": 10,
+   "new": null,
+   "model": "veo-3-1",
+   "platform": null,
+   "variant": "Veo 3.1 Fast"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-veo31-quality",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Veo 3.1 - Quality 8s videos All users: {N}",
+   "old": 100,
+   "new": null,
+   "model": "veo-3-1",
+   "platform": null,
+   "variant": "Veo 3.1 Quality"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-720p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (720p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {N} 6s: {X} 8s: {X} 10s: {X}",
+   "old": 7,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-720p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (720p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {N} 8s: {X} 10s: {X}",
+   "old": 10,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-720p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (720p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {X} 8s: {N} 10s: {X}",
+   "old": 12,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-720p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (720p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {X} 8s: {X} 10s: {N}",
+   "old": 15,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-360p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (360p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {N} 6s: {X} 8s: {X} 10s: {X}",
+   "old": 4,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-360p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (360p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {N} 8s: {X} 10s: {X}",
+   "old": 5,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-360p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (360p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {X} 8s: {N} 10s: {X}",
+   "old": 6,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_cost",
+   "id": "flow-omni11-360p",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "Omni Flash 1.1 (360p) 4s, 6s, 8s, 10s videos Does not include edits to uploaded & generated videos All users: 4s: {X} 6s: {X} 8s: {X} 10s: {N}",
+   "old": 7,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": null,
+   "variant": "Omni Flash 1.1"
+  },
+  {
+   "kind": "flow_notice",
+   "id": "retirement",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
+   "old": null,
+   "new": null,
+   "model": null,
+   "platform": null,
+   "variant": null,
+   "phrase": true
+  },
+  {
+   "kind": "flow_notice",
+   "id": "extend",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.",
+   "old": null,
+   "new": null,
+   "model": null,
+   "platform": null,
+   "variant": null,
+   "phrase": true
+  },
+  {
+   "kind": "flow_notice",
+   "id": "per_generation",
+   "source": "gflow_credits",
+   "status": "missing",
+   "needle": "The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.",
+   "old": null,
+   "new": null,
+   "model": null,
+   "platform": null,
+   "variant": null,
+   "phrase": true
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00"
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 00 Days 00 Days 22 Hours 22 Hours 37 Minutes 37"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 19 Hours 19 Hours 29 Minutes 29"
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "y $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ons ~16 Seedance 2.5 videos $9 $5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ns ~65 Seedance 2.5 videos $35 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "5 videos 40k 60k 80k 100k $105 $63 /month Get Max Save $504 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
   }
  ],
  "deal_scan": {
@@ -177,7 +523,7 @@
     "vendor": "Krea",
     "url": "https://www.krea.ai/pricing",
     "status": "fetched",
-    "snippets": 20
+    "snippets": 25
    },
    {
     "id": "magnific",
@@ -201,12 +547,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 9
  },
  "counts": {
-  "ok": 414,
+  "ok": 386,
   "changed": 0,
-  "missing": 0,
+  "missing": 28,
   "skipped": 7
  }
 }
