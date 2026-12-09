@@ -98,6 +98,60 @@ def is_affiliate(href, rel, in_sponsor_slot):
     return "fpr" in q
 
 
+# FirstPromoter sub-ID on Higgsfield affiliate links. FirstPromoter reads the
+# sub-ID from the referral link's fp_sid query parameter (see
+# https://docs.firstpromoter.com/guides/tracking-without-fprjs and
+# https://help.firstpromoter.com/en/articles/9625829-how-to-set-up-postbacks-on-firstpromoter).
+# The value is the page slug that /vf-events.js sends (data-vf-page / page_slug()).
+HF_FPR = "emmanuel-bbfe0e"
+SUB_ID_PARAM = "fp_sid"
+# href="..." in markup, or href=\"..." inside a JSON data block in a <script>.
+_HREF_VALUE = re.compile(r'href=(\\?")(https://(?:[a-z0-9-]+\.)*higgsfield\.ai[^"\\]*)\1', re.I)
+
+
+def is_higgsfield_host(url):
+    host = (urlsplit(url or "").hostname or "").lower()
+    return host == "higgsfield.ai" or host.endswith(".higgsfield.ai")
+
+
+def add_sub_id(href, sid):
+    """Append &amp;fp_sid=<sid> to a Higgsfield affiliate href, before any #fragment.
+
+    href is the raw attribute text as written in the HTML (a second query
+    parameter is separated with &amp;, as elsewhere on the site). Links that are
+    not on higgsfield.ai, links without fpr=emmanuel-bbfe0e, and links that
+    already carry fp_sid are returned unchanged.
+    """
+    if not is_higgsfield_host(href):
+        return href
+    base, hash_mark, frag = href.partition("#")
+    path_part, q_mark, query = base.partition("?")
+    if not q_mark:
+        return href
+    pairs = [p.split("=", 1) for p in re.split(r"&(?:amp;)?", query) if p]
+    keys = [p[0] for p in pairs]
+    if SUB_ID_PARAM in keys:
+        return href
+    if not any(len(p) == 2 and p[0] == "fpr" and p[1] == HF_FPR for p in pairs):
+        return href
+    return f"{path_part}?{query}&amp;{SUB_ID_PARAM}={sid}{hash_mark}{frag}"
+
+
+def add_affiliate_sub_ids(doc, path):
+    """Add the page's FirstPromoter sub-ID to every Higgsfield affiliate href in a built page.
+
+    Covers static <a> tags and affiliate anchors stored as HTML strings in JSON
+    data blocks inside <script>. Only href query strings change.
+    """
+    sid = page_slug(path)
+
+    def fix(m):
+        quote, href = m.group(1), m.group(2)
+        return f"href={quote}{add_sub_id(href, sid)}{quote}"
+
+    return _HREF_VALUE.sub(fix, doc)
+
+
 def js_source(src_text, hosts):
     """The deployed script: src/vf-events.js with the vendor host map filled in."""
     if HOSTS_PLACEHOLDER not in src_text:

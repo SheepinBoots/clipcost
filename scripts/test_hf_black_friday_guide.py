@@ -101,7 +101,8 @@ def main():
             if n not in text and n not in raw:
                 errors.append(f"computed Ultra {label} annual rate {n} missing")
 
-    if 'href="https://higgsfield.ai/pricing?fpr=emmanuel-bbfe0e"' not in raw:
+    # The link may also carry the FirstPromoter sub-id (&amp;fp_sid=<page slug>).
+    if not re.search(r'href="https://higgsfield\.ai/pricing\?fpr=emmanuel-bbfe0e(?:&amp;fp_sid=[a-z0-9-]+)?"', raw):
         errors.append("pricing page affiliate link missing")
     if 'rel="sponsored nofollow noopener"' not in raw:
         errors.append("affiliate rel missing")

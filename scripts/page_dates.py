@@ -137,6 +137,9 @@ def strip_volatile(html):
     html = re.sub(rf"Deals ending by {DAY}", "Deals ending by", html)
     html = re.sub(rf"oldest row check on this page is {DAY}", "oldest row check on this page is", html)
     html = PAGE_UPDATED.sub(r"\1\3", html)
+    # The FirstPromoter sub-id (fp_sid=<page slug>) on Higgsfield affiliate hrefs
+    # is a tracking parameter, not visible content, so it does not move page dates.
+    html = re.sub(r"&(?:amp;)?fp_sid=[a-z0-9-]+", "", html)
     return html
 
 
