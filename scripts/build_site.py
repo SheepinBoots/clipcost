@@ -744,6 +744,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
 </body></html>"""
     model_hit = re.match(r"^/models/([a-z0-9-]+)/$", path)
     doc = analytics.annotate(doc, path, VF_HOSTS, root("/advertise/"), model=model_hit.group(1) if model_hit else None)
+    doc = analytics.add_affiliate_sub_ids(doc, path)
     base_dir = DIST if dest is None else dest
     out = os.path.join(base_dir, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(base_dir, path.strip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)

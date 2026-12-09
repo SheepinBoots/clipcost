@@ -118,6 +118,60 @@
     if (kind !== 'newsletter-signup' && !f.hasAttribute('data-sv-form')) return;
     send('newsletter-signup/' + PAGE, 'Newsletter sign-up submit on ' + PAGE);
   }
+  // FirstPromoter sub-ID: every Higgsfield affiliate link (fpr=emmanuel-bbfe0e)
+  // carries &fp_sid=<page slug>, the same slug this script sends in event paths.
+  // The build writes it into the static markup (analytics.add_affiliate_sub_ids).
+  // Links that page scripts build or replace at runtime (homepage table after
+  // prices.json loads, calculator, project-budget planner) get it here: right
+  // before a click or middle-click navigates, and whenever nodes are added.
+  var HF_FPR = 'emmanuel-bbfe0e';
+  function withSubId(href) {
+    if (!href || href.indexOf('fpr=') === -1) return href;
+    var hashAt = href.indexOf('#');
+    var base = hashAt === -1 ? href : href.slice(0, hashAt);
+    var frag = hashAt === -1 ? '' : href.slice(hashAt);
+    var qAt = base.indexOf('?');
+    if (qAt === -1) return href;
+    if (!/^https:\/\/([a-z0-9-]+\.)*higgsfield\.ai(\/|$|\?)/i.test(base.slice(0, qAt) + '?')) return href;
+    var params = base.slice(qAt + 1).split('&');
+    var hasFpr = false;
+    for (var i = 0; i < params.length; i++) {
+      var kv = params[i].split('=');
+      if (kv[0] === 'fp_sid') return href;
+      if (kv[0] === 'fpr' && kv[1] === HF_FPR) hasFpr = true;
+    }
+    if (!hasFpr) return href;
+    return base + '&fp_sid=' + PAGE + frag;
+  }
+  function tagLink(a) {
+    if (!a || !a.getAttribute) return;
+    var href = a.getAttribute('href');
+    var next = withSubId(href);
+    if (next !== href) a.setAttribute('href', next);
+  }
+  function tagTree(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === 'A') tagLink(node);
+    var links = node.querySelectorAll && node.querySelectorAll('a[href*="fpr="]');
+    if (links) for (var i = 0; i < links.length; i++) tagLink(links[i]);
+  }
+  function onNavigate(ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+    if (a) tagLink(a);
+  }
+  document.addEventListener('click', onNavigate, true);
+  document.addEventListener('auxclick', onNavigate, true);
+  document.addEventListener('contextmenu', onNavigate, true);
+  if (window.MutationObserver) {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var added = records[i].addedNodes;
+        for (var j = 0; j < added.length; j++) tagTree(added[j]);
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  tagTree(document.documentElement);
+
   document.addEventListener('click', onClick, true);
   document.addEventListener('auxclick', onClick, true);
   document.addEventListener('submit', onSubmit, true);
