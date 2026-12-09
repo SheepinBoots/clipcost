@@ -3847,7 +3847,8 @@ def write_llms():
             if cur is None or r["usd_per_second"] < cur["usd_per_second"]:
                 by_plat[r["platform"]] = r
         for plat in sorted(by_plat, key=lambda p: (by_plat[p]["usd_per_second"], p)):
-            lines.append(f"- {plat}: {price_fact(by_plat[plat], platform=False)}.")
+            legacy_text = legacy_label(by_plat[plat])
+            lines.append(f"- {plat}: {price_fact(by_plat[plat], platform=False)}." + (f" {legacy_text}." if legacy_text else ""))
         lines.append("")
     lines += [
         "## Deals",
