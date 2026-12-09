@@ -11,7 +11,6 @@ from decimal import Decimal, ROUND_FLOOR
 from datetime import date as date_cls
 from timefmt import et_pt as _et_pt, utc_span as _utc_span  # noqa: E402
 FLOW_PEAK = _utc_span(14, 17)  # Google Flow's 2–5 PM UTC peak hours, ET first
-FLOW_PEAK_GOOGLE_UTC = "2 PM to 5 PM UTC"
 
 
 def _long_day(value):
@@ -130,12 +129,12 @@ def render(g):
         n = notices.get(nid)
         if not n:
             return ""
-        text = n["quote"]
         if nid == "peak_hours":
-            # Google writes its peak hours in UTC; show the stored ET/PT conversion instead (site copy never prints UTC).
-            # The stored quote and its check needle stay verbatim for the price check.
-            text = text.replace(FLOW_PEAK_GOOGLE_UTC, FLOW_PEAK)
-        return f'“{e(text)}”'
+            # Google writes its peak hours in UTC. Paraphrase outside quote marks, with the ET/PT conversion,
+            # so the page never presents altered words as a quotation and never prints UTC.
+            # The stored quote and its check needle in data/prices.json stay verbatim for the price check.
+            return f"Google’s Flow help says that during peak hours, roughly {e(FLOW_PEAK)}, you may not be able to generate videos without a subscription."
+        return f'“{e(n["quote"])}”'
 
     def num(n):
         n = float(n)
