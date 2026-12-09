@@ -5,7 +5,7 @@
   <link>https://vidfare.com/deals/</link>
   <atom:link href="https://vidfare.com/deals.xml" rel="self" type="application/rss+xml"/>
   <description>Live AI video deals from vendor pages and official accounts.</description>
-  <lastBuildDate>Wed, 09 Dec 2026 16:08:58 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 16:42:47 GMT</lastBuildDate>
   <item>
     <title>December sale: Plus annual billing, $59 to $30/mo</title>
     <link>https://vidfare.com/deals/#hf-dec-plus-annual</link>
@@ -68,6 +68,13 @@
     <guid isPermaLink="true">https://vidfare.com/deals/#replicate-minimax-h3-lite-highspeed-50</guid>
     <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
     <description>Minimax H3 Lite and Highspeed are now 50% off until the end of the year. Exclusively on Replicate and @Cloudflare AI Gateway. Ends 2026-12-31.</description>
+  </item>
+  <item>
+    <title>FLUX 3 Max 35% off until December 31</title>
+    <link>https://vidfare.com/deals/#fal-flux3-35</link>
+    <guid isPermaLink="true">https://vidfare.com/deals/#fal-flux3-35</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <description>FLUX 3 Max is 35% off until December 31 Ends 2026-12-31.</description>
   </item>
   <item>
     <title>Seedance 2.5 unlimited for 30 days on Business Scale (annual)</title>

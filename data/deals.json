@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "watch": [
   {
    "id": "hf_plans",
@@ -2229,6 +2229,37 @@
    "math": "none",
    "show_on_rows": false,
    "notes": "Checked Nov 22, 2026, 3:21 AM ET (12:21 AM PT) on https://fal.ai/flux-3-max (HTTP 308 to /flux-video, then HTTP 200). Visible page: \"FLUX 3 Max is 40% off until December 7.\" The pricing table lists 720p at $0.102 per second, pay-per-use, no plan tier, list $0.17 per second at 720p, and says \"List $0.17, this rate ends December 7.\" Text to video and image to video cost the same. Billed per second of output video, with no minimums and no subscription. The page gives December 7 as a date only, with no clock time and no time zone, so this record does not add one. Audio is not stated as a separate rate; the page says audio generation is on by default. The visible table shows 720p only, so this is capped at 720p. FLUX 3 Max is not in the VidFare catalog, so the 40% is not turned into a $/s. Follows fal-flux3-50, which ended November 21 at $0.085 per second at 720p (pay-per-use, no plan tier, list $0.17 per second at 720p, audio not stated as a separate rate). The same HTML still has a script field pricingInfoOverride that is not on the visible page. It says FLUX 3 Max is 50% off through the end of Nov 22, 2026, which is 7:00 PM ET (4:00 PM PT): $0.085 per second at 720p, $0.145 at 1080p, $0.20 at 2K and $0.40 at 4K. That script text is not the current deal, and those higher-resolution prices are not a live rate. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): fal.ai/flux-3-max still says \"FLUX 3 Max is 40% off until December 7\" and lists 720p at $0.102/s (list $0.17)."
+  },
+  {
+   "id": "fal-flux3-35",
+   "vendor": "fal",
+   "type": "percent_off",
+   "title": "FLUX 3 Max 35% off until December 31",
+   "models": [],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": "720p",
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 35,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-31",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://fal.ai/flux-3-max",
+   "source_kind": "pricing_page",
+   "source_quote": "FLUX 3 Max is 35% off until December 31",
+   "verified_date": "2026-12-09",
+   "link_url": "https://fal.ai/flux-3-max",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 9, 2026, 11:41 AM ET (8:41 AM PT) on https://fal.ai/flux-3-max (HTTP redirect to /flux-video, then HTTP 200). Visible page: \"FLUX 3 Max is 35% off until December 31.\" The pricing table lists 720p at $0.1105 per second, pay-per-use, no plan tier, list $0.17 per second at 720p, and says \"List $0.17, this rate ends December 31.\" Text to video and image to video cost the same. Billed per second of output video, with no minimums and no subscription. The page gives December 31 as a date only, with no clock time and no time zone, so this record does not add one. The visible table shows 720p only, so this is capped at 720p. FLUX 3 Max is not in the VidFare catalog, so the 35% is not turned into a $/s. Follows fal-flux3-40, which ended December 7 at $0.102 per second at 720p (list $0.17)."
   },
   {
    "id": "fal-happywan-launch-50",

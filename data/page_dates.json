@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "be1fae067e17f500cf9c5794c5a84ed9edfc78f14e0b8910dd56c4f69021f6f1"
+  "hash": "c5f6abf3c4f36cea3a4ebb2f2c38a5739d857ba3b567b9b29407477408051e82"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,12 +17,12 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "bcdd27e952506d3fd58d565f2f258fb6a6c4c84024b4973ab61157c996c2fdb3"
+  "hash": "e80a91b099c0fe20d6e190e9d8b672389ebd54b31913e3d208139458575391ba"
  },
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "05ae930c3e76b8b8a28d88a2c08719f8a6002e520625cb7b53bb719784725140"
+  "hash": "f3b4b92a9d383ee413a5ae89e95b8c395edf6ec0c09d8583896849419c313957"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "d157437e38b906793959fc67cb7e81b10d6115f5f78c3d9fcf11c299510f4465"
+  "hash": "853ad044c2f89c9ca4b96ad92227fc96ccc783935cdc69b0113f2e5e22a822ef"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "2be2951a714c13ec0502a91b3b6a3413970d71a278bf013edeecc7859db24f35"
+  "hash": "b579efc128eb1e9717a4dbe04f6cf4742ba326905fffc85e29698930ae365ed7"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -102,7 +102,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2026-12-09",
-  "hash": "54ff2a0693c0fbaf3ae1ad669d87e52e9a45874880f55ae6aba6a4714471a5cf"
+  "hash": "b847f34367f610420b232058f6100ab7589d94f7d0a4d29b5f24f826c302c0a5"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -302,7 +302,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-12-09",
-  "hash": "0a7b466299c2a811efc03890af0ecc82385dc6ccb2ba0e3e9829d231313d0b0f"
+  "hash": "b680661f93c9f4950ef93404bb711ffa7132c975468374928e3332f3540179bf"
  },
  "/reports/": {
   "published": "2026-10-30",

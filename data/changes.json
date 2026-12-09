@@ -2703,5 +2703,13 @@
   "platform": "Higgsfield",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield extended its December sale. The pricing-page countdown read 1 day, 8 hours at Dec 8, 2026, 10:57 AM ET (7:57 AM PT), which puts the estimated end at about Dec 9, 2026, 7:00 PM ET (4:00 PM PT), past the earlier estimate of Dec 7. Annual sale prices are unchanged (Plus $30/mo, Ultra $45/$80/$115). Ultra monthly first-month prices dropped to $89, $160 and $229 (were $99, $175 and $259)."
+ },
+ {
+  "date": "2026-12-09",
+  "type": "notice",
+  "platform": "fal",
+  "deal": "fal-flux3-35",
+  "source_url": "https://fal.ai/flux-3-max",
+  "text": "FLUX 3 Max 35% off until December 31 (fal-flux3-35): $0.1105 per second at 720p, pay-per-use, no plan tier, list $0.17 per second at 720p. Text-to-video and image-to-video are the same price. The page gives December 31 as a date only, with no clock time and no time zone. Checked Dec 9, 2026, 11:41 AM ET (8:41 AM PT). Follows fal-flux3-40, which ended December 7."
  }
 ]
