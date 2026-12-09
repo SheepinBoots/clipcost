@@ -680,7 +680,12 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
         navs.append(("/newsletter/", "Newsletter"))
     navs.append(("/about/", "About"))
     nav = "".join(f'<a href="{root(h)}"{" class=on" if h==active else ""}>{t}</a>' for h, t in navs)
-    modlinks = " · ".join(f'<a href="{root(f"/models/{s}/")}">{e(m["name"])}</a>' for s, m in models.items())
+    # Footer-only label override. The catalog name in data/prices.json stays unchanged.
+    footer_names = {"gemini-omni-flash": "Gemini Omni Flash 1.2"}
+    modlinks = " · ".join(
+        f'<a href="{root(f"/models/{s}/")}">{e(footer_names.get(s, m["name"]))}</a>'
+        for s, m in models.items()
+    )
     guidelinks = " · ".join(f'<a href="{root(h)}">{label}</a>' for h, label in GUIDE_LINKS)
     canon_html = f'<link rel="canonical" href="{canon}">' if canonical else ""
     og_url_html = f'<meta property="og:url" content="{canon}">' if canonical else ""
