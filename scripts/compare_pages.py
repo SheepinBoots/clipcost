@@ -160,6 +160,8 @@ def shared_platforms(rows, a, b):
 def cheapest_at(rows, slug, res):
     best = None
     for r in rows:
+        if r.get("legacy_version"):
+            continue  # legacy model versions are listed, never ranked
         if r["model"] == slug and res_of(r) == res:
             if best is None or r["usd_per_second"] < best["usd_per_second"]:
                 best = r

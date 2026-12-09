@@ -311,7 +311,9 @@ def render_page(g, page):
                      f"total is the price per second × {secs}; check {plat} for whether {secs} seconds is one clip.")
 
     def model_link(r):
-        return f'<a href="{root("/models/" + r["model"] + "/")}">{e(label(r))}</a>'
+        legacy_html = g["legacy_badge"](r).strip() if "legacy_badge" in g else ""
+        legacy_html = f'<br>{legacy_html}' if legacy_html else ""
+        return f'<a href="{root("/models/" + r["model"] + "/")}">{e(label(r))}</a>{legacy_html}'
 
     def clip_cell(r):
         n = cp.clips_needed(secs, cap_of(r))

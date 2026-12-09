@@ -91,7 +91,7 @@ tr:hover td{background:#121725}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .tag.estimate,.card .tag{white-space:normal}
 .byline{margin:4px 0 14px;color:var(--mut);font-size:14px}
-.tag.verified{color:var(--acc);border-color:#2a5a47}.tag.estimate{color:var(--warn);border-color:#5a4a2a}.tag.promo{color:var(--promo);border-color:#5a2a46}.tag.discontinued{color:var(--mut);border-color:#4a4158}
+.tag.verified{color:var(--acc);border-color:#2a5a47}.tag.estimate{color:var(--warn);border-color:#5a4a2a}.tag.promo{color:var(--promo);border-color:#5a2a46}.tag.discontinued{color:var(--mut);border-color:#4a4158}.tag.legacy{color:var(--mut);border-color:#4a4158;border-style:dashed;white-space:normal}
 #retired td.num{color:var(--mut)}
 .tag.deal{color:#ffd0e6;border-color:#5a2a46;text-decoration:none;margin:0 0 0 4px}
 a.tag.deal:hover{color:#fff}

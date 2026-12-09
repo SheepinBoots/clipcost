@@ -70,6 +70,8 @@ def is_current(r, day):
         return False
     if r.get("promo_until") and r["promo_until"] < day:
         return False
+    if r.get("legacy_version"):
+        return False  # legacy model versions are listed on the site, never a model's index price
     return isinstance(r.get("usd_per_second"), (int, float)) and not isinstance(r.get("usd_per_second"), bool)
 
 

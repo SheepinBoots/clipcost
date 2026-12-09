@@ -82,9 +82,16 @@ def res_key(r):
     return s.lower() if s else None
 
 
+def is_legacy(r):
+    """A legacy model version (row field legacy_version). Listed, but never ranked."""
+    return bool(r.get("legacy_version"))
+
+
 def cheapest_at(rows, slug, res):
     best = None
     for r in rows:
+        if is_legacy(r):
+            continue
         if r["model"] == slug and res_key(r) == res.lower():
             if best is None or r["usd_per_second"] < best["usd_per_second"]:
                 best = r
@@ -295,7 +302,10 @@ def render_page(g, page):
                     more = f'<br><span class="small">{n} clips (max {cap:g}s each){marks.get(slug, "")}</span>' if n > 1 else (
                         f'<span class="small">{marks[slug]}</span>' if slug in marks else "")
                     many = f'<br><span class="small">cheapest of {k} {e(res)} rows here</span>' if k > 1 else ""
-                    trs += (f'<tr><th scope="row">{e(p_)}<br><span class="small">Plan or tier: {e(lab.plan_text(r))} · {e(r["variant"])}</span>{many}</th>'
+                    legacy_html = g["legacy_badge"](r) if "legacy_badge" in g else ""
+                    if legacy_html:
+                        legacy_html = f"<br>{legacy_html.strip()}"
+                    trs += (f'<tr><th scope="row">{e(p_)}<br><span class="small">Plan or tier: {e(lab.plan_text(r))} · {e(r["variant"])}</span>{many}{legacy_html}</th>'
                             f'<td data-label="$/s"><b>{rate_money(r["usd_per_second"])}/s</b> {lab.seller_html(r, regular=True)}'
                             f'{g["deal_badges"](r)}{g["assumption_html"](r)}</td>'
                             f'<td data-label="{secs}s clip" class="num"><b>{two(r["usd_per_second"] * secs, 2)}</b>{more}{reg_html}</td>'

@@ -153,7 +153,7 @@
    "maker": "Google"
   },
   "gemini-omni-flash": {
-   "name": "Gemini Omni Flash 1.1",
+   "name": "Gemini Omni Flash 1.2",
    "maker": "Google"
   },
   "minimax-hailuo": {
@@ -3556,7 +3556,8 @@
       "usd_per_second": "not stated"
      }
     ]
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "gemini-omni-flash",
@@ -3615,7 +3616,8 @@
       "usd_per_second": "not stated"
      }
     ]
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "kling-3-0",
@@ -4512,7 +4514,8 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "wan-3-0-prime",
@@ -7764,7 +7767,8 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "gemini-omni-flash",
@@ -7807,7 +7811,8 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "gemini-omni-flash",
@@ -7850,7 +7855,8 @@
     "length_changes_price": "not stated",
     "input_changes_price": "not stated",
     "modifiers": "not stated"
-   }
+   },
+   "legacy_version": "1.1"
   },
   {
    "model": "minimax-hailuo",

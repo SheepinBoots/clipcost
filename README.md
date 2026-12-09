@@ -12,7 +12,7 @@ VidFare is an AI-video price tracker for people choosing where to generate AI vi
 
 The last full check, on 2026-10-28, lists 184 current prices for 9 models on 10 platforms. That count is the live [llms.txt](https://vidfare.com/llms.txt), built from [`data/prices.json`](data/prices.json).
 
-Models: Wan 3.0 Prime, Wan 3.0, Kling 3.0, Seedance 2.5, Veo 3.1, Gemini Omni Flash 1.1, MiniMax Hailuo / H3, Runway Gen-4.x, and Grok Imagine Video 1.5.
+Models: Wan 3.0 Prime, Wan 3.0, Kling 3.0, Seedance 2.5, Veo 3.1, Gemini Omni Flash 1.2, MiniMax Hailuo / H3, Runway Gen-4.x, and Grok Imagine Video 1.5.
 
 Platforms: Atlas Cloud, fal, Google Gemini API, Higgsfield, Higgsfield API, Kling API, Krea, Magnific, Replicate, and Runway API.
 

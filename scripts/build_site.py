@@ -138,6 +138,39 @@ def current(r):
     if r.get("promo_until") and r["promo_until"] < TODAY: return False
     return True
 rows = [r for r in db["rows"] if current(r)]
+
+# Legacy model versions. A row marked "legacy_version" in data/prices.json is a price for an
+# older version of its model that a reseller still offers. It stays in the tables with a visible
+# legacy label, but it is left out of the model's cheapest picks, rankings and "from $X" figures.
+LEGACY_RETIRED = {
+    "gemini-omni-flash": {
+        "date": "Dec 3, 2026",
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "source_label": "Google’s Gemini API pricing page",
+    },
+}
+LEGACY_SELLER_SHORT = {"Runway API": "Runway"}
+
+def legacy(r):
+    """True when the row is a legacy version of its model (still offered by a reseller)."""
+    return bool(isinstance(r, dict) and r.get("legacy_version")) and not discontinued(r)
+
+def legacy_label(r):
+    """'Legacy 1.1, retired by Google Dec 3, 2026; still offered by Runway'."""
+    if not legacy(r): return ""
+    info = LEGACY_RETIRED.get(r["model"], {})
+    when = f", retired by Google {info['date']}" if info.get("date") else ""
+    seller = LEGACY_SELLER_SHORT.get(r["platform"], r["platform"])
+    return f"Legacy {r['legacy_version']}{when}; still offered by {seller}"
+
+def legacy_badge(r):
+    text = legacy_label(r)
+    if not text: return ""
+    return f' <span class="tag legacy">{e(text)}</span>'
+
+def headline_rows(rs):
+    """Rows that may feed a model's cheapest price, ranking and 'from $X' figures."""
+    return [r for r in rs if not legacy(r)]
 retired_rows = [r for r in db["rows"] if discontinued(r)]
 LAST = db.get("last_full_check") or min(r["checked"] for r in db["rows"])
 # First-pass per-URL sitemap dates. page_dates.apply() overwrites these from each
@@ -680,10 +713,8 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
         navs.append(("/newsletter/", "Newsletter"))
     navs.append(("/about/", "About"))
     nav = "".join(f'<a href="{root(h)}"{" class=on" if h==active else ""}>{t}</a>' for h, t in navs)
-    # Footer-only label override. The catalog name in data/prices.json stays unchanged.
-    footer_names = {"gemini-omni-flash": "Gemini Omni Flash 1.2"}
     modlinks = " · ".join(
-        f'<a href="{root(f"/models/{s}/")}">{e(footer_names.get(s, m["name"]))}</a>'
+        f'<a href="{root(f"/models/{s}/")}">{e(m["name"])}</a>'
         for s, m in models.items()
     )
     guidelinks = " · ".join(f'<a href="{root(h)}">{label}</a>' for h, label in GUIDE_LINKS)
@@ -822,7 +853,7 @@ def tag(r):
         "promo": "promo",
         "discontinued": "discontinued",
     }.get(status, status)
-    return f'<span class="tag {status}">{e(label)}</span>'
+    return f'<span class="tag {status}">{e(label)}</span>' + (legacy_badge(r) if isinstance(r, dict) else "")
 
 def source_link(r):
     href, rel = outbound(r["source_url"])
@@ -1096,7 +1127,8 @@ THEAD = ('<thead><tr><th data-k="model">Model</th><th data-k="platform">Where</t
          '<th data-k="usd_per_second">$ / sec</th><th data-k="status">Status</th><th>How we got it</th><th data-k="checked">Source</th></tr></thead>')
 
 def cheapest(rs, allow_promo=True):
-    rs = [r for r in rs if not discontinued(r) and (allow_promo or r["status"] != "promo")]
+    # Legacy versions (for example reseller rows for Gemini Omni Flash 1.1) never feed cheapest picks.
+    rs = [r for r in rs if not discontinued(r) and not legacy(r) and (allow_promo or r["status"] != "promo")]
     return min(rs, key=lambda r: r["usd_per_second"]) if rs else None
 
 def price_fact(r, platform=True):
@@ -2052,7 +2084,10 @@ const $=id=>document.getElementById(id);
 function esc(s){{return String(s??'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
 function money(v){{const n=Math.round(Number(v)*100000);const neg=n<0,a=Math.abs(n),whole=Math.floor(a/100000);let digits=String(a%100000).padStart(5,'0').replace(/0+$/,'');if(digits.length<2)digits=String(a%100000).padStart(5,'0').slice(0,2);return (neg?'-':'')+'$'+whole+'.'+digits}}
 function rateLabel(r){{if(r.kind==='plan')return r.status==='estimate'?'estimated from credit plan':'from credit plan';if(r.status==='estimate')return 'estimated rate';if(r.status==='promo')return 'promo';if(r.status==='discontinued')return 'discontinued';return 'published rate'}}
-function tag(r){{const s=r.status;return `<span class="tag ${{s}}">${{esc(rateLabel(r))}}</span>`}}
+function tag(r){{const s=r.status;return `<span class="tag ${{s}}">${{esc(rateLabel(r))}}</span>${{legacyBadge(r)}}`}}
+const LEGACY_RETIRED_JS={json.dumps({k: v["date"] for k, v in LEGACY_RETIRED.items()})};
+const LEGACY_SELLER_SHORT_JS={json.dumps(LEGACY_SELLER_SHORT)};
+function legacyBadge(r){{if(!r.legacy_version||r.status==='discontinued')return '';const when=LEGACY_RETIRED_JS[r.model]?`, retired by Google ${{LEGACY_RETIRED_JS[r.model]}}`:'';const seller=LEGACY_SELLER_SHORT_JS[r.platform]||r.platform;return ` <span class="tag legacy">${{esc(`Legacy ${{r.legacy_version}}${{when}}; still offered by ${{seller}}`)}}</span>`}}
 function current(r){{const today=new Date().toISOString().slice(0,10);if(r.status==='discontinued')return false;if(r.promo_until&&r.promo_until<today)return false;if(r.discontinued_on&&r.discontinued_on<today)return false;return true}}
 function hf(url){{try{{const u=new URL(url);const h=u.hostname;if(h!=='higgsfield.ai'&&!h.endsWith('.higgsfield.ai'))return null;if(h==='higgsfield.ai'&&(u.pathname===''||u.pathname==='/'))return {json.dumps(HF_BASE)};u.searchParams.delete('ref');u.searchParams.set('fpr',{json.dumps(HF_FPR)});return u.toString()}}catch(e){{return null}}}}
 function plat(r){{const tracked=hf(r.source_url);if(tracked)return `<a href="${{esc(tracked)}}" rel="sponsored nofollow noopener" target="_blank">${{esc(r.platform)}}</a>`;const a=AFF[r.platform];return a?`<a href="${{esc(a)}}" rel="sponsored nofollow noopener" target="_blank" data-affiliate="TODO">${{esc(r.platform)}}</a>`:`<a href="${{esc(r.source_url)}}" rel="nofollow noopener" target="_blank">${{esc(r.platform)}}</a>`}}
@@ -2268,8 +2303,33 @@ def deals_for_model(slug, rs):
             found.append(deal)
     return found
 
+def legacy_note(m, rs):
+    """Sentence about legacy-version rows in the table, with the source for the retirement. '' if none."""
+    leg = [r for r in rs if legacy(r)]
+    if not leg:
+        return ""
+    plats = sorted({r["platform"] for r in leg})
+    sellers = [LEGACY_SELLER_SHORT.get(p, p) for p in plats]
+    who = sellers[0] if len(sellers) == 1 else ", ".join(sellers[:-1]) + " and " + sellers[-1]
+    versions = sorted({str(r["legacy_version"]) for r in leg})
+    ver = " and ".join(versions)
+    info = LEGACY_RETIRED.get(leg[0]["model"], {})
+    n = len(leg)
+    rows_word = "row" if n == 1 else "rows"
+    src = ""
+    if info.get("source_url"):
+        href, rel = outbound(info["source_url"])
+        src = f' (<a href="{e(href)}" rel="{rel}" target="_blank">{e(info["source_label"])}</a>)'
+    retired = f", retired by Google {info['date']}," if info.get("date") else ""
+    return (
+        f' {n} legacy {ver} {rows_word}{retired} still offered by {e(who)}, '
+        f'{"is" if n == 1 else "are"} in the table with a legacy label and left out of the figures above{src}.'
+    )
+
 def model_spread(m, rs):
     """One paragraph from the rows: platforms, resolutions, variants, and the low and high prices."""
+    legacy_html = legacy_note(m, rs)
+    rs = headline_rows(rs)
     lo = min(rs, key=lambda r: (r["usd_per_second"], r["id"]))
     hi = max(rs, key=lambda r: (r["usd_per_second"], r["id"]))
     plats = sorted({r["platform"] for r in rs})
@@ -2294,11 +2354,12 @@ def model_spread(m, rs):
         )
     labels = ", ".join(f"{n} {label}" for label, n in counts.items())
     return (
-        f'{e(m["name"])} has {len(rs)} current prices on {len(plats)} platforms ({e(", ".join(plats))}). '
+        f'{e(m["name"])} has {len(rs)} current {"price" if len(rs) == 1 else "prices"} '
+        f'on {len(plats)} {"platform" if len(plats) == 1 else "platforms"} ({e(", ".join(plats))}). '
         f'Resolutions in the table: {e(", ".join(ress))}. {e(variant_bit)} '
         f'Lowest is {money(lo["usd_per_second"])}/s for {e(lo["variant"])} on {e(lo["platform"])}, '
         f'{e(rate_label(lo))}, checked {e(lo["checked"])}, {source_link(lo)}.{high} '
-        f'Labels: {e(labels)}.'
+        f'Labels: {e(labels)}.{legacy_html}'
     )
 
 def compared_sentence(prefix, r):
@@ -2314,7 +2375,8 @@ for slug, m in models.items():
     rs = sorted([r for r in rows if r["model"] == slug], key=lambda r: r["usd_per_second"])
     c = cheapest(rs); c2 = cheapest(rs, False)
     byres = {}
-    for r in rs: byres.setdefault(r["resolution"], r)
+    # Legacy versions stay in the table but do not fill "Cheapest by resolution".
+    for r in headline_rows(rs): byres.setdefault(r["resolution"], r)
     def res_item(k, v):
         heading = k if str(k).strip() not in MISSING_RESOLUTIONS else "not listed"
         tail = f" {e(assumption_text(v))}" if assumption_text(v) else ""
@@ -2667,6 +2729,10 @@ calc = f"""<h1>AI video credit calculator</h1>
 const BASE={json.dumps(BASE)};const AFF={json.dumps(AFF)};const MODELS={json.dumps({k:v["name"] for k,v in models.items()})};
 const DEALMAP={json.dumps(CALC_DEALS)};
 const DEALOFFERS={json.dumps(dealmod.calculator_offers(deal_doc["deals"], TODAY), separators=(",", ":"))};
+const LEGACY_RETIRED_C={json.dumps({k: v["date"] for k, v in LEGACY_RETIRED.items()})};
+const LEGACY_SELLER_SHORT_C={json.dumps(LEGACY_SELLER_SHORT)};
+function legacyBadge(r){{if(!r.legacy_version||r.status==='discontinued')return '';const when=LEGACY_RETIRED_C[r.model]?`, retired by Google ${{LEGACY_RETIRED_C[r.model]}}`:'';const seller=LEGACY_SELLER_SHORT_C[r.platform]||r.platform;const escL=s=>String(s??'').replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}}[c]));
+return ` <span class="tag legacy">${{escL(`Legacy ${{r.legacy_version}}${{when}}; still offered by ${{seller}}`)}}</span>`;}}
 const EMBED={json.dumps({"plans": {k: v for k, v in plans.items() if calc_plan_ok(v)}, "rows": [r for r in db["rows"] if r.get("plan")]}, separators=(",", ":"))};
 let render=()=>{{}};
 function start(d){{
@@ -2864,7 +2930,7 @@ function start(d){{
    const mark=q.status==='unknown'?'<div class="meta">not stated by vendor</div>':'';
    const dealNote=extra?`<div class="meta also">${{extra.replace(/<\\/?div[^>]*>/g,'')}}</div>`:'';
    const origin=r.kind==='plan'?(r.status==='estimate'?'estimated from credit plan':'from credit plan'):(r.status==='estimate'?'estimated rate':'published rate');
-   return `<tr><td><a href="${{BASE}}/models/${{r.model}}/">${{esc(r.variant)}}</a>${{fn}}<div class="meta">Input: ${{esc(inputOf(r))}}</div><div class="meta">Length: ${{esc(lengthOf(r))}}</div>${{also?'<div class="meta also">Also: '+esc(also)+'</div>':''}}${{dealNote}}${{mark}}</td><td>${{lab('Plan tier',esc(tierOf(r)))}}</td><td>${{lab('Resolution',esc(resOf(r)))}}</td><td>${{lab('Audio',esc(audioOf(r)))}}</td><td class="num">${{lab('Clip',r.clip_seconds+'s')}}</td><td>${{lab('Credits/clip',cred)}}</td><td class="num">${{lab('Clips',clips.toLocaleString())}}</td><td class="num">${{lab('$/clip',priceCell)}}</td><td class="num"><span class="amt">${{perSec}}</span><div class="assume">${{esc(origin)}}</div></td></tr>`}}).join('');
+   return `<tr><td><a href="${{BASE}}/models/${{r.model}}/">${{esc(r.variant)}}</a>${{fn}}${{legacyBadge(r)?'<div class="meta">'+legacyBadge(r).trim()+'</div>':''}}<div class="meta">Input: ${{esc(inputOf(r))}}</div><div class="meta">Length: ${{esc(lengthOf(r))}}</div>${{also?'<div class="meta also">Also: '+esc(also)+'</div>':''}}${{dealNote}}${{mark}}</td><td>${{lab('Plan tier',esc(tierOf(r)))}}</td><td>${{lab('Resolution',esc(resOf(r)))}}</td><td>${{lab('Audio',esc(audioOf(r)))}}</td><td class="num">${{lab('Clip',r.clip_seconds+'s')}}</td><td>${{lab('Credits/clip',cred)}}</td><td class="num">${{lab('Clips',clips.toLocaleString())}}</td><td class="num">${{lab('$/clip',priceCell)}}</td><td class="num"><span class="amt">${{perSec}}</span><div class="assume">${{esc(origin)}}</div></td></tr>`}}).join('');
   if(!shown.length&&isKrea){{$('ct').querySelector('tbody').innerHTML='<tr><td colspan="9">Krea does not publish a per-second or per-model video price, so this calculator does not compute a cost per second for Krea. See <a href="'+BASE+'/platforms/krea/">Krea AI video plan prices</a>.</td></tr>';}}
   const noteSeen=[];
   shown.forEach(({{r}})=>{{const t=assumptionOf(r); if(t&&noteSeen.indexOf(t)<0) noteSeen.push(t);}});
@@ -3782,7 +3848,8 @@ def write_llms():
             if cur is None or r["usd_per_second"] < cur["usd_per_second"]:
                 by_plat[r["platform"]] = r
         for plat in sorted(by_plat, key=lambda p: (by_plat[p]["usd_per_second"], p)):
-            lines.append(f"- {plat}: {price_fact(by_plat[plat], platform=False)}.")
+            legacy_text = legacy_label(by_plat[plat])
+            lines.append(f"- {plat}: {price_fact(by_plat[plat], platform=False)}." + (f" {legacy_text}." if legacy_text else ""))
         lines.append("")
     lines += [
         "## Deals",
@@ -4031,6 +4098,7 @@ FIELD_HELP = {
     "id": "Stable id for the row.",
     "deal_ids": "Live deals that apply to this row.",
     "discontinued_on": "Date the vendor shut this endpoint down.",
+    "legacy_version": "Set on a row for an older version of its model that a reseller still offers, such as Gemini Omni Flash 1.1. The row is shown with a legacy label and left out of the model's cheapest price and rankings.",
     "plan_name": "Plan name shown in the table.",
     "clip_seconds": "Clip length the credit price is for.",
     "credits_per_clip": "Credits, or units, one clip costs.",

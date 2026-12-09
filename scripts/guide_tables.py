@@ -28,7 +28,7 @@ def cheapest_by_model(g, slugs=None):
     order = list(slugs or g["models"].keys())
     picks = []
     for slug in order:
-        rs = active_rows(g, model=slug)
+        rs = [r for r in active_rows(g, model=slug) if not r.get("legacy_version")]
         if rs:
             picks.append(rs[0])
     return sorted(picks, key=lambda r: (float(r["usd_per_second"]), r["id"]))

@@ -51,13 +51,13 @@ VidFare compares AI video generation prices in dollars per second of finished vi
 - fal: $0.20/s for Standard, no audio, plan tier not listed, resolution 720p/1080p, without audio, input not stated, up to 8s, a published rate (checked 2026-12-08, https://fal.ai/models/fal-ai/veo3.1).
 - Magnific: $0.3432/s for Veo 3.1 4K w/audio, plan tier Pro (annual), resolution 4K, with audio, input not stated, priced at 4s, from a credit plan (checked 2026-12-08, https://www.magnific.com/pricing). From credit plan. Assumes every credit you pay for is used.
 
-### Gemini Omni Flash 1.1
+### Gemini Omni Flash 1.2
 
-- [Gemini Omni Flash 1.1 prices](https://vidfare.com/models/gemini-omni-flash/): cheapest overall $0.07/s on Google Gemini API for gemini-omni-1.2-flash, plan tier not listed, resolution 720p, audio not stated, input not stated, up to 15s, an estimated rate (checked 2026-12-08, https://ai.google.dev/gemini-api/docs/pricing). Estimated rate. Token-billed; Google states an effective price of approximately $0.07 per second of 720p ($12.00 per 1M video tokens, 5,792 tokens per second).
+- [Gemini Omni Flash 1.2 prices](https://vidfare.com/models/gemini-omni-flash/): cheapest overall $0.07/s on Google Gemini API for gemini-omni-1.2-flash, plan tier not listed, resolution 720p, audio not stated, input not stated, up to 15s, an estimated rate (checked 2026-12-08, https://ai.google.dev/gemini-api/docs/pricing). Estimated rate. Token-billed; Google states an effective price of approximately $0.07 per second of 720p ($12.00 per 1M video tokens, 5,792 tokens per second).
 - Google Gemini API: $0.07/s for gemini-omni-1.2-flash, plan tier not listed, resolution 720p, audio not stated, input not stated, up to 15s, an estimated rate (checked 2026-12-08, https://ai.google.dev/gemini-api/docs/pricing). Estimated rate. Token-billed; Google states an effective price of approximately $0.07 per second of 720p ($12.00 per 1M video tokens, 5,792 tokens per second).
-- Atlas Cloud: $0.099/s for Gemini Omni 1.1 Flash T2V, plan tier not listed, resolution 720p, audio not stated, input text-to-video, length not stated, a published rate (checked 2026-12-08, https://www.atlascloud.ai/pricing).
-- Runway API: $0.10/s for gemini_omni_flash_1.1 (720p), plan tier not listed, resolution 720p, audio not stated, input not stated, length not stated, a published rate (checked 2026-12-08, https://docs.dev.runwayml.com/guides/pricing/).
-- Magnific: $0.1584/s for Gemini Omni 1.1, plan tier Pro (annual), resolution not listed, audio not stated, input not stated, priced at 3s, from a credit plan (checked 2026-12-08, https://www.magnific.com/pricing). From credit plan. Assumes every credit you pay for is used.
+- Atlas Cloud: $0.099/s for Gemini Omni 1.1 Flash T2V, plan tier not listed, resolution 720p, audio not stated, input text-to-video, length not stated, a published rate (checked 2026-12-08, https://www.atlascloud.ai/pricing). Legacy 1.1, retired by Google Dec 3, 2026; still offered by Atlas Cloud.
+- Runway API: $0.10/s for gemini_omni_flash_1.1 (720p), plan tier not listed, resolution 720p, audio not stated, input not stated, length not stated, a published rate (checked 2026-12-08, https://docs.dev.runwayml.com/guides/pricing/). Legacy 1.1, retired by Google Dec 3, 2026; still offered by Runway.
+- Magnific: $0.1584/s for Gemini Omni 1.1, plan tier Pro (annual), resolution not listed, audio not stated, input not stated, priced at 3s, from a credit plan (checked 2026-12-08, https://www.magnific.com/pricing). From credit plan. Assumes every credit you pay for is used. Legacy 1.1, retired by Google Dec 3, 2026; still offered by Magnific.
 
 ### MiniMax Hailuo / H3
 

@@ -33,10 +33,16 @@ def row_offer(g, r, fmt="rate_money"):
     price = g[fmt](r["usd_per_second"]).lstrip("$")
     desc = (f"Plan or tier: {tier}. Resolution: {res}. Audio: {g['audio_phrase'](r)}. "
             f"Variant: {r.get('variant') or 'not stated'}. Checked {r.get('checked')}.")
+    legacy_text = g["legacy_label"](r) if "legacy_label" in g else ""
+    if legacy_text:
+        desc += f" {legacy_text}."
     offer = {
         "@type": "Offer",
-        "name": f"{name} on {r['platform']}",
-        "itemOffered": {"@type": "Service", "name": f"{name} ({res}) video generation"},
+        "name": (f"{name} (legacy {r['legacy_version']}) on {r['platform']}" if legacy_text
+                 else f"{name} on {r['platform']}"),
+        "itemOffered": {"@type": "Service", "name": (
+            f"{name} (legacy {r['legacy_version']}) ({res}) video generation" if legacy_text
+            else f"{name} ({res}) video generation")},
         "seller": {"@type": "Organization", "name": r["platform"]},
         "price": price,
         "priceCurrency": "USD",

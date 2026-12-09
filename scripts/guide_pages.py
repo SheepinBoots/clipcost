@@ -892,7 +892,7 @@ def render(g):
                 "promo_until": r.get("promo_until") or "",
                 "assumption": assumption_text(r),
                 "rate_label": g["rate_label"](r),
-                "badges": deal_badges(r),
+                "badges": g["legacy_badge"](r) + deal_badges(r),
                 "detail": detail,
                 "source_html": source_html,
             })
