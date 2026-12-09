@@ -3054,6 +3054,16 @@ page("/about/", f"About {BRAND}: methodology & affiliate disclosure", f"How {BRA
 {byline_html()}
 <p class="lead">{BRAND} tracks what AI video generation actually costs, per second of finished video, across every place you can run a model. {e(TAGLINE)}</p>
 <p>Made by Emmanuel Gonzalez.</p>
+<div class="card" id="takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><b>Every price has a source and a date.</b> Each price comes from the vendor's own pricing or model page, saved with a source link and the date we checked it. If a price cannot be confirmed, it is left out.</li>
+<li><b>Three kinds of rate.</b> A published rate is a dollars-per-second figure, or a credit count and credit price, that the vendor states. A rate from a credit plan is plan price ÷ credits, and assumes you use every credit. An estimated rate is the same math when the vendor says "~", "roughly", or "estimated". Neither plan-based rate is a list price per second.</li>
+<li><b>Checked every day.</b> GitHub Actions runs <code>scripts/update_prices.py --apply</code> every day at {timefmt.utc_clock(15, 17)}, and again on Fridays at {timefmt.utc_clock(13, 30)}. The check compares stored numbers with the fetched page and does not add a price the page did not state.</li>
+<li><b>Some prices are not in the table.</b> Kling app subscriptions are left out because the pricing page did not show prices without a login or a region. Discontinued rows are kept but not used for cheapest picks. Prices exclude VAT and sales tax.</li>
+<li><b>Affiliate links never change the order.</b> Rows are always sorted by price, and sponsored placements are labelled "Sponsor".</li>
+</ul>
+</div>
 <h2>How the numbers work</h2>
 <ul><li>Every price comes from the vendor's own pricing or model page, saved with a source link and the date we checked it.</li>
 <li><b>Published rate</b>: the vendor states dollars per second, or states an API credit count and a credit price. Runway API rows are credits per second times $0.01, the credit price on the Runway API pricing page.</li>
