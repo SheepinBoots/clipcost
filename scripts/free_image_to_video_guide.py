@@ -11,6 +11,11 @@ PHRASE = "Free image to video AI"
 QUESTION = "Which tools let you animate a photo for free?"
 CHECKED = "2026-11-16"
 CHECKED_WHEN = "Nov 16, 2026, 8:34 AM ET (5:34 AM PT)"
+# Last content change to this page. The visible "Last updated" line, dateModified and the
+# sitemap lastmod follow page_dates.json; the meta description cannot, so bump these two
+# together with any content edit. CHECKED above is when the vendor pages were read.
+UPDATED = "2026-12-08"
+UPDATED_WHEN = "Dec 8, 2026"
 
 KREA_I2V = "https://www.krea.ai/apps/image-to-video"
 KREA_PLANS = "https://www.krea.ai/pricing"
@@ -49,7 +54,7 @@ def blurb(g):
 def description(g):
     text = (
         "Free image to video AI: which tools animate a photo on a free tier, "
-        "with limits, watermarks, and resolution. Last checked Nov 16, 2026."
+        f"with limits, watermarks, and resolution. Updated {UPDATED_WHEN}; vendor pages read Nov 16."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")
@@ -240,10 +245,22 @@ def render(g):
         f"<a href=\"{e(free_href)}\">free AI video generators: what you get</a>."
     )
 
+    takeaways = """<div class="card" id="takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li><b>Krea Free is the clearest path.</b> A free account, no credit card. Free-plan models read Nov 16, 2026: MiniMax H3 (up to 15s), Hailuo 2.3 Fast (up to 10s), and LTX-2 19B (up to 10s). 100 daily compute units cover about two 5-second LTX-2 19B clips at 512p.</li>
+<li><b>Google Flow, 50 credits a day.</b> Official help says you can animate images with frames or ingredients. Veo 3.1 Lite frames-to-video runs 4, 6, or 8 seconds at a 720p baseline; Omni Flash has a 360p option at one-third the credit cost of 720p. A Google account is required.</li>
+<li><b>Dreamina: free credits, no single number.</b> It says it provides free daily credits, but its image-to-video FAQ says trial or free credits may vary by account, region, and model. This page does not invent a clip count.</li>
+<li><b>Pika Free is not a source of free clips.</b> No watermark, but 0 monthly credits.</li>
+<li><b>Everything else is unknown.</b> Luma lists no public free plan. For Wan, Hailuo, Runway, Kling, Higgsfield, and Grok Imagine, a free image-to-video clip cap is not published on the pages read.</li>
+</ul>
+</div>"""
+
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › Free image to video</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{lead}</p>
-<p class="small">Last checked {e(LAST)}. Official image-to-video pages were read {e(CHECKED_WHEN)}. Affiliate links never change this price order.</p>
+<p class="small">Last checked {e(LAST)}. Last updated {e(UPDATED)}. Official image-to-video pages were read {e(CHECKED_WHEN)}. Affiliate links never change this price order.</p>
+{takeaways}
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a_q)}</p>
