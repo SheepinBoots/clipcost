@@ -11,6 +11,7 @@ from decimal import Decimal, ROUND_FLOOR
 from datetime import date as date_cls
 from timefmt import et_pt as _et_pt, utc_span as _utc_span  # noqa: E402
 FLOW_PEAK = _utc_span(14, 17)  # Google Flow's 2–5 PM UTC peak hours, ET first
+FLOW_PEAK_GOOGLE_UTC = "2 PM to 5 PM UTC"
 
 
 def _long_day(value):
@@ -129,7 +130,12 @@ def render(g):
         n = notices.get(nid)
         if not n:
             return ""
-        return f'“{e(n["quote"])}”'
+        text = n["quote"]
+        if nid == "peak_hours":
+            # Google writes its peak hours in UTC; show the stored ET/PT conversion instead (site copy never prints UTC).
+            # The stored quote and its check needle stay verbatim for the price check.
+            text = text.replace(FLOW_PEAK_GOOGLE_UTC, FLOW_PEAK)
+        return f'“{e(text)}”'
 
     def num(n):
         n = float(n)
@@ -437,7 +443,7 @@ def render(g):
     gotcha_html = (
         "<ul>" + "".join(gotchas) + "</ul>"
         f'<p class="small">Quotes from {help_link("Manage your Google Flow credits")} (Google Flow Help), checked {e(oldest if oldest == updated else updated)}. '
-        "Google’s stated peak hours are " + FLOW_PEAK + " (Google gives them as 2 PM to 5 PM UTC).</p>"
+        "Google’s stated peak hours are " + FLOW_PEAK + ".</p>"
     )
 
     # ---------- FAQ (plain text; also FAQPage JSON-LD) ----------

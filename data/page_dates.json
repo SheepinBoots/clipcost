@@ -22,7 +22,7 @@
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "11c4a5dc452e0399c3d93681b6b80499314203b39303b850978fc576842334d7"
+  "hash": "4abed23b0236af9e66bd0446635e941726cd2ff608fde8312dc3686e0b8d0aca"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -82,7 +82,7 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "e99b26ba56c30378a17d8343afaf13da2524620a206b4361f306b0d3d29c6a4d"
+  "hash": "bc3c67e9b32664a102deb8c52eefd75bf0aa598e3a4bc234024eedd2f9be60b6"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
@@ -157,7 +157,7 @@
  "/guides/google-flow-credits-calculator/": {
   "published": "2026-11-11",
   "modified": "2026-12-08",
-  "hash": "2ace03a4c613abeef62072caee16dde5a8b491a44b346b5f53c9edf3a3600722"
+  "hash": "26f59352d3a55752f1f657cf472b6d38463530c045ea58a463574af0dd9c5087"
  },
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
