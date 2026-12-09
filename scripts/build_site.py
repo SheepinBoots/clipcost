@@ -1940,7 +1940,7 @@ n_plan = sum(rate_label(r) == "from credit plan" for r in rows)
 n_plan_est = sum(rate_label(r) == "estimated from credit plan" for r in rows)
 n_api_est = sum(rate_label(r) == "estimated rate" for r in rows)
 n_promo = sum(r["status"] == "promo" for r in rows)
-def ending_strip():
+def ending_soon():
     soon = []
     for deal in LIVE_DEALS:
         if not deal.get("end"):
@@ -1949,6 +1949,41 @@ def ending_strip():
         if 0 <= days <= 7:
             soon.append((days, deal))
     soon.sort(key=lambda item: (item[0], item[1]["vendor"]))
+    return soon
+
+def home_takeaways():
+    """Key takeaways card for the home page. Every figure is already on the page: the lead,
+    the per-model cards, the deals-ending strip and the agent box."""
+    picks = [(m["name"], cheapest([r for r in rows if r["model"] == slug])) for slug, m in models.items()]
+    picks = [(name, c) for name, c in picks if c]
+    name, low = min(picks, key=lambda item: item[1]["usd_per_second"])
+    items = [
+        f"<li><b>{len(rows)} prices, one unit.</b> {len(models)} video models on {len(platforms)} platforms, "
+        f"every price converted to dollars per second of video. The math is shown for credit plans.</li>",
+        f"<li><b>Lowest rate: {e(money(low['usd_per_second']))}/s.</b> {e(name)} on {e(low['platform'])}, "
+        f"{e(spec_phrase(low))}, {e(rate_label(low))}. The model’s card below has its assumption and source.</li>",
+        "<li><b>Check the resolution.</b> Each model’s headline price is its lowest $/s at any resolution, "
+        "including promos, which are labelled. Low-res tiers are usually the cheapest.</li>",
+    ]
+    soon = ending_soon()
+    if soon:
+        vendors = sorted({d["vendor"] for _, d in soon})
+        vendor_list = ", ".join(vendors[:-1]) + " and " + vendors[-1] if len(vendors) > 1 else vendors[0]
+        n = len(soon)
+        items.append(
+            f"<li><b>{n} deal{'s' if n != 1 else ''} ending by "
+            f"{e(timefmt.day_label((today + datetime.timedelta(days=7)).isoformat()))}.</b> "
+            f"From {e(vendor_list)}. Estimated end dates are labelled.</li>"
+        )
+    items.append(
+        "<li><b>Built for agents.</b> The MCP server reads these prices and the deals on this site, so an agent can "
+        "ask for the cheapest model for a length and resolution, current deals, or a cost estimate for a project. "
+        "It does not invent a price.</li>"
+    )
+    return '<div class="card" id="takeaways">\n<h2>Key takeaways</h2>\n<ul>\n' + "\n".join(items) + "\n</ul>\n</div>"
+
+def ending_strip():
+    soon = ending_soon()
     if not soon:
         return ""
     cards_html = ""
@@ -2047,6 +2082,7 @@ home = f"""<h1>{e(AGENT_H1)}</h1>
 <p><a href="{root("/mcp/")}">Connect your agent</a></p>
 </section>
 <p class="lead">{len(rows)} prices for {len(models)} video models on {len(platforms)} platforms, from Higgsfield plans to the fal, Runway and Kling APIs. Everything is converted to <b>dollars per second of video</b>, and the math is shown for credit plans. Checked {LAST}. The table below stays for people.</p>
+{home_takeaways()}
 {sponsor_slot("home")}
 {ending_strip()}
 <h2>Cheapest way to run each model, as of {timefmt.day_label(LAST)}</h2><div class="cards">{cards}</div>
