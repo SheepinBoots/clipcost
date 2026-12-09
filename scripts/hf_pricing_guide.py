@@ -499,7 +499,7 @@ def render(g):
             o = sorted(others, key=lambda r: (r["usd_per_second"], r["id"]))[0]
             other_txt = (
                 f"{rate_money(o['usd_per_second'])}/s on {o['platform']} "
-                f"({o['variant']}, {guide_tables.plan_label(o)}, tier {g['shown_tier'](o)}, "
+                f"({o['variant']}, {guide_tables.plan_tier_phrase(guide_tables.plan_label(o), g['shown_tier'](o))}, "
                 f"{guide_tables.audio_label(g, o)}, checked {checked_pt(o.get('checked'))})"
             )
             if o["usd_per_second"] < hf_best["usd_per_second"]:
@@ -564,7 +564,7 @@ def render(g):
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Lowest Higgsfield plan rate we track.</b> {e(rate_money(best_plan['usd_per_second']))}/s on {e(plan_label(best_plan))} for {e(models.get(best_plan['model'], {}).get('name') or best_plan['model'])} ({e(shown_resolution(best_plan))}, {e(guide_tables.audio_label(g, best_plan))}), checked {e(checked_pt(best_plan.get('checked')))}.</li>
+<li><b>Lowest Higgsfield plan rate we track.</b> {e(rate_money(best_plan['usd_per_second']))}/s on {e(plan_label(best_plan))} for {e(models.get(best_plan['model'], {}).get('name') or best_plan['model'])} ({e(shown_resolution(best_plan))}, {e(guide_tables.prose_audio_label(g, best_plan))}), checked {e(checked_pt(best_plan.get('checked')))}.</li>
 <li><b>Individual list &amp; current annual plans.</b> Starter {money(starter_m)}/mo ({starter_c:,} credits); Plus {money(plus_m)}/mo monthly ({money(pa)}/mo annual, {plus_c:,} credits); Ultra 3K {money(ultra_m)}/mo monthly ({money(ua)}/mo annual, {ultra_c:,} credits).</li>
 <li><b>Sale status.</b> {e(deal_copy.hf_sale_sentence(st))}</li>
 <li><b>Unlimited bonuses.</b> Apply only on higgsfield.ai (never MCP/CLI, Canvas, or Supercomputer) and only while the paid plan stays active.</li>

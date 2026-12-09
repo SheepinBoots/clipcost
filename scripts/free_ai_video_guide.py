@@ -588,9 +588,8 @@ def render(g):
     a_paid_table = (
         f"Every paid-step rate in the table below comes from data/prices.json ({rows_checked}). "
         f"The lowest rate we track across the nine covered models is {g['rate_money'](cheapest_all['usd_per_second'])}/s "
-        f"for {cheapest_all_name} on {cheapest_all['platform']} ({guide_tables.plan_label(cheapest_all)}, "
-        f"tier {g['shown_tier'](cheapest_all)}, {g['shown_resolution'](cheapest_all)}, "
-        f"{guide_tables.audio_label(g, cheapest_all)}), {g['rate_label'](cheapest_all)}, "
+        f"for {cheapest_all_name} on {cheapest_all['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_all), g['shown_tier'](cheapest_all))}, {g['shown_resolution'](cheapest_all)}, "
+        f"{guide_tables.prose_audio_label(g, cheapest_all)}), {g['rate_label'](cheapest_all)}, "
         f"checked {__import__('timefmt').day_label(cheapest_all.get('checked'))}. "
         "Credit-plan figures assume every credit you pay for is used."
     )
@@ -633,7 +632,7 @@ def render(g):
 <li><b>Krea.</b> 100 units a day on the free plan, no credit card required ({krea_src}).</li>
 <li><b>Dreamina.</b> Free daily credits. A Dreamina guide says 120 a day in the US, and other regions can differ ({dreamina_plans_src} · {dreamina_free_src}).</li>
 <li><b>No account at all.</b> None of the official free video tiers checked {e(SIGNUP_CHECKED_DAY)} published a no-account path. Outside those tiers, {hf_zerogpu_src} lists 2 minutes of GPU time a day for unauthenticated use, low queue priority; our <a href="{root("/guides/free-ai-video-generator-no-sign-up/")}">free AI video generators, no sign-up</a> guide covers that route.</li>
-<li><b>Cheapest paid step we track.</b> {e(g["rate_money"](cheapest_all["usd_per_second"]))}/s for {e(cheapest_all_name)} on {e(cheapest_all["platform"])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g["shown_resolution"](cheapest_all))}, {e(guide_tables.audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
+<li><b>Cheapest paid step we track.</b> {e(g["rate_money"](cheapest_all["usd_per_second"]))}/s for {e(cheapest_all_name)} on {e(cheapest_all["platform"])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g["shown_resolution"](cheapest_all))}, {e(guide_tables.prose_audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
 </ul>
 </div>
 

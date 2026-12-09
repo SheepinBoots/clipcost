@@ -482,8 +482,8 @@ def render(g):
     q_cheaper = "When is a route elsewhere cheaper?"
     a_cheaper = (
         f"For Runway's own Gen-4, the cheapest catalog row is {rate_money(cheapest_gen4['usd_per_second'])}/s on "
-        f"{cheapest_gen4['platform']} ({guide_tables.plan_label(cheapest_gen4)}, tier {g['shown_tier'](cheapest_gen4)}, "
-        f"{shown_resolution(cheapest_gen4)}, {guide_tables.audio_label(g, cheapest_gen4)}), "
+        f"{cheapest_gen4['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_gen4), g['shown_tier'](cheapest_gen4))}, "
+        f"{shown_resolution(cheapest_gen4)}, {guide_tables.prose_audio_label(g, cheapest_gen4)}), "
         f"compared with the official API's {rate_money(api_gen45['usd_per_second'])}/s for Gen-4.5 "
         f"(and {rate_money(api_turbo['usd_per_second'])}/s for Gen-4 Turbo). "
         f"Gen-4 Turbo's cheapest catalog row is the official Runway API at "
@@ -558,9 +558,9 @@ def render(g):
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Cheapest official Runway API rate.</b> {e(rate_money(api_turbo['usd_per_second']))}/s for Gen-4 Turbo ({e(shown_resolution(api_turbo))}, {e(guide_tables.audio_label(g, api_turbo))}), checked {e(checked_pt(api_turbo.get('checked') or CHECKED))}.</li>
+<li><b>Cheapest official Runway API rate.</b> {e(rate_money(api_turbo['usd_per_second']))}/s for Gen-4 Turbo ({e(shown_resolution(api_turbo))}, {e(guide_tables.prose_audio_label(g, api_turbo))}), checked {e(checked_pt(api_turbo.get('checked') or CHECKED))}.</li>
 <li><b>Official Gen-4.5 API vs consumer Max yearly.</b> {e(rate_money(api_gen45['usd_per_second']))}/s on Runway API, or {e(rate_money(max_gen45))}/s on Max billed yearly ({usd(76)}/mo, 9,500 credits) if every credit is used.</li>
-<li><b>Cheapest Runway Gen-4 catalog row.</b> {e(rate_money(cheapest_gen4['usd_per_second']))}/s on {e(cheapest_gen4['platform'])} ({e(guide_tables.plan_label(cheapest_gen4))}, tier {e(g['shown_tier'](cheapest_gen4))}, {e(shown_resolution(cheapest_gen4))}), checked {e(checked_pt(cheapest_gen4.get('checked') or CHECKED))}.</li>
+<li><b>Cheapest Runway Gen-4 catalog row.</b> {e(rate_money(cheapest_gen4['usd_per_second']))}/s on {e(cheapest_gen4['platform'])} ({e(guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_gen4), g['shown_tier'](cheapest_gen4)))}, {e(shown_resolution(cheapest_gen4))}), checked {e(checked_pt(cheapest_gen4.get('checked') or CHECKED))}.</li>
 <li><b>Free plan &amp; Unlimited mode.</b> Free gives 125 one-time credits ({usd(0)}). Legacy Unlimited moved to Max ($95/mo) after Nov 30, 2026; Unlimited Mode is a non-credit mode on Pro and Max.</li>
 </ul>
 </div>"""

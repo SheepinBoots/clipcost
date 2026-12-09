@@ -269,8 +269,8 @@ def render(g):
     )
     a_q = (
         f"The cheapest Kling 3.0 rate we track is {rate_money(cheapest['usd_per_second'])} per second "
-        f"on {cheapest['platform']} ({guide_tables.plan_label(cheapest)}, tier {g['shown_tier'](cheapest)}) at "
-        f"{shown_resolution(cheapest)}, {_audio_word(g, cheapest)} ({rate_label(cheapest)}, "
+        f"on {cheapest['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest), g['shown_tier'](cheapest))}) at "
+        f"{shown_resolution(cheapest)}, {guide_tables.prose_audio_label(g, cheapest)} ({rate_label(cheapest)}, "
         f"checked {checked_pt(cheapest.get('checked'))}). "
         + (f"That plan is billed at {cheapest_plan_str}, and assumes you use every credit you pay for. " if cheapest.get("kind") == "plan" else "")
         + f"With no credits to use up, the cheapest pay-as-you-go rate is {rate_money(HF_API_STD_720)} per second for Kling 3.0 Standard at "
@@ -352,7 +352,7 @@ def render(g):
     lead = (
         f"The cheapest Kling 3.0 rate we track is {e(rate_money(cheapest['usd_per_second']))}/s on "
         f"{e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}) at {e(shown_resolution(cheapest))}, "
-        f"{e(_audio_word(g, cheapest))} ({e(rate_label(cheapest))}). "
+        f"{e(guide_tables.prose_audio_label(g, cheapest))} ({e(rate_label(cheapest))}). "
         f"The cheapest pay-as-you-go rate is {e(rate_money(HF_API_STD_720))}/s for Kling 3.0 "
         f"Standard at 720p on the Higgsfield API. The official Kling API is "
         f"{e(rate_money(r059['usd_per_second']))}/s at 720p without native audio and "
@@ -372,7 +372,7 @@ def render(g):
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Cheapest if you use every credit.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}), {e(shown_resolution(cheapest))}, {e(_audio_word(g, cheapest))}, checked {e(checked_pt(cheapest.get('checked')))}. {e(cheapest_plan_note)}</li>
+<li><b>Cheapest if you use every credit.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}), {e(shown_resolution(cheapest))}, {e(guide_tables.prose_audio_label(g, cheapest))}, checked {e(checked_pt(cheapest.get('checked')))}. {e(cheapest_plan_note)}</li>
 <li><b>Cheapest pay as you go.</b> {e(rate_money(HF_API_STD_720))}/s on the Higgsfield API, Kling 3.0 Standard, 720p, audio not stated. At 1080p, Higgsfield API Pro is {e(rate_money(HF_API_PRO_1080))}/s.</li>
 <li><b>Kling direct.</b> The official API is {e(rate_money(r059['usd_per_second']))}/s at 720p without audio and {e(rate_money(r062['usd_per_second']))}/s with audio. App clips use 6 to 12 credits a second, per Kling’s model guide (checked Nov 30, 2026).</li>
 <li><b>Cheapest with audio included.</b> {e(rate_money(cheapest_audio['usd_per_second']))}/s for {e(cheapest_audio['variant'])} at {e(shown_resolution(cheapest_audio))} on {e(cheapest_audio['platform'])}.</li>
