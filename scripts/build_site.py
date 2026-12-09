@@ -2299,7 +2299,8 @@ def linkify_note(text, vendor=""):
     return "".join(parts)
 
 def deal_card(deal, archive=False, rowset=None):
-    href, rel = outbound(deal.get("link_url") or deal["source_url"])
+    offer_url = deal.get("link_url") or deal.get("source_url")
+    href, rel = outbound(offer_url) if offer_url else ("", "")
     bits = cond_bits(deal)
     examples = [] if archive else example_items(deal, rows if rowset is None else rowset)
     ex_html = ("<ul class='ex'>" + "".join(f"<li>{e(item)}</li>" for item in examples) + "</ul>") if examples else ""
@@ -2318,6 +2319,8 @@ def deal_card(deal, archive=False, rowset=None):
     note = f'<p class="small">{linkify_note(timefmt.normalize_utc_mentions(deal["notes"], (deal.get("verified_date") or TODAY)[:4]), deal.get("vendor") or "")}</p>' if deal.get("notes") else ""
     cond = f'<p class="small">{e(" · ".join(bits))}</p>' if bits else ""
     season = f' <span class="tag">2025</span>' if deal.get("season") == "2025" else ""
+    offer_btn = f'<a class="btn" href="{e(href)}" rel="{rel}" target="_blank">View offer</a> ' if offer_url else ""
+    source_gone = f'<span class="small">{e(deal["source_note"])}</span>' if deal.get("source_note") and not deal_source_urls(deal) else ""
     return (
         f'<article class="card dealcard" data-deal-card{attrs} data-vendor="{e(deal["vendor"])}" '
         f'data-type="{e(deal["type"])}" id="{e(deal["id"])}">'
@@ -2325,8 +2328,7 @@ def deal_card(deal, archive=False, rowset=None):
         f'<div class="when">{when_html}</div>'
         f'<div class="sub">{e(deal["vendor"])} · {e(deal["type"].replace("_", " "))}</div>'
         f'{cond}{quote}{ex_html}{note}'
-        f'<p><a class="btn" href="{e(href)}" rel="{rel}" target="_blank">View offer</a> '
-        f'{deal_source_links(deal)}{"" if archive else platform_pages.vendor_link(deal["vendor"], root)}</p>'
+        f'<p>{offer_btn}{deal_source_links(deal)}{source_gone}{"" if archive else platform_pages.vendor_link(deal["vendor"], root)}</p>'
         f'</article>'
     )
 
@@ -3606,6 +3608,8 @@ def write_feeds():
             "verified_date": deal.get("verified_date"), "notes": deal.get("notes"),
             "examples": [] if status != "live" else example_items(deal, rows),
         }
+        if deal.get("source_note"):
+            row["source_note"] = deal["source_note"]
         if deal.get("sources"):
             row["sources"] = deal["sources"]
         return row

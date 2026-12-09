@@ -31,8 +31,8 @@ BLOG_1111 = "https://higgsfield.ai/blog/higgsfield-11-11-deals"
 MCP_PAGE = "https://higgsfield.ai/mcp"
 X_HF_AI = "https://x.com/higgsfield_ai"
 X_HF = "https://x.com/higgsfield"
-X_MCP_TRIAL = "https://x.com/higgsfield/status/2120536193612087536"
-X_GENJUTSU = "https://x.com/higgsfield_ai/status/2109681164806177267"
+BLOG_MCP = "https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP"
+LI_GENJUTSU = "https://www.linkedin.com/posts/higgsfield_higgsfield-genjutsu-is-now-available-via-activity-7515484045389148160-zQKe"
 
 # Current entries. Each one: title, what you get, code, end as stated, source, last checked.
 CURRENT = [
@@ -75,15 +75,15 @@ EXPIRED = [
     {
         "title": "Genjutsu API, 50% off",
         "status": "Expired",
-        "ends": "“through Oct 31 2026,” as the official post states.",
-        "source": (X_GENJUTSU, "@higgsfield_ai post"),
+        "ends": "“through Oct 31 2026,” as the original X post stated. That post was deleted. Higgsfield’s LinkedIn post says “Offer valid through October 31.”",
+        "source": (LI_GENJUTSU, "Higgsfield LinkedIn post"),
         "checked": EARLIER_WHEN,
     },
     {
         "title": "Free 72-hour Higgsfield MCP trial",
         "status": "Not confirmed current",
-        "ends": "End date not stated. Posted Nov 10–11, 2026; after 72 hours the post says it renews to Ultra with 40% off the first month unless you cancel. The MCP page did not show the trial on Nov 17, 2026.",
-        "source": (X_MCP_TRIAL, "@higgsfield post, Nov 11, 2026"),
+        "ends": "End date not stated. Posted Nov 10–11, 2026; after 72 hours the original X post (since deleted) said it renews to Ultra with 40% off the first month unless you cancel. Higgsfield’s Nov 18, 2026 blog post confirms a 3-day free trial that renews into a paid plan unless you cancel. The MCP page did not show the trial on Nov 17, 2026.",
+        "source": (BLOG_MCP, "Higgsfield MCP blog post, Nov 18, 2026"),
         "checked": EARLIER_WHEN,
     },
     {

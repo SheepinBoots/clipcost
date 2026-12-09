@@ -15,7 +15,8 @@ import hf_promo_code_guide as guide
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = guide.PATH
 PAGE = os.path.join(ROOT, "dist", "guides", "higgsfield-promo-code", "index.html")
-OFFICIAL = ("https://higgsfield.ai/", "https://x.com/higgsfield_ai/", "https://x.com/higgsfield/")
+OFFICIAL = ("https://higgsfield.ai/", "https://x.com/higgsfield_ai/", "https://x.com/higgsfield/",
+            "https://www.linkedin.com/posts/higgsfield_")
 
 
 def main():

@@ -1422,15 +1422,15 @@
    "end": "2026-11-11",
    "end_is_estimate": true,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2110074247569924489",
+   "source_url": "https://www.linkedin.com/posts/higgsfield_wan-30-is-now-unlimited-on-higgsfield-for-activity-7515878808928063489-grCC",
    "source_quote": "Wan 3.0 is now UNLIMITED on Higgsfield for 7 days. 60% OFF on Higgsfield API.",
    "verified_date": "2026-11-11",
-   "notes": "Checked 2026-11-01. The model page states Wan 3.0 Prime at 40% off: $0.0408/s at 480p, $0.084/s at 720p, and $0.168/s at 1080p, with standard rates $0.068, $0.14, and $0.28. The API pricing page states Wan 3.0 at 50% off, list from $0.05/s and max-discount from $0.025/s. Neither page names an end date. Earlier Higgsfield posts called the launch discount 60% through Oct 31 or Nov 1. Higgsfield's reply says until October 31, 2026. Those dates are not on the pages checked 2026-11-01. Checked 2026-11-11. The model page states standard self-serve rates of $0.0510/s at 480p, $0.1050/s at 720p, and $0.2100/s at 1080p, and Wan 3.0 at $0.0375–$0.15/sec. The API pricing page lists Wan 3.0 Prime from $0.051/s and Wan 3.0 from $0.038/s. Neither page states 40% off or 50% off. The end date is this check, not a date the page named.",
+   "notes": "Checked 2026-11-01. The model page states Wan 3.0 Prime at 40% off: $0.0408/s at 480p, $0.084/s at 720p, and $0.168/s at 1080p, with standard rates $0.068, $0.14, and $0.28. The API pricing page states Wan 3.0 at 50% off, list from $0.05/s and max-discount from $0.025/s. Neither page names an end date. Earlier Higgsfield posts called the launch discount 60% through Oct 31 or Nov 1. Higgsfield's reply says until October 31, 2026. Those dates are not on the pages checked 2026-11-01. Checked 2026-11-11. The model page states standard self-serve rates of $0.0510/s at 480p, $0.1050/s at 720p, and $0.2100/s at 1080p, and Wan 3.0 at $0.0375–$0.15/sec. The API pricing page lists Wan 3.0 Prime from $0.051/s and Wan 3.0 from $0.038/s. Neither page states 40% off or 50% off. The end date is this check, not a date the page named. The original X posts, including the reply, were deleted. The source link is Higgsfield's LinkedIn post, and the Oct 13, 2026 changelog entry says the 60% API discount ran “until October 31, 2026.”",
    "examples": [],
    "sources": [
     {
-     "url": "https://x.com/higgsfield_ai/status/2110074252171116649",
-     "kind": "x_post",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "kind": "changelog",
      "quote": "until October 31, 2026"
     },
     {
@@ -1835,10 +1835,10 @@
    "end": "2026-10-31",
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2109681164806177267",
+   "source_url": "https://www.linkedin.com/posts/higgsfield_higgsfield-genjutsu-is-now-available-via-activity-7515484045389148160-zQKe",
    "source_quote": "Genjutsu API 50% off through Oct 31 2026.",
    "verified_date": "2026-10-20",
-   "notes": "Genjutsu is not in the VidFare catalog, so there is no $/s. The end date is the one in the official post.",
+   "notes": "Genjutsu is not in the VidFare catalog, so there is no $/s. The end date is the one in the official post. The original X post was deleted. The source link is Higgsfield's LinkedIn post, which says “get 50% off the Genjutsu API. Offer valid through October 31.”",
    "examples": []
   },
   {
@@ -2071,10 +2071,10 @@
    "end": "2026-10-20",
    "end_is_estimate": true,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2110074247569924489",
+   "source_url": "https://www.linkedin.com/posts/higgsfield_wan-30-is-now-unlimited-on-higgsfield-for-activity-7515878808928063489-grCC",
    "source_quote": "Wan 3.0 is now UNLIMITED on Higgsfield for 7 days.",
    "verified_date": "2026-11-12",
-   "notes": "Checked 2026-10-21. higgsfield.ai/pricing lists Wan 3.0 only at credit rates, and the Wan 3.0 Prime model page does not say unlimited. The Oct 20 end was an estimate. Archived. Unlimited generations on Higgsfield work on higgsfield.ai only, not on MCP, CLI, Canvas, or Supercomputer. Rechecked 2026-11-12 on higgsfield.ai/pricing (rendered) and Higgsfield's changelog. The pricing-page Plus and Ultra cards list 14-day unlimited Seedance 2.5 and 60-day unlimited image models (Nano Banana Pro, Seedream 5.0 Pro, GPT Image 2.5, GPT Image 2.6, plus five other image models when expanded: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, Flux.2 Pro). Wan 3.0 and Wan 3.0 Prime appear only in the credit-rate compare table (5/8.75/17.5 and 7.5/15/30 credits per 5s). The Oct 13, 2026 changelog entry, titled 'Unlimited Wan 3.0 for 7 days and 60% off on the API,' states terms as of October 13, 2026: a free week of Wan 3.0 and Wan 3.0 Prime for subscribers; clips up to 30 seconds at up to 1080p, in a shared queue, so speed depends on load; upgrades from Basic or Starter start the 7 days from that moment; availability is individual plans from Pro and above, monthly or annual. The separate API discount was until October 31, 2026. The Oct 20 end date for the unlimited week remains an estimate. Higgsfield's help article on unlimited models (checked 2026-11-12) says unlimited access applies only on higgsfield.ai, uses a toggle, runs in the standard queue, and is for personal, human use.",
+   "notes": "Checked 2026-10-21. higgsfield.ai/pricing lists Wan 3.0 only at credit rates, and the Wan 3.0 Prime model page does not say unlimited. The Oct 20 end was an estimate. Archived. Unlimited generations on Higgsfield work on higgsfield.ai only, not on MCP, CLI, Canvas, or Supercomputer. Rechecked 2026-11-12 on higgsfield.ai/pricing (rendered) and Higgsfield's changelog. The pricing-page Plus and Ultra cards list 14-day unlimited Seedance 2.5 and 60-day unlimited image models (Nano Banana Pro, Seedream 5.0 Pro, GPT Image 2.5, GPT Image 2.6, plus five other image models when expanded: Nano Banana, Kling O1 Image, Seedream 4.5, Seedream 5.0 Lite, Flux.2 Pro). Wan 3.0 and Wan 3.0 Prime appear only in the credit-rate compare table (5/8.75/17.5 and 7.5/15/30 credits per 5s). The Oct 13, 2026 changelog entry, titled 'Unlimited Wan 3.0 for 7 days and 60% off on the API,' states terms as of October 13, 2026: a free week of Wan 3.0 and Wan 3.0 Prime for subscribers; clips up to 30 seconds at up to 1080p, in a shared queue, so speed depends on load; upgrades from Basic or Starter start the 7 days from that moment; availability is individual plans from Pro and above, monthly or annual. The separate API discount was until October 31, 2026. The Oct 20 end date for the unlimited week remains an estimate. Higgsfield's help article on unlimited models (checked 2026-11-12) says unlimited access applies only on higgsfield.ai, uses a toggle, runs in the standard queue, and is for personal, human use. The original X post was deleted. The source link is Higgsfield's LinkedIn post, which says “Wan 3.0 is now unlimited on Higgsfield for 7 days, with 60% off the Higgsfield API.”",
    "examples": [],
    "sources": [
     {
@@ -2310,10 +2310,10 @@
    "end": null,
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/1996182977458704554",
+   "source_url": "https://www.linkedin.com/posts/higgsfield_traditional-editing-is-now-uselesskling-activity-7401797707947728896-MVhd",
    "source_quote": "Cyber Week, 70% off.",
    "verified_date": "2026-10-20",
-   "notes": "2025 holiday wave. Not a live 2026 offer.",
+   "notes": "2025 holiday wave. Not a live 2026 offer. The original X post was deleted. The source link is Higgsfield's LinkedIn post of Dec 2, 2025 (PT), which says “CYBER WEEK’s 70% OFF.”",
    "examples": []
   },
   {
@@ -2345,10 +2345,10 @@
    "end": null,
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/1997916638369513593",
+   "source_url": "https://www.linkedin.com/posts/higgsfield_12-hours-cyber-weekend-final-call-unlimited-activity-7403776624523022336-o3Un",
    "source_quote": "CYBER WEEKEND FINAL CALL, 70% off all models and apps.",
    "verified_date": "2026-10-20",
-   "notes": "2025 holiday wave. Not a live 2026 offer.",
+   "notes": "2025 holiday wave. Not a live 2026 offer. The original X post was deleted. The source link is Higgsfield's LinkedIn post, which says “70% OFF all models. 70% OFF all apps.”",
    "examples": []
   },
   {
@@ -2380,11 +2380,12 @@
    "end": null,
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/1998895357707825503",
+   "source_url": null,
    "source_quote": "Holiday Sale finale, 67% off with unlimited Kling 2.6 and a year of Nano Banana Pro.",
    "verified_date": "2026-10-20",
    "notes": "2025 holiday wave. Not a live 2026 offer.",
-   "examples": []
+   "examples": [],
+   "source_note": "Original X post since deleted. No replacement source found."
   },
   {
    "id": "hist-hf-2025-12-16-wan",
@@ -2415,11 +2416,12 @@
    "end": null,
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2000967638487646649",
+   "source_url": null,
    "source_quote": "Unlimited Wan 2.6 at 67% off.",
    "verified_date": "2026-10-20",
    "notes": "2025 holiday wave. Not a live 2026 offer.",
-   "examples": []
+   "examples": [],
+   "source_note": "Original X post since deleted. No replacement source found."
   },
   {
    "id": "hist-hf-2025-12-23-80",
@@ -2450,11 +2452,12 @@
    "end": "2025-12-26",
    "end_is_estimate": true,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2003276698520027462",
+   "source_url": null,
    "source_quote": "80% off, 3 DAYS ONLY.",
    "verified_date": "2026-10-20",
    "notes": "2025 holiday wave. The post said three days; Dec 26 is an estimate. Not a live 2026 offer.",
-   "examples": []
+   "examples": [],
+   "source_note": "Original X post since deleted. No replacement source found."
   },
   {
    "id": "hist-krea-2025-12-24",
@@ -2523,11 +2526,12 @@
    "end": "2026-01-07",
    "end_is_estimate": false,
    "status": "ended",
-   "source_url": "https://x.com/higgsfield_ai/status/2005696610752471549",
+   "source_url": null,
    "source_quote": "85% off for 2 years unlimited.",
    "verified_date": "2026-10-20",
    "notes": "2025 holiday wave, Dec 29 to Jan 7. Reopened for 48 hours on Jan 6. Not a live 2026 offer.",
-   "examples": []
+   "examples": [],
+   "source_note": "Original X post since deleted. No replacement source found."
   }
  ]
 }

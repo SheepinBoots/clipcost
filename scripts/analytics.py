@@ -29,7 +29,7 @@ from urllib.parse import urlsplit, parse_qsl
 SCRIPT_PATH = "/vf-events.js"
 SITE_HOSTS = {"vidfare.com", "www.vidfare.com"}
 # Shared hosts that a deal can cite but that are not the vendor itself.
-SHARED_HOSTS = {"x.com", "twitter.com", "openrouter.ai", "github.com", "youtube.com", "reddit.com", "discord.gg", "discord.com"}
+SHARED_HOSTS = {"x.com", "twitter.com", "openrouter.ai", "github.com", "youtube.com", "reddit.com", "discord.gg", "discord.com", "linkedin.com"}
 HOSTS_PLACEHOLDER = "/*VF_HOSTS*/{}"
 
 

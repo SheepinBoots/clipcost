@@ -8,7 +8,7 @@ import deals
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = "2026-10-20"
 OFFICIAL_HOSTS = (
-    "higgsfield.ai", "x.com", "krea.ai", "magnific.com", "runwayml.com", "fal.ai",
+    "higgsfield.ai", "x.com", "krea.ai", "magnific.com", "runwayml.com", "fal.ai", "linkedin.com",
 )
 
 
@@ -301,10 +301,10 @@ def main():
         raise SystemExit("hf-api-wan-60 should not stay live after the pages dropped the discount")
     if wan60.get("percent") is not None:
         raise SystemExit("hf-api-wan-60 should keep no single percent")
-    reply = "https://x.com/higgsfield_ai/status/2110074252171116649"
+    reply = "https://higgsfield.ai/creator-hub/changelog"
     extra_urls = [s.get("url") for s in wan60.get("sources") or [] if isinstance(s, dict)]
     if reply not in extra_urls or reply == wan60.get("source_url"):
-        raise SystemExit("hf-api-wan-60 missing the Oct 31 reply as a second source")
+        raise SystemExit("hf-api-wan-60 missing the Oct 31 changelog as a second source")
     if "https://open.higgsfield.ai/pricing" not in extra_urls:
         raise SystemExit("hf-api-wan-60 missing the API pricing page")
     if "Oct 31" not in wan60.get("notes", "") or "Nov 1" not in wan60.get("notes", ""):

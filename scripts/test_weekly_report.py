@@ -321,7 +321,7 @@ def main():
     assert "<h2>Promos ended</h2>" in launch_body
     assert "estimated" in launch_body
     assert "https://www.magnific.com/pricing" in launch_body
-    assert "https://x.com/higgsfield_ai/status/2110074247569924489" in launch_body
+    assert "https://www.linkedin.com/posts/higgsfield_wan-30-is-now-unlimited-on-higgsfield-for-activity-7515878808928063489-grCC" in launch_body
     assert "https://x.com/runwayml/status/2112925874144030784" in launch_body
     assert "https://x.com/RunwayMLDevs/status/2113711678399668463" in launch_body
     assert "https://x.com/higgsfield/status/2115929160447393797" in launch_body
