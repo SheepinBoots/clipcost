@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "853ad044c2f89c9ca4b96ad92227fc96ccc783935cdc69b0113f2e5e22a822ef"
+  "hash": "557e9dbddc04ed9447b2dd9f73af7d0e85b1316fdbfbef6a16756358a9644032"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-09",
-  "hash": "b579efc128eb1e9717a4dbe04f6cf4742ba326905fffc85e29698930ae365ed7"
+  "hash": "7dda865db0577232c905130ca3acfdec608a33c5e3303695da6d4b5a7db1598b"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -171,8 +171,8 @@
  },
  "/guides/higgsfield-black-friday/": {
   "published": "2026-11-12",
-  "modified": "2026-12-08",
-  "hash": "78873a4de4eb56f9f7e8f623b3d62f7ced184475f8afae06f7e30cfade948754"
+  "modified": "2026-12-09",
+  "hash": "e794e7dfd0770a0312c78ec9cd06cf0a851053140b2fba2897f28270c1e975e0"
  },
  "/guides/higgsfield-pricing/": {
   "published": "2026-11-13",
@@ -182,7 +182,7 @@
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
   "modified": "2026-12-09",
-  "hash": "52bef1a7ca6b108969b3fa592b403a3740696d4d1154850126694dc7d314314c"
+  "hash": "f2fbfaba6c315915baac7b2c65d6fd6ad6dd24308868367f509f217dfebb0546"
  },
  "/guides/higgsfield-vs-kling/": {
   "published": "2026-11-17",
