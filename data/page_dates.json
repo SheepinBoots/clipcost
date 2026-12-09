@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "82e9a3022a5d93dabc7c558e1c895a74d0f510bb7fe817fa3c10dd33a370b206"
+  "hash": "91fe0a7cc22c081a46f5ebe8dc448ccef8549ecda3233c210e06d535a8fbc4fc"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,7 +17,7 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "d44216980b50d380e37ba0a545535f35e2fa513c0117aafe06ac4b174e0edefc"
+  "hash": "cb8cca53f88e05587cae99bec67ac5ba5b5d2dec71ec9cc4171f2c997ff883ae"
  },
  "/changes/": {
   "published": "2026-10-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "b12700a4d066c2f4afe44a3767eae9a0625080db9b1a450882e8a69c96d101ea"
+  "hash": "0fcf99cdef272415eaf84522768a1f303014ed6c79682a01b401253fefef8613"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-08",
-  "hash": "b0f0e136d0f5d352f8cd22421a57d3517bf3a1f4068986a9078583968382955f"
+  "hash": "2bd6d18357bda2f48f13c143775061a2e3a55595f9e6d47185d006bca16dee84"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -102,7 +102,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2026-12-08",
-  "hash": "9f4d59e8cbe72860e3ff8968b601d480b6aeca43bac1bb74d0931df5325b17e9"
+  "hash": "91e20141064d3b2c2e2434b5fca24260ecd42ad7541ce8ade940081bb3bd9ad0"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
