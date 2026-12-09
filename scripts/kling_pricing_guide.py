@@ -341,11 +341,11 @@ def render(g):
     q_cheaper = "When is pay-as-you-go or a plan elsewhere cheaper?"
     a_cheaper = (
         f"The cheapest Kling 3.0 rate we track is {rate_money(cheapest['usd_per_second'])}/s "
-        f"on {cheapest['platform']} ({guide_tables.plan_label(cheapest)}, tier {g['shown_tier'](cheapest)}, {shown_resolution(cheapest)}, {guide_tables.audio_label(g, cheapest)}), "
+        f"on {cheapest['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest), g['shown_tier'](cheapest))}, {shown_resolution(cheapest)}, {guide_tables.prose_audio_label(g, cheapest)}), "
         f"{'a credit-plan estimate' if cheapest.get('status') == 'estimate' else 'a verified rate'}, "
         f"checked {checked_pt(cheapest.get('checked'))}. The cheapest verified rate is "
         f"{rate_money(cheapest_verified['usd_per_second'])}/s on {cheapest_verified['platform']} "
-        f"({guide_tables.plan_label(cheapest_verified)}, tier {g['shown_tier'](cheapest_verified)}, {shown_resolution(cheapest_verified)}, {guide_tables.audio_label(g, cheapest_verified)}). "
+        f"({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_verified), g['shown_tier'](cheapest_verified))}, {shown_resolution(cheapest_verified)}, {guide_tables.prose_audio_label(g, cheapest_verified)}). "
         f"Both undercut the official API's {rate_money(r059['usd_per_second'])}/s at 720p without audio. "
         "A credit-plan rate only holds if you use the credits you pay for. Official API "
         "rates can still be cheaper than some other APIs, including fal Pro and several "
@@ -436,15 +436,15 @@ def render(g):
         f"and {rate_money(r062['usd_per_second'])}/s with native audio ({ten_yes} per 10 seconds). "
         f"Those API figures match our catalog. The cheapest Kling 3.0 rate we track is "
         f"{rate_money(cheapest['usd_per_second'])}/s on {e(cheapest['platform'])} "
-        f"({e(guide_tables.plan_label(cheapest))}, {e(shown_resolution(cheapest))}, {e(guide_tables.audio_label(g, cheapest))}). "
+        f"({e(guide_tables.plan_label(cheapest))}, {e(shown_resolution(cheapest))}, {e(guide_tables.prose_audio_label(g, cheapest))}). "
         f"Kling's own guide prices app clips at 6 credits a second (720p, no audio), about {usd(8.80 / 660 * 6, 3)}/s on Standard at the ongoing price if you use every credit."
     )
 
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Cheapest catalog route.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_label(cheapest))}, tier {e(g['shown_tier'](cheapest))}, {e(shown_resolution(cheapest))}, {e(guide_tables.audio_label(g, cheapest))}), checked {e(checked_pt(cheapest.get('checked')))}.</li>
-<li><b>Cheapest verified pay-as-you-go rate.</b> {e(rate_money(cheapest_verified['usd_per_second']))}/s on {e(cheapest_verified['platform'])} ({e(shown_resolution(cheapest_verified))}, {e(guide_tables.audio_label(g, cheapest_verified))}), checked {e(checked_pt(cheapest_verified.get('checked')))}.</li>
+<li><b>Cheapest catalog route.</b> {e(rate_money(cheapest['usd_per_second']))}/s on {e(cheapest['platform'])} ({e(guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest), g['shown_tier'](cheapest)))}, {e(shown_resolution(cheapest))}, {e(guide_tables.prose_audio_label(g, cheapest))}), checked {e(checked_pt(cheapest.get('checked')))}.</li>
+<li><b>Cheapest verified pay-as-you-go rate.</b> {e(rate_money(cheapest_verified['usd_per_second']))}/s on {e(cheapest_verified['platform'])} ({e(shown_resolution(cheapest_verified))}, {e(guide_tables.prose_audio_label(g, cheapest_verified))}), checked {e(checked_pt(cheapest_verified.get('checked')))}.</li>
 <li><b>Official Kling API.</b> {e(rate_money(r059['usd_per_second']))}/s at 720p without audio ({e(ten_no)} per 10s) and {e(rate_money(r062['usd_per_second']))}/s with audio ({e(ten_yes)} per 10s), checked {e(checked_pt(r059.get('checked') or CHECKED))}.</li>
 <li><b>Official app plans.</b> From {usd(6.99)} first month ({usd(8.80)}/mo ongoing) for Standard (660 credits/mo), checked {e(checked_pt(CHECKED))}. At Kling's published 6 credits a second (720p, no audio), that is {usd(8.80 / 660 * 6, 3)}/s if you use every credit; see <a href="#credits-per-clip">credits per clip</a>.</li>
 </ul>

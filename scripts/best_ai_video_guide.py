@@ -408,8 +408,8 @@ def render(g):
         "overlapping 95% intervals, so this site does not treat those four as a "
         "settled 1–2–3–4 finish. Wan 3.0 is also the cheapest of that high-Elo group "
         f"in our catalog, at {rate_money(wan['usd_per_second'])}/s on {wan['platform']} "
-        f"({guide_tables.plan_label(wan)}, tier {g['shown_tier'](wan)}) at {g['shown_resolution'](wan)}, "
-        f"{guide_tables.audio_label(g, wan)}, if you use every credit you "
+        f"({guide_tables.plan_tier_phrase(guide_tables.plan_label(wan), g['shown_tier'](wan))}) at {g['shown_resolution'](wan)}, "
+        f"{guide_tables.prose_audio_label(g, wan)}, if you use every credit you "
         "pay for. If you only want the lowest dollar figure, use the cheapest-by-model "
         "guide instead."
     )
@@ -480,9 +480,8 @@ def render(g):
     a_prices = (
         f"Every dollar-per-second figure in the table below comes from data/prices.json ({rows_checked}), "
         f"sorted cheapest first. The lowest rate we track is {rate_money(cheapest_all['usd_per_second'])}/s "
-        f"for {names[cheapest_all['model']]} on {cheapest_all['platform']} ({guide_tables.plan_label(cheapest_all)}, "
-        f"tier {g['shown_tier'](cheapest_all)}, {g['shown_resolution'](cheapest_all)}, "
-        f"{guide_tables.audio_label(g, cheapest_all)}), {g['rate_label'](cheapest_all)}."
+        f"for {names[cheapest_all['model']]} on {cheapest_all['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_all), g['shown_tier'](cheapest_all))}, {g['shown_resolution'](cheapest_all)}, "
+        f"{guide_tables.prose_audio_label(g, cheapest_all)}), {g['rate_label'](cheapest_all)}."
     )
     faqs = [
         (QUESTION, a_best),
@@ -519,9 +518,9 @@ def render(g):
 <div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Top T2V Elo &amp; value.</b> <a href="{e(model_hrefs['wan-3-0'])}">Wan 3.0</a> leads AA-Video-T2V v2.1 at 1174 ±13 and costs {e(rate_money(wan['usd_per_second']))}/s on {e(wan['platform'])} ({e(guide_tables.plan_label(wan))}, {e(g['shown_resolution'](wan))}, {e(guide_tables.audio_label(g, wan))}).</li>
-<li><b>Top I2V Elo.</b> <a href="{e(model_hrefs['seedance-2-5'])}">Seedance 2.5</a> leads AA-Video-I2V v2.1 at 1161 ±15, from {e(rate_money(seedance['usd_per_second']))}/s on {e(seedance['platform'])} ({e(g['shown_resolution'](seedance))}, {e(guide_tables.audio_label(g, seedance))}).</li>
-<li><b>Cheapest catalog rate overall.</b> {e(rate_money(cheapest_all['usd_per_second']))}/s for {e(names[cheapest_all['model']])} on {e(cheapest_all['platform'])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g['shown_resolution'](cheapest_all))}, {e(guide_tables.audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
+<li><b>Top T2V Elo &amp; value.</b> <a href="{e(model_hrefs['wan-3-0'])}">Wan 3.0</a> leads AA-Video-T2V v2.1 at 1174 ±13 and costs {e(rate_money(wan['usd_per_second']))}/s on {e(wan['platform'])} ({e(guide_tables.plan_label(wan))}, {e(g['shown_resolution'](wan))}, {e(guide_tables.prose_audio_label(g, wan))}).</li>
+<li><b>Top I2V Elo.</b> <a href="{e(model_hrefs['seedance-2-5'])}">Seedance 2.5</a> leads AA-Video-I2V v2.1 at 1161 ±15, from {e(rate_money(seedance['usd_per_second']))}/s on {e(seedance['platform'])} ({e(g['shown_resolution'](seedance))}, {e(guide_tables.prose_audio_label(g, seedance))}).</li>
+<li><b>Cheapest catalog rate overall.</b> {e(rate_money(cheapest_all['usd_per_second']))}/s for {e(names[cheapest_all['model']])} on {e(cheapest_all['platform'])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g['shown_resolution'](cheapest_all))}, {e(guide_tables.prose_audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
 <li><b>Unranked on quality.</b> Runway Gen-4 and Wan 3.0 Prime were absent from the AA boards opened Nov 16, 2026, so quality stays unknown.</li>
 </ul>
 </div>

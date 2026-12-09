@@ -4,6 +4,7 @@ Every figure, seller, plan, tier, resolution, audio flag, status, checked date,
 and source URL comes straight from data/prices.json (g["rows"]). Reuses existing
 .tblwrap / .fit / .amt / .small / .badges markup and CSS classes.
 """
+import re
 from timefmt import day_label
 
 
@@ -46,6 +47,38 @@ def plan_label(r):
     if r.get("plan_name"):
         return r["plan_name"]
     return "pay-as-you-go API" if r.get("kind") == "api" else "not listed"
+
+
+def prose_audio_label(g, r):
+    """audio_label for running text: a bare "not stated" says which field it is about."""
+    label = audio_label(g, r)
+    return "audio not stated" if label == "not stated" else label
+
+
+def variant_with_audio(variant, audio):
+    """Variant name followed by its audio wording, without repeating audio the variant already names.
+
+    'veo3.1_fast (no audio)' + 'without audio' -> 'veo3.1_fast (no audio)'.
+    """
+    variant = (variant or "").strip()
+    audio = (audio or "").strip()
+    low = variant.lower()
+    if audio == "without audio" and re.search(r"\((?:no|without) audio\)", low):
+        return variant
+    if audio == "with audio" and re.search(r"\((?:with )?audio\)", low):
+        return variant
+    return f"{variant} {audio}".strip()
+
+
+def plan_tier_phrase(plan, tier):
+    """'plan, tier tier' for prose, with the tier left out when it repeats the plan name."""
+    plan = (plan or "").strip()
+    tier = (tier or "").strip()
+    if not tier or tier.casefold() == plan.casefold():
+        return plan
+    if not plan:
+        return f"tier {tier}"
+    return f"{plan}, tier {tier}"
 
 
 def usage_note(g, r):

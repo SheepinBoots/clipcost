@@ -429,13 +429,13 @@ def render(g):
         pub_rows = [r for r in rows if r.get("kind") == "api" and r.get("status") == "verified"]
         pub_best = min(pub_rows, key=lambda r: (r["usd_per_second"], r["id"])) if pub_rows else None
         pub_line = (
-            f'<li><b>Lowest published API rate (no credits required).</b> {e(rate_money(pub_best["usd_per_second"]))}/s for {e(models[pub_best["model"]]["name"])} on {e(pub_best["platform"])} ({e(shown_resolution(pub_best))}, {e(guide_tables.audio_label(g, pub_best))}), checked {e(timefmt.day_label(pub_best.get("checked")))}.</li>'
+            f'<li><b>Lowest published API rate (no credits required).</b> {e(rate_money(pub_best["usd_per_second"]))}/s for {e(models[pub_best["model"]]["name"])} on {e(pub_best["platform"])} ({e(shown_resolution(pub_best))}, {e(guide_tables.prose_audio_label(g, pub_best))}), checked {e(timefmt.day_label(pub_best.get("checked")))}.</li>'
             if pub_best else ""
         )
         takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Overall lowest tracked rate.</b> {e(rate_money(best_row["usd_per_second"]))}/s for {e(models[best_row["model"]]["name"])} on {e(best_row["platform"])} ({e(guide_tables.plan_label(best_row))}, tier {e(shown_tier(best_row))}, {e(shown_resolution(best_row))}, {e(guide_tables.audio_label(g, best_row))}), checked {e(timefmt.day_label(best_row.get("checked")))}.</li>
+<li><b>Overall lowest tracked rate.</b> {e(rate_money(best_row["usd_per_second"]))}/s for {e(models[best_row["model"]]["name"])} on {e(best_row["platform"])} ({e(guide_tables.plan_tier_phrase(guide_tables.plan_label(best_row), shown_tier(best_row)))}, {e(shown_resolution(best_row))}, {e(guide_tables.prose_audio_label(g, best_row))}), checked {e(timefmt.day_label(best_row.get("checked")))}.</li>
 {pub_line}
 <li><b>Nine covered models.</b> The table below ranks all {len(picks)} covered models cheapest first; Krea is excluded from $/s rankings because it sells units without a per-second video rate.</li>
 <li><b>Independent order.</b> Affiliate links never change this price order.</li>

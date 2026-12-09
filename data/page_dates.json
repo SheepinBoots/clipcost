@@ -106,18 +106,18 @@
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
-  "modified": "2026-12-08",
-  "hash": "03cf126a87597cf8f5065ec3c0bb537159dc63ef105cf0907bbeaf4cfdfbc716"
+  "modified": "2026-12-09",
+  "hash": "1abc368ddd1e0eb7c34a15cd25269bb3fb5780de0bde9b24497294cd4fe8ae4c"
  },
  "/guides/cheapest-ai-video-generator/": {
   "published": "2026-10-31",
   "modified": "2026-12-09",
-  "hash": "fca44430217751b5cfb48211f0742abb095bfdf36132e31232c1601031246370"
+  "hash": "85a4321240525f376d2477039bf5780d98a26d7fedcb1533ffd7df7c15d19956"
  },
  "/guides/cheapest-kling-3-0/": {
   "published": "2026-11-17",
-  "modified": "2026-12-08",
-  "hash": "0479b4f14d630332fd594510ec029f2563c05f3632400c4d3555507d9dd03ff3"
+  "modified": "2026-12-09",
+  "hash": "52cff2650057e94c08d68105c7804f5495ae099fe05ef1df213c1ab7968058c4"
  },
  "/guides/cheapest-seedance-2-5/": {
   "published": "2026-11-12",
@@ -141,8 +141,8 @@
  },
  "/guides/free-ai-video-generators/": {
   "published": "2026-11-15",
-  "modified": "2026-12-08",
-  "hash": "031801cfd68a88d3da6f58015f0440d3cb0e1c734f8fbdb30f4d096228f59265"
+  "modified": "2026-12-09",
+  "hash": "57f439da8103e4b9960587b54978f0e5885838a21151d2eb340ed2070be7f816"
  },
  "/guides/free-image-to-video-ai/": {
   "published": "2026-11-16",
@@ -177,7 +177,7 @@
  "/guides/higgsfield-pricing/": {
   "published": "2026-11-13",
   "modified": "2026-12-09",
-  "hash": "b994a6f088f01219bc5d32491c70dcd6680729786137c178f4fb50f763c482fc"
+  "hash": "1ca6b08839a8bb96909adabdcee7020c7b466e521900ab6adc8a0ae52080f104"
  },
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
@@ -201,18 +201,18 @@
  },
  "/guides/is-kling-ai-free/": {
   "published": "2026-11-24",
-  "modified": "2026-12-08",
-  "hash": "75bca869e4795eabbf54bebeb96e2fb76eb0c1fba16607eb426e2c9c66ab9ea0"
+  "modified": "2026-12-09",
+  "hash": "99a0363168a54231ea9b1db90753012cfcd38d36ce289d2a3d4c709803105771"
  },
  "/guides/kling-ai-pricing/": {
   "published": "2026-11-14",
-  "modified": "2026-12-06",
-  "hash": "3a8bdd5c984a78b2e7c2f0611fc264823f0c55d575e64f2628c9db5b2bafcef9"
+  "modified": "2026-12-09",
+  "hash": "868009cbc0c1eac735922ead7c6bf6aeafe1d13a472ef3c62c4498548ddea168"
  },
  "/guides/runway-pricing/": {
   "published": "2026-11-15",
   "modified": "2026-12-09",
-  "hash": "97329a548ca11c5e6b0afa33ac8bb555a189ff45ab7d6a21a06bd6076585b43b"
+  "hash": "30b1672be425585af7ee8b2f72068422c7070234398db7694b3a46c70ffce3dd"
  },
  "/guides/seedance-2-5-unlimited/": {
   "published": "2026-11-11",
@@ -222,7 +222,7 @@
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
   "modified": "2026-12-09",
-  "hash": "9ebceb9839a0dfcfe7011029222cd0de3c4eb762b31301d0c16927a95f0b3145"
+  "hash": "43f52e5a5346d01ce025925dded66ede091245de4c56e20c8c44f19e624e248c"
  },
  "/guides/wan-3-0-unlimited/": {
   "published": "2026-11-12",

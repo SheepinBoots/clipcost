@@ -8,6 +8,7 @@ prices.json "flow" section. Google Cloud "/ 1 count" list lines are vendor
 list prices, not catalog rows, and are not ranked.
 """
 import deal_copy
+import guide_tables
 from timefmt import day_label, utc_span
 
 PATH = "/guides/veo-3-1-pricing/"
@@ -396,11 +397,11 @@ def render(g):
     lead = (
         f"As of {e(day_label(cheapest.get('checked') or LAST))}, the cheapest Veo 3.1 rate we track is "
         f"{cheap_s} per second for {e(cheapest.get('variant') or 'Veo 3.1')} at {e(g['shown_resolution'](cheapest))} "
-        f"on {e(cheapest['platform'])}’s {e(g['shown_tier'](cheapest))} plan, {_audio_word(g, cheapest)}, "
+        f"on {e(cheapest['platform'])}’s {e(g['shown_tier'](cheapest))} plan, {guide_tables.prose_audio_label(g, cheapest)}, "
         f"{e(g['rate_label'](cheapest))} and priced on a {e(str(cheapest.get('clip_seconds') or 4))}-second clip "
         f"({clip4} a clip), assuming every credit you pay for is used.{sale_lead} "
-        f"The cheapest pay-as-you-go rate is {api_s} per second for {e(api.get('variant') or 'Veo 3.1')} "
-        f"{_audio_word(g, api)} on the {e(api['platform'])}, a published rate "
+        f"The cheapest pay-as-you-go rate is {api_s} per second for {e(guide_tables.variant_with_audio(api.get('variant') or 'Veo 3.1', guide_tables.prose_audio_label(g, api)))} "
+        f"on the {e(api['platform'])}, a published rate "
         f"({_clip(g, api, 8)} for an 8-second clip). "
         f"Google no longer sells Veo 3.1 pay as you go: its Gemini API preview models were shut down Oct 22, 2026, "
         f"and Google Cloud lists its current Veo 3.1 models as Provisioned Throughput or fixed quota only. "
@@ -413,10 +414,10 @@ def render(g):
         "<h2>Key takeaways</h2>\n<ul>\n"
         f"<li><b>Cheapest if you use every credit.</b> {e(cheap_s)}/s for {e(cheapest.get('variant'))} on "
         f"{e(cheapest['platform'])}, {e(g['shown_tier'](cheapest))}, {e(g['shown_resolution'](cheapest))}, "
-        f"{_audio_word(g, cheapest)}, {e(g['rate_label'](cheapest))}, checked {e(day_label(cheapest.get('checked')))}."
+        f"{guide_tables.prose_audio_label(g, cheapest)}, {e(g['rate_label'](cheapest))}, checked {e(day_label(cheapest.get('checked')))}."
         f"{sale_take}</li>\n"
-        f"<li><b>Cheapest pay as you go.</b> {e(api_s)}/s for {e(api.get('variant') or 'Veo 3.1 Fast')} "
-        f"{_audio_word(g, api)} on the {e(api['platform'])}, or {e(audio_s)}/s with audio, published rates checked "
+        f"<li><b>Cheapest pay as you go.</b> {e(api_s)}/s for {e(guide_tables.variant_with_audio(api.get('variant') or 'Veo 3.1 Fast', guide_tables.prose_audio_label(g, api)))} "
+        f"on the {e(api['platform'])}, or {e(audio_s)}/s with audio, published rates checked "
         f"{e(day_label(api.get('checked')))}.</li>\n"
         f"<li><b>Full Veo 3.1, not Fast.</b> From {e(full_s)}/s on {e(full['platform'])}, {e(g['shown_tier'](full))}, "
         f"{e(g['shown_resolution'](full))}, {e(g['rate_label'](full))}. By API, from {e(full_api_s)}/s without audio "
@@ -441,7 +442,7 @@ def render(g):
     if float(nxt["usd_per_second"]) == float(nxt2["usd_per_second"]):
         next_sentence = (
             f"Next in the sort is a tie at {nxt_s} per second: "
-            f"{e(nxt.get('variant') or 'Veo 3.1')} {_audio_word(g, nxt)} on the {e(nxt['platform'])}, "
+            f"{e(guide_tables.variant_with_audio(nxt.get('variant') or 'Veo 3.1', guide_tables.prose_audio_label(g, nxt)))} on the {e(nxt['platform'])}, "
             f"a published rate with resolution {e(g['shown_resolution'](nxt))}, and "
             f"{e(nxt2.get('variant') or 'Veo 3.1')} on {e(nxt2['platform'])} {e(g['shown_tier'](nxt2))} at "
             f"{e(g['shown_resolution'](nxt2))}, {e(g['rate_label'](nxt2))}."
@@ -455,7 +456,7 @@ def render(g):
     a_cheap = (
         f"Sorting every current Veo 3.1 row in our catalog by price per second on {day_label(cheapest.get('checked') or LAST)}, "
         f"the cheapest is {cheap_s} per second for {cheapest.get('variant') or 'Veo 3.1'} on {cheapest['platform']}, "
-        f"plan tier {g['shown_tier'](cheapest)}, {g['shown_resolution'](cheapest)}, {_audio_word(g, cheapest)}, "
+        f"plan tier {g['shown_tier'](cheapest)}, {g['shown_resolution'](cheapest)}, {guide_tables.prose_audio_label(g, cheapest)}, "
         f"{g['rate_label'](cheapest)}. {cheapest['platform']} prices it per {cheapest.get('clip_seconds') or 4}-second clip, "
         f"{clip4} a clip, and the rate assumes every credit you pay for is used.{sale_section} "
         f"{next_sentence} At {nxt_s} per second, a 5-second clip is {_clip(g, nxt, 5)} and an 8-second clip is {_clip(g, nxt, 8)}."
