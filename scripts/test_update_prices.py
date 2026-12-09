@@ -72,7 +72,7 @@ def main():
     assert up.retired({"retiring_on": "2026-12-05", "retired_confirmed": True}, "2026-12-05") is True
     assert up.retired({"retiring_on": "2026-12-05", "retired_confirmed_on": "2026-12-06"}, "2026-12-06") is True
     lite = next(rec for kind, rec in flow if rec["id"] == "flow-veo31-lite")
-    text = "Veo 3.1 - Lite 4s, 6s, 8s videos Non-Ultra subscribers: 10 Ultra subscribers: 5 Veo 3.1 - Fast"
+    text = "Generate 4s, 6s, or 8s videos Google AI Ultra subscribers 720p 5 credits All other users 10 credits"
     assert [up.check(text, c)[0] for c in lite["checks"] if not c.get("phrase")] == ["ok", "ok"]
     # Krea's plan cards come in several A/B layouts. The embedded SvelteKit plan data
     # is read instead, and only amounts marked currency="usd" are emitted.

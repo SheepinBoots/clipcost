@@ -1,9 +1,9 @@
 {
- "run": "2026-12-09T01:20:30Z",
+ "run": "2026-12-09T16:03:34Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15903
+   "chars": 16132
   },
   "hf_api": {
    "status": "fetched",
@@ -39,11 +39,11 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1615
+   "chars": 1622
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4619
+   "chars": 4620
   },
   "runway": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1696396
+   "chars": 1727288
   },
   "krea": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 9797
+   "chars": 10259
   },
   "kling_app": {
    "status": "manual",
@@ -100,180 +100,6 @@
   }
  },
  "findings": [
-  {
-   "kind": "row",
-   "id": "r022",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "standard rates are ${N} , ${X} , and ${X} per second at 480p , 768p , and 1080p",
-   "old": 0.05,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max"
-  },
-  {
-   "kind": "row",
-   "id": "r022",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r023",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "standard rates are ${N} , ${X} , and ${X} per second at 480p , 768p , and 1080p",
-   "old": 0.025,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo"
-  },
-  {
-   "kind": "row",
-   "id": "r023",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r179",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "standard rates are ${X} , ${N} , and ${X} per second at 480p , 768p , and 1080p",
-   "old": 0.08,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max"
-  },
-  {
-   "kind": "row",
-   "id": "r179",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r180",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "standard rates are ${X} , ${X} , and ${N} per second at 480p , 768p , and 1080p",
-   "old": 0.16,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max"
-  },
-  {
-   "kind": "row",
-   "id": "r180",
-   "source": "fal_h3max",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r184",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "standard rates are ${X} , ${N} , and ${X} per second at 480p , 768p , and 1080p",
-   "old": 0.04,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo"
-  },
-  {
-   "kind": "row",
-   "id": "r184",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r185",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "standard rates are ${X} , ${X} , and ${N} per second at 480p , 768p , and 1080p",
-   "old": 0.08,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo"
-  },
-  {
-   "kind": "row",
-   "id": "r185",
-   "source": "fal_h3turbo",
-   "status": "missing",
-   "needle": "Billing is calculated per second of video generated",
-   "old": null,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "fal",
-   "variant": "MiniMax H3 Max Turbo",
-   "phrase": true
-  },
-  {
-   "kind": "flow_cost",
-   "id": "flow-veo31-lite",
-   "source": "gflow_credits",
-   "status": "missing",
-   "needle": "Veo 3.1 - Lite 4s, 6s, 8s videos Non-Ultra subscribers: {N} Ultra subscribers: {X}",
-   "old": 10,
-   "new": null,
-   "model": "veo-3-1",
-   "platform": null,
-   "variant": "Veo 3.1 Lite"
-  },
-  {
-   "kind": "flow_cost",
-   "id": "flow-veo31-lite",
-   "source": "gflow_credits",
-   "status": "missing",
-   "needle": "Veo 3.1 - Lite 4s, 6s, 8s videos Non-Ultra subscribers: {X} Ultra subscribers: {N}",
-   "old": 5,
-   "new": null,
-   "model": "veo-3-1",
-   "platform": null,
-   "variant": "Veo 3.1 Lite"
-  },
   {
    "kind": "flow_cost",
    "id": "flow-veo31-fast",
@@ -450,63 +276,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 00 Days 00 Days 22 Hours 22 Hours 37 Minutes 37"
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 00 Days 00 Days 07 Hours 07 Hours 54 Minutes 54"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 01 Days 01 Days 08 Hours 08 Hours 00 Minutes 00"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "y $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "ons ~16 Seedance 2.5 videos $9 $5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "ns ~65 Seedance 2.5 videos $35 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "5 videos 40k 60k 80k 100k $105 $63 /month Get Max Save $504 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
+   "snippet": "the special discount on plans, up to 70% OFF Get Happy Wan with up to 70% OFF Up to 70% OFF plans ends in... 00 Days 00 Days 08 Hours 08 Hours 01 Minutes 01"
   }
  ],
  "deal_scan": {
@@ -547,12 +324,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 9
+  "candidates": 2
  },
  "counts": {
-  "ok": 386,
+  "ok": 400,
   "changed": 0,
-  "missing": 28,
+  "missing": 14,
   "skipped": 7
  }
 }
