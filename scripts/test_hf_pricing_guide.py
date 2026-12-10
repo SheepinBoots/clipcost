@@ -113,7 +113,7 @@ def main():
         if "sale has ended" in text.lower():
             errors.append("says the Black Friday sale has ended while its deal is live")
     else:
-        if "Black Friday sale has ended" not in text:
+        if f"{st['name']} has ended" not in text:
             errors.append("ended Black Friday sale is not described as ended")
         if "live until" in text or "is live on its pricing page" in text:
             errors.append("ended Black Friday sale still described as live")

@@ -28,8 +28,8 @@ CHECKED = "2026-11-13"
 # The live sale_11_11 record on 2026-11-17 is the Black Friday window below.
 SALE_ENDS_UTC = "2026-11-15T00:00:00Z"
 SALE_ENDS_PT = "Nov 14, 2026, 7:00 PM ET (4:00 PM PT)"
-BF_CHECKED = "2026-12-04"
-BF_CHECKED_WHEN = "Dec 4, 2026, 3:20 PM ET (12:20 PM PT)"
+BF_CHECKED = "2026-12-09"
+BF_CHECKED_WHEN = "Dec 9, 2026, 7:15 PM ET (4:15 PM PT)"
 from timefmt import et_pt  # noqa: E402,F401
 import deal_copy  # noqa: E402
 

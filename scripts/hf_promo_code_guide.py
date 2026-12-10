@@ -13,8 +13,8 @@ LABEL = "Higgsfield promo codes"
 PHRASE = "Higgsfield promo code and current deals"
 import timefmt as _tf
 QUESTION = "Is there a Higgsfield promo code in " + _tf.us_today().strftime("%B %Y") + "?"
-CHECKED = "2026-12-04"
-CHECKED_WHEN = "Dec 4, 2026, 3:20 PM ET (12:20 PM PT)"
+CHECKED = "2026-12-09"
+CHECKED_WHEN = "Dec 9, 2026, 7:15 PM ET (4:15 PM PT)"
 RECHECK_WHEN = CHECKED_WHEN
 # Help center, changelog, and X posts were last read on this earlier check.
 EARLIER_WHEN = "Nov 19, 2026, 7:20 PM ET (4:20 PM PT)"

@@ -249,8 +249,8 @@ date,tier,models_priced,median_usd_per_second,cheapest_usd_per_second,cheapest_m
 2026-12-08,720p,7,0.04125,0.0225,Wan 3.0,Higgsfield,720p,r101,verified,59e9326
 2026-12-08,1080p,7,0.0825,0.02625,Kling 3.0,Higgsfield,1080p,r115,estimate,59e9326
 2026-12-08,4k,3,0.209,0.09,Kling 3.0,Higgsfield,4K,r119,estimate,59e9326
-2026-12-09,any,9,0.0225,0.01125,Wan 3.0,Higgsfield,480p,r096,verified,current
-2026-12-09,480p,5,0.02,0.01125,Wan 3.0,Higgsfield,480p,r096,verified,current
-2026-12-09,720p,7,0.04125,0.0225,Wan 3.0,Higgsfield,720p,r101,verified,current
-2026-12-09,1080p,7,0.0825,0.02625,Kling 3.0,Higgsfield,1080p,r115,estimate,current
-2026-12-09,4k,3,0.209,0.09,Kling 3.0,Higgsfield,4K,r119,estimate,current
+2026-12-09,any,9,0.045,0.02,Grok Imagine Video 1.5,Runway API,480p,r055,verified,current
+2026-12-09,480p,5,0.025,0.02,Grok Imagine Video 1.5,Runway API,480p,r055,verified,current
+2026-12-09,720p,7,0.07,0.03,Grok Imagine Video 1.5,Runway API,720p,r056,verified,current
+2026-12-09,1080p,7,0.104,0.0525,Kling 3.0,Higgsfield,1080p,r115,estimate,current
+2026-12-09,4k,3,0.209,0.18,Kling 3.0,Higgsfield,4K,r119,estimate,current
