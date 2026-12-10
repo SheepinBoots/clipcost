@@ -140,6 +140,9 @@ def strip_volatile(html):
     # The FirstPromoter sub-id (fp_sid=<page slug>) on Higgsfield affiliate hrefs
     # is a tracking parameter, not visible content, so it does not move page dates.
     html = re.sub(r"&(?:amp;)?fp_sid=[a-z0-9-]+", "", html)
+    # The Impact site-verification meta tag in the homepage <head> is not
+    # visible content, so it does not move the homepage dates.
+    html = re.sub(r"<meta name='impact-site-verification' value='[^']*'>\n?", "", html)
     return html
 
 

@@ -700,6 +700,10 @@ def insert_hub_sponsor(path, body):
         return body
     return body[:m.end()] + "\n" + box + body[m.end():]
 
+# Impact site verification for the PixVerse affiliate program. Homepage only,
+# written exactly as Impact gives it (attribute name "value", single quotes).
+IMPACT_VERIFICATION_HOME = "<meta name='impact-site-verification' value='9477140a-b29e-49c8-a0f1-1f6aea9d0c2d'>\n"
+
 def page(path, title, desc, body, active="", extra_head="", dest=None, reports_nav=None, robots="index,follow", canonical=True, before_count=""):
     body = insert_hub_sponsor(path, body)
     body = with_affiliate_note(body)
@@ -722,7 +726,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
     og_url_html = f'<meta property="og:url" content="{canon}">' if canonical else ""
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="google-site-verification" content="nlx0gVcAU_holiR5TLbIUc0ECk-VPLUPKHiVqlGNCIM" />
-<meta name="viewport" content="width=device-width,initial-scale=1">
+{IMPACT_VERIFICATION_HOME if path == "/" else ""}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 {canon_html}<meta name="robots" content="{robots}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
