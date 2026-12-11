@@ -28,15 +28,20 @@ CHECKED = "2026-11-13"
 # The live sale_11_11 record on 2026-11-17 is the Black Friday window below.
 SALE_ENDS_UTC = "2026-11-15T00:00:00Z"
 SALE_ENDS_PT = "Nov 14, 2026, 7:00 PM ET (4:00 PM PT)"
-BF_CHECKED = "2026-12-09"
-BF_CHECKED_WHEN = "Dec 9, 2026, 7:15 PM ET (4:15 PM PT)"
+BF_CHECKED = "2026-12-10"
+BF_CHECKED_WHEN = "Dec 10, 2026, 7:46 PM ET (4:46 PM PT)"
+# Business seat prices were last read on pricing.md and the plans API at this time.
+BUSINESS_CHECKED_WHEN = "Dec 9, 2026, 7:15 PM ET (4:15 PM PT)"
 from timefmt import et_pt  # noqa: E402,F401
 import deal_copy  # noqa: E402
 
-# Ultra 6K / 9K annual monthly-equivalent prices after the sale. Not in the
-# catalog; None means "unknown" until read on Higgsfield's own page.
-POST_SALE_6K_ANNUAL = 162
-POST_SALE_9K_ANNUAL = 220
+# Regular Ultra 6K / 9K prices read on Dec 9, 2026, 7:15 PM ET (4:15 PM PT), between
+# the December sale and the Seedance 2.5 Draft sale. Not in the catalog. Shown only
+# when no sale is live; during a sale the tables use the live deal records.
+REGULAR_6K_ANNUAL = 162
+REGULAR_9K_ANNUAL = 220
+REGULAR_6K_FIRST = 220
+REGULAR_9K_FIRST = 310
 
 # Official credits per clip from the pricing-page compare table (annual payload
 # the page loads), checked 2026-11-13; Wan 3.0 and Wan 3.0 Prime re-read
@@ -192,7 +197,7 @@ def render(g):
         six_a = deal_copy.price_after(st, "hf-ultra-6k-annual")
         nine_a = deal_copy.price_after(st, "hf-ultra-9k-annual")
     else:
-        six_a, nine_a = POST_SALE_6K_ANNUAL, POST_SALE_9K_ANNUAL
+        six_a, nine_a = REGULAR_6K_ANNUAL, REGULAR_9K_ANNUAL
     first = {i: deal_copy.price_after(st, i) for i in ("hf-plus-monthly-first", "hf-ultra-monthly-first", "hf-ultra-6k-monthly-first", "hf-ultra-9k-monthly-first")}
     q1 = QUESTION
     if live:
@@ -206,6 +211,9 @@ def render(g):
             f"Annual Ultra 6K is {money(six_a)}/mo and Ultra 9K is {money(nine_a)}/mo, billed yearly (lists $258 and $387). "
             "First month on monthly billing, then renewal at list: " + "; ".join(first_bits) + ". "
             f"Plus monthly stays at {money(plus_m)}/mo with no first-month discount. "
+            + (f"Before this sale, on {BUSINESS_CHECKED_WHEN}, the regular prices for Ultra 6K and Ultra 9K were {money(REGULAR_6K_ANNUAL)} and "
+               f"{money(REGULAR_9K_ANNUAL)} a month on annual billing, and {money(REGULAR_6K_FIRST)} and {money(REGULAR_9K_FIRST)} for the first month on monthly billing. "
+               if st.get("prefix") == deal_copy.HF_DRAFT_PREFIX else "") +
             "The visible banner is a countdown only, and vendors sometimes extend sales. "
         )
     else:
@@ -325,8 +333,8 @@ def render(g):
         _sale_st = f"ended {st['end']}"
         _unk_sale = "" if (six_a and nine_a) else "Ultra 6K and 9K annual prices after the sale; "
     a_unknown = (
-        f"Confirmed {BF_CHECKED_WHEN} on Higgsfield's pricing page and pricing.md: plan prices in the table above, "
-        f"business seat prices, {st['name']} status ({_sale_st}), and Wan 3.0 credits per clip. "
+        f"Confirmed {BF_CHECKED_WHEN} on Higgsfield's pricing page and pricing.md: individual plan prices in the table above "
+        f"and {st['name']} status ({_sale_st}). Business seat prices and Wan 3.0 credits per clip were confirmed {BUSINESS_CHECKED_WHEN}. "
         f"Other compare-table credits per clip were checked {checked_pt(CHECKED)}. The 11.11 sale ended at {SALE_ENDS_PT}. "
         f"Unknown: tax-inclusive checkout totals; {_unk_sale}when the Unlimited models for 7 days window starts; "
         "the five unnamed other unlimited models; published credit cost for Gemini Omni Flash or Runway Gen-4; "
@@ -353,14 +361,14 @@ def render(g):
         ("Plus", "annual", f"{plus_c:,}", f"{money(plus_m)}/mo (${plus_m*12:,}/yr)", sale_cell("hf-plus-annual"), "unknown after the sale" if live else f"{money(pa)}/mo billed yearly", when),
         ("Ultra 3K", "monthly", f"{ultra_c:,}", money(ultra_m), sale_cell("hf-ultra-monthly-first", " first month"), money(ultra_m), when),
         ("Ultra 3K", "annual", f"{ultra_c:,}", f"{money(ultra_m)}/mo (${ultra_m*12:,}/yr)", sale_cell("hf-ultra-annual"), "unknown after the sale" if live else f"{money(ua)}/mo billed yearly", when),
-        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month", "$220 first month"), "$250", when),
+        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month", f"{money(REGULAR_6K_FIRST)} first month"), "$250", when),
         ("Ultra 6K", "annual", "6,000", "$258/mo billed yearly", sale_cell("hf-ultra-6k-annual"), "unknown after the sale" if live else f"{money(six_a)}/mo billed yearly", when),
-        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month", "$310 first month"), "$375", when),
+        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month", f"{money(REGULAR_9K_FIRST)} first month"), "$375", when),
         ("Ultra 9K", "annual", "9,000", "$387/mo billed yearly", sale_cell("hf-ultra-9k-annual"), "unknown after the sale" if live else f"{money(nine_a)}/mo billed yearly", when),
-        ("Team (per seat)", "monthly", "1,000 / seat", "$79", "$60/seat/mo", "$60/seat/mo", "pricing.md and plans API, " + BF_CHECKED_WHEN + "; 2–9 members"),
-        ("Team (per seat)", "annual", "1,000 / seat", "$79/seat/mo", "$45/seat/mo billed $539.98 yearly", "$45/seat/mo billed $539.98 yearly", "pricing.md and plans API, " + BF_CHECKED_WHEN + "; 2–9 members"),
-        ("Scale (per seat)", "monthly", "2,500 / seat", "$215", "$119.99/seat/mo", "$119.99/seat/mo", "pricing.md and plans API, " + BF_CHECKED_WHEN + "; 5–15 members; after business verification"),
-        ("Scale (per seat)", "annual", "2,500 / seat", "$215/seat/mo", "$80/seat/mo billed $960.02 yearly", "$80/seat/mo billed $960.02 yearly", "pricing.md and plans API, " + BF_CHECKED_WHEN + "; 5–15 members"),
+        ("Team (per seat)", "monthly", "1,000 / seat", "$79", "$60/seat/mo", "$60/seat/mo", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 2–9 members"),
+        ("Team (per seat)", "annual", "1,000 / seat", "$79/seat/mo", "$45/seat/mo billed $539.98 yearly", "$45/seat/mo billed $539.98 yearly", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 2–9 members"),
+        ("Scale (per seat)", "monthly", "2,500 / seat", "$215", "$119.99/seat/mo", "$119.99/seat/mo", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 5–15 members; after business verification"),
+        ("Scale (per seat)", "annual", "2,500 / seat", "$215/seat/mo", "$80/seat/mo billed $960.02 yearly", "$80/seat/mo billed $960.02 yearly", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 5–15 members"),
         ("Enterprise", "custom", "custom", "Contact sales", "custom", "custom", "no public $/seat"),
     ]
     plan_body = "".join(
@@ -554,7 +562,7 @@ def render(g):
     derived_tail = ("plus Ultra 6K annual and Ultra 9K annual. Ultra 9K annual has the lowest credit price of those plans."
                     if (six_a and nine_a) else "Ultra 6K and 9K annual are left out until their post-sale prices are confirmed.")
     lead = (
-        f"Higgsfield’s current individual and business plan prices are taken from the official pricing page, re-read {BF_CHECKED_WHEN}. "
+        f"Higgsfield’s current individual plan prices are taken from the official pricing page, re-read {BF_CHECKED_WHEN}; business seat prices were last read {BUSINESS_CHECKED_WHEN}. "
         + deal_copy.hf_sale_sentence(st) + " " +
         f"The lowest Higgsfield plan rate already in this catalog is {rate_money(best_plan['usd_per_second'])}/s "
         f"({best_plan['variant']}, {shown_resolution(best_plan)}), assuming every paid credit is used. "
@@ -583,7 +591,7 @@ def render(g):
 {cat_table}
 
 <h2>{e(q1)}</h2>
-<p>{e(a1)} Sources: {src(HF_PRICING, "higgsfield.ai/pricing")} (Individual Annual / Monthly and Business tabs, re-read {checked_pt(BF_CHECKED)}), the public plans API that page loads, and {src(HELP_PLANS, "How do Higgsfield plans work?")}.</p>
+<p>{e(a1)} Sources: {src(HF_PRICING, "higgsfield.ai/pricing")} (Individual Annual and Monthly tabs, re-read {checked_pt(BF_CHECKED)}; Business tab, read {e(BUSINESS_CHECKED_WHEN)}), the public plans API that page loads, and {src(HELP_PLANS, "How do Higgsfield plans work?")}.</p>
 {plan_table}
 <p class="small">Dollar amounts are US list prices as shown, before VAT and local taxes. Team and Scale cards default to 5 seats; Team allows 2–9 members and Scale 5–15. Bonus business credits expire in 30 days and are not included in the credit-price math below. Unused first-month credits roll over on Team and Scale, per the cards.</p>
 
@@ -621,7 +629,7 @@ def render(g):
 
 <h2>{e(q_unknown)}</h2>
 <p>{e(a_unknown)}</p>
-<p><b>Confirmed {e(BF_CHECKED_WHEN)} on Higgsfield’s own pricing page and pricing.md:</b> the plan prices in the table above, the business seat prices, the {e(st['name'])} status and the end time in its sale record ({e(sale_status)}), and the Wan 3.0 credits per clip. Other credits per clip in the compare table were checked {checked_pt(CHECKED)}. The 11.11 sale ended at {SALE_ENDS_PT}. Catalog dollar-per-second rows use the plan prices last checked {LAST}. Higgsfield API “from” list prices were last checked {checked_pt(CHECKED)}.</p>
+<p><b>Confirmed {e(BF_CHECKED_WHEN)} on Higgsfield’s own pricing page and pricing.md:</b> the individual plan prices in the table above and the {e(st['name'])} status and the end time in its sale record ({e(sale_status)}). The business seat prices and the Wan 3.0 credits per clip were confirmed {e(BUSINESS_CHECKED_WHEN)}. Other credits per clip in the compare table were checked {checked_pt(CHECKED)}. The 11.11 sale ended at {SALE_ENDS_PT}. Catalog dollar-per-second rows use the plan prices last checked {LAST}. Higgsfield API “from” list prices were last checked {checked_pt(CHECKED)}.</p>
 <p><b>Unknown:</b> tax-inclusive checkout totals; {e(unknown_sale)}when the “Unlimited models for 7 days” window starts; the five unnamed “other” unlimited models on the Plus/Ultra cards; a published credit cost or Higgsfield plan $/s for Gemini Omni Flash or Runway Gen-4; the resolution of “Grok Video”; credit-pack list prices; a failed-generation refund rule for plan credits. Invented figures are not shown for those gaps.</p>
 
 {g["how_block"]()}

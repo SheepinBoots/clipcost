@@ -115,6 +115,37 @@ def main():
     if "has ended" not in s or "live" in s or "$30" in s:
         errors.append(f"ended sale sentence wording: {s}")
 
+    # 1b. Sale sets: the newest live set wins, then the set that ended last.
+    def rec(i, end, price, status="live"):
+        return {"id": i, "vendor": "Higgsfield", "end": end, "end_is_estimate": True, "status": status,
+                "price_after": price, "verified_date": end}
+    synth = {}
+    for i in deal_copy.HF_BF_IDS:
+        synth[i] = rec(i, "2026-11-30", 30, "ended")
+        synth["hf-dec-" + i[3:]] = rec("hf-dec-" + i[3:], "2026-12-09", 45, "ended")
+    for i in ("hf-plus-annual", "hf-ultra-annual"):
+        synth["hf-draft-" + i[3:]] = rec("hf-draft-" + i[3:], "2026-12-13", 59)
+    g = {"DEAL_BY_ID": synth, "TODAY": "2026-12-10"}
+    st = deal_copy.hf_bf(g)
+    if (st["name"], st["short"], st["live"]) != ("Seedance 2.5 Draft sale", "Seedance 2.5 Draft", True):
+        errors.append(f"live hf-draft- set not chosen: {st['name']} live={st['live']}")
+    if (deal_copy.deal(g, "hf-ultra-annual") or {}).get("id") != "hf-draft-ultra-annual":
+        errors.append("hf-ultra-annual does not resolve to the live hf-draft- record")
+    if deal_copy.deal(g, "hf-plus-monthly-first") is not None:
+        errors.append("a tier missing from the live hf-draft- set resolves to an older sale")
+    if [x["name"] for x in deal_copy.hf_earlier_sales(g)] != ["December sale", "Black Friday sale"]:
+        errors.append(f"earlier sales wrong: {deal_copy.hf_earlier_sales(g)}")
+    g = {"DEAL_BY_ID": synth, "TODAY": "2026-12-14"}
+    st = deal_copy.hf_bf(g)
+    if st["name"] != "Seedance 2.5 Draft sale" or st["live"]:
+        errors.append(f"ended hf-draft- set (ended last) not chosen as ended: {st['name']} live={st['live']}")
+    if (deal_copy.deal(g, "hf-plus-monthly-first") or {}).get("id") != "hf-dec-plus-monthly-first":
+        errors.append("with no sale live, a tier missing from the last set does not fall back to the latest older record")
+    synth_dec = {k: v for k, v in synth.items() if not k.startswith("hf-draft-")}
+    st = deal_copy.hf_bf({"DEAL_BY_ID": synth_dec, "TODAY": "2026-12-14"})
+    if st["name"] != "December sale" or st["live"]:
+        errors.append(f"without a draft set, the December set (ended last) not chosen: {st['name']}")
+
     records = load_deals()
     today = us_today().isoformat()
     # 2. The real build.
@@ -127,16 +158,18 @@ def main():
 
     # 3. A build with the clock just past the Higgsfield Black Friday end.
     ends = [d["ends_at"] for d in records if d["id"] in deal_copy.HF_BF_IDS and d.get("ends_at")]
-    dec_live = any(d["id"].startswith(deal_copy.HF_DEC_PREFIX) and dealmod.is_current(d, today) for d in records)
-    if dec_live:
-        # The December sale has only an estimated end date, which VIDFARE_NOW cannot move, so
-        # check the ended wording directly with a clock past that date.
-        g = {"DEAL_BY_ID": {d["id"]: d for d in records}, "TODAY": "2026-12-10"}
+    newer_live = [d for d in records if d["id"].startswith(deal_copy.HF_SALE_PREFIXES) and dealmod.is_current(d, today)]
+    if newer_live:
+        # A sale set newer than Black Friday (December, Seedance 2.5 Draft) has only an estimated
+        # end date, which VIDFARE_NOW cannot move, so check the ended wording directly with a
+        # clock past that date.
+        last_end = max(datetime.date.fromisoformat(str(d["end"])) for d in newer_live if d.get("end"))
+        g = {"DEAL_BY_ID": {d["id"]: d for d in records}, "TODAY": (last_end + datetime.timedelta(days=1)).isoformat()}
         st = deal_copy.hf_bf(g)
         sentence = deal_copy.hf_sale_sentence(st)
         if st["live"] or "has ended" not in sentence or "is live" in sentence:
-            errors.append(f"December sale not shown as ended after its end date: {sentence}")
-    if ends and not dec_live:
+            errors.append(f"{st['name']} not shown as ended after its end date: {sentence}")
+    if ends and not newer_live:
         end = max(datetime.datetime.fromisoformat(e.replace("Z", "+00:00")) for e in ends)
         now = max(end, datetime.datetime.now(utc)) + datetime.timedelta(seconds=1)
         tmp = tempfile.mkdtemp(prefix="vidfare-ended-")

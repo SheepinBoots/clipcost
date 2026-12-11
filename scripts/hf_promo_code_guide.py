@@ -96,6 +96,10 @@ EXPIRED = [
 ]
 
 
+def _cap(text):
+    return text[:1].upper() + text[1:]
+
+
 def _src(g, url, text="source"):
     e = g["e"]
     href, rel = g["outbound"](url)
@@ -164,13 +168,38 @@ def render(g):
     credits_clip = 7.5
     current = list(CURRENT)
     expired = list(EXPIRED)
+    # Older Higgsfield sales (each its own deal set in deals.json), newest end first.
+    earlier = deal_copy.hf_earlier_sales(g)
+    earlier_rows = []
+    for x in earlier:
+        if x["name"] == "Black Friday sale":
+            earlier_rows.append({
+                "title": "Black Friday sale (annual and first-month prices)",
+                "status": "Expired",
+                "ends": "Ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT), from the sale record on Higgsfield’s pricing page.",
+                "source": (PRICING, "Higgsfield pricing page"),
+                "checked": "2026-11-30",
+            })
+        else:
+            earlier_rows.append({
+                "title": _cap(x["name"]) + " (annual and first-month prices)",
+                "status": "Expired",
+                "ends": f"Ended {x['end_date']}, from the sale record on Higgsfield’s pricing page.",
+                "source": (PRICING, "Higgsfield pricing page"),
+                "checked": x["verified"],
+            })
+    earlier_text = "".join(
+        "The Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT). " if x["name"] == "Black Friday sale"
+        else f"The {x['name']} ended {x['end_date']}. "
+        for x in earlier
+    )
     if st["live"]:
         annual_ids = [i for i in ("hf-plus-annual", "hf-ultra-annual", "hf-ultra-6k-annual", "hf-ultra-9k-annual") if i in st["live_ids"]]
         monthly_ids = [i for i in ("hf-plus-monthly-first", "hf-ultra-monthly-first", "hf-ultra-6k-monthly-first", "hf-ultra-9k-monthly-first") if i in st["live_ids"]]
         bf_rows = []
         if annual_ids:
             bf_rows.append({
-                "id": "bf-annual", "title": st["name"][0].upper() + st["name"][1:] + ": annual plans",
+                "id": "bf-annual", "title": _cap(st["name"]) + ": annual plans",
                 "offer": " ".join(st["deals"][i]["source_quote"] for i in annual_ids),
                 "code": "No code. The price is on the plan card.",
                 "ends": (f"Ends {st['ends_at']} ({bf_end}), the end time in the sale record on the pricing page. Vendors sometimes extend sales." if st["ends_at"] else f"No end date is printed. {bf_end}, from the pricing page countdown. Vendors sometimes extend sales."),
@@ -185,22 +214,15 @@ def render(g):
                 "source": (PRICING, "Higgsfield pricing page, Monthly tab"), "checked": st["verified"],
             })
         current = bf_rows + current
-        if st["name"] != "Black Friday sale":
-            expired = [{
-                "title": "Black Friday sale (annual and first-month prices)",
-                "status": "Expired",
-                "ends": "Ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT), from the sale record on Higgsfield’s pricing page.",
-                "source": (PRICING, "Higgsfield pricing page"),
-                "checked": "2026-11-30",
-            }] + expired
+        expired = earlier_rows + expired
     else:
         expired = [{
-            "title": "Black Friday sale (annual and first-month prices)",
+            "title": _cap(st["name"]) + " (annual and first-month prices)",
             "status": "Expired",
             "ends": "Ended " + bf_end + ", from the sale record on Higgsfield’s pricing page. " + " ".join(p + "." for p in deal_copy.hf_phases_text(st)),
             "source": (PRICING, "Higgsfield pricing page"),
             "checked": st["verified"],
-        }] + expired
+        }] + earlier_rows + expired
 
     def example(entry_id):
         if entry_id == "bf-annual":
@@ -278,8 +300,8 @@ def render(g):
         a_end = ((f"The sale record on Higgsfield’s pricing page ends at {st['ends_at']}, which is {st['end_long']}. " if st["ends_at"] else f"No end date is printed. The pricing page countdown points to {bf_end}. ")
                  + "The page itself shows only a countdown, and vendors sometimes extend sales, so check the pricing page before you buy.")
     else:
-        sale_bit = f"Higgsfield’s Black Friday sale has ended (last phase ended {bf_end}). " + prices_sentence
-        a_discount = ("No. There was no code: the Black Friday sale was applied on the pricing page itself, and it has ended. "
+        sale_bit = f"Higgsfield’s {st['name']} has ended (last phase ended {bf_end}). " + prices_sentence
+        a_discount = (f"No. There was no code: the {st['name']} was applied on the pricing page itself, and it has ended. "
                       + sale_sentence + " " + prices_sentence)
         a_end = sale_sentence
     a_q = (
@@ -313,7 +335,7 @@ def render(g):
         "plan renews at after its first year is not confirmed."
     )
     a_old = (
-        ("" if st["live"] and st["name"] == "Black Friday sale" else ("The Black Friday sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT). " if st["live"] else "The Black Friday sale ended " + bf_end + ". ")) +
+        ("" if st["live"] else f"The {st['name']} ended {bf_end}. ") + earlier_text +
         "The 11.11 sale ended, with its first-month offers ending Nov 15, 2026. The Kling 4.0 launch "
         "discount ended at 2026-10-29T00:00:00Z (Oct 28, 2026, 8:00 PM ET (5:00 PM PT)). The Wan 3.0 API 60% off "
         "ended October 31, 2026, and the Genjutsu API 50% off ended Oct 31, 2026. A free 72-hour MCP "
@@ -345,7 +367,7 @@ def render(g):
                    f"<li><b>Ends {e(bf_end)}.</b> From the sale record in the pricing page. Vendors sometimes extend sales.</li>")
         tk_rate = f"<li><b>Per second.</b> At the sale price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s on Ultra 3K annual if you use every credit.</li>"
     else:
-        tk_sale = f"<li><b>The Black Friday sale has ended.</b> {e(sale_sentence)}</li><li><b>Current prices.</b> {e(prices_sentence)}</li>"
+        tk_sale = f"<li><b>The {e(st['name'])} has ended.</b> {e(sale_sentence)}</li><li><b>Current prices.</b> {e(prices_sentence)}</li>"
         tk_rate = f"<li><b>Per second.</b> At the current Ultra 3K annual price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s if you use every credit.</li>"
 
     takeaways = f"""<div class="card" id="takeaways">

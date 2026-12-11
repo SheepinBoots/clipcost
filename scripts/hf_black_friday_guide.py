@@ -136,7 +136,7 @@ def blurb(g):
         return (f"Higgsfield's {st['name']} is live until {st['end']}: Plus annual "
                 f"{deal_copy.money(deal_copy.price_after(st, 'hf-plus-annual'))}/mo and Ultra 3K "
                 f"{deal_copy.money(deal_copy.price_after(st, 'hf-ultra-annual'))}/mo, billed yearly.")
-    return f"Higgsfield's Black Friday sale has ended (last phase ended {st['end']}). What the sale saved per second, and current prices."
+    return f"Higgsfield's {st['name']} has ended (last phase ended {st['end']}). What the sale saved per second, and current prices."
 
 
 def render(g):
@@ -156,7 +156,7 @@ def render(g):
         desc = (f"Higgsfield {st['name']}: Plus annual {deal_copy.money(pa)}/mo and Ultra 3K {deal_copy.money(ua)}/mo, billed yearly. "
                 f"Ends {st['end']}. Checkout totals are unknown.")
     else:
-        desc = (f"Higgsfield's Black Friday sale ended {st['end']}. What it saved per second, "
+        desc = (f"Higgsfield's {st['name']} ended {st['end']}. What it saved per second, "
                 "current plan prices, and what is unknown.")
     if len(desc) > 160:
         raise SystemExit(f"{PATH} description is {len(desc)} characters")
@@ -281,10 +281,19 @@ def render(g):
         )
         ann_word = "current price, billed yearly,"
 
-    dec_live = st["live"] and st["name"] != "Black Friday sale"
-    q_sale = "Is Higgsfield running a sale now?" if dec_live else "Is the Higgsfield Black Friday 2026 sale still on?"
-    a_sale = sale_sentence + (" " + "Its Black Friday 2026 sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)." if dec_live else "")
-    q_end = "When does the current Higgsfield sale end?" if dec_live else "When does the Black Friday sale end?"
+    # A sale set newer than Black Friday (December, Seedance 2.5 Draft, ...) is the one guides use now.
+    newer_sale = st["name"] != "Black Friday sale"
+    earlier_text = " ".join(
+        "Its Black Friday 2026 sale ended Nov 30, 2026, 7:00 PM ET (4:00 PM PT)." if x["name"] == "Black Friday sale"
+        else f"Its {x['name']} ended {x['end_date']}."
+        for x in deal_copy.hf_earlier_sales(g)
+    )
+    q_sale = "Is Higgsfield running a sale now?" if newer_sale else "Is the Higgsfield Black Friday 2026 sale still on?"
+    a_sale = sale_sentence + (" " + earlier_text if earlier_text else "")
+    if st["live"]:
+        q_end = "When does the current Higgsfield sale end?" if newer_sale else "When does the Black Friday sale end?"
+    else:
+        q_end = f"When did the Higgsfield {st['name']} end?"
     if st["live"]:
         a_end = ((f"The sale record on Higgsfield's pricing page ends at {st['ends_at']}, which is {st['end_long']}. " if st["ends_at"]
                   else f"No end date is printed. The pricing page countdown points to {st['end']}. ")

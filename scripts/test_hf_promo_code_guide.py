@@ -79,6 +79,16 @@ def main():
             errors.append("the ended Black Friday sale is listed as current")
         if "Black Friday" not in old_tbl or (st["end"] and st["end"] not in old_tbl):
             errors.append("the ended Black Friday sale is not in the expired table with its end")
+        if st["name"] in cur:
+            errors.append(f"the ended {st['name']} is listed as current")
+        if st["name"] not in old_tbl:
+            errors.append(f"the ended {st['name']} is not in the expired table")
+    # Every older Higgsfield sale set (December, Black Friday, ...) is listed as expired, never current.
+    for x in deal_copy.hf_earlier_sales({}):
+        if x["name"] in cur:
+            errors.append(f"the ended {x['name']} is listed as current")
+        if x["name"] not in old_tbl:
+            errors.append(f"the ended {x['name']} is not in the expired table")
     if "11.11" in cur:
         errors.append("the ended 11.11 sale is listed as current")
     old = re.search(r'id="expired-deals".*?</table>', raw, re.S).group(0)

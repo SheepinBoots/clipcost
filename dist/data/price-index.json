@@ -2636,35 +2636,35 @@
    "tiers": {
     "any": {
      "models_priced": 9,
-     "median_usd_per_second": 0.045,
-     "cheapest_usd_per_second": 0.02,
-     "cheapest_model": "grok-imagine",
-     "cheapest_platform": "Runway API",
+     "median_usd_per_second": 0.0295,
+     "cheapest_usd_per_second": 0.01475,
+     "cheapest_model": "wan-3-0",
+     "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "480p",
-     "cheapest_row_id": "r055"
+     "cheapest_row_id": "r096"
     },
     "480p": {
      "models_priced": 5,
-     "median_usd_per_second": 0.025,
-     "cheapest_usd_per_second": 0.02,
-     "cheapest_model": "grok-imagine",
-     "cheapest_platform": "Runway API",
+     "median_usd_per_second": 0.02458,
+     "cheapest_usd_per_second": 0.01475,
+     "cheapest_model": "wan-3-0",
+     "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "480p",
-     "cheapest_row_id": "r055"
+     "cheapest_row_id": "r096"
     },
     "720p": {
      "models_priced": 7,
-     "median_usd_per_second": 0.07,
-     "cheapest_usd_per_second": 0.03,
-     "cheapest_model": "grok-imagine",
-     "cheapest_platform": "Runway API",
+     "median_usd_per_second": 0.05408,
+     "cheapest_usd_per_second": 0.0295,
+     "cheapest_model": "wan-3-0",
+     "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "720p",
-     "cheapest_row_id": "r056"
+     "cheapest_row_id": "r101"
     },
     "1080p": {
      "models_priced": 7,
      "median_usd_per_second": 0.104,
-     "cheapest_usd_per_second": 0.0525,
+     "cheapest_usd_per_second": 0.03442,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "1080p",
@@ -2673,7 +2673,7 @@
     "4k": {
      "models_priced": 3,
      "median_usd_per_second": 0.209,
-     "cheapest_usd_per_second": 0.18,
+     "cheapest_usd_per_second": 0.118,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "4K",
@@ -7277,7 +7277,7 @@
    "date": "2026-12-10",
    "model": "wan-3-0-prime",
    "model_name": "Wan 3.0 Prime",
-   "usd_per_second": 0.0375,
+   "usd_per_second": 0.02458,
    "platform": "Higgsfield",
    "resolution": "480p",
    "row_id": "r081",
@@ -7287,7 +7287,7 @@
    "date": "2026-12-10",
    "model": "wan-3-0",
    "model_name": "Wan 3.0",
-   "usd_per_second": 0.0225,
+   "usd_per_second": 0.01475,
    "platform": "Higgsfield",
    "resolution": "480p",
    "row_id": "r096",
@@ -7297,7 +7297,7 @@
    "date": "2026-12-10",
    "model": "kling-3-0",
    "model_name": "Kling 3.0",
-   "usd_per_second": 0.045,
+   "usd_per_second": 0.0295,
    "platform": "Higgsfield",
    "resolution": "720p",
    "row_id": "r111",
@@ -7317,21 +7317,21 @@
    "date": "2026-12-10",
    "model": "veo-3-1",
    "model_name": "Veo 3.1",
-   "usd_per_second": 0.1,
-   "platform": "Runway API",
-   "resolution": "—",
-   "row_id": "r045",
-   "status": "verified"
+   "usd_per_second": 0.07867,
+   "platform": "Higgsfield",
+   "resolution": "720p",
+   "row_id": "r127",
+   "status": "estimate"
   },
   {
    "date": "2026-12-10",
    "model": "minimax-hailuo",
    "model_name": "MiniMax Hailuo / H3",
-   "usd_per_second": 0.025,
-   "platform": "fal",
-   "resolution": "480p",
-   "row_id": "r023",
-   "status": "verified"
+   "usd_per_second": 0.01967,
+   "platform": "Higgsfield",
+   "resolution": "768p",
+   "row_id": "r132",
+   "status": "estimate"
   },
   {
    "date": "2026-12-10",
