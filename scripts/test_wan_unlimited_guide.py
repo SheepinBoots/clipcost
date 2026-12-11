@@ -85,7 +85,7 @@ def main():
         if rid in ("r005", "r001") and needle_model not in text:
             errors.append(f"{rid} platform {needle_model} missing")
 
-    if "fpr=emmanuel-bbfe0e" not in raw:
+    if "fpr=rosana-6fd80f" not in raw:
         errors.append("Higgsfield affiliate fpr missing")
     if "Affiliate links never change this price order" not in text:
         errors.append("affiliate price-order sentence missing")

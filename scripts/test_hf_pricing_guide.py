@@ -149,7 +149,7 @@ def main():
         if bad in faq_raw:
             errors.append(f"FAQ JSON-LD contains {bad}")
 
-    if "fpr=emmanuel-bbfe0e" not in raw:
+    if "fpr=rosana-6fd80f" not in raw:
         errors.append("Higgsfield affiliate fpr missing")
     if 'rel="sponsored nofollow noopener"' not in raw and "rel='sponsored nofollow noopener'" not in raw:
         errors.append("affiliate rel missing")

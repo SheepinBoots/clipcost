@@ -105,7 +105,7 @@ def main():
     if "comparisons built from the same price rows" not in guides:
         errors.append("guides index is missing the comparisons lead")
 
-    aff = "https://higgsfield.ai/pricing?fpr=emmanuel-bbfe0e"
+    aff = "https://higgsfield.ai/pricing?fpr=rosana-6fd80f"
     if raw.count(aff) != 2:
         errors.append(f"expected 2 Higgsfield affiliate pricing links, found " + str(raw.count(aff)))
     if 'data-vf-affiliate="1"' not in raw or 'data-vf-vendor="higgsfield"' not in raw:

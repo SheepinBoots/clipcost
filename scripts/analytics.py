@@ -103,7 +103,7 @@ def is_affiliate(href, rel, in_sponsor_slot):
 # https://docs.firstpromoter.com/guides/tracking-without-fprjs and
 # https://help.firstpromoter.com/en/articles/9625829-how-to-set-up-postbacks-on-firstpromoter).
 # The value is the page slug that /vf-events.js sends (data-vf-page / page_slug()).
-HF_FPR = "emmanuel-bbfe0e"
+HF_FPR = "rosana-6fd80f"
 SUB_ID_PARAM = "fp_sid"
 # href="..." in markup, or href=\"..." inside a JSON data block in a <script>.
 _HREF_VALUE = re.compile(r'href=(\\?")(https://(?:[a-z0-9-]+\.)*higgsfield\.ai[^"\\]*)\1', re.I)
@@ -119,7 +119,7 @@ def add_sub_id(href, sid):
 
     href is the raw attribute text as written in the HTML (a second query
     parameter is separated with &amp;, as elsewhere on the site). Links that are
-    not on higgsfield.ai, links without fpr=emmanuel-bbfe0e, and links that
+    not on higgsfield.ai, links without fpr=rosana-6fd80f, and links that
     already carry fp_sid are returned unchanged.
     """
     if not is_higgsfield_host(href):

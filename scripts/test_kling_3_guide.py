@@ -130,7 +130,7 @@ def main():
 
     # Affiliate links keep rel=sponsored and the approved ref.
     for m in re.finditer(r'<a href="([^"]*higgsfield\.ai[^"]*)" rel="([^"]+)"', raw):
-        if "fpr=emmanuel-bbfe0e" not in m.group(1) or "sponsored" not in m.group(2):
+        if "fpr=rosana-6fd80f" not in m.group(1) or "sponsored" not in m.group(2):
             errors.append(f"Higgsfield link without affiliate tag or rel=sponsored: {m.group(1)}")
 
     ld = ""

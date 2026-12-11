@@ -123,7 +123,7 @@ def main():
     if not re.search(r"\b[A-Z][a-z]+(?:-[a-z]+)? comparisons built from the same price rows", guides):
         errors.append("guides index count text is missing")
 
-    aff = "https://higgsfield.ai/pricing?fpr=emmanuel-bbfe0e"
+    aff = "https://higgsfield.ai/pricing?fpr=rosana-6fd80f"
     if raw.count(aff) != 3:
         errors.append(f"expected 3 Higgsfield affiliate pricing links, found " + str(raw.count(aff)))
     if 'data-vf-affiliate="1"' not in raw or 'data-vf-vendor="higgsfield"' not in raw:
