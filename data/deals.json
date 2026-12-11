@@ -1855,11 +1855,11 @@
    "id": "mag-annual-25",
    "vendor": "Magnific",
    "type": "plan_sale",
-   "title": "Save 25% with annual",
+   "title": "Save up to 27% with annual",
    "models": [],
    "plans": [
     "Premium",
-    "Premium+",
+    "Plus",
     "Pro"
    ],
    "conditions": {
@@ -1879,12 +1879,12 @@
    "status": "live",
    "source_url": "https://www.magnific.com/pricing",
    "source_kind": "pricing_page",
-   "source_quote": "Save 25% with annual.",
-   "verified_date": "2026-10-27",
+   "source_quote": "Up to 27%",
+   "verified_date": "2026-12-10",
    "link_url": "https://www.magnific.com/pricing",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked 2026-10-27. The annual toggle says \"Save 25% with annual.\" Premium+ is $45 to $33.75/mo and Pro Starter is $110 to $82.50/mo, exactly 25% off the struck monthly prices and the stored annual rates. Premium is $20 to $14.50/mo, the catalog annual rate for 240K credits/year. Those rates are already the plan prices, so this line is not an extra discount on $/s. The Oct 26 extra 50% off has ended."
+   "notes": "Checked Dec 10, 2026, 9:05 PM ET (6:05 PM PT) on magnific.com/pricing in USD. The Annual toggle now reads \"Up to 27%\" (it said \"Save 25% with annual\" on 2026-10-27). Premium is $20 to $14.50/mo (27.5% off), Plus (formerly Premium+) is $45 to $33.75/mo and Pro is $110 to $82.50/mo (both 25% off), billed annually. Those annual rates are already the catalog plan prices, so this line is not an extra discount on $/s. The id keeps its original name."
   },
   {
    "id": "mag-kling25-unlimited",
