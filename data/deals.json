@@ -2785,6 +2785,40 @@
    "math": "none",
    "show_on_rows": false,
    "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on fal.ai/happy-wan, under \"Launch offer: Make HappyWan videos for free at launch\". The page says: \"Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31.\" and \"Free videos work in fal Agent.\" Its table: signed out, none; signed in on a free fal account, 2 free videos at 480p in launch week, from December 7; on a paid plan, up to 250 at 720p for anyone on any fal plan by December 14, used by January 31. Free 720p videos by plan: Starter 5, Standard 15, Pro 100, Max 250. The page gives the dates with no clock time or time zone, so this record does not add one; end is the January 31 use-by date, and the December 14 plan deadline is in the title. Separate from the 50% launch discount (fal-happywan-launch-50). HappyWan is not in the VidFare catalog, so no catalog rows change and nothing is turned into a $/s."
+  },
+  {
+   "id": "runway-enterprise-2mo-dec",
+   "vendor": "Runway",
+   "type": "plan_sale",
+   "title": "Enterprise: up to 2 months of usage free if you sign by Dec 31",
+   "models": [],
+   "plans": [
+    "Enterprise"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false,
+    "free_months": 2
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-31",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://runwayml.com/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Enterprises get up to 2 months of usage free. Sign by 12/31.",
+   "verified_date": "2026-12-10",
+   "link_url": "https://runwayml.com/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT): runwayml.com/pricing (now served at runway.com/pricing) has the top banner \"Enterprises get up to 2 months of usage free. Sign by 12/31.\" with a See terms link. The page says \"up to\" 2 months; the earlier offer (runway-enterprise-2mo) said 2 months and ended Oct 31. 12/31 is a date only, with no clock time or time zone. The Enterprise price is not in the catalog, so there is no blended $/s. Standard, Pro and Max yearly prices on the same page were unchanged ($12, $28 and $76 a month billed yearly)."
   }
  ],
  "history": [
