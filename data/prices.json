@@ -8786,7 +8786,9 @@
     "checked": "2026-12-08",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
-    "note": "Google's table gives no resolution for Veo 3.1 Fast."
+    "note": "Google's table gives no resolution for Veo 3.1 Fast.",
+    "retired_confirmed_on": "2026-12-10",
+    "retired_note": "Google Flow Help no longer lists this model's credit costs (checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT)); its credit-cost tables now cover only Omni Flash 1.2 and Veo 3.1 Lite. The daily check on Dec 10, 2026 also found these costs missing."
    },
    {
     "id": "flow-veo31-quality",
@@ -8810,7 +8812,9 @@
     "checked": "2026-12-08",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
-    "note": "Google's table gives no resolution for Veo 3.1 Quality."
+    "note": "Google's table gives no resolution for Veo 3.1 Quality.",
+    "retired_confirmed_on": "2026-12-10",
+    "retired_note": "Google Flow Help no longer lists this model's credit costs (checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT)); its credit-cost tables now cover only Omni Flash 1.2 and Veo 3.1 Lite. The daily check on Dec 10, 2026 also found these costs missing."
    },
    {
     "id": "flow-omni12-360p",
@@ -8912,7 +8916,9 @@
     "checked": "2026-12-08",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
-    "note": "Does not include edits to uploaded and generated videos."
+    "note": "Does not include edits to uploaded and generated videos.",
+    "retired_confirmed_on": "2026-12-10",
+    "retired_note": "Google Flow Help no longer lists this model's credit costs (checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT)); its credit-cost tables now cover only Omni Flash 1.2 and Veo 3.1 Lite. The daily check on Dec 10, 2026 also found these costs missing."
    },
    {
     "id": "flow-omni11-360p",
@@ -8954,7 +8960,9 @@
     "checked": "2026-12-08",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
-    "note": "Does not include edits to uploaded and generated videos."
+    "note": "Does not include edits to uploaded and generated videos.",
+    "retired_confirmed_on": "2026-12-10",
+    "retired_note": "Google Flow Help no longer lists this model's credit costs (checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT)); its credit-cost tables now cover only Omni Flash 1.2 and Veo 3.1 Lite. The daily check on Dec 10, 2026 also found these costs missing."
    }
   ],
   "notices": [
@@ -8973,7 +8981,9 @@
      }
     ],
     "checked_at": "2026-12-05T17:13:16Z",
-    "note": "retiring_on is the date Google announced. These models stay current until retired_confirmed is set, after Google's help no longer lists them."
+    "note": "retiring_on is the date Google announced. These models stay current until retired_confirmed is set, after Google's help no longer lists them.",
+    "retired_confirmed_on": "2026-12-10",
+    "retired_note": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT): Google Flow Help no longer has this notice, and its credit-cost tables list only Omni Flash 1.2 and Veo 3.1 Lite."
    },
    {
     "id": "extend",

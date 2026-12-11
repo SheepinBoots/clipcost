@@ -32,6 +32,16 @@ def still_listed_note(ret):
         f"but its help (checked {checked_when}) still lists them and says you can use them at standard rates until then."
     )
 
+def retired_note(ret):
+    """One sentence for the banner, the FAQ, and JSON-LD once retirement is confirmed."""
+    retire_day = _long_day(ret.get("retiring_on") or ret["date"])
+    confirmed = ret.get("retired_confirmed_on")
+    seen = f" (checked {_long_day(confirmed)})" if confirmed else ""
+    return (
+        f"Google retired Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 in Flow. It had announced the retirement for {retire_day}, "
+        f"and its help{seen} no longer lists them, so this calculator covers only Omni Flash 1.2 and Veo 3.1 Lite."
+    )
+
 PATH = "/guides/google-flow-credits-calculator/"
 PHRASE = "Google Flow Credits Calculator: Veo 3.1 & Omni Flash"
 MODELS = ("veo-3-1", "gemini-omni-flash")
@@ -232,11 +242,9 @@ def render(g):
     banner = ""
     if ret:
         if retirement_confirmed(ret):
-            head = f"Retired {ret['date']}."
-            lead_in = "Before that date, Google Flow Help said:"
             banner = (
-                f'<div class="callout" role="note"><b>{e(head)}</b> {e(lead_in)} {quote("retirement")} '
-                f'<span class="small">({help_link("source")}, checked {e(ret["checked"])})</span></div>'
+                f'<div class="callout" role="note">{e(retired_note(ret))} '
+                f'<span class="small">({help_link("source")})</span></div>'
             )
         else:
             banner = (
@@ -477,16 +485,14 @@ def render(g):
         faqs.append(("Is Google Flow cheaper than the API?", compare_text + " The Flow figure assumes you use every credit and counts the whole plan price as video spend."))
     if ret:
         if retirement_confirmed(ret):
-            faq_ret = (
-                f"Google says Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired on {ret['date']}, and points users to Omni Flash 1.2 or Veo 3.1 Lite. "
-                "The calculator drops those models after that date."
-            )
+            faq_ret = retired_note(ret) + " Google points users to Omni Flash 1.2 or Veo 3.1 Lite."
         else:
             faq_ret = (
                 still_listed_note(ret)
                 + " Google points users to Omni Flash 1.2 or Veo 3.1 Lite."
             )
-        faqs.append((f"What changes in Flow on {ret['date']}?", faq_ret))
+        question = "Which Google Flow models were retired?" if retirement_confirmed(ret) else f"What changes in Flow on {ret['date']}?"
+        faqs.append((question, faq_ret))
     faqs.append((
         "Can I buy more Flow credits?",
         "Google says Plus, Pro, and Ultra plan members can buy AI credits in supported regions, except Japan. "
@@ -527,7 +533,7 @@ def render(g):
         ret = f" It retires on {c['retiring_on']}." if c.get("retiring_on") else ""
         return f"{c['variant']} at {res} for {sl} costs {cr}.{ret}"
 
-    veo_costs = [next((c for c in flow["credit_costs"] if c["id"] == i), None) for i in (
+    veo_costs = [next((c for c in costs if c["id"] == i), None) for i in (
         "flow-veo31-lite", "flow-veo31-fast", "flow-veo31-quality", "flow-veo31-lite-lower-priority",
     )]
     veo_bits = [credit_summary(c) for c in veo_costs if c]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flow calculator: announced retiring_on does not drop models until confirmed."""
+"""Flow calculator: announced retiring_on does not drop models until confirmed; confirmed models are dropped."""
 import json
 import os
 import re
@@ -35,43 +35,47 @@ check(up.retired({**announced, "retired_confirmed": True}, "2026-12-05") is True
 db = json.load(open(os.path.join(ROOT, "data", "prices.json")))
 notice = next(n for n in db["flow"]["notices"] if n["id"] == "retirement")
 check(notice.get("checked_at"), "retirement notice has checked_at")
-check(not flow_guide.retirement_confirmed(notice), "retirement notice is not confirmed")
-for rid in ("flow-veo31-fast", "flow-veo31-quality", "flow-omni11-720p", "flow-omni11-360p"):
+# Google Flow Help stopped listing the retired models; checked Dec 10, 2026.
+check(flow_guide.retirement_confirmed(notice), "retirement notice is confirmed")
+RETIRED = ("flow-veo31-fast", "flow-veo31-quality", "flow-omni11-720p", "flow-omni11-360p")
+for rid in RETIRED:
     rec = next(c for c in db["flow"]["credit_costs"] if c["id"] == rid)
-    check(flow_guide.is_current(rec, "2026-12-05"), f"{rid} stays current")
-    check(up.retired(rec, "2026-12-05") is False, f"{rid} still re-checked")
+    check(not flow_guide.is_current(rec, "2026-12-10"), f"{rid} is retired")
+    check(up.retired(rec, "2026-12-10") is True, f"{rid} no longer re-checked")
     check(rec.get("source_url", "").startswith("https://"), f"{rid} source url")
-    check(rec.get("checked") == "2026-12-05", f"{rid} checked date")
+    check(rec.get("retired_confirmed_on") == "2026-12-10", f"{rid} retired_confirmed_on")
 
-note = flow_guide.still_listed_note(notice)
+# Before confirmation, the still-listed note keeps the announced date and the check time.
+pending = {k: v for k, v in notice.items() if k not in ("retired_confirmed", "retired_confirmed_on")}
+note = flow_guide.still_listed_note(pending)
 check("retire on December 5, 2026" in note, f"note has long date: {note}")
 check("Dec 5, 2026, 12:13 PM ET (9:13 AM PT)" in note, f"note has check time: {note}")
 check("still lists them" in note and "standard rates until then" in note, "note lists until-then wording")
 check("Caracas" not in note and "UTC" not in note, "note has no Caracas or UTC")
 
+done = flow_guide.retired_note(notice)
+check("announced the retirement for December 5, 2026" in done, f"retired note has long date: {done}")
+check("no longer lists them" in done, f"retired note says help no longer lists them: {done}")
+check("UTC" not in done, "retired note has no UTC")
+
 if os.path.exists(PAGE):
     html = open(PAGE, encoding="utf-8").read()
     check("Retired 2026-12-05" not in html, "built page has Retired 2026-12-05 banner")
-    check("Before that date, Google Flow Help said" not in html, "built page treats quote as history")
     check("The calculator drops those models after that date." not in html, "FAQ still says calculator drops models")
-    check(note in html, "still-listed note missing from page")
-    # FAQ visible and JSON-LD share the note
-    check(html.count(note) >= 2, "note should appear in banner and FAQ/JSON-LD")
+    check(note not in html, "still-listed note should be gone from page")
+    check(html.count(done) >= 2, "retired note should appear in banner and FAQ/JSON-LD")
     m = re.search(r"const FLOW=(\{.*?\});", html)
     check(m, "FLOW payload missing")
     if m:
         flow = json.loads(m.group(1))
         ids = {c["id"] for c in flow["costs"]}
-        for rid in ("flow-veo31-fast", "flow-veo31-quality", "flow-omni11-720p", "flow-omni11-360p", "flow-veo31-lite", "flow-omni12-720p"):
+        for rid in RETIRED:
+            check(rid not in ids, f"FLOW.costs still has retired {rid}")
+        for rid in ("flow-veo31-lite", "flow-omni12-720p", "flow-omni12-360p"):
             check(rid in ids, f"FLOW.costs missing {rid}")
         check("flow-veo31-lite-lower-priority" not in ids, "lower-priority mode should stay out of the calculator")
-    for name in ("Veo 3.1 Fast", "Veo 3.1 Quality", "Omni Flash 1.1"):
-        check(name in html, f"table/copy missing {name}")
-    # FAQ question and JSON-LD
-    check("What changes in Flow on 2026-12-05?" in html, "FAQ question missing")
+    check("Which Google Flow models were retired?" in html, "FAQ question missing")
     check("Caracas" not in html, "page mentions Caracas")
-    # Do not invent a retirement clock time
-    check("retire on December 5, 2026, but its help" in html, "consistent retire wording missing")
 
 if errors:
     print("flow guide:")
