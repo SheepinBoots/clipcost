@@ -439,7 +439,7 @@ def render(g):
         ("extend", "Veo Extend is gone."),
         ("subject_to_change", "Costs can change."),
     ):
-        if nid in notices:
+        if nid in notices and not retirement_confirmed(notices[nid]):
             gotchas.append(f"<li><b>{e(lead)}</b> {quote(nid)}</li>")
     if lowpri:
         gotchas.append(
@@ -477,10 +477,11 @@ def render(g):
         "When do the daily Flow credits refresh?",
         f"Google says the {daily}-credit daily refresh is triggered by your first generation, so the next {daily} arrive the day after you first use them.",
     ))
-    faqs.append((
-        "Why did one prompt use double the credits?",
-        "Google's credit costs are per generation, not per request. Google says a single Flow request may generate 2 videos, and each one is charged.",
-    ))
+    if "per_generation" in notices and not retirement_confirmed(notices["per_generation"]):
+        faqs.append((
+            "Why did one prompt use double the credits?",
+            "Google's credit costs are per generation, not per request. Google says a single Flow request may generate 2 videos, and each one is charged.",
+        ))
     if compare_text:
         faqs.append(("Is Google Flow cheaper than the API?", compare_text + " The Flow figure assumes you use every credit and counts the whole plan price as video spend."))
     if ret:
