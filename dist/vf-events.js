@@ -118,13 +118,13 @@
     if (kind !== 'newsletter-signup' && !f.hasAttribute('data-sv-form')) return;
     send('newsletter-signup/' + PAGE, 'Newsletter sign-up submit on ' + PAGE);
   }
-  // FirstPromoter sub-ID: every Higgsfield affiliate link (fpr=emmanuel-bbfe0e)
+  // FirstPromoter sub-ID: every Higgsfield affiliate link (fpr=rosana-6fd80f)
   // carries &fp_sid=<page slug>, the same slug this script sends in event paths.
   // The build writes it into the static markup (analytics.add_affiliate_sub_ids).
   // Links that page scripts build or replace at runtime (homepage table after
   // prices.json loads, calculator, project-budget planner) get it here: right
   // before a click or middle-click navigates, and whenever nodes are added.
-  var HF_FPR = 'emmanuel-bbfe0e';
+  var HF_FPR = 'rosana-6fd80f';
   function withSubId(href) {
     if (!href || href.indexOf('fpr=') === -1) return href;
     var hashAt = href.indexOf('#');

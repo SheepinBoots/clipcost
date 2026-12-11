@@ -1188,9 +1188,9 @@ function withFpr(url){
     const u=new URL(url);
     const h=u.hostname.toLowerCase();
     if(h!=='higgsfield.ai'&&!h.endsWith('.higgsfield.ai')) return {href:url, rel:'nofollow noopener'};
-    if(h==='higgsfield.ai'&&(u.pathname===''||u.pathname==='/')) return {href:'https://higgsfield.ai?fpr=emmanuel-bbfe0e', rel:'sponsored nofollow noopener'};
+    if(h==='higgsfield.ai'&&(u.pathname===''||u.pathname==='/')) return {href:'https://higgsfield.ai/?fpr=rosana-6fd80f', rel:'sponsored nofollow noopener'};
     u.searchParams.delete('ref');
-    u.searchParams.set('fpr','emmanuel-bbfe0e');
+    u.searchParams.set('fpr','rosana-6fd80f');
     return {href:u.toString(), rel:'sponsored nofollow noopener'};
   }catch(err){ return {href:url, rel:'nofollow noopener'}; }
 }

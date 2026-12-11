@@ -151,7 +151,7 @@ def main():
         if needle not in text:
             errors.append(f"break-even {needle} for {w['deal']['id']} {res} missing")
 
-    if "fpr=emmanuel-bbfe0e" not in raw:
+    if "fpr=rosana-6fd80f" not in raw:
         errors.append("Higgsfield affiliate fpr missing")
     if "Affiliate links never change this price order" not in text:
         errors.append("affiliate price-order sentence missing")

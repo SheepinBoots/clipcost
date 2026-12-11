@@ -497,7 +497,7 @@ def render(g):
 <h2>Current unlimited windows</h2>
 <p>These are live Higgsfield windows from the deal data, not a second copy of the unlimited guide. Break-even seconds are checkout divided by the cheapest same-resolution catalog API rate. That is the output you would need at that API rate before the window costs less than paying as you go. Caps still apply, and this is not $0/s. Full comparison: <a href="{root(UNLIMITED_PATH)}">unlimited Seedance 2.5 plans compared</a>.</p>
 {unl_table}
-<p class="small">Affiliate links never change this price order. Higgsfield links use the <code>fpr=emmanuel-bbfe0e</code> tag and are marked sponsored.</p>
+<p class="small">Affiliate links never change this price order. Higgsfield links use the <code>fpr=rosana-6fd80f</code> tag and are marked sponsored.</p>
 
 <h2>Hidden costs</h2>
 {hidden_html}

@@ -130,7 +130,7 @@ def main():
 
     if 'id="newsletter"' not in raw:
         errors.append("newsletter signup box missing from end of guide")
-    if "fpr=emmanuel-bbfe0e" not in raw:
+    if "fpr=rosana-6fd80f" not in raw:
         errors.append("Higgsfield affiliate fpr missing")
 
     sitemap = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()

@@ -142,8 +142,8 @@ def main():
     page = _html_for(hf_row, P)
     if 'data-ends-at="2026-12-20T00:00:00Z"' not in page:
         errors.append("deal link did not embed ends_at")
-    if "fpr=emmanuel-bbfe0e" not in page:
-        errors.append("Higgsfield deal link dropped fpr=emmanuel-bbfe0e")
+    if "fpr=rosana-6fd80f" not in page:
+        errors.append("Higgsfield deal link dropped fpr=rosana-6fd80f")
     for href in re.findall(r'href="([^"]+)"', page):
         query = href.split("?", 1)[1] if "?" in href else ""
         params = [part.split("=", 1)[0] for part in query.split("&") if part]
@@ -272,7 +272,7 @@ def _html_for(row, module):
     def outbound(url):
         if "higgsfield.ai" in (url or ""):
             base = url.split("?")[0]
-            return base + "?fpr=emmanuel-bbfe0e", "sponsored nofollow noopener"
+            return base + "?fpr=rosana-6fd80f", "sponsored nofollow noopener"
         return url, "nofollow noopener"
 
     return module.result_html(result, html.escape, lambda platform, url: platform, outbound, lambda n: f"${n:.2f}")
@@ -366,7 +366,7 @@ def _check_built_page(errors):
         'id="budget"',
         "1-minute explainer video",
         "Tracked rates for this model",
-        "fpr=emmanuel-bbfe0e",
+        "fpr=rosana-6fd80f",
     ):
         if needle not in raw:
             errors.append(f"built budget page missing {needle}")

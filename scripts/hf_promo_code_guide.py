@@ -424,7 +424,7 @@ def render(g):
 {expired_table}
 
 <h2>Affiliate disclosure</h2>
-<p>Higgsfield links on this page are affiliate links (parameter <code>fpr=emmanuel-bbfe0e</code>) and use <code>rel="sponsored nofollow"</code>. If you buy through one, VidFare may earn a commission, at no extra cost to you. That never decides which deals are listed or their order. Every live deal we track, from every vendor, is on the <a href="{e(deals_href)}">deals page</a>.</p>
+<p>Higgsfield links on this page are affiliate links (parameter <code>fpr=rosana-6fd80f</code>) and use <code>rel="sponsored nofollow"</code>. If you buy through one, VidFare may earn a commission, at no extra cost to you. That never decides which deals are listed or their order. Every live deal we track, from every vendor, is on the <a href="{e(deals_href)}">deals page</a>.</p>
 
 <h2>What is confirmed, and what is not?</h2>
 <p><b>Confirmed {e(CHECKED_WHEN)}:</b> the plan prices and sale status above, the Business seat prices on pricing.md, and the sale end time in the page’s embedded sale record. The help center’s promocode steps and renewal rule, the changelog entries, and the official X posts linked here were read on earlier checks, as dated in the tables. <b>Unknown:</b> whether Higgsfield runs another sale phase; what an annual plan renews at after the first year; the Business annual prices as shown on the cards (we read them from the plan data only); the tax-inclusive checkout total; whether the referral discount combines with the sale; whether the MCP trial is still offered; and any code shared privately on Discord or by Support.</p>

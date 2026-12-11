@@ -82,7 +82,7 @@ def main():
         "on xAI API",
         "on Runway API",
         "on DeepAI",
-        "fpr=emmanuel-bbfe0e",
+        "fpr=rosana-6fd80f",
         "Affiliate links never change this price order",
         "usage assumption",
         " ET (",

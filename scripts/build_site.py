@@ -187,8 +187,8 @@ CALC_DEALS = dealmod.calculator_map(deal_doc["deals"], plans, TODAY)
 VF_HOSTS = analytics.host_map(db["rows"], deal_doc["deals"])
 
 # Higgsfield referral is approved. Krea and Magnific use their official URLs until affiliate IDs exist.
-HF_FPR = "emmanuel-bbfe0e"
-HF_BASE = "https://higgsfield.ai?fpr=" + HF_FPR
+HF_FPR = "rosana-6fd80f"
+HF_BASE = "https://higgsfield.ai/?fpr=" + HF_FPR
 AFF = {
  "Higgsfield": HF_BASE,
  "Higgsfield API": "https://open.higgsfield.ai?fpr=" + HF_FPR,
@@ -3126,7 +3126,7 @@ deals_body = f"""<h1>AI video deals</h1>
 <p class="lead">Offers copied from vendor pricing pages and official accounts. Countdowns use your clock, so they stay right between daily builds. A deal with no end date is not given a guessed one. An offer that starts later is listed under Starting soon and is not a current price.</p>
 <p class="small"><a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a></p>
 {sponsor_slot("deals", featured=True)}
-<div class="disclose"><b>Disclosure.</b> Higgsfield links on this page are affiliate links (parameter <code>fpr=emmanuel-bbfe0e</code>) and use <code>rel="sponsored nofollow"</code>. If you sign up through them, {BRAND} may earn a commission, at no extra cost to you. Links to Krea, Magnific, Runway, fal, and other vendors are the official URLs, with no affiliate tag. Deals are listed only when the vendor's own page or official account is the source. Order is the end date, not who pays us. See the <a class="tap" href="{root("/about/#disclosure")}">full disclosure</a>.</div>
+<div class="disclose"><b>Disclosure.</b> Higgsfield links on this page are affiliate links (parameter <code>fpr=rosana-6fd80f</code>) and use <code>rel="sponsored nofollow"</code>. If you sign up through them, {BRAND} may earn a commission, at no extra cost to you. Links to Krea, Magnific, Runway, fal, and other vendors are the official URLs, with no affiliate tag. Deals are listed only when the vendor's own page or official account is the source. Order is the end date, not who pays us. See the <a class="tap" href="{root("/about/#disclosure")}">full disclosure</a>.</div>
 <div class="filters">
 <select id="dVendor" aria-label="Vendor"><option value="">All vendors</option>{"".join(f'<option value="{e(v)}">{e(v)}</option>' for v in vendors)}</select>
 <select id="dType" aria-label="Deal type"><option value="">All types</option>{"".join(f'<option value="{e(t)}">{e(t.replace("_", " "))}</option>' for t in types)}</select>

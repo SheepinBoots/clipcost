@@ -109,7 +109,7 @@ def main():
         "PT",
         "Last checked",
         "Affiliate disclosure",
-        "fpr=emmanuel-bbfe0e",
+        "fpr=rosana-6fd80f",
         "Manage Account",
         "/guides/higgsfield-black-friday/",
         "/guides/higgsfield-pricing/",
@@ -134,7 +134,7 @@ def main():
         errors.append("newsletter box is not after the how-we-calculate section")
 
     for m in re.finditer(r'<a href="([^"]*higgsfield\.ai[^"]*)" rel="([^"]+)"', raw):
-        if "fpr=emmanuel-bbfe0e" not in m.group(1) or "sponsored" not in m.group(2):
+        if "fpr=rosana-6fd80f" not in m.group(1) or "sponsored" not in m.group(2):
             errors.append(f"Higgsfield link without affiliate tag or rel=sponsored: {m.group(1)}")
 
     faq = None

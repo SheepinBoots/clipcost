@@ -3,7 +3,7 @@
 
 Checks the built dist/ (run scripts/build_site.py first):
 - every Higgsfield affiliate href (higgsfield.ai or *.higgsfield.ai with
-  fpr=emmanuel-bbfe0e) carries exactly one fp_sid, equal to the page slug that
+  fpr=rosana-6fd80f) carries exactly one fp_sid, equal to the page slug that
   /vf-events.js sends for that page (its data-vf-page attribute)
 - this includes affiliate anchors stored as HTML strings in JSON data blocks
   inside <script> (the project-budget planner)
@@ -23,7 +23,7 @@ import analytics  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
-HF_FPR = "emmanuel-bbfe0e"
+HF_FPR = "rosana-6fd80f"
 errors = []
 counts = {"static": 0, "embedded": 0}
 
@@ -99,14 +99,14 @@ def test_runtime_script():
 
 def test_helper():
     a = analytics.add_sub_id
-    check(a("https://higgsfield.ai?fpr=emmanuel-bbfe0e", "home")
-          == "https://higgsfield.ai?fpr=emmanuel-bbfe0e&amp;fp_sid=home", "homepage base link")
-    check(a("https://higgsfield.ai/creator-hub/changelog?fpr=emmanuel-bbfe0e#kling-4", "deals")
-          == "https://higgsfield.ai/creator-hub/changelog?fpr=emmanuel-bbfe0e&amp;fp_sid=deals#kling-4",
+    check(a("https://higgsfield.ai/?fpr=rosana-6fd80f", "home")
+          == "https://higgsfield.ai/?fpr=rosana-6fd80f&amp;fp_sid=home", "homepage base link")
+    check(a("https://higgsfield.ai/creator-hub/changelog?fpr=rosana-6fd80f#kling-4", "deals")
+          == "https://higgsfield.ai/creator-hub/changelog?fpr=rosana-6fd80f&amp;fp_sid=deals#kling-4",
           "fragment stays last")
-    once = a("https://higgsfield.ai/pricing?fpr=emmanuel-bbfe0e", "deals")
+    once = a("https://higgsfield.ai/pricing?fpr=rosana-6fd80f", "deals")
     check(a(once, "deals") == once, "idempotent")
-    check(a("https://example.com/?fpr=emmanuel-bbfe0e", "deals") == "https://example.com/?fpr=emmanuel-bbfe0e",
+    check(a("https://example.com/?fpr=rosana-6fd80f", "deals") == "https://example.com/?fpr=rosana-6fd80f",
           "other hosts untouched")
 
 
