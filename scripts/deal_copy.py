@@ -40,27 +40,76 @@ def _today(g):
 
 
 # Higgsfield runs one sale after another and records each as its own deal set.
-# Guides ask for the logical Black Friday ids; resolve them to the newest set
-# that is live now (or, when none is live, the set that ended last).
+# Guides ask for the logical Black Friday ids; each set stores the same tiers
+# under its own id prefix. Newest set first: (prefix, name, short name).
+# The plain Black Friday ids have no prefix.
+HF_SALE_SETS = (
+    ("hf-draft-", "Seedance 2.5 Draft sale", "Seedance 2.5 Draft"),
+    ("hf-dec-", "December sale", "December"),
+    ("", "Black Friday sale", "Black Friday"),
+)
+HF_DRAFT_PREFIX = "hf-draft-"
 HF_DEC_PREFIX = "hf-dec-"
+HF_SALE_PREFIXES = tuple(p for p, _, _ in HF_SALE_SETS if p)
+
+
+def set_id(prefix, deal_id):
+    """The id of logical tier deal_id (e.g. hf-plus-annual) inside the set with this prefix."""
+    return prefix + deal_id[3:] if prefix else deal_id
+
+
+def _set_records(g, prefix):
+    by_id = _deals_by_id(g)
+    return [by_id[set_id(prefix, i)] for i in HF_BF_IDS if set_id(prefix, i) in by_id]
+
+
+def hf_sale_set(g):
+    """(prefix, name, short) of the sale set guides use: the newest set that is live now,
+    else the set that ended last (ties go to the newer set)."""
+    today = _today(g)
+    ended = []
+    for s in HF_SALE_SETS:
+        recs = _set_records(g, s[0])
+        if not recs:
+            continue
+        if any(dealmod.is_current(d, today) for d in recs):
+            return s
+        ended.append((s, max(str(d.get("end") or "") for d in recs)))
+    if not ended:
+        return HF_SALE_SETS[-1]
+    return max(ended, key=lambda x: x[1])[0]
 
 
 def _resolve(g, deal_id):
     by_id = _deals_by_id(g)
-    if deal_id in HF_BF_IDS:
-        newer = by_id.get(HF_DEC_PREFIX + deal_id[3:])
-        older = by_id.get(deal_id)
-        if newer is None and any(
-            by_id.get(HF_DEC_PREFIX + i[3:]) and dealmod.is_current(by_id[HF_DEC_PREFIX + i[3:]], _today(g))
-            for i in HF_BF_IDS
-        ):
-            return None  # the live December set has no record for this tier
-        cands = [d for d in (newer, older) if d]
-        for d in cands:
-            if dealmod.is_current(d, _today(g)):
-                return d
-        return max(cands, key=lambda d: str(d.get("end") or ""), default=None)
-    return by_id.get(deal_id)
+    if deal_id not in HF_BF_IDS:
+        return by_id.get(deal_id)
+    chosen = hf_sale_set(g)
+    d = by_id.get(set_id(chosen[0], deal_id))
+    if d is not None:
+        return d
+    if any(dealmod.is_current(x, _today(g)) for x in _set_records(g, chosen[0])):
+        return None  # the live set has no record for this tier
+    # No sale is live: fall back to the latest older record for this tier.
+    older = [by_id[set_id(p, deal_id)] for p, _, _ in HF_SALE_SETS if set_id(p, deal_id) in by_id]
+    return max(older, key=lambda x: str(x.get("end") or ""), default=None)
+
+
+def hf_earlier_sales(g):
+    """Ended Higgsfield sale sets other than the one guides use now, newest end first.
+    Each item: {"name", "end", "verified"} from the set's Plus annual record (or any tier)."""
+    chosen = hf_sale_set(g)
+    out = []
+    for s in HF_SALE_SETS:
+        if s == chosen:
+            continue
+        recs = _set_records(g, s[0])
+        if not recs or any(dealmod.is_current(d, _today(g)) for d in recs):
+            continue
+        anchor = next((d for d in recs if d["id"] == set_id(s[0], "hf-plus-annual")), recs[0])
+        out.append({"name": s[1], "short": s[2], "end": end_label(anchor), "end_date": anchor.get("end"),
+                    "ends_at": anchor.get("ends_at"), "verified": anchor.get("verified_date")})
+    return sorted(out, key=lambda x: str(x.get("end_date") or ""), reverse=True)
 
 
 def deal(g, deal_id):
@@ -89,10 +138,11 @@ def hf_bf(g):
     by_logical = {i: d for i, d in by_logical.items() if d}
     live_ids = [i for i, d in by_logical.items() if dealmod.is_current(d, _today(g))]
     anchor = by_logical.get("hf-plus-annual") or next(iter(by_logical.values()), None)
-    is_dec = bool(anchor) and str(anchor.get("id", "")).startswith(HF_DEC_PREFIX)
+    prefix, name, short = hf_sale_set(g)
     return {
-        "name": "December sale" if is_dec else "Black Friday sale",
-        "short": "December" if is_dec else "Black Friday",
+        "name": name,
+        "short": short,
+        "prefix": prefix,
         "live": bool(live_ids),
         "deals": by_logical,
         "live_ids": live_ids,

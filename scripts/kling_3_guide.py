@@ -324,14 +324,14 @@ def render(g):
         + (f"Higgsfield’s annual plan rows use its current {deal_copy.hf_bf(g)['name']} prices, which its pricing page "
            f"says end {deal_copy.hf_bf(g)['end']}, unless the sale is extended."
            if deal_copy.hf_bf(g)["live"] else
-           "Higgsfield’s annual plan rows use its current plan prices; its Black Friday sale has ended.")
+           f"Higgsfield’s annual plan rows use its current plan prices; its {deal_copy.hf_bf(g)['name']} has ended.")
     )
     a_unknown = (
         "Unknown, and not guessed: how many credits a Kling 3.0 clip uses in the official Kling app, "
         "so no app-plan cost per second is shown; whether Higgsfield’s plan rates and Higgsfield API "
         "rates include native audio; which settings give the top of the Higgsfield API price range "
         "($0.1071 for Standard image-to-video, $0.1443 for Pro); Krea’s missing per-second Kling price; "
-        + (f"Higgsfield’s annual price after its {deal_copy.hf_bf(g)['name']} ends; " if deal_copy.hf_bf(g)["live"] else "Higgsfield’s Ultra 6K and 9K annual prices after its Black Friday sale ended; ") + "and a Replicate Kling 3.0 rate, "
+        + (f"Higgsfield’s annual price after its {deal_copy.hf_bf(g)['name']} ends; " if deal_copy.hf_bf(g)["live"] else f"Higgsfield’s Ultra 6K and 9K annual prices after its {deal_copy.hf_bf(g)['name']} ended; ") + "and a Replicate Kling 3.0 rate, "
         "since none is in our catalog."
     )
 

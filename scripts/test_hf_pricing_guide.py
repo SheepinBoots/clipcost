@@ -112,6 +112,18 @@ def main():
             errors.append(f"live sale end {st['end']} missing")
         if "sale has ended" in text.lower():
             errors.append("says the Black Friday sale has ended while its deal is live")
+        # Plan table: each live tier shows its deal price with the sale end, not a regular price.
+        for i, unit in (("hf-ultra-6k-annual", "/mo billed yearly"), ("hf-ultra-9k-annual", "/mo billed yearly"),
+                        ("hf-ultra-monthly-first", " first month"), ("hf-ultra-6k-monthly-first", " first month"),
+                        ("hf-ultra-9k-monthly-first", " first month")):
+            v = deal_copy.price_after(st, i)
+            if i in st["live_ids"] and v is not None and f"${v:g}{unit} until {st['end']}" not in text:
+                errors.append(f"plan table does not show live deal {i} as ${v:g}{unit} until {st['end']}")
+        for stale in (f"${hf_pricing_guide.REGULAR_6K_ANNUAL}/mo billed yearly", f"${hf_pricing_guide.REGULAR_9K_ANNUAL}/mo billed yearly"):
+            if stale in text and "hf-ultra-6k-annual" in st["live_ids"]:
+                errors.append(f"regular price {stale} shown as a current price during the sale")
+        if hf_pricing_guide.BF_CHECKED_WHEN not in text:
+            errors.append(f"check time {hf_pricing_guide.BF_CHECKED_WHEN} missing")
     else:
         if f"{st['name']} has ended" not in text:
             errors.append("ended Black Friday sale is not described as ended")
