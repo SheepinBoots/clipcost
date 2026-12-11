@@ -8783,7 +8783,7 @@
       "expect": 10
      }
     ],
-    "checked": "2026-12-08",
+    "checked": "2026-12-10",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Google's table gives no resolution for Veo 3.1 Fast.",
@@ -8809,7 +8809,7 @@
       "expect": 100
      }
     ],
-    "checked": "2026-12-08",
+    "checked": "2026-12-10",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Google's table gives no resolution for Veo 3.1 Quality.",
@@ -8913,7 +8913,7 @@
       "expect": 15
      }
     ],
-    "checked": "2026-12-08",
+    "checked": "2026-12-10",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Does not include edits to uploaded and generated videos.",
@@ -8957,7 +8957,7 @@
       "expect": 7
      }
     ],
-    "checked": "2026-12-08",
+    "checked": "2026-12-10",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Does not include edits to uploaded and generated videos.",
@@ -8973,7 +8973,7 @@
     "quote": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-08",
+    "checked": "2026-12-10",
     "checks": [
      {
       "needle": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
