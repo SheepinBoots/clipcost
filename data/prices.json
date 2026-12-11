@@ -8997,7 +8997,9 @@
       "needle": "On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.",
       "phrase": true
      }
-    ]
+    ],
+    "retired_confirmed_on": "2026-12-11",
+    "retired_note": "Google Flow Help no longer has this sentence (Dec 10, 2026 manual read and the Dec 11, 2026 daily check). Kept as history; the Flow guide no longer quotes it."
    },
    {
     "id": "per_generation",
@@ -9010,7 +9012,9 @@
       "needle": "The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.",
       "phrase": true
      }
-    ]
+    ],
+    "retired_confirmed_on": "2026-12-11",
+    "retired_note": "Google Flow Help no longer has this sentence (Dec 10, 2026 manual read and the Dec 11, 2026 daily check). Kept as history; the Flow guide no longer quotes it."
    },
    {
     "id": "monthly_rollover",
