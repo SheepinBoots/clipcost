@@ -193,14 +193,14 @@
   "hf-plus-annual": {
    "platform": "Higgsfield",
    "plan": "Plus (annual)",
-   "usd_month": 45,
+   "usd_month": 35,
    "billing": "annual",
    "credits_month": 1200,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Plus ${N}/month",
-     "expect": 45
+     "expect": 35
     },
     {
      "needle": "Credit discount 0 270 {N} 3000",
@@ -209,12 +209,23 @@
    ],
    "checked": "2026-12-10",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "December sale ended Dec 9, 2026, 4:00 PM PT. Regular annual price now $45/mo on higgsfield.ai/pricing.md and the plans API, checked Dec 9, 2026, 7:15 PM ET (4:15 PM PT).",
-   "sale_ended": {
-    "deal_id": "hf-dec-plus-annual",
-    "ends_at": "2026-12-10T00:00:00Z",
-    "sale_usd_month": 30,
-    "switched": "2026-12-09"
+   "note": "Seedance 2.5 Draft sale price seen Dec 10, 2026, 7:46 PM ET (4:46 PM PT) on higgsfield.ai/pricing and pricing.md (deal hf-draft-plus-annual). The end is an estimate from the page countdown: about Dec 13, 2026, 7:00 PM ET (4:00 PM PT). Regular annual price before the sale: $45/mo.",
+   "sale": {
+    "deal_id": "hf-draft-plus-annual",
+    "ends_at": "2026-12-14T00:00:00Z",
+    "regular": {
+     "usd_month": 45,
+     "checks": [
+      {
+       "needle": "Plus ${N}/month",
+       "expect": 45
+      },
+      {
+       "needle": "Credit discount 0 270 {N} 3000",
+       "expect": 1200
+      }
+     ]
+    }
    }
   },
   "hf-plus-monthly": {
@@ -226,7 +237,7 @@
    "source": "hf_plans",
    "checks": [
     {
-     "needle": "${N} $45",
+     "needle": "${N} $35",
      "expect": 59
     }
    ],
@@ -236,14 +247,14 @@
   "hf-ultra-annual": {
    "platform": "Higgsfield",
    "plan": "Ultra (annual)",
-   "usd_month": 90,
+   "usd_month": 59,
    "billing": "annual",
    "credits_month": 3000,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Ultra BEST VALUE ${N}/month",
-     "expect": 90
+     "expect": 59
     },
     {
      "needle": "Credit discount 0 270 1200 {N}",
@@ -252,12 +263,23 @@
    ],
    "checked": "2026-12-10",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "December sale ended Dec 9, 2026, 4:00 PM PT. Regular annual price now $90/mo on higgsfield.ai/pricing.md and the plans API, checked Dec 9, 2026, 7:15 PM ET (4:15 PM PT).",
-   "sale_ended": {
-    "deal_id": "hf-dec-ultra-annual",
-    "ends_at": "2026-12-10T00:00:00Z",
-    "sale_usd_month": 45,
-    "switched": "2026-12-09"
+   "note": "Seedance 2.5 Draft sale price seen Dec 10, 2026, 7:46 PM ET (4:46 PM PT) on higgsfield.ai/pricing and pricing.md (deal hf-draft-ultra-annual). The end is an estimate from the page countdown: about Dec 13, 2026, 7:00 PM ET (4:00 PM PT). Regular annual price before the sale: $90/mo.",
+   "sale": {
+    "deal_id": "hf-draft-ultra-annual",
+    "ends_at": "2026-12-14T00:00:00Z",
+    "regular": {
+     "usd_month": 90,
+     "checks": [
+      {
+       "needle": "Ultra BEST VALUE ${N}/month",
+       "expect": 90
+      },
+      {
+       "needle": "Credit discount 0 270 1200 {N}",
+       "expect": 3000
+      }
+     ]
+    }
    }
   },
   "hf-ultra-monthly": {
@@ -269,7 +291,7 @@
    "source": "hf_plans",
    "checks": [
     {
-     "needle": "${N} $90",
+     "needle": "${N} $59",
      "expect": 129
     }
    ],
@@ -4583,12 +4605,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.2344,
-   "usd_per_second": 0.04688,
+   "usd_per_clip": 0.1823,
+   "usd_per_second": 0.03646,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 6.2 credits/clip (5s) → $0.234/clip → $0.0469/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 6.2 credits/clip (5s) → $0.182/clip → $0.0365/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4669,12 +4691,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.1875,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.1229,
+   "usd_per_second": 0.02458,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 6.2 credits/clip (5s) → $0.188/clip → $0.0375/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 6.2 credits/clip (5s) → $0.123/clip → $0.0246/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4798,12 +4820,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.5156,
-   "usd_per_second": 0.10312,
+   "usd_per_clip": 0.401,
+   "usd_per_second": 0.08021,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 13.8 credits/clip (5s) → $0.516/clip → $0.1031/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 13.8 credits/clip (5s) → $0.401/clip → $0.0802/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -4884,12 +4906,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.4125,
-   "usd_per_second": 0.0825,
+   "usd_per_clip": 0.2704,
+   "usd_per_second": 0.05408,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 13.8 credits/clip (5s) → $0.412/clip → $0.0825/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 13.8 credits/clip (5s) → $0.270/clip → $0.0541/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -5013,12 +5035,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 1.0312,
-   "usd_per_second": 0.20625,
+   "usd_per_clip": 0.8021,
+   "usd_per_second": 0.16042,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 27.5 credits/clip (5s) → $1.031/clip → $0.2062/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 27.5 credits/clip (5s) → $0.802/clip → $0.1604/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5099,12 +5121,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 0.825,
-   "usd_per_second": 0.165,
+   "usd_per_clip": 0.5408,
+   "usd_per_second": 0.10817,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 27.5 credits/clip (5s) → $0.825/clip → $0.1650/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 27.5 credits/clip (5s) → $0.541/clip → $0.1082/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5228,12 +5250,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.1406,
-   "usd_per_second": 0.02813,
+   "usd_per_clip": 0.1094,
+   "usd_per_second": 0.02187,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 3.8 credits/clip (5s) → $0.141/clip → $0.0281/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 3.8 credits/clip (5s) → $0.109/clip → $0.0219/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5314,12 +5336,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.1125,
-   "usd_per_second": 0.0225,
+   "usd_per_clip": 0.0737,
+   "usd_per_second": 0.01475,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 3.8 credits/clip (5s) → $0.112/clip → $0.0225/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 3.8 credits/clip (5s) → $0.074/clip → $0.0147/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5443,12 +5465,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.2812,
-   "usd_per_second": 0.05625,
+   "usd_per_clip": 0.2188,
+   "usd_per_second": 0.04375,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 7.5 credits/clip (5s) → $0.219/clip → $0.0437/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5529,12 +5551,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.045,
+   "usd_per_clip": 0.1475,
+   "usd_per_second": 0.0295,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 7.5 credits/clip (5s) → $0.147/clip → $0.0295/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5658,12 +5680,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.5625,
-   "usd_per_second": 0.1125,
+   "usd_per_clip": 0.4375,
+   "usd_per_second": 0.0875,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 15.0 credits/clip (5s) → $0.562/clip → $0.1125/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; 15.0 credits/clip (5s) → $0.438/clip → $0.0875/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5744,12 +5766,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.45,
-   "usd_per_second": 0.09,
+   "usd_per_clip": 0.295,
+   "usd_per_second": 0.059,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 15.0 credits/clip (5s) → $0.450/clip → $0.0900/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; 15.0 credits/clip (5s) → $0.295/clip → $0.0590/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5873,12 +5895,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.2812,
-   "usd_per_second": 0.05625,
+   "usd_per_clip": 0.2188,
+   "usd_per_second": 0.04375,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~7.5 credits/clip (5s) → $0.219/clip → $0.0437/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -5959,12 +5981,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.045,
+   "usd_per_clip": 0.1475,
+   "usd_per_second": 0.0295,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~7.5 credits/clip (5s) → $0.147/clip → $0.0295/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -6045,12 +6067,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.3281,
-   "usd_per_second": 0.06563,
+   "usd_per_clip": 0.2552,
+   "usd_per_second": 0.05104,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~8.8 credits/clip (5s) → $0.328/clip → $0.0656/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~8.8 credits/clip (5s) → $0.255/clip → $0.0510/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6131,12 +6153,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.2625,
-   "usd_per_second": 0.0525,
+   "usd_per_clip": 0.1721,
+   "usd_per_second": 0.03442,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~8.8 credits/clip (5s) → $0.263/clip → $0.0525/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~8.8 credits/clip (5s) → $0.172/clip → $0.0344/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6217,12 +6239,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 1.125,
-   "usd_per_second": 0.225,
+   "usd_per_clip": 0.875,
+   "usd_per_second": 0.175,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~30.0 credits/clip (5s) → $1.125/clip → $0.2250/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~30.0 credits/clip (5s) → $0.875/clip → $0.1750/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6303,12 +6325,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 0.9,
-   "usd_per_second": 0.18,
+   "usd_per_clip": 0.59,
+   "usd_per_second": 0.118,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~30.0 credits/clip (5s) → $0.900/clip → $0.1800/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~30.0 credits/clip (5s) → $0.590/clip → $0.1180/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6389,12 +6411,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 1.5,
-   "usd_per_second": 0.375,
+   "usd_per_clip": 1.1667,
+   "usd_per_second": 0.29167,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~40.0 credits/clip (4s) → $1.500/clip → $0.3750/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~40.0 credits/clip (4s) → $1.167/clip → $0.2917/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6475,12 +6497,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 1.2,
-   "usd_per_second": 0.3,
+   "usd_per_clip": 0.7867,
+   "usd_per_second": 0.19667,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~40.0 credits/clip (4s) → $1.200/clip → $0.3000/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~40.0 credits/clip (4s) → $0.787/clip → $0.1967/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6561,12 +6583,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.6,
-   "usd_per_second": 0.15,
+   "usd_per_clip": 0.4667,
+   "usd_per_second": 0.11667,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~16.0 credits/clip (4s) → $0.600/clip → $0.1500/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~16.0 credits/clip (4s) → $0.467/clip → $0.1167/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6647,12 +6669,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.48,
-   "usd_per_second": 0.12,
+   "usd_per_clip": 0.3147,
+   "usd_per_second": 0.07867,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~16.0 credits/clip (4s) → $0.480/clip → $0.1200/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~16.0 credits/clip (4s) → $0.315/clip → $0.0787/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6776,12 +6798,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.175,
+   "usd_per_second": 0.02917,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~6.0 credits/clip (6s) → $0.225/clip → $0.0375/s",
+   "math": "$35/mo ÷ 1,200 credits = $0.02917/credit; ~6.0 credits/clip (6s) → $0.175/clip → $0.0292/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
@@ -6862,12 +6884,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.18,
-   "usd_per_second": 0.03,
+   "usd_per_clip": 0.118,
+   "usd_per_second": 0.01967,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~6.0 credits/clip (6s) → $0.180/clip → $0.0300/s",
+   "math": "$59/mo ÷ 3,000 credits = $0.01967/credit; ~6.0 credits/clip (6s) → $0.118/clip → $0.0197/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
