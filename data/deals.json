@@ -2525,7 +2525,7 @@
    "id": "fal-happywan-launch-50",
    "vendor": "fal",
    "type": "percent_off",
-   "title": "HappyWan 50% off on fal for the first week of launch",
+   "title": "HappyWan 50% off on fal endpoints, extended to Jan 13, 2027",
    "models": [],
    "plans": [],
    "conditions": {
@@ -2540,22 +2540,22 @@
    "percent": 50,
    "bonus_credits": null,
    "start": null,
-   "end": "2026-12-13",
+   "end": "2027-01-13",
    "end_is_estimate": false,
    "status": "live",
    "source_url": "https://x.com/fal/status/2129968023486304466",
    "source_kind": "x_post",
    "source_quote": "HappyWan is 50% off for all fal users for the first week of launch.",
-   "verified_date": "2026-12-08",
+   "verified_date": "2026-12-12",
    "link_url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Announced on fal's official X account on Dec 7, 2026, 10:55 AM ET (7:55 AM PT): \"HappyWan is now live on fal\" and \"HappyWan is 50% off for all fal users for the first week of launch.\" Re-confirmed Dec 7, 2026, 11:35 AM ET (8:35 AM PT) on fal's model page, whose site banner reads \"Latest SOTA model HappyWan is 50% off for all users.\" Rechecked Dec 8, 2026, 11:53 PM ET (8:53 PM PT): fal moved the model pages from fal.ai/models/fal-ai/happywan, which now returns 404, to fal.ai/models/alibaba/happy-wan/text-to-video and fal.ai/happy-wan. The site banner still reads \"Latest SOTA model HappyWan is 50% off for all users,\" and fal.ai/happy-wan says \"HappyWan is 50% off for its first 7 days on fal.\" The endpoint pages now state an exact end: the 50% off lasts until Dec 13, 2026, 7:00 PM ET (4:00 PM PT), replacing the Dec 14 estimate. No code and not limited to new users. HappyWan is not in the VidFare catalog, so no catalog rows change, and the 50% is not turned into a $/s.",
+   "notes": "Announced on fal's official X account on Dec 7, 2026, 10:55 AM ET (7:55 AM PT): \"HappyWan is now live on fal\" and \"HappyWan is 50% off for all fal users for the first week of launch.\" Re-confirmed Dec 7, 2026, 11:35 AM ET (8:35 AM PT) on fal's model page, whose site banner reads \"Latest SOTA model HappyWan is 50% off for all users.\" Rechecked Dec 8, 2026, 11:53 PM ET (8:53 PM PT): fal moved the model pages from fal.ai/models/fal-ai/happywan, which now returns 404, to fal.ai/models/alibaba/happy-wan/text-to-video and fal.ai/happy-wan. The site banner still reads \"Latest SOTA model HappyWan is 50% off for all users,\" and fal.ai/happy-wan says \"HappyWan is 50% off for its first 7 days on fal.\" The endpoint pages now state an exact end: the 50% off lasts until Dec 13, 2026, 7:00 PM ET (4:00 PM PT), replacing the Dec 14 estimate. No code and not limited to new users. HappyWan is not in the VidFare catalog, so no catalog rows change, and the 50% is not turned into a $/s. Rechecked Dec 12, 2026, 4:30 PM ET (1:30 PM PT): all five HappyWan endpoint pages (text-to-video, image-to-video, reference-to-video, edit-video, extend-video) now say \"Limited-time offer: Get 50% off this endpoint until January 14, 2027 at 00:00 UTC,\" so the end moves to Jan 13, 2027, 7:00 PM ET (4:00 PM PT). fal.ai/happy-wan still says \"HappyWan is 50% off for its first 7 days on fal.\" The endpoint pages list $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p and do not say whether that already includes the 50%.",
    "sources": [
     {
      "url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
      "kind": "pricing_page",
-     "quote": "Latest SOTA model HappyWan is 50% off for all users"
+     "quote": "Limited-time offer: Get 50% off this endpoint until January 14, 2027 at 00:00 UTC."
     },
     {
      "url": "https://fal.ai/happy-wan",
@@ -2563,7 +2563,7 @@
      "quote": "HappyWan is 50% off for its first 7 days on fal."
     }
    ],
-   "ends_at": "2026-12-14T00:00:00Z"
+   "ends_at": "2027-01-14T00:00:00Z"
   },
   {
    "id": "hf-seedance-33d-aug",
