@@ -1037,6 +1037,11 @@ def audio_phrase(r):
         return "not stated"
     return word + " audio"
 
+def prose_audio(r):
+    """'audio not stated', 'with audio' or 'without audio' for running text."""
+    aud = shown_audio(r)
+    return "audio not stated" if aud == "not stated" else aud + " audio"
+
 def input_phrase(r):
     stated = (r.get("variation") or {}).get("input")
     if not stated or stated == "not stated":
@@ -2727,7 +2732,62 @@ for plat in sorted({p["platform"] for p in plans.values() if calc_plan_ok(p)}):
         default_plan_id = keys[0]
     plan_opts += f'<optgroup label="{e(plat)}">' + "".join(f'<option value="{k}">{e(plans[k]["plan"])}: ${plans[k]["usd_month"]:g}/mo</option>' for k in keys) + "</optgroup>"
 calc_seed = calc_rows_html(default_plan_id)
-calc_lead = "Pick a plan to see how many clips its credits buy each month and what each clip really costs. Credit costs come from each platform's own pricing page."
+CALC_PLANS = {k: p for k, p in plans.items() if calc_plan_ok(p)}
+CALC_PLATFORMS = sorted({p["platform"] for p in CALC_PLANS.values()})
+CALC_CHECKED = max(p["checked"] for p in CALC_PLANS.values() if p.get("checked"))
+calc_lead = (
+    "Pick a plan to see how many clips its credits buy each month and what each clip really costs. "
+    "Credit costs come from each platform's own pricing page. "
+    f"It covers {len(CALC_PLANS)} plans from "
+    + (", ".join(CALC_PLATFORMS[:-1]) + " and " + CALC_PLATFORMS[-1] if len(CALC_PLATFORMS) > 1 else CALC_PLATFORMS[0])
+    + ". Each row shows the model, plan tier, resolution, audio, clip length and credits per clip, "
+    "then clips per month, cost per clip and cost per second. The math assumes every credit you pay for is used; "
+    "set the share of credits you actually use, and the cost of each clip goes up. "
+    + ("Krea does not publish a per-second or per-model video price, so Krea plans show credits only. "
+       if "Krea" in CALC_PLATFORMS else "")
+    + f"Plan prices checked {timefmt.day_label(CALC_CHECKED)}."
+)
+
+def calc_takeaways():
+    """Key takeaways card for /calculator/. Same math as the table at 100% of credits used:
+    plan price / credits x credits per clip / clip seconds. Each line names the seller, plan,
+    model, resolution and audio, and the date the plan was checked."""
+    picks = []
+    for r in rows:
+        p = CALC_PLANS.get(r.get("plan") or "")
+        if not p or r.get("kind") != "plan" or legacy(r) or not r.get("credits_per_clip") or not r.get("clip_seconds"):
+            continue
+        if clip_count(p["credits_month"], r["credits_per_clip"]) <= 0:
+            continue
+        per_clip = p["usd_month"] / p["credits_month"] * r["credits_per_clip"]
+        picks.append((per_clip / r["clip_seconds"], r["id"], r, p, per_clip))
+    if not picks:
+        return ""
+    picks.sort(key=lambda x: (x[0], x[1]))
+
+    def line(label, pick):
+        per_sec, _, r, p, per_clip = pick
+        clips = clip_count(p["credits_month"], r["credits_per_clip"])
+        return (
+            f"<li><b>{e(label)}: {e(money(per_sec))}/s.</b> {e(p['platform'])} {e(p['plan'])}, "
+            f"${p['usd_month']:g}/mo for {grouped_int(p['credits_month'])} credits: {e(r['variant'])} at "
+            f"{e(shown_resolution(r))}, {e(prose_audio(r))}, {r['clip_seconds']}s clips, "
+            f"{grouped_int(clips)} clips a month at {e(clip_money(per_clip))} each. "
+            f"{e(rate_label(r)[:1].upper() + rate_label(r)[1:])}; assumes every credit you pay for is used. "
+            f"Plan checked {e(timefmt.day_label(p.get('checked')))}.</li>"
+        )
+
+    items = [line("Lowest cost per second", picks[0])]
+    default = [x for x in picks if x[2].get("plan") == default_plan_id]
+    if default and default[0] is not picks[0]:
+        items.append(line("Default plan", default[0]))
+    other = [x for x in picks if x[3]["platform"] != picks[0][3]["platform"]]
+    if other:
+        items.append(line(f"Lowest outside {picks[0][3]['platform']}", other[0]))
+    hd = [x for x in picks if shown_resolution(x[2]) == "1080p"]
+    if hd and hd[0] is not picks[0]:
+        items.append(line("Lowest at 1080p", hd[0]))
+    return '<div class="card" id="takeaways">\n<h2>Key takeaways</h2>\n<ul>\n' + "\n".join(items) + "\n</ul>\n</div>"
 calc_res_opts = '<option value="">Any</option>' + "".join(
     f'<option value="{e(res)}">{e(res)}</option>'
     for res in dict.fromkeys(
@@ -2738,6 +2798,7 @@ calc = f"""<h1>AI video credit calculator</h1>
 <p class="small"><a href="{root("/guides/ai-video-project-budget/")}">Plan my video: what will it cost?</a></p>
 <p class="lead">{calc_lead}</p>
 <p>Pricing a finished video from dollars per second? Use the <a href="{root("/guides/ai-video-project-budget/")}">project budget calculator</a>. Using Google Flow credits from a Google AI plan? Use the <a href="{root("/guides/google-flow-credits-calculator/")}">Google Flow credits calculator</a>.</p>
+{calc_takeaways()}
 <div class="calc"><div class="card">
 <div class="field"><label class="small" for="plan">Plan</label><select id="plan">{plan_opts}</select></div>
 <div class="field"><label class="small" for="used">% of credits you actually use</label><span class="ctl"><input id="used" type="number" value="100" style="width:100px" aria-describedby="usedMsg"> %</span></div>
