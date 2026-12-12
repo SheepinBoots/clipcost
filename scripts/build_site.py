@@ -1037,6 +1037,11 @@ def audio_phrase(r):
         return "not stated"
     return word + " audio"
 
+def prose_audio(r):
+    """'audio not stated', 'with audio' or 'without audio' for running text."""
+    aud = shown_audio(r)
+    return "audio not stated" if aud == "not stated" else aud + " audio"
+
 def input_phrase(r):
     stated = (r.get("variation") or {}).get("input")
     if not stated or stated == "not stated":
@@ -3102,6 +3107,49 @@ page("/about/", f"About {BRAND}: methodology & affiliate disclosure", f"How {BRA
 <p class="small">Directories: <a href="https://dang.ai">Dang.ai</a>.</p>""", "/about/", ld_script(about_ld))
 
 # ---------- Deals ----------
+def deals_takeaways(limit=4):
+    """Key takeaways card for /deals/. One line per live deal that changes a price row, lowest
+    deal-adjusted $/s first. Each line names the seller, plan, model, resolution and audio,
+    and the date the deal was checked. Every figure is also on that deal's card below.
+    Deals with no matching price row (no resolution or audio to state) are left out."""
+    picks = []
+    for deal in LIVE_DEALS:
+        best = None
+        for r in rows:
+            adj = dealmod.adjustment(deal, r, plans)
+            if not adj or adj.get("usd") is None or adj.get("list_usd") is None:
+                continue
+            if best is None or (adj["usd"], r["id"]) < (best[0]["usd"], best[1]["id"]):
+                best = (adj, r)
+        if best:
+            picks.append((best[0], best[1], deal))
+    picks.sort(key=lambda p: (p[0]["usd"], p[2]["id"]))
+    items = []
+    for adj, r, deal in picks[:limit]:
+        name = models.get(r["model"], {}).get("name", r["model"])
+        plan = shown_tier(r)
+        blended = (
+            f", or {money(adj['blended_usd'])}/s averaged over 12 months"
+            if adj.get("blended_usd") is not None else ""
+        )
+        checked = timefmt.day_label(deal.get("verified_date") or TODAY)
+        row_checked = r.get("checked") or ""
+        checked_txt = (
+            f"Deal checked {checked}; rate checked {timefmt.day_label(row_checked)}."
+            if row_checked and row_checked != deal.get("verified_date") else f"Checked {checked}."
+        )
+        assume = " Assumes every credit you pay for is used." if r.get("kind") == "plan" else ""
+        when = when_label(deal)
+        items.append(
+            f"<li><b>{e(money(adj['usd']))}/s on {e(deal['vendor'])} {e(plan)}.</b> "
+            f"{e(deal.get('title') or deal['id'])}. {e(name)} at {e(shown_resolution(r))}, {e(prose_audio(r))}, "
+            f"{e(rate_label(r))}; {e(money(adj['list_usd']))}/s without the deal{e(blended)}.{e(assume)} "
+            f"{e(when[:1].upper() + when[1:])}. {e(checked_txt)}</li>"
+        )
+    if not items:
+        return ""
+    return '<div class="card" id="takeaways">\n<h2>Key takeaways</h2>\n<ul>\n' + "\n".join(items) + "\n</ul>\n</div>"
+
 def deal_sort(deal):
     return (deal.get("end") is None, deal.get("end") or "9999-99-99", deal.get("vendor") or "", deal.get("title") or "")
 
@@ -3127,6 +3175,7 @@ deals_body = f"""<h1>AI video deals</h1>
 <p class="small"><a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a></p>
 {sponsor_slot("deals", featured=True)}
 <div class="disclose"><b>Disclosure.</b> Higgsfield links on this page are affiliate links (parameter <code>fpr=rosana-6fd80f</code>) and use <code>rel="sponsored nofollow"</code>. If you sign up through them, {BRAND} may earn a commission, at no extra cost to you. Links to Krea, Magnific, Runway, fal, and other vendors are the official URLs, with no affiliate tag. Deals are listed only when the vendor's own page or official account is the source. Order is the end date, not who pays us. See the <a class="tap" href="{root("/about/#disclosure")}">full disclosure</a>.</div>
+{deals_takeaways()}
 <div class="filters">
 <select id="dVendor" aria-label="Vendor"><option value="">All vendors</option>{"".join(f'<option value="{e(v)}">{e(v)}</option>' for v in vendors)}</select>
 <select id="dType" aria-label="Deal type"><option value="">All types</option>{"".join(f'<option value="{e(t)}">{e(t.replace("_", " "))}</option>' for t in types)}</select>
