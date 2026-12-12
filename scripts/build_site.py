@@ -4496,6 +4496,10 @@ def stamp_page_dates(paths):
             open(fp, "w", encoding="utf-8").write(new)
 stamp_page_dates(urls)
 page_dates.apply(globals(), urls)
+# Complete the homepage Organization (contact, sameAs, logo size). Added after
+# the content hash so it does not move the homepage dates.
+import org_schema
+org_schema.complete_home_org(globals())
 def check_sponsor_renderer():
     live = render_sponsor(
         "home",
