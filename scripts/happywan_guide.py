@@ -398,7 +398,8 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">HappyWan seller pages checked {e(CHECKED_AT)}.</p>
+{g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-wan-3-0/")}">cheapest Wan 3.0</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal AI pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
