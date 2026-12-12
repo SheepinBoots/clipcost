@@ -1,7 +1,7 @@
 """The homepage Organization is complete and uses only values the site shows.
 
 Checks dist/index.html: one full Organization node (@id /#organization) with
-name, url, description, logo ImageObject with size, email, contactPoint, sameAs
+name, url, description, logo ImageObject with size, email, contactPoint
 and founder; any other node with that @id is a bare reference; the email is the
 one on /contact/; every sameAs URL is one of org_schema.SAME_AS.
 """
@@ -43,7 +43,7 @@ if len(orgs) != 1:
     errors.append(f"{len(orgs)} full Organization nodes with @id {ORG_ID}, want 1")
 else:
     org = orgs[0]
-    for key in ("name", "url", "description", "logo", "email", "contactPoint", "sameAs", "founder", "slogan"):
+    for key in ("name", "url", "description", "logo", "email", "contactPoint", "founder", "slogan"):
         if not org.get(key):
             errors.append(f"Organization.{key} missing")
     logo = org.get("logo") or {}
@@ -56,6 +56,8 @@ else:
     for addr in {org.get("email"), cp.get("email")}:
         if addr and addr not in contact:
             errors.append("Organization email is not the one shown on /contact/")
+    if "clipcost" in json.dumps(org):
+        errors.append("Organization mentions the old /clipcost URL")
     for url in org.get("sameAs") or []:
         if url not in org_schema.SAME_AS or not url.startswith("https://"):
             errors.append(f"sameAs {url} is not one of the profiles listed in org_schema.SAME_AS")

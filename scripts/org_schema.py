@@ -2,9 +2,9 @@
 
 Ahrefs reported the homepage Organization as missing or incomplete: it had only
 name, url, logo and founder. This fills in the properties Google and Ahrefs look
-for on a site's Organization (description, slogan, email, contactPoint, sameAs,
-a logo ImageObject with its size), using values the site already shows (the
-tagline, the contact page and email) plus the public source repository.
+for on a site's Organization (description, slogan, email, contactPoint, a logo
+ImageObject with its size, and sameAs once VidFare has official profiles), using
+values the site already shows: the tagline, the contact page and email.
 
 build_site.py runs this after page_dates.apply(). The homepage content hash is
 taken before the change, so it does not move the homepage dateModified, the
@@ -16,10 +16,10 @@ import re
 
 import schema_ld
 
-# Public pages that belong to VidFare. The site's source repository is public.
-# Add official social profiles here when VidFare has them. Never list a page
-# VidFare does not own.
-SAME_AS = ("https://github.com/SheepinBoots/clipcost",)
+# Official VidFare profiles (X, Reddit, YouTube, ...). Empty until VidFare has
+# them: never list a page VidFare does not own. The GitHub repo cannot go here,
+# because the build's site audit bans the old /clipcost URL from every page.
+SAME_AS = ()
 LOGO_SIZE = 512  # dist/logo-512.png is 512 x 512.
 
 _LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
@@ -27,7 +27,7 @@ _LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 def org_details(g):
     site = g["SITE_URL"]
-    return {
+    details = {
         "description": (
             f"{g['BRAND']} tracks what AI video generation costs per second "
             "across APIs and credit plans, with a source link and check date on every price."
@@ -49,9 +49,11 @@ def org_details(g):
             "url": site + "/contact/",
             "availableLanguage": "English",
         },
-        "sameAs": list(SAME_AS),
         "founder": {"@type": "Person", "name": g["EDITOR_NAME"], "url": site + "/about/"},
     }
+    if SAME_AS:
+        details["sameAs"] = list(SAME_AS)
+    return details
 
 
 def complete_home_org(g):
