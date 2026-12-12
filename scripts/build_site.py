@@ -4500,6 +4500,11 @@ def stamp_page_dates(paths):
             open(fp, "w", encoding="utf-8").write(new)
 stamp_page_dates(urls)
 page_dates.apply(globals(), urls)
+# Article schema on guide, clip-cost and compare pages. It restates the h1,
+# description and page dates, so it is added after the content hash and does
+# not move page dates.
+import article_schema
+article_schema.add_article_ld(globals(), urls)
 # Product schema on model pages. It restates the price table, so it is added
 # after the content hash and does not move page dates.
 for _path, _ld in MODEL_PRODUCT_LD.items():
