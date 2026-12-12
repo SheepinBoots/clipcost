@@ -4500,6 +4500,10 @@ def stamp_page_dates(paths):
             open(fp, "w", encoding="utf-8").write(new)
 stamp_page_dates(urls)
 page_dates.apply(globals(), urls)
+# Complete the homepage Organization (contact, sameAs, logo size). Added after
+# the content hash so it does not move the homepage dates.
+import org_schema
+org_schema.complete_home_org(globals())
 # Article schema on guide, clip-cost and compare pages. It restates the h1,
 # description and page dates, so it is added after the content hash and does
 # not move page dates.
