@@ -395,12 +395,52 @@ def render(g):
     )
     faqs.append(("How do we calculate this?", how))
 
+    # The lead is the short answer plus what the page covers. The FAQ keeps the short answer alone.
     lead = short
+    if ws:
+        lead += (
+            f" {len(ws)} plan window{'s are' if len(ws) != 1 else ' is'} live, from {usd(ws[0]['checkout'])} at checkout. "
+            "This guide lists each window's price, days, resolution and clip cap, then works out how many seconds "
+            f"you must generate before unlimited beats paying the cheapest {name} API rate per second at the same resolution."
+        )
+    lead += " Expired and pulled offers are listed separately, so an old screenshot is not mistaken for a live deal."
+
+    # ---------- key takeaways ----------
+    # Same shared card markup as the other guides. Every line states the seller, plan,
+    # resolution and audio, and the date the offer or rate was checked.
+    take = []
+    for w in ws[:3]:
+        d = w["deal"]
+        cond = g["dealmod"].conditions(d)
+        extra = "; business verification" if "business verification" in (w.get("quote") or "").lower() else ""
+        web = "; web app only" if cond.get("web_only") else ""
+        take.append(
+            f"<li><b>{w['days']} days of unlimited {e(name)} on {e(d['vendor'])} {e(w['plan'])} ({e(w.get('billing') or '')}).</b> "
+            f"{e(w['price_text'])}. {e(w['resolution'])}, {w['max_clip_seconds']}-second clips, audio not stated{e(web)}{e(extra)}. "
+            f"Checked {e(timefmt.day_label(d.get('verified_date')))}.</li>"
+        )
+    if be_facts:
+        lo = min(be_facts, key=lambda f: (f[3], f[0]["checkout"]))
+        w, best, secs, per_day = lo
+        aud = g["shown_audio"](best)
+        aud_txt = "audio not stated" if aud == "not stated" else aud + " audio"
+        take.append(
+            f"<li><b>Break-even: about {_int(_ceil(per_day))} seconds of video a day.</b> "
+            f"{e(w['deal']['vendor'])} {e(w['plan'])} ({e(w.get('billing') or '')}) at {e(w['resolution'])} costs "
+            f"{cost_money(w['checkout'])} at checkout, so it beats paying {rate_money(best['usd_per_second'])}/s on "
+            f"{e(best['platform'])} ({e(rate_label(best))}, {e(best.get('resolution') or '')}, {e(aud_txt)}) after "
+            f"{_int(secs)} seconds in {w['days']} days. Rate checked {e(timefmt.day_label(best.get('checked')))}.</li>"
+        )
+    takeaways = (
+        '<div class="card" id="takeaways">\n<h2>Key takeaways</h2>\n<ul>\n' + "\n".join(take) + "\n</ul>\n</div>"
+        if take else ""
+    )
     month = g["MONTH"]
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> \u203a {e(LABEL)}</p>
 <h1>Unlimited {e(name)} plans compared ({e(month)})</h1>
 <p class="lead">{e(lead)}</p>
 <p class="small">Offers checked {e(offers_checked)}. Last checked {e(LAST)}.</p>
+{takeaways}
 <h2>Is there a truly unlimited Seedance 2.5 plan?</h2>
 <p>No. \u201cUnlimited\u201d here means unlimited generations inside these limits:</p>
 {limits_html}
