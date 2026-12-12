@@ -5021,7 +5021,9 @@ def audit_site():
             errors.append("contact page title")
         if len(CONTACT_TITLE) > TITLE_LIMIT:
             errors.append(f"contact page title is {len(CONTACT_TITLE)} characters")
-        if f'<meta name="description" content="{e(contact_desc)}">' not in contact:
+        # meta_descriptions.lengthen() may have replaced a short contact description.
+        contact_meta = meta_descriptions.new_description(globals(), "/contact/", contact_desc) or contact_desc
+        if f'<meta name="description" content="{e(contact_meta)}">' not in contact:
             errors.append("contact page meta description")
         if f'<link rel="canonical" href="{SITE_URL}/contact/">' not in contact:
             errors.append("contact page canonical")
