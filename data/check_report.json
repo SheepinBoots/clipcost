@@ -1,9 +1,9 @@
 {
- "run": "2026-12-11T07:39:59Z",
+ "run": "2026-12-12T06:41:56Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15946
+   "chars": 16126
   },
   "hf_api": {
    "status": "fetched",
@@ -27,7 +27,7 @@
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10331
+   "chars": 10381
   },
   "fal_veo31": {
    "status": "fetched",
@@ -43,11 +43,11 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4620
+   "chars": 4610
   },
   "runway": {
    "status": "fetched",
-   "chars": 31366
+   "chars": 31614
   },
   "xai_imagine": {
    "status": "fetched",
@@ -59,11 +59,11 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 107544
+   "chars": 107971
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1816004
+   "chars": 1816770
   },
   "krea": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 10259
+   "chars": 9929
   },
   "kling_app": {
    "status": "manual",
@@ -101,226 +101,46 @@
  },
  "findings": [
   {
-   "kind": "flow_notice",
-   "id": "extend",
-   "source": "gflow_credits",
-   "status": "missing",
-   "needle": "On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.",
-   "old": null,
-   "new": null,
-   "model": null,
-   "platform": null,
-   "variant": null,
-   "phrase": true
-  },
-  {
-   "kind": "flow_notice",
-   "id": "per_generation",
-   "source": "gflow_credits",
-   "status": "missing",
-   "needle": "The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.",
-   "old": null,
-   "new": null,
-   "model": null,
-   "platform": null,
-   "variant": null,
-   "phrase": true
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 17 h 16 m 02 s 365-day Seedance 2.5 480p +"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
+   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 60-day unlimited Seedance 2.5 Draft Unlimited 480p 7-day unlimited Nano Banana"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "videos 800 videos 2000 videos 1 concurrent generation 4 concurrent generations Unlimited concurrent generations Unlimited concurrent generations Included 6480 images 28"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "ore Pricing 60% OFF Get started Limited time offer 02 d 16 h 18 m 00 s 365-day Seedance 2.5 Draft o"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "annual All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 60% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tarter 270 credits / month 540 images Nano Banana 3 54 videos Seedance 2.0 Fast Unlimited offer 60 DAYS 60 DAYS Seedance 2.5 Draft Unlimited Available from Plus annual U"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "nlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 Seedream 5.0 Pro GPT Image 2.6 Availability Free ge"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "free gens Soul 2.0 & Cinema 300 free gens Included in plan Credit top-ups with discount Parallel generations 2 videos & 4 images Seedance 2.0 Fast & 2.0 Mini access Ac"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "1,200 credits / month 2,400 images Nano Banana 3 80 videos Seedance 2.5 60-day Unlimited offer 60 DAYS 60 DAYS Seedance 2.5 Draft Unlimited 480p, up to 30s, 1 in parall"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "el Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ree gens Soul 2.0 & Cinema 5,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": ",000 credits / month 6,000 images Nano Banana 3 200 videos Seedance 2.5 365-day Unlimited offer 365 DAYS 365 DAYS Seedance 2.5 Draft Unlimited 480p, up to 30s, 1 in para"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "llel Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ee gens Soul 2.0 & Cinema 10,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 60% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $35/month"
+   "snippet": "720 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited GPT Image 2.6 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 43% OFF Get started GPT IMAGE 2.6, SEEDREAM 5.0 PRO & NANO BANANA PRO UNLIMITED SIGN UP"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "AND GET YOUR ADDITIONAL DISCOUNT Get GPT Image 2.6, Seedream 5.0 Pro & Nano Banana Pro Unlimited on Ultra plan f"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "or 7 days with Special 43% discount All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimit"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "rter 270 credits / month 135 images Nano Banana Pro 54 videos Seedance 2.0 Fast Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana Pro Seed"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "3 free gens Soul V2 & Cinema 300 free gens Included in plan Credit top-ups with discount Parallel generations 2 videos & 4 images Seedance 2.0 Fast & 2.0 Mini access Ac"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ve $168 1,200 credits / month 600 images Nano Banana Pro 80 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "limited GPT Image 2.6 2K 5 other unlimited models Availability Free generations Happy Wan 1080p 4 free gens Higgsfield Gen"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "free gens Soul V2 & Cinema 5,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "$468 3,000 credits / month 1,500 images Nano Banana Pro 200 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana Pro 2K Unlimited Seedream 5.0 Pro 2K Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ree gens Soul V2 & Cinema 10,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 43% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $45/month"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "w to Krea? Save up to 50% on your first plan Sign up free and we'll offer you a discount on your first plan. Sign up free Monthly Yearly 40% off Need help choosing a pl"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "Free 100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "lan Trusted by 40M+ creators, enterprises, agencies, and studios Monthly Yearly 40% off Need help choosing a plan? Model Licensing Looking for API? Free 100 units / da"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "y $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+   "snippet": "videos 800 videos 2000 videos 1 concurrent generation 4 concurrent generations Unlimited concurrent generations Unlimited concurrent generations Included 4320 images 19"
   }
  ],
  "deal_scan": {
@@ -361,12 +181,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 28
+  "candidates": 6
  },
  "counts": {
   "ok": 400,
   "changed": 0,
-  "missing": 2,
-  "skipped": 12
+  "missing": 0,
+  "skipped": 14
  }
 }
