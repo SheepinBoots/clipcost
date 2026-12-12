@@ -2422,6 +2422,7 @@ def compared_sentence(prefix, r):
     )
 
 # ---------- Model pages ----------
+MODEL_PRODUCT_LD = {}
 for slug, m in models.items():
     rs = sorted([r for r in rows if r["model"] == slug], key=lambda r: r["usd_per_second"])
     c = cheapest(rs); c2 = cheapest(rs, False)
@@ -2610,8 +2611,11 @@ for slug, m in models.items():
 {faq_html(faqs)}
 {tick_script()}
 {ld_join(*[x for x in (faq_ld(slug, faqs), schema_ld.offer_list(globals(), f"/models/{slug}/", m["name"] + " – prices per second", sorted(rs, key=lambda r: r["usd_per_second"]), "money")) if x], breadcrumb_ld([("Prices", "/"), (m["name"], f"/models/{slug}/")]))}"""
-    page(f"/models/{slug}/", page_title(f"{m['name']} Price Per Second"),
-         f"{m['name']} costs from {money(c['usd_per_second'])}/s ({c['platform']}, {c['variant']}, {rate_label(c)}). Compare {len(rs)} sourced prices across APIs and credit plans.", body)
+    model_desc = f"{m['name']} costs from {money(c['usd_per_second'])}/s ({c['platform']}, {c['variant']}, {rate_label(c)}). Compare {len(rs)} sourced prices across APIs and credit plans."
+    page(f"/models/{slug}/", page_title(f"{m['name']} Price Per Second"), model_desc, body)
+    # Added after page_dates.apply() so the new markup alone does not move page dates.
+    MODEL_PRODUCT_LD[f"/models/{slug}/"] = schema_ld.product_ld(
+        globals(), f"/models/{slug}/", m, sorted(rs, key=lambda r: r["usd_per_second"]), model_desc)
 
 model_items = "".join(
     f'<li><a href="{root(f"/models/{slug}/")}">{e(m["name"])}</a></li>'
@@ -4496,6 +4500,10 @@ def stamp_page_dates(paths):
             open(fp, "w", encoding="utf-8").write(new)
 stamp_page_dates(urls)
 page_dates.apply(globals(), urls)
+# Product schema on model pages. It restates the price table, so it is added
+# after the content hash and does not move page dates.
+for _path, _ld in MODEL_PRODUCT_LD.items():
+    schema_ld.inject_ld(globals(), _path, _ld)
 def check_sponsor_renderer():
     live = render_sponsor(
         "home",

@@ -59,9 +59,9 @@ def row_offer(g, r, fmt="rate_money"):
     return offer
 
 
-def offer_list(g, path, name, rows, fmt="rate_money"):
-    """ItemList of Offers, one per shown row, in the page's order. Duplicate rows are dropped."""
-    seen, items = set(), []
+def unique_rows(rows):
+    """Priced rows in order, with duplicate rows dropped (same rule as offer_list)."""
+    seen, out = set(), []
     for r in rows:
         if not r or r.get("usd_per_second") is None:
             continue
@@ -69,7 +69,13 @@ def offer_list(g, path, name, rows, fmt="rate_money"):
         if key in seen:
             continue
         seen.add(key)
-        items.append(row_offer(g, r, fmt))
+        out.append(r)
+    return out
+
+
+def offer_list(g, path, name, rows, fmt="rate_money"):
+    """ItemList of Offers, one per shown row, in the page's order. Duplicate rows are dropped."""
+    items = [row_offer(g, r, fmt) for r in unique_rows(rows)]
     if not items:
         return None
     return {
@@ -131,3 +137,68 @@ def stamp_dates(g, path, html, title, desc):
         tag = g["ld_script"](node)
         html = html.replace("</head>", tag + "</head>", 1) if "</head>" in html else tag + html
     return html
+
+
+def product_ld(g, path, model, rows, desc, fmt="money"):
+    """Product node for a model page: the model as sold per second, with an AggregateOffer.
+
+    lowPrice and highPrice are the cheapest and dearest rows in the page's price
+    table, written the way the table writes them (fmt without the dollar sign).
+    offerCount is the number of offers in the page's ItemList.
+    """
+    priced = unique_rows(rows)
+    if not priced:
+        return None
+    lo = min(priced, key=lambda r: r["usd_per_second"])
+    hi = max(priced, key=lambda r: r["usd_per_second"])
+    low, high = g[fmt](lo["usd_per_second"]).lstrip("$"), g[fmt](hi["usd_per_second"]).lstrip("$")
+    url = g["SITE_URL"] + path
+    node = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": url + "#product",
+        "name": model["name"],
+        "description": desc,
+        "url": url,
+        "image": g["OG_IMAGE"],
+        "category": "AI video generation model",
+        "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "USD",
+            "lowPrice": low,
+            "highPrice": high,
+            "offerCount": len(priced),
+            "url": url,
+            "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": low,
+                "maxPrice": high,
+                "unitText": "second of video",
+            },
+        },
+    }
+    if model.get("maker"):
+        node["brand"] = {"@type": "Brand", "name": model["maker"]}
+    return node
+
+
+def inject_ld(g, path, *objs):
+    """Add JSON-LD blocks to a built page, before </head>.
+
+    build_site.py calls this after page_dates.apply(). page_dates hashes the page
+    before these blocks exist, so adding markup that only restates what the page
+    already shows does not move dateModified, the sitemap lastmod, or the visible
+    Last updated line.
+    """
+    objs = [o for o in objs if o]
+    fp = os.path.join(g["DIST"], path.lstrip("/"), "index.html")
+    if not objs or not os.path.isfile(fp):
+        return False
+    with open(fp, encoding="utf-8") as f:
+        html = f.read()
+    tags = "".join(g["ld_script"](o) for o in objs)
+    html = html.replace("</head>", tags + "</head>", 1) if "</head>" in html else tags + html
+    with open(fp, "w", encoding="utf-8") as f:
+        f.write(html)
+    return True
