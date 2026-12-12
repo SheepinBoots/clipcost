@@ -57,6 +57,7 @@ GUIDE_LINKS = [
     ("/guides/ai-video-project-budget/", "Project budget"),
     ("/guides/seedance-2-5-unlimited/", "Unlimited Seedance 2.5"),
     ("/guides/cheapest-seedance-2-5/", "Cheapest Seedance 2.5"),
+    ("/guides/cheapest-happywan/", "Cheapest HappyWan"),
     ("/guides/higgsfield-black-friday/", "Higgsfield Black Friday"),
     ("/guides/grok-imagine-video-cost/", "Grok Imagine cost"),
     ("/guides/higgsfield-pricing/", "Higgsfield pricing"),
@@ -1702,6 +1703,7 @@ GUIDE_CRUMBS = {
     "/guides/google-flow-credits-calculator/": "Google Flow credits",
     "/guides/seedance-2-5-unlimited/": "Unlimited Seedance 2.5",
     "/guides/cheapest-seedance-2-5/": "Cheapest Seedance 2.5",
+    "/guides/cheapest-happywan/": "Cheapest HappyWan",
     "/guides/higgsfield-black-friday/": "Higgsfield Black Friday",
     "/guides/grok-imagine-video-cost/": "Grok Imagine video cost",
     "/guides/higgsfield-pricing/": "Higgsfield pricing",
@@ -1767,6 +1769,7 @@ def guide_page(path, title, desc, body, faqs):
             ("How many Google Flow credits does a Veo 3.1 or Omni Flash video cost?", "/guides/google-flow-credits-calculator/"),
             ("Is there a truly unlimited Seedance 2.5 plan?", "/guides/seedance-2-5-unlimited/"),
             ("What is the cheapest way to use Seedance 2.5?", "/guides/cheapest-seedance-2-5/"),
+            ("What is the cheapest way to use HappyWan?", "/guides/cheapest-happywan/"),
             ("Higgsfield Black Friday 2026: what you save per second?", "/guides/higgsfield-black-friday/"),
             ("How much does a Grok Imagine video cost?", "/guides/grok-imagine-video-cost/"),
             ("Higgsfield pricing explained", "/guides/higgsfield-pricing/"),
@@ -4026,6 +4029,7 @@ def write_llms():
         f"- [Project budget]({SITE_URL}/guides/ai-video-project-budget/): {budget_blurb()}",
         f"- [Unlimited Seedance 2.5 plans compared]({SITE_URL}/guides/seedance-2-5-unlimited/): {seedance_unlimited_blurb()}",
         f"- [The cheapest way to use Seedance 2.5]({SITE_URL}/guides/cheapest-seedance-2-5/): {cheapest_seedance_blurb()}",
+        f"- [The cheapest way to use HappyWan]({SITE_URL}/guides/cheapest-happywan/): {happywan_blurb()}",
         f"- [Higgsfield Black Friday 2026: what you save per second]({SITE_URL}/guides/higgsfield-black-friday/): {hf_black_friday_blurb()}",
         f"- [How much does a Grok Imagine video cost?]({SITE_URL}/guides/grok-imagine-video-cost/): {grok_imagine_blurb()}",
         f"- [Higgsfield pricing explained]({SITE_URL}/guides/higgsfield-pricing/): {hf_pricing_blurb()}",
@@ -4098,6 +4102,9 @@ def wan_unlimited_blurb():
 import cheapest_seedance_guide
 def cheapest_seedance_blurb():
     return cheapest_seedance_guide.blurb(globals())
+import happywan_guide
+def happywan_blurb():
+    return happywan_guide.blurb(globals())
 import grok_imagine_guide
 def grok_imagine_blurb():
     return grok_imagine_guide.blurb(globals())
@@ -4159,6 +4166,7 @@ import wan_unlimited_guide
 wan_unlimited_guide.render(globals())
 import cheapest_seedance_guide
 cheapest_seedance_guide.render(globals())
+happywan_guide.render(globals())
 import grok_imagine_guide
 grok_imagine_guide.render(globals())
 import hf_pricing_guide
