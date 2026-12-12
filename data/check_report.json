@@ -1,9 +1,9 @@
 {
- "run": "2026-12-12T06:41:56Z",
+ "run": "2026-12-12T07:45:02Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16126
+   "chars": 16689
   },
   "hf_api": {
    "status": "fetched",
@@ -91,8 +91,8 @@
    "chars": 3354
   },
   "gflow_credits": {
-   "status": "fetched",
-   "chars": 6110
+   "status": "error",
+   "error": "render returned too little text"
   },
   "google_ai_plans": {
    "status": "fetched",
@@ -105,42 +105,28 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "kie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences 365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 16 h 12 m 02 s 365-day Seedance 2.5 480p +"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 17 h 16 m 02 s 365-day Seedance 2.5 480p +"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 60-day unlimited Seedance 2.5 Draft Unlimited 480p 7-day unlimited Nano Banana"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "videos 800 videos 2000 videos 1 concurrent generation 4 concurrent generations Unlimited concurrent generations Unlimited concurrent generations Included 6480 images 28"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ore Pricing 60% OFF Get started Limited time offer 02 d 16 h 18 m 00 s 365-day Seedance 2.5 Draft o"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "720 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited GPT Image 2.6 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "videos 800 videos 2000 videos 1 concurrent generation 4 concurrent generations Unlimited concurrent generations Unlimited concurrent generations Included 4320 images 19"
   }
  ],
  "deal_scan": {
@@ -181,12 +167,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 6
+  "candidates": 4
  },
  "counts": {
-  "ok": 400,
+  "ok": 380,
   "changed": 0,
   "missing": 0,
-  "skipped": 14
+  "skipped": 25
  }
 }
