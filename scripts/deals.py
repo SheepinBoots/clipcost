@@ -37,7 +37,7 @@ OFFER_RE = re.compile(
 
 
 def load(path=DEALS_PATH):
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     doc.setdefault("deals", [])
     doc.setdefault("history", [])
@@ -46,7 +46,7 @@ def load(path=DEALS_PATH):
 
 
 def save(doc, path=DEALS_PATH):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
 
@@ -675,13 +675,13 @@ def scan_pricing_pages(fetch, doc, today):
         info["snippets"] = len(current)
         current_map = {s["sha"]: s["text"] for s in current}
         if not os.path.exists(path):
-            with open(path, "w") as f:
+            with open(path, "w", encoding="utf-8") as f:
                 json.dump({"id": page["id"], "url": page["url"], "saved": today, "snippets": current}, f, indent=1)
                 f.write("\n")
             info["baseline"] = True
             pages.append(info)
             continue
-        previous = json.load(open(path))
+        previous = json.load(open(path, encoding="utf-8"))
         prev_map = {s["sha"]: s["text"] for s in previous.get("snippets") or []}
         for sha, snippet in current_map.items():
             if sha not in prev_map:
@@ -703,7 +703,7 @@ def scan_pricing_pages(fetch, doc, today):
                     "snippet": snippet,
                     "seen": today,
                 })
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             json.dump({"id": page["id"], "url": page["url"], "saved": today, "snippets": current}, f, indent=1)
             f.write("\n")
         pages.append(info)
@@ -713,7 +713,7 @@ def scan_pricing_pages(fetch, doc, today):
         "pages": pages,
         "candidates": candidates,
     }
-    with open(CANDIDATES_PATH, "w") as f:
+    with open(CANDIDATES_PATH, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return report
