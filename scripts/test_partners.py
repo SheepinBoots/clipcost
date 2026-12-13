@@ -53,6 +53,7 @@ EXCLUDED_GUIDES = [
     "ai-video-project-budget",
     "cheapest-happywan",
     "cheapest-magi-2",
+    "happywan-vs-wan-3-0",
     "fal-ai-pricing",
     "google-flow-credits-calculator",
     "higgsfield-black-friday",
