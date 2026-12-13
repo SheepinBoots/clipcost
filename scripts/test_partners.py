@@ -52,6 +52,7 @@ OPT_IN_GUIDES = [
 EXCLUDED_GUIDES = [
     "ai-video-project-budget",
     "cheapest-happywan",
+    "cheapest-magi-2",
     "fal-ai-pricing",
     "google-flow-credits-calculator",
     "higgsfield-black-friday",
