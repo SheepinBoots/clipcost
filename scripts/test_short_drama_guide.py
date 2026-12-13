@@ -2,7 +2,10 @@
 """The AI short drama cost guide shows the figures it was built from.
 
 Run after the build: python3 scripts/build_site.py && python3 scripts/test_short_drama_guide.py
+Higgsfield plan prices are read from data/prices.json, so the expected dollars
+follow the catalog when a sale ends.
 """
+import json
 import html
 import os
 import re
@@ -22,11 +25,17 @@ def cost_money(v):
     return f"${d:,.2f}"
 
 
+def on_plan(credits, p):
+    return Decimal(str(credits)) * Decimal(str(p["usd_month"])) / Decimal(str(p["credits_month"]))
+
+
 def main():
     if not os.path.isfile(PAGE):
         raise SystemExit(f"{PAGE} is missing; build the site first")
     raw = open(PAGE, encoding="utf-8").read()
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+    data = json.load(open(os.path.join(ROOT, "data", "prices.json"), encoding="utf-8"))
+    ultra = data["plans"]["hf-ultra-annual"]
     errors = []
 
     title = html.unescape(re.search(r"<title>(.*?)</title>", raw).group(1))
@@ -50,12 +59,19 @@ def main():
     if guide.hf_credits("720p") != 420 or guide.hf_credits("1080p") != 960 or guide.hf_credits("480p") != 180:
         errors.append("credits per 60 s pass changed")
     expected = {
-        "Higgsfield Ultra 720p pass": cost_money(59 / 3000 * 420),
-        "Higgsfield Ultra 1080p pass": cost_money(59 / 3000 * 960),
-        "Higgsfield API 720p pass": cost_money(0.2647 * 60),
-        "Higgsfield API 1080p pass": cost_money(0.6518 * 60),
-        "Topview Ultra 720p pass": cost_money(599.90 / 6000 * 72),
-        "5 passes at 720p": cost_money(59 / 3000 * 420 * 5),
+        "Higgsfield Ultra annual 720p pass": cost_money(on_plan(420, ultra)),
+        "Higgsfield Ultra annual 1080p pass": cost_money(on_plan(960, ultra)),
+        "Higgsfield Ultra annual, 5 passes at 720p": cost_money(on_plan(2100, ultra)),
+        "Higgsfield Ultra annual, 3 drafts + 1080p": cost_money(on_plan(1500, ultra)),
+        "Higgsfield Ultra annual, Kling 4.0 1080p pass": cost_money(on_plan(225, ultra)),
+        "Higgsfield API 720p pass": cost_money(Decimal("0.2647") * 60),
+        "Higgsfield API 1080p pass": cost_money(Decimal("0.6518") * 60),
+        "Topview Ultra 720p pass": cost_money(Decimal("599.90") / 6000 * 72),
+        "Atlas Cloud 720p pass": cost_money(Decimal("0.2816775") * 60),
+        "Replicate 720p pass": cost_money(Decimal("0.2312") * 60),
+        "Runway API 1080p pass": cost_money(Decimal("0.68") * 60),
+        "Kling API Kling 4.0 1080p pass": cost_money(Decimal("0.235") * 60),
+        "Segmind Kling 4.0 1080p pass": cost_money(Decimal("0.2486772487") * 60),
     }
     for label, money in expected.items():
         if money not in text:
@@ -66,6 +82,16 @@ def main():
     for c in guide.COMPETITORS:
         if c["quote"] not in text:
             errors.append(f"{c['seller']} page text missing")
+    for pid in guide.HF_PLAN_IDS:
+        p = data["plans"][pid]
+        if f"${p['usd_month']:,.2f}/mo" not in text:
+            errors.append(f"{pid} catalog price ${p['usd_month']}/mo missing")
+    for seller in ("fal", "Replicate", "Runway", "Atlas Cloud", "Magnific", "Krea", "WaveSpeed", "Kie.ai", "Segmind", "Kling API"):
+        if seller not in text:
+            errors.append(f"seller missing: {seller}")
+    for stale in ("Ultra 6,000", "Ultra 9,000"):
+        if stale in text:
+            errors.append(f"typed-in plan still on the page: {stale}")
     if "not published per episode (not verified)" not in text:
         errors.append("Picsart not-verified line missing")
 
