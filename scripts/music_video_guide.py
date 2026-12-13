@@ -117,9 +117,23 @@ KREA_QUOTE = ("A 5-second 720p Seedance 2.5 video with no video reference uses a
               "On Basic, Pro, and Max, that is $0.17 to $0.18 per second of video billed yearly")
 KLING_APP_NOTE = "Kling's own app plans: no Kling 4.0 credit cost per second published that we could read (not verified)."
 
+# Re-read live at CHECKED_AT. Atlas Cloud's page no longer matched the catalog row (Dec 12), so its
+# figures are used here as the page states them. The catalog rows (r073-r075) still need their own data fix.
+LIVE_SD25 = {
+    ("Atlas Cloud", None): {
+        "rates": {"480p": 0.1309800375, "720p": 0.2816775, "1080p": 0.6971518125},
+        "url": "https://www.atlascloud.ai/models/bytedance/seedance-2.5/text-to-video",
+        "quote": ("480p $0.1309800375 /s (estimated) · 720p $0.2816775 /s (estimated) · 1080p $0.6971518125 /s (estimated) · "
+                  "-25% · Billed by video tokens: $13.0406/1M tokens"),
+    },
+}
+MAGNIFIC_QUOTE = ("Seedance 2.5 Draft 480p 800 credits/4s · Seedance 2.5 720p 1,760 credits/4s · Seedance 2.5 1080p 3,160 credits/4s "
+                  "(re-read live; the plan's US-dollar price is from our Dec 12 check, because the page showed euros to our browser)")
+
 # Live re-checks for this page at CHECKED_AT (each matched the catalog or the Kling 4.0 guide).
 RECHECKED = ("fal Seedance 2.5 ($0.2205/$0.4730/$1.164 per second), fal Kling 4.0 ($0.157/$0.235), WaveSpeed Kling 4.0 "
-             "($0.1413/$0.2115, 10% off), Replicate Seedance 2.5 ($0.1028/$0.2312), Runway API, Kie.ai")
+             "($0.1413/$0.2115, 10% off), Replicate Seedance 2.5 ($0.1028/$0.2312), Runway API, Kie.ai, Krea API Kling 4.0 "
+             "($0.126/$0.188), Magnific Seedance 2.5 credits, Atlas Cloud Seedance 2.5 (changed since our Dec 12 check)")
 
 
 def checked_label():
@@ -210,6 +224,13 @@ def sd25_sellers(g):
         if k not in best or (e_["rates"].get("720p") or 9e9) < (best[k]["rates"].get("720p") or 9e9):
             best[k] = e_
     out = list(best.values())
+    for e_ in out:
+        plat = e_["seller"].replace(" (pay as you go)", "")
+        live = LIVE_SD25.get((plat, None)) if "(pay as you go)" in e_["seller"] else None
+        if live:
+            e_.update(rates=dict(live["rates"]), url=live["url"], quote=live["quote"], checked=CHECKED, approx=True)
+        if e_["seller"].startswith("Magnific"):
+            e_["quote"] = MAGNIFIC_QUOTE
     kp = g["plans"].get(KREA_PLAN_ID)
     if kp:
         units_s = Decimal(KREA_UNITS_5S_720P) / 5
