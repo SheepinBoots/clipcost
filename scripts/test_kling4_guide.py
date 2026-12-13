@@ -59,18 +59,23 @@ def main():
 
     # The main table is ordered cheapest 720p first.
     table = raw.split("Every Kling 4.0 price, cheapest first", 1)[1].split("</table>", 1)[0]
-    shown = [html.unescape(m) for m in re.findall(r'<td class="num">([^<]*)</td>', table)]
-    firsts = shown[0::5]
+    firsts = [re.search(r'<td class="num">(\$[0-9.]+)', tr).group(1) for tr in table.split("<tr>")[2:]]
     if [float(x[1:]) for x in firsts] != sorted(float(x[1:]) for x in firsts):
         errors.append(f"table is not cheapest first: {firsts}")
-    if not firsts or firsts[0] != rate_money(guide.cheapest()["r720"]):
-        errors.append("cheapest row is not first")
+    if rate_money(guide.cheapest()["r720"]) not in firsts:
+        errors.append("cheapest pay-as-you-go rate is not in the table")
+    if "every credit used" not in table:
+        errors.append("Higgsfield plan rows are missing or not marked as every-credit-used")
+    if guide.HF_CREDIT_QUOTE not in text:
+        errors.append("Higgsfield pricing-page credit text missing")
 
     # Input-video math: 10 s at 720p with a 5 s reference bills 20 s at $0.094.
     if "$1.88" not in text:
         errors.append("input-video example ($1.88) missing")
-    if "Higgsfield" in table:
-        errors.append("Higgsfield is ranked although its figures were not readable or disagree")
+    flash = raw.split("Kling 4.0 Flash: the cheaper 720p version", 1)[1].split("</table>", 1)[0]
+    fcells = [re.search(r'<td class="num">(\$[0-9.]+)', tr).group(1) for tr in flash.split("<tr>")[2:]]
+    if [float(x[1:]) for x in fcells] != sorted(float(x[1:]) for x in fcells):
+        errors.append(f"Flash table is not cheapest first: {fcells}")
     for word in ("easiest", "no setup"):
         if word in text.lower():
             errors.append(f"says '{word}'")
