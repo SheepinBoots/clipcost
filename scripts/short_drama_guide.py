@@ -15,6 +15,7 @@ about output quality.
 from decimal import Decimal
 
 import timefmt
+import typed_sales
 
 PATH = "/guides/ai-short-drama-generator-cost/"
 LABEL = "AI short drama cost"
@@ -92,18 +93,22 @@ OPENART_PRICING = "https://openart.ai/pricing"
 OPENART_DRAMA = "https://openart.ai/features/ai-drama-generator/"
 PICSART_DRAMA = "https://picsart.com/ai-microdrama-generator/"
 
+# Topview Ultra's $50/mo (list $150) and its 20%-off Seedance 2.5 credits show no end date, so they are
+# kept in data/typed_sales.json (topview-ultra-annual); the list figures return on their own once an end
+# is recorded and passes.
+_TOPVIEW = typed_sales.figures("topview-ultra-annual")
+
 COMPETITORS = [
     {
         "seller": "Topview Ultra (annual)",
         "tool": "Drama Studio",
         "drama_url": TOPVIEW_DRAMA,
         "url": TOPVIEW_PRICING,
-        "year_usd": 599.90,
+        "year_usd": _TOPVIEW["year_usd"],
         "credits_month": 500,
-        "cps": {"480p": 2.24 / 4, "720p": 4.8 / 4, "1080p": 11.84 / 4},
+        "cps": {res: c / 4 for res, c in _TOPVIEW["credits_4s"].items()},
         "approx": False,
-        "quote": ("Ultra $150 $50/mo $599.9 billed annually · 500 credits/mo · Seedance 2.5 1080p 11.84 credits/4s · "
-                  "720p 4.8 credits/4s · 480p 2.24 credits/4s · Seedance 2.5 -20% : 720P $3.60/30s"),
+        "quote": typed_sales.get("topview-ultra-annual")["quote"],
     },
     {
         "seller": "invideo Max or Plus (annual)",

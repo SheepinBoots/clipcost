@@ -10,6 +10,7 @@ higgsfield.ai/pricing for both models, and plan prices come from data/prices.jso
 The page makes no quality claim: it compares price, clip length and access.
 """
 import happywan_guide as hw
+import typed_sales
 import timefmt
 
 PATH = "/guides/happywan-vs-wan-3-0/"
@@ -53,8 +54,8 @@ SELLERS = [
     ("Higgsfield API", HF_API_WAN3),
     ("Runway API", RUNWAY),
 ]
-# The fal offer end, from data/deals.json (fal-happywan-launch-50), shown in ET (PT).
-FAL_OFFER_END = "Jan 13, 2027, 7:00 PM ET (4:00 PM PT)"
+# The fal offer end, from data/typed_sales.json (fal-happywan-50, same end as deal fal-happywan-launch-50), shown in ET (PT).
+FAL_OFFER_END = timefmt.et_pt(typed_sales.get("fal-happywan-50")["ends_at"])
 
 EXAMPLE_LENGTHS = [10, 30, 45]
 
@@ -195,7 +196,7 @@ def render(g):
         hw_row = next(r for r in (hw.PRIME_ROWS if prime_rows else hw.API_ROWS) if r["platform"] == p["platform"])
         w = p["wan3_src"]
         note = ""
-        if p["platform"] == "fal" and not prime_rows:
+        if p["platform"] == "fal" and not prime_rows and typed_sales.active("fal-happywan-50"):
             note = f'<div class="small">HappyWan 50% off offer until {e(FAL_OFFER_END)}; see note below</div>'
         return (
             "<tr>"
@@ -307,19 +308,22 @@ def render(g):
         )),
     ]
 
-    hidden = [
+    hidden = ([
         ("fal's HappyWan offer",
          f"fal's HappyWan pages list $0.05 / $0.10 / $0.20 per second and also say “Get 50% off this endpoint until "
          f"January 14, 2027 at 00:00 UTC” ({FAL_OFFER_END}). The page does not say whether the listed rate already includes "
          f"the 50%. If it does not, HappyWan is half the Wan 3.0 price on fal until then. The tables use the listed rate "
          f"({src(FAL_HW, 'fal HappyWan')}, checked {checked_label()})."),
+    ] if typed_sales.active("fal-happywan-50") else []) + [
         ("Input video costs extra on HappyWan",
          f"Editing, extending and reference-to-video bill the source clip too. Higgsfield API: price = (input video seconds + "
          f"output seconds) × rate. Runway lists 5 / 10 / 20 credits per second of input video for happywan; its wan3 row lists "
          f"no input-video charge ({src(HF_API_HW, 'Higgsfield API')}, {src(RUNWAY, 'Runway API pricing')})."),
         ("Credit plans",
-         "Higgsfield plan figures assume every credit is used on this one model. Credits do not roll over, and annual Plus and "
-         f"Ultra prices are the current sale prices ({src(HF_PLANS, 'Higgsfield pricing')})."),
+         "Higgsfield plan figures assume every credit is used on this one model. Credits do not roll over, and "
+         + ("annual Plus and Ultra prices are the current sale prices" if any(p["sale"] for p in hw._hf_plans(g))
+            else "plan prices are the regular prices in our catalog")
+         + f" ({src(HF_PLANS, 'Higgsfield pricing')})."),
     ]
     hidden_html = "".join(f"<h3>{e(t)}</h3><p>{b}</p>" for t, b in hidden)
 

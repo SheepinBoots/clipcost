@@ -1,0 +1,178 @@
+{
+ "about": "Sale prices that guides show but that are not catalog rows (data/prices.json) or deal records (data/deals.json). Each entry keeps the sale figures and the list figures. Guides read the sale figures while the sale is active and the list figures once ends_at (UTC) has passed, so a page never keeps a sale price after its stated end. ends_at is null when the vendor states no end. The daily check (scripts/update_prices.py) flags an entry when its end has passed (typed_sale_ended) and, when no end is stated, once its last live check is more than recheck_days old (typed_sale_recheck_due), so someone re-reads the page.",
+ "recheck_days": 7,
+ "sales": [
+  {
+   "id": "wavespeed-kling4-10",
+   "vendor": "WaveSpeed",
+   "what": "Kling 4.0 text to video, $ per second",
+   "used_in": [
+    "kling4_guide",
+    "kling4_vs_kling3_guide",
+    "music_video_guide",
+    "short_drama_guide"
+   ],
+   "label": "10% off",
+   "sale": {
+    "r720": 0.1413,
+    "r1080": 0.2115,
+    "r4k": 0.4941
+   },
+   "list": {
+    "r720": 0.157,
+    "r1080": 0.235,
+    "r4k": 0.549
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video",
+   "quote": "720p $0.157 $0.1413 · 1080p $0.235 $0.2115 · 4K $0.549 $0.4941 (per second, list price struck through) · 10% OFF"
+  },
+  {
+   "id": "freebeat-monthly-limited",
+   "vendor": "Freebeat",
+   "what": "Pro and Ultimate monthly plans, $ per month",
+   "used_in": [
+    "music_video_guide"
+   ],
+   "label": "Limited: 23% OFF (Pro), 20% OFF (Ultimate)",
+   "sale": {
+    "Pro (monthly)": 26.99,
+    "Ultimate (monthly)": 39.99
+   },
+   "list": {
+    "Pro (monthly)": 34.99,
+    "Ultimate (monthly)": 49.99
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://freebeat.ai/pricing",
+   "quote": "Pro $26.99 Limited : 23% OFF $34.99/month · 10,000 credits · Ultimate $39.99 Limited : 20% OFF $49.99/month · 19,000 credits"
+  },
+  {
+   "id": "topview-ultra-annual",
+   "vendor": "Topview",
+   "what": "Ultra annual plan ($ per year) and its Seedance 2.5 credits per 4 s",
+   "used_in": [
+    "short_drama_guide"
+   ],
+   "label": "$150 to $50/mo billed yearly; Seedance 2.5 credits up to 20% off on this tier",
+   "sale": {
+    "year_usd": 599.9,
+    "credits_4s": {
+     "480p": 2.24,
+     "720p": 4.8,
+     "1080p": 11.84
+    }
+   },
+   "list": {
+    "year_usd": 1800,
+    "credits_4s": {
+     "480p": 2.8,
+     "720p": 6,
+     "1080p": 14.8
+    }
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://www.topview.ai/pricing",
+   "quote": "Ultra $150 $50/mo $599.9 billed annually · 500 credits/mo · Seedance 2.5 1080p 14.8 credits/4s, 11.84 credits/4s 20% OFF · 720p 6 credits/4s, 4.8 credits/4s 20% OFF · 480p 2.8 credits/4s, 0.56 credits/1s 20% OFF"
+  },
+  {
+   "id": "atlas-happywan-10",
+   "vendor": "Atlas Cloud",
+   "what": "HappyWan, $ per second",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ],
+   "label": "10% launch discount",
+   "sale": {
+    "480p": 0.045,
+    "720p": 0.09,
+    "1080p": 0.18
+   },
+   "list": {
+    "480p": 0.05,
+    "720p": 0.1,
+    "1080p": 0.2
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://www.atlascloud.ai/pricing",
+   "quote": "HappyWan Text-to-video: 480P $0.045 (list $0.05, -10%) · 720P $0.09 ($0.1) · 1080P $0.18 ($0.2); banner \"10% off at launch from $0.045/s\""
+  },
+  {
+   "id": "atlas-happywan-prime-5",
+   "vendor": "Atlas Cloud",
+   "what": "HappyWan Prime, output $ per second",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ],
+   "label": "5% off",
+   "sale": {
+    "480p": 0.0646,
+    "720p": 0.133,
+    "1080p": 0.266
+   },
+   "list": {
+    "480p": 0.068,
+    "720p": 0.14,
+    "1080p": 0.28
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://www.atlascloud.ai/pricing",
+   "quote": "HappyWan Prime Text-to-video: 480P $0.0646 (list $0.068, -5%) · 720P $0.133 ($0.14) · 1080P $0.266 ($0.28)"
+  },
+  {
+   "id": "wavespeed-happywan-5",
+   "vendor": "WaveSpeed",
+   "what": "HappyWan text to video, $ per second",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ],
+   "label": "5% off",
+   "sale": {
+    "480p": 0.0475,
+    "720p": 0.095,
+    "1080p": 0.19
+   },
+   "list": {
+    "480p": 0.05,
+    "720p": 0.1,
+    "1080p": 0.2
+   },
+   "ends_at": null,
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 2:06 PM ET (11:06 AM PT)",
+   "source_url": "https://wavespeed.ai/models/alibaba/happywan/text-to-video",
+   "quote": "480p ~~$0.05~~ $0.0475 · 720p ~~$0.10~~ $0.095 · 1080p ~~$0.20~~ $0.19 · 5% OFF"
+  },
+  {
+   "id": "fal-happywan-50",
+   "vendor": "fal",
+   "what": "HappyWan 50% off note (the ranked rate is fal's listed rate either way)",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ],
+   "label": "50% off this endpoint",
+   "deal_id": "fal-happywan-launch-50",
+   "sale": {},
+   "list": {},
+   "ends_at": "2027-01-14T00:00:00Z",
+   "checked": "2026-12-13",
+   "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
+   "source_url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
+   "quote": "Limited-time offer: Get 50% off this endpoint until January 14, 2027 at 00:00 UTC."
+  }
+ ]
+}

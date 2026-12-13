@@ -4345,24 +4345,24 @@
    "kind": "api",
    "resolution": "480p",
    "audio": null,
-   "usd_per_second": 0.117,
+   "usd_per_second": 0.131,
    "status": "estimate",
    "promo_until": null,
    "source": "atlas",
    "math": null,
    "checks": [
     {
-     "needle": "Seedance 2.5 Text-to-Video\",\"tags\":[\"video\",\"bytedance\",\"text\",\"text-to-video\",\"text to video\",\"seedance\",\"to\"],\"discount\":\"0.67\",\"billing_category\":\"video_token_postpaid\",\"billing_label\":\"Billed by video tokens\",\"lowest_price_text\":\"480p as low as ${N} /s (estimated)",
-     "expect": 0.1170088335
+     "needle": "Seedance 2.5 Text-to-Video\",\"tags\":[\"video\",\"bytedance\",\"text\",\"text-to-video\",\"text to video\",\"seedance\",\"to\"],\"discount\":\"0.75\",\"billing_category\":\"video_token_postpaid\",\"billing_label\":\"Billed by video tokens\",\"lowest_price_text\":\"480p as low as ${N} /s (estimated)",
+     "expect": 0.1309800375
     },
     {
      "needle": "Seedance 2.5 Text-to-Video",
      "phrase": true
     }
    ],
-   "note": "Atlas labels these '(estimated)': billed on actual video tokens.",
+   "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r073",
-   "checked": "2026-12-12",
+   "checked": "2026-12-13",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4389,24 +4389,24 @@
    "kind": "api",
    "resolution": "720p",
    "audio": null,
-   "usd_per_second": 0.2516,
+   "usd_per_second": 0.2817,
    "status": "estimate",
    "promo_until": null,
    "source": "atlas",
    "math": null,
    "checks": [
     {
-     "needle": "\"row_id\":\"480p\",\"model_label\":\"480p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.1170088335\",\"official_price\":\"0.17464005\",\"discount_text\":\"-33%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"480p\"}},{\"row_id\":\"720p\",\"model_label\":\"720p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
-     "expect": 0.2516319
+     "needle": "\"row_id\":\"480p\",\"model_label\":\"480p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.1309800375\",\"official_price\":\"0.17464005\",\"discount_text\":\"-25%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"480p\"}},{\"row_id\":\"720p\",\"model_label\":\"720p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
+     "expect": 0.2816775
     },
     {
      "needle": "Seedance 2.5 Text-to-Video",
      "phrase": true
     }
    ],
-   "note": "Atlas labels these '(estimated)': billed on actual video tokens.",
+   "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r074",
-   "checked": "2026-12-12",
+   "checked": "2026-12-13",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4433,24 +4433,24 @@
    "kind": "api",
    "resolution": "1080p",
    "audio": null,
-   "usd_per_second": 0.6228,
+   "usd_per_second": 0.6972,
    "status": "estimate",
    "promo_until": null,
    "source": "atlas",
    "math": null,
    "checks": [
     {
-     "needle": "\"row_id\":\"720p-sr\",\"model_label\":\"720p-sr\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.183703868595\",\"official_price\":\"0.2741848785\",\"discount_text\":\"-33%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"720p-sr\"}},{\"row_id\":\"1080p\",\"model_label\":\"1080p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
-     "expect": 0.6227889525
+     "needle": "\"row_id\":\"720p-sr\",\"model_label\":\"720p-sr\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.205638658875\",\"official_price\":\"0.2741848785\",\"discount_text\":\"-25%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"720p-sr\"}},{\"row_id\":\"1080p\",\"model_label\":\"1080p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
+     "expect": 0.6971518125
     },
     {
      "needle": "Seedance 2.5 Text-to-Video",
      "phrase": true
     }
    ],
-   "note": "Atlas labels these '(estimated)': billed on actual video tokens.",
+   "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r075",
-   "checked": "2026-12-12",
+   "checked": "2026-12-13",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",

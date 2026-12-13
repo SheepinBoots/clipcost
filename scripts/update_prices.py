@@ -425,6 +425,9 @@ def main():
         weekly_report.append_event(weekly_report.promo_ended_deal(deal, today))
     if ended:
         dealmod.save(deal_doc)
+    # Typed-in sale prices in guides (data/typed_sales.json): flag ended ones and ones due a re-read.
+    import typed_sales
+    report["findings"].extend(typed_sales.findings(today))
     if not only:
         try:
             scan = dealmod.scan_pricing_pages(fetch, deal_doc, today)

@@ -65,7 +65,11 @@ def main():
         if not match:
             errors.append(f"catalog is missing {rid}")
             continue
-        money = rate_money(match[0]["usd_per_second"])
+        row = match[0]
+        if row.get("kind") == "plan" and (db.get("plans", {}).get(row.get("plan")) or {}).get("sale_ended"):
+            # A plan row whose sale just ended can lose its cheapest-pick spot; the guide then shows the new pick.
+            continue
+        money = rate_money(row["usd_per_second"])
         if money + "/s" not in text and money not in text:
             errors.append(f"{rid} rate {money} missing")
 

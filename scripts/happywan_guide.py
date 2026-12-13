@@ -9,6 +9,7 @@ credit counts per clip are typed in here. Credit-plan dollars per second are pla
 price / credits x credits per second, and assume every paid credit is used.
 """
 import timefmt
+import typed_sales
 
 PATH = "/guides/cheapest-happywan/"
 LABEL = "Cheapest HappyWan (Wan 4.0)"
@@ -41,19 +42,22 @@ API_ROWS = [
     # listed rate already includes the 50%, so the listed rate is ranked.
     {"platform": "fal", "url": FAL, "variant": "Text to video (same rates on all 5 endpoints)",
      "rates": {"480p": 0.05, "720p": 0.10, "1080p": 0.20}, "list": None,
-     "audio": "not stated", "status": "listed rate; 50% off offer, see note",
+     "audio": "not stated", "status": "listed rate; 50% off offer, see note" if typed_sales.active("fal-happywan-50") else "listed rate",
      "quote": "Billing is calculated per second of video generated: $0.05 at 480p, $0.10 at 720p, and $0.20 at 1080p."},
     {"platform": "Higgsfield API", "url": HF_API, "variant": "All 5 modes (output plus input video seconds)",
      "rates": {"480p": 0.05, "720p": 0.10, "1080p": 0.20}, "list": None,
      "audio": "not stated", "status": "list price",
      "quote": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate."},
+    # Atlas Cloud and WaveSpeed discounts are typed sales (data/typed_sales.json): list prices return when a recorded end passes.
     {"platform": "Atlas Cloud", "url": ATLAS, "variant": "All 5 endpoints",
-     "rates": {"480p": 0.045, "720p": 0.09, "1080p": 0.18}, "list": {"480p": 0.05, "720p": 0.10, "1080p": 0.20},
-     "audio": "native audio, no separate price", "status": "10% launch discount, no end date stated",
-     "quote": "Atlas Cloud bills HappyWan per generated second, from $0.045 at 480p, $0.09 at 720p, and $0.18 at 1080p."},
+     "rates": typed_sales.figures("atlas-happywan-10"),
+     "list": (typed_sales.get("atlas-happywan-10")["list"] if typed_sales.active("atlas-happywan-10") else None),
+     "audio": "native audio, no separate price", "status": typed_sales.status("atlas-happywan-10"),
+     "quote": typed_sales.get("atlas-happywan-10")["quote"]},
     {"platform": "WaveSpeed", "url": WAVE, "variant": "Text to video",
-     "rates": {"480p": 0.0475, "720p": 0.095, "1080p": 0.19}, "list": {"480p": 0.05, "720p": 0.10, "1080p": 0.20},
-     "audio": "same price on or off", "status": "5% off, no end date stated",
+     "rates": typed_sales.figures("wavespeed-happywan-5"),
+     "list": (typed_sales.get("wavespeed-happywan-5")["list"] if typed_sales.active("wavespeed-happywan-5") else None),
+     "audio": "same price on or off", "status": typed_sales.status("wavespeed-happywan-5"),
      "quote": "480p $0.05 $0.0475 · 720p $0.10 $0.095 · 1080p $0.20 $0.19. Enabling or disabling generate_audio does not change the price."},
     {"platform": "Runway API", "url": RUNWAY, "variant": "happywan, no input video",
      "rates": {"480p": 0.05, "720p": 0.10, "1080p": 0.20}, "list": None,
@@ -68,9 +72,10 @@ PRIME_ROWS = [
      "input": "input video $0.0408 / $0.084 / $0.168 per second",
      "quote": "input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28."},
     {"platform": "Atlas Cloud", "url": ATLAS, "variant": "All 5 endpoints",
-     "rates": {"480p": 0.068, "720p": 0.14, "1080p": 0.28},
+     "rates": typed_sales.figures("atlas-happywan-prime-5"),
      "input": "input video for reference-to-video and editing at 60% of the output rate",
-     "quote": "Output costs $0.068, $0.14, or $0.28 per second, while input video for reference-to-video and editing is billed at 60% of that rate."},
+     "status": typed_sales.status("atlas-happywan-prime-5"),
+     "quote": typed_sales.get("atlas-happywan-prime-5")["quote"] + "; input video for reference-to-video and editing is billed at 60% of the output rate."},
     {"platform": "Runway API", "url": RUNWAY, "variant": "happywan_prime, no input video",
      "rates": {"480p": 0.068, "720p": 0.14, "1080p": 0.28},
      "input": "input video 4.08 / 8.4 / 16.8 credits per second",
@@ -94,8 +99,19 @@ HF_SALE_DEALS = {
     "hf-ultra-monthly": "hf-draft-ultra-monthly-first",
 }
 
-# Magnific annual plans: (name, $/month billed yearly, credits per year). Credits valid for 1 year.
-MAG_PLANS = [("Premium", 14.50, 240_000), ("Plus", 33.75, 600_000), ("Pro", 82.50, 1_500_000)]
+# Magnific annual plans come from the price catalog (data/prices.json "plans"): (catalog id, name).
+# Credits are granted per year (12 × the catalog's monthly average) and valid for 1 year.
+MAG_PLAN_IDS = [("mag-premium", "Premium"), ("mag-premium-plus", "Plus"), ("mag-pro", "Pro")]
+
+
+def mag_plans(g):
+    """(name, $/month billed yearly, credits per year) for each Magnific annual plan in the catalog."""
+    out = []
+    for pid, name in MAG_PLAN_IDS:
+        p = g["plans"].get(pid)
+        if p and p.get("usd_month") and p.get("credits_month"):
+            out.append((name, p["usd_month"], p["credits_month"] * 12))
+    return out
 MAG_HAPPYWAN_720 = (280, 2)          # "HappyWan 720p 280 credits/2s"
 MAG_PRIME_1080 = (880, 2)            # "HappyWan Prime 1080p 880 credits/2s"
 
@@ -142,7 +158,7 @@ def plan_rows(g):
             rows.append({"platform": "Higgsfield", "plan": p["name"], "res": res, "edition": "HappyWan",
                          "usd": p["per_credit"] * per_s, "note": note, "url": HF_PLANS,
                          "checked": max(p["checked"], CHECKED)})
-    for name, month, credits in MAG_PLANS:
+    for name, month, credits in mag_plans(g):
         c, secs = MAG_HAPPYWAN_720
         usd = month * 12 / credits * c / secs
         rows.append({"platform": "Magnific", "plan": f"{name} (annual)", "res": "720p", "edition": "HappyWan",
@@ -160,7 +176,7 @@ def prime_plan_rows(g):
                          "usd": p["per_credit"] * credits / 5,
                          "note": f"${p['usd_month']:g}/mo ÷ {p['credits']:,} credits × {credits:g} credits per 5 s ÷ 5 s.",
                          "url": HF_PLANS, "checked": max(p["checked"], CHECKED)})
-    for name, month, credits in MAG_PLANS:
+    for name, month, credits in mag_plans(g):
         c, secs = MAG_PRIME_1080
         rows.append({"platform": "Magnific", "plan": f"{name} (annual)", "res": "1080p", "edition": "HappyWan Prime",
                      "usd": month * 12 / credits * c / secs,
@@ -183,7 +199,7 @@ def blurb(g):
     best = cheapest_api()
     return (
         f"The lowest pay-as-you-go HappyWan rate we found is {g['rate_money'](best['usd'])}/s on "
-        f"{best['platform']} ({best['res']}, launch discount). Credit plans can go lower if every credit is used. "
+        f"{best['platform']} ({best['res']}{', launch discount' if best.get('list') else ''}). Credit plans can go lower if every credit is used. "
         "No seller offers unlimited HappyWan."
     )
 
@@ -264,7 +280,7 @@ def render(g):
         for r in PRIME_ROWS:
             for res, usd in r["rates"].items():
                 items.append(("a", dict(r, res=res, usd=usd, audio="not stated", list=None,
-                                        status="list price; " + r["input"])))
+                                        status=r.get("status", "list price") + "; " + r["input"])))
         items += [("p", r) for r in prime_plans]
         items.sort(key=lambda x: (RES_ORDER[x[1]["res"]], x[1]["usd"], x[0], x[1]["platform"]))
         body = "".join(api_tr(r) if k == "a" else plan_tr(r) for k, r in items)
@@ -360,13 +376,14 @@ def render(g):
     )
     free_table = f'<div class="tblwrap fit"><table>{free_head}<tbody>{free_body}</tbody></table></div>'
 
-    hidden = [
+    hidden = ([
         ("fal's 50% launch offer",
          f"Every fal HappyWan endpoint page lists $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p and says "
          f"“Get 50% off this endpoint until January 14, 2027 at 00:00 UTC” (Jan 13, 2027, 7:00 PM ET (4:00 PM PT)). "
          "The page does not say whether the listed rate already includes the 50%, so the tables rank fal at its listed rate "
          f"and do not halve it ({src(FAL, 'fal HappyWan')}, checked {checked_label()}). fal's HappyWan page says it is "
          "pay-per-use, with no minimums and no subscription."),
+    ] if typed_sales.active("fal-happywan-50") else []) + [
         ("Input video is billed too",
          f"Editing, extending and reference-to-video with a source clip cost more than the output-only rates above. "
          f"Higgsfield API: price = (input video seconds + output seconds) × rate ({src(HF_API, 'Higgsfield API')}). "
@@ -375,9 +392,9 @@ def render(g):
          f"({src(ATLAS, 'Atlas Cloud HappyWan')}). fal's image-to-video page says audio and input frames incur no additional "
          "charge. All checked " + checked_label() + "."),
         ("Discounts with no end date",
-         f"Atlas Cloud's 10% launch discount and WaveSpeed's 5% off (10% off on its video-extension endpoint) show no end "
+         f"Atlas Cloud's 10% launch discount (5% on HappyWan Prime) and WaveSpeed's 5% off (10% off on its video-extension endpoint) show no end "
          "date on the pages checked. They can end without notice; the list price is $0.05 / $0.10 / $0.20 per second "
-         f"({src(ATLAS, 'Atlas Cloud')}, {src(WAVE, 'WaveSpeed')})."),
+         f"({src(ATLAS, 'Atlas Cloud')}, {src(WAVE, 'WaveSpeed')}). We re-read them at least weekly."),
         ("Credit plans",
          "Credit-plan rates assume every credit is used on HappyWan. Higgsfield's annual Plus and Ultra prices are sale "
          "prices from the current Higgsfield sale; when it ends, the rates rise with the plan price. Higgsfield free "
@@ -434,7 +451,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> fal $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p, with a 50% off offer until January 14, 2027 at 00:00 UTC; Higgsfield API $0.05 / $0.10 / $0.20 for HappyWan and $0.068 / $0.14 / $0.28 output for HappyWan Prime; Atlas Cloud $0.045 / $0.09 / $0.18 (10% launch discount on $0.05 / $0.10 / $0.20) and Prime $0.068 / $0.14 / $0.28; WaveSpeed text to video $0.0475 / $0.095 / $0.19 (5% off $0.05 / $0.10 / $0.20); Runway 5 / 10 / 20 credits per second for happywan and 6.8 / 14 / 28 for happywan_prime at $0.01 per credit; Higgsfield web app Happy Wan 10 credits per 5 s at 720p and 20 at 1080p, Happy Wan Prime 15 and 32.5; Magnific HappyWan 720p 280 credits per 2 s and HappyWan Prime 1080p 880 credits per 2 s, with annual plans of $14.50 / $33.75 / $82.50 a month for 240K / 600K / 1.5M credits a year.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> fal $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p, with a 50% off offer until January 14, 2027 at 00:00 UTC; Higgsfield API $0.05 / $0.10 / $0.20 for HappyWan and $0.068 / $0.14 / $0.28 output for HappyWan Prime; Atlas Cloud $0.045 / $0.09 / $0.18 (10% launch discount on $0.05 / $0.10 / $0.20) and Prime $0.068 / $0.14 / $0.28 (re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT): now $0.0646 / $0.133 / $0.266, 5% off); WaveSpeed text to video $0.0475 / $0.095 / $0.19 (5% off $0.05 / $0.10 / $0.20); Runway 5 / 10 / 20 credits per second for happywan and 6.8 / 14 / 28 for happywan_prime at $0.01 per credit; Higgsfield web app Happy Wan 10 credits per 5 s at 720p and 20 at 1080p, Happy Wan Prime 15 and 32.5; Magnific HappyWan 720p 280 credits per 2 s and HappyWan Prime 1080p 880 credits per 2 s, with annual plans of $14.50 / $33.75 / $82.50 a month for 240K / 600K / 1.5M credits a year.</p>
 <p><b>Unknown:</b> whether fal's listed rate already includes its 50% offer; end dates for the Atlas Cloud and WaveSpeed discounts; a refund rule for failed generations; Higgsfield and Magnific HappyWan at 480p, and Magnific standard HappyWan at 1080p. Invented figures are not shown for those gaps.</p>
 <p><b>Checked, but HappyWan not listed:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_listed)}</ul>
