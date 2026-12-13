@@ -331,7 +331,7 @@ def render(g):
 <p class="lead">{e(lead)}</p>
 <p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}.</p>
 {g["checked_line"]()}
-<p>Related: <a href="{root("/guides/cheapest-kling-3-0/")}">Kling 3.0 cost per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
+<p>Related: <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/cheapest-kling-3-0/")}">Kling 3.0 cost per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
