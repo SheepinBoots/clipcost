@@ -20,6 +20,7 @@ import datetime
 from decimal import Decimal
 
 import timefmt
+import typed_sales
 
 PATH = "/guides/ai-music-video-generator-cost/"
 LABEL = "AI music video cost"
@@ -94,11 +95,16 @@ NF_QUOTE = ("Updated estimated costs for a 3m video · Yearly Plans · Kling 4.0
             "Scene images may add a small amount. · Neural Ninja 7,200 credits /mo $792 billed yearly · "
             "Neural Nirvana 24,000 credits /mo $2388 billed yearly")
 
-# Freebeat: monthly plans as listed (a limited-time discount), and its public credit table.
-FREEBEAT_PLANS = [("Pro (monthly)", 26.99, 10000), ("Ultimate (monthly)", 39.99, 19000)]
+# Freebeat: monthly plans and its public credit table. The plan prices are a "Limited" discount with no
+# stated end, kept in data/typed_sales.json (freebeat-monthly-limited) so the list prices return on their own
+# once an end is recorded and passes.
+FREEBEAT_SALE = "freebeat-monthly-limited"
+FREEBEAT_CREDITS = {"Pro (monthly)": 10000, "Ultimate (monthly)": 19000}
+FREEBEAT_PRICES = typed_sales.figures(FREEBEAT_SALE)
+FREEBEAT_ON_SALE = typed_sales.active(FREEBEAT_SALE)
+FREEBEAT_PLANS = [(name, FREEBEAT_PRICES[name], credits) for name, credits in FREEBEAT_CREDITS.items()]
 FREEBEAT_LIPSYNC_CPS = 8
-FREEBEAT_QUOTE = ("Pro $26.99 Limited: 23% OFF $34.99 /month · 10,000 credits/mo. · Ultimate $39.99 Limited: 20% OFF "
-                  "$49.99 /month · 19,000 credits/mo. · Lip Sync Video 8 Per second of video")
+FREEBEAT_QUOTE = typed_sales.get(FREEBEAT_SALE)["quote"] + " · Lip Sync Video 8 Per second of video"
 
 TRIES = [1, 2, 3, 5]
 
@@ -117,16 +123,10 @@ KREA_QUOTE = ("A 5-second 720p Seedance 2.5 video with no video reference uses a
               "On Basic, Pro, and Max, that is $0.17 to $0.18 per second of video billed yearly")
 KLING_APP_NOTE = "Kling's own app plans: no Kling 4.0 credit cost per second published that we could read (not verified)."
 
-# Re-read live at CHECKED_AT. Atlas Cloud's page no longer matched the catalog row (Dec 12), so its
-# figures are used here as the page states them. The catalog rows (r073-r075) still need their own data fix.
-LIVE_SD25 = {
-    ("Atlas Cloud", None): {
-        "rates": {"480p": 0.1309800375, "720p": 0.2816775, "1080p": 0.6971518125},
-        "url": "https://www.atlascloud.ai/models/bytedance/seedance-2.5/text-to-video",
-        "quote": ("480p $0.1309800375 /s (estimated) · 720p $0.2816775 /s (estimated) · 1080p $0.6971518125 /s (estimated) · "
-                  "-25% · Billed by video tokens: $13.0406/1M tokens"),
-    },
-}
+# Live overrides for catalog rows that no longer match the vendor page: {(platform, None): {"rates", "url", "quote"}}.
+# Empty: the Atlas Cloud Seedance 2.5 rates that were here are now catalog rows r073-r075 (re-read Dec 13, 2026),
+# so the page follows the daily check. Add an override only until the catalog row is fixed, then remove it.
+LIVE_SD25 = {}
 MAGNIFIC_QUOTE = ("Seedance 2.5 Draft 480p 800 credits/4s · Seedance 2.5 720p 1,760 credits/4s · Seedance 2.5 1080p 3,160 credits/4s "
                   "(re-read live; the plan's US-dollar price is from our Dec 12 check, because the page showed euros to our browser)")
 
@@ -589,6 +589,7 @@ def render(g):
 </ul>
 </div>"""
 
+    fb_discount = " at a limited-time discount" if FREEBEAT_ON_SALE else ""
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
@@ -632,7 +633,7 @@ def render(g):
 
 <h2>{e(faqs[5][0])}</h2>
 <p>{e(a_comp)}</p>
-<p>One 180-second pass on each seller, at its own published rate. Higgsfield is {e(main_name)}; Neural Frames is its yearly plans; Freebeat lists monthly plans at a limited-time discount.</p>
+<p>One 180-second pass on each seller, at its own published rate. Higgsfield is {e(main_name)}; Neural Frames is its yearly plans; Freebeat lists monthly plans{fb_discount}.</p>
 {comp_table}
 <p class="small">Neural Frames' own table shows {cost_money(NF_SONG['Seedance 2.5'][1])} (Ninja) and {cost_money(NF_SONG['Seedance 2.5'][2])} (Nirvana) for Seedance 2.5, and {cost_money(NF_SONG['Kling 4.0'][1])} and {cost_money(NF_SONG['Kling 4.0'][2])} for Kling 4.0, for “video duration only”; the figures above price every credit it lists, scene images included. Its calculator prices one render of the song and does not mention retries.</p>
 

@@ -74,10 +74,17 @@ def main():
 
     # Magnific plan rates: yearly price / yearly credits x credits per second.
     c, secs = guide.MAG_HAPPYWAN_720
-    for name, month, credits in guide.MAG_PLANS:
+    for name, month, credits in guide.mag_plans(db):
         want = rate_money(month * 12 / credits * c / secs)
         if want not in text:
             errors.append(f"Magnific {name} 720p {want} missing")
+
+    # Typed sales (data/typed_sales.json): the table shows what the sale file says applies now.
+    import typed_sales
+    for sid, platform in (("atlas-happywan-10", "Atlas Cloud"), ("wavespeed-happywan-5", "WaveSpeed")):
+        for res, usd in typed_sales.figures(sid).items():
+            if rate_money(usd) not in text:
+                errors.append(f"{platform} {res} {rate_money(usd)} (typed sale {sid}) missing")
 
     # Free offers and the unlimited answer.
     for phrase in ("2 free HappyWan videos at 480p", "Starter 5, Standard 15, Pro 100, Max 250",

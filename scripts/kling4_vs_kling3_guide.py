@@ -3,11 +3,16 @@
 Imported by scripts/build_site.py. Compares the two models only where one seller
 lists both, so the gap is the model and not the seller. Kling 4.0 figures come
 from scripts/kling4_guide.py (one source of truth). Kling 3.0 figures were read
-from the same sellers' pages at CHECKED_AT and are typed in with their quotes.
+from the price catalog where it holds them (Kling's own API at 720p and 1080p, so
+they follow the daily check); the rest were read from the same sellers' pages at
+CHECKED_AT and are typed in with their quotes.
 Kling 4.0 makes stereo audio with every clip, so Kling 3.0 is compared with
 native audio on, its closest match. The page makes no quality claim: it compares
 price, clip length and billing rules.
 """
+import json
+import os
+
 import kling4_guide as k4
 import timefmt
 
@@ -25,11 +30,30 @@ HF_PLANS = k4.HF_PLANS
 RES = ["720p", "1080p", "4K"]
 KEY = {"720p": "r720", "1080p": "r1080", "4K": "r4k"}
 
-# Kling 3.0 with native audio, $/s, as each page states it.
+PRICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "prices.json")
+# Kling 4K with native audio is not a catalog row (the catalog holds 4K without audio), so it stays typed.
+K3_API_4K = 0.42
+
+
+def _k3_api_catalog(path=PRICES):
+    """Kling 3.0 with native audio on Kling's own API, $/s, from the catalog rows (720p, 1080p)."""
+    rows = json.load(open(path, encoding="utf-8"))["rows"]
+    out = {}
+    for r in rows:
+        if (r.get("model") == "kling-3-0" and r.get("platform") == "Kling API" and r.get("audio") is True
+                and r.get("variant") == "Kling 3.0, audio" and r.get("resolution") in ("720p", "1080p")):
+            out[r["resolution"]] = r["usd_per_second"]
+    return out
+
+
+_K3_API = _k3_api_catalog()
+
+# Kling 3.0 with native audio, $/s.
 K3 = {
     "Kling API (official)": {
-        "url": KLING_API, "rates": {"720p": 0.126, "1080p": 0.168, "4K": 0.42},
-        "quote": "Kling 3.0 | With Native Audio | 0.9 Units ($0.126) /s | 1.2 Units ($0.168) /s | 3.0 Units ($0.42) /s",
+        "url": KLING_API, "rates": {**_K3_API, "4K": K3_API_4K},
+        "quote": (f"Kling 3.0 | With Native Audio | 720p ${_K3_API['720p']:g} /s | 1080p ${_K3_API['1080p']:g} /s (price catalog) | "
+                  f"4K 3.0 Units (${K3_API_4K:g}) /s (Kling's page, {CHECKED})"),
     },
     "Krea API": {
         "url": KREA_K3, "rates": {"720p": 0.126, "1080p": 0.168, "4K": 0.42},

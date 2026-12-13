@@ -36,8 +36,12 @@ from timefmt import et_pt  # noqa: E402,F401
 import deal_copy  # noqa: E402
 
 # Regular Ultra 6K / 9K prices read on Dec 9, 2026, 7:15 PM ET (4:15 PM PT), between
-# the December sale and the Seedance 2.5 Draft sale. Not in the catalog. Shown only
-# when no sale is live; during a sale the tables use the live deal records.
+# the December sale and the Seedance 2.5 Draft sale. Not in the catalog, and nobody has
+# read them after the Draft sale, so they are shown only as dated history ("before this
+# sale"), never as the current price. After a sale, 6K / 9K stay "not confirmed" until
+# a re-read fills POST_SALE_6K_9K below.
+# Set after a live re-read once the sale is over: {"annual_6k", "annual_9k", "first_6k", "first_9k", "when"}.
+POST_SALE_6K_9K = None
 REGULAR_6K_ANNUAL = 162
 REGULAR_9K_ANNUAL = 220
 REGULAR_6K_FIRST = 220
@@ -196,8 +200,18 @@ def render(g):
     if live:
         six_a = deal_copy.price_after(st, "hf-ultra-6k-annual")
         nine_a = deal_copy.price_after(st, "hf-ultra-9k-annual")
+    elif POST_SALE_6K_9K:
+        six_a, nine_a = POST_SALE_6K_9K["annual_6k"], POST_SALE_6K_9K["annual_9k"]
     else:
-        six_a, nine_a = REGULAR_6K_ANNUAL, REGULAR_9K_ANNUAL
+        six_a, nine_a = None, None
+    if POST_SALE_6K_9K and not live:
+        first_6k = f"{money(POST_SALE_6K_9K['first_6k'])} first month"
+        first_9k = f"{money(POST_SALE_6K_9K['first_9k'])} first month"
+    else:
+        first_6k = first_9k = "not confirmed after the sale"
+    before_sale = (f"Before the Seedance 2.5 Draft sale, on {BUSINESS_CHECKED_WHEN}, the regular prices for Ultra 6K and Ultra 9K were "
+                   f"{money(REGULAR_6K_ANNUAL)} and {money(REGULAR_9K_ANNUAL)} a month on annual billing, and {money(REGULAR_6K_FIRST)} and "
+                   f"{money(REGULAR_9K_FIRST)} for the first month on monthly billing. ")
     first = {i: deal_copy.price_after(st, i) for i in ("hf-plus-monthly-first", "hf-ultra-monthly-first", "hf-ultra-6k-monthly-first", "hf-ultra-9k-monthly-first")}
     q1 = QUESTION
     if live:
@@ -211,16 +225,16 @@ def render(g):
             f"Annual Ultra 6K is {money(six_a)}/mo and Ultra 9K is {money(nine_a)}/mo, billed yearly (lists $258 and $387). "
             "First month on monthly billing, then renewal at list: " + "; ".join(first_bits) + ". "
             f"Plus monthly stays at {money(plus_m)}/mo with no first-month discount. "
-            + (f"Before this sale, on {BUSINESS_CHECKED_WHEN}, the regular prices for Ultra 6K and Ultra 9K were {money(REGULAR_6K_ANNUAL)} and "
-               f"{money(REGULAR_9K_ANNUAL)} a month on annual billing, and {money(REGULAR_6K_FIRST)} and {money(REGULAR_9K_FIRST)} for the first month on monthly billing. "
-               if st.get("prefix") == deal_copy.HF_DRAFT_PREFIX else "") +
+            + (before_sale if st.get("prefix") == deal_copy.HF_DRAFT_PREFIX else "") +
             "The visible banner is a countdown only, and vendors sometimes extend sales. "
         )
     else:
         sale_part = (
             deal_copy.hf_sale_sentence(st) + " "
-            f"Annual billing in data/prices.json: Plus {money(pa)}/mo and Ultra 3K {money(ua)}/mo, billed yearly; "
-            f"Ultra 6K {money(six_a)}/mo and Ultra 9K {money(nine_a)}/mo, billed yearly. "
+            f"Annual billing in data/prices.json: Plus {money(pa)}/mo and Ultra 3K {money(ua)}/mo, billed yearly"
+            + (f"; Ultra 6K {money(six_a)}/mo and Ultra 9K {money(nine_a)}/mo, billed yearly (re-read {POST_SALE_6K_9K['when']}). "
+               if (six_a and nine_a) else
+               ". Ultra 6K and 9K prices after the sale are not confirmed yet. " + before_sale)
         )
     a1 = (
         f"On the official pricing page, re-read {BF_CHECKED_WHEN}, individual monthly list prices are "
@@ -361,10 +375,10 @@ def render(g):
         ("Plus", "annual", f"{plus_c:,}", f"{money(plus_m)}/mo (${plus_m*12:,}/yr)", sale_cell("hf-plus-annual"), "unknown after the sale" if live else f"{money(pa)}/mo billed yearly", when),
         ("Ultra 3K", "monthly", f"{ultra_c:,}", money(ultra_m), sale_cell("hf-ultra-monthly-first", " first month"), money(ultra_m), when),
         ("Ultra 3K", "annual", f"{ultra_c:,}", f"{money(ultra_m)}/mo (${ultra_m*12:,}/yr)", sale_cell("hf-ultra-annual"), "unknown after the sale" if live else f"{money(ua)}/mo billed yearly", when),
-        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month", f"{money(REGULAR_6K_FIRST)} first month"), "$250", when),
-        ("Ultra 6K", "annual", "6,000", "$258/mo billed yearly", sale_cell("hf-ultra-6k-annual"), "unknown after the sale" if live else f"{money(six_a)}/mo billed yearly", when),
-        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month", f"{money(REGULAR_9K_FIRST)} first month"), "$375", when),
-        ("Ultra 9K", "annual", "9,000", "$387/mo billed yearly", sale_cell("hf-ultra-9k-annual"), "unknown after the sale" if live else f"{money(nine_a)}/mo billed yearly", when),
+        ("Ultra 6K", "monthly", "6,000", "$250", sale_cell("hf-ultra-6k-monthly-first", " first month", first_6k), "$250", when),
+        ("Ultra 6K", "annual", "6,000", "$258/mo billed yearly", sale_cell("hf-ultra-6k-annual"), f"{money(six_a)}/mo billed yearly" if (six_a and not live) else ("unknown after the sale" if live else "not confirmed after the sale"), when),
+        ("Ultra 9K", "monthly", "9,000", "$375", sale_cell("hf-ultra-9k-monthly-first", " first month", first_9k), "$375", when),
+        ("Ultra 9K", "annual", "9,000", "$387/mo billed yearly", sale_cell("hf-ultra-9k-annual"), f"{money(nine_a)}/mo billed yearly" if (nine_a and not live) else ("unknown after the sale" if live else "not confirmed after the sale"), when),
         ("Team (per seat)", "monthly", "1,000 / seat", "$79", "$60/seat/mo", "$60/seat/mo", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 2–9 members"),
         ("Team (per seat)", "annual", "1,000 / seat", "$79/seat/mo", "$45/seat/mo billed $539.98 yearly", "$45/seat/mo billed $539.98 yearly", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 2–9 members"),
         ("Scale (per seat)", "monthly", "2,500 / seat", "$215", "$119.99/seat/mo", "$119.99/seat/mo", "pricing.md and plans API, " + BUSINESS_CHECKED_WHEN + "; 5–15 members; after business verification"),

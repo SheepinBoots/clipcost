@@ -9,6 +9,7 @@ billed duration is the output duration. The input-video rule is explained in its
 own section instead of being folded into a single $/s.
 """
 import timefmt
+import typed_sales
 import magi2_guide
 
 PATH = "/guides/cheapest-kling-4-0/"
@@ -45,9 +46,11 @@ ROWS = [
     {"platform": "Higgsfield API", "url": HF_API, "r720": 0.1257, "r1080": 0.1879, "r4k": 0.549,
      "variant": "Text to video (SDR)", "status": "standard self-serve rate",
      "quote": "Standard self-serve rates in USD per video second: 720p: $0.1257; 1080p: $0.1879; 4K: $0.549."},
-    {"platform": "WaveSpeed", "url": WAVE, "r720": 0.1413, "r1080": 0.2115, "r4k": 0.4941,
-     "variant": "Text to video", "status": "10% off sale, end date not stated (list $0.157 / $0.235 / $0.549)",
-     "quote": "720p $0.157 $0.1413 · 1080p $0.235 $0.2115 · 4K $0.549 $0.4941 (per second, list price struck through) · 10% OFF"},
+    # WaveSpeed's 10% off is a typed sale (data/typed_sales.json): its list price comes back on its own when an end is recorded and passes.
+    {"platform": "WaveSpeed", "url": WAVE, **typed_sales.figures("wavespeed-kling4-10"),
+     "variant": "Text to video",
+     "status": typed_sales.status("wavespeed-kling4-10") + " (list $0.157 / $0.235 / $0.549)",
+     "quote": typed_sales.get("wavespeed-kling4-10")["quote"]},
     {"platform": "Kie.ai", "url": KIE, "r720": 0.1425, "r1080": 0.2125, "r4k": 0.495,
      "variant": "Kling 4.0, no video input", "status": "list price (credits at $0.005 each)",
      "quote": "720P: 17 credits/s ($0.085/s, with video) | 28.5 credits/s ($0.1425/s, no video) 1080P: 25.5 credits/s ($0.1275/s, with video) | 42.5 credits/s ($0.2125/s, no video) 4K: 59 credits/s ($0.295/s, with video) | 99 credits/s ($0.495/s, no video)"},
@@ -247,8 +250,8 @@ def render(g):
 
     a1 = (
         f"Pay as you go: {rate_money(b720['r720'])}/s at 720p on the {' and '.join(low720)} "
-        f"({cost_money(b720['r720'] * 30)} for a 30-second clip). WaveSpeed is next with a 10% sale, then Kie.ai. "
-        f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p. "
+        f"({cost_money(b720['r720'] * 30)} for a 30-second clip). " + ("WaveSpeed is next with a 10% sale, then Kie.ai. " if typed_sales.active("wavespeed-kling4-10") else "Kie.ai is next. ")
+        + f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p. "
         f"With a subscription: Higgsfield plans work out to "
         + "; ".join(f"{rate_money(r['r720'])}/s on {r['plan']}" for r in hf)
         + " at 720p, if every credit is used. "
@@ -312,7 +315,9 @@ def render(g):
          f"Kling's developer API sells Kling 4.0 time in prepaid resource packs, not per call ({src(KLING_API, 'Kling API pricing')}). "
          "The resellers above bill as you go from a balance."),
         ("Sales end",
-         f"WaveSpeed's 10% off is shown on its page with no end date ({src(WAVE, 'WaveSpeed')}). Runway's API had 20% off "
+         (f"WaveSpeed's 10% off is shown on its page with no end date ({src(WAVE, 'WaveSpeed')}). " if typed_sales.active("wavespeed-kling4-10")
+          else f"WaveSpeed's 10% off has ended; it is back to list price ({src(WAVE, 'WaveSpeed')}). ")
+         + "Runway's API had 20% off "
          f"Kling 4.0 through Nov 30, 2026; it is back to list price ({src(RUNWAY, 'Runway API pricing')})."),
         ("Credit plans",
          f"Plan rates assume every credit is used on Kling 4.0. Higgsfield plan credits do not roll over ({src(HF_PLANS, 'Higgsfield pricing')})."),
@@ -326,6 +331,9 @@ def render(g):
         f"Kling's web app and plans: Kling has not published a credit cost per second for Kling 4.0 that we could read ({src(KLING_PLANS, 'Kling plans')}).",
     ]
 
+    ws_on = typed_sales.active("wavespeed-kling4-10")
+    ws_suits = " WaveSpeed while its sale lasts;" if ws_on else ""
+    ws_unknown = "when WaveSpeed's sale ends; " if ws_on else ""
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
@@ -339,7 +347,7 @@ def render(g):
 <h2>Every Kling 4.0 price, cheapest first</h2>
 <p>Dollars per second of output with no input video, lowest 720p rate first, with the cost of a full 30-second clip. Plan rates assume every paid credit is used.</p>
 {table}
-<p>Who each option suits: the Higgsfield API or Krea for the lowest rate with no subscription; WaveSpeed while its sale lasts; Kling's own API if you want to buy direct and can prepay; a Higgsfield plan only if you will spend its credits.</p>
+<p>Who each option suits: the Higgsfield API or Krea for the lowest rate with no subscription;{ws_suits} Kling's own API if you want to buy direct and can prepay; a Higgsfield plan only if you will spend its credits.</p>
 
 <h2>Kling 4.0 Flash: the cheaper 720p version</h2>
 <p>Kling 4.0 Flash is a faster, lower-cost version that only makes 720p, up to 20 seconds.</p>
@@ -361,7 +369,7 @@ def render(g):
 <p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the page's wording under each row's source link.</p>
 <p><b>Checked, but not ranked:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_ranked)}</ul>
-<p><b>Unknown:</b> when WaveSpeed's sale ends; Kling's own app credit cost for Kling 4.0. Invented figures are not shown for those gaps.</p>
+<p><b>Unknown:</b> {ws_unknown}Kling's own app credit cost for Kling 4.0. Invented figures are not shown for those gaps.</p>
 {g["how_block"](faqs[4][1])}
 """
 

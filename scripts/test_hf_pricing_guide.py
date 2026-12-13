@@ -129,6 +129,14 @@ def main():
             errors.append("ended Black Friday sale is not described as ended")
         if "live until" in text or "is live on its pricing page" in text:
             errors.append("ended Black Friday sale still described as live")
+        # Ultra 6K / 9K are not catalog plans: after a sale, the Dec 9 pre-sale prices are history, not current prices.
+        if hf_pricing_guide.POST_SALE_6K_9K is None:
+            for stale in (f"${hf_pricing_guide.REGULAR_6K_ANNUAL}/mo billed yearly", f"${hf_pricing_guide.REGULAR_9K_ANNUAL}/mo billed yearly",
+                          f"${hf_pricing_guide.REGULAR_6K_FIRST} first month", f"${hf_pricing_guide.REGULAR_9K_FIRST} first month"):
+                if stale in text:
+                    errors.append(f"unconfirmed pre-sale price {stale} shown as current after the sale")
+            if "not confirmed after the sale" not in text:
+                errors.append("Ultra 6K / 9K not marked as not confirmed after the sale")
     if "right now" in text.lower() and "Nov 19" in text:
         errors.append("stale Nov 19 prices presented as current")
 

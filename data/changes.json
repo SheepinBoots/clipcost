@@ -3471,5 +3471,41 @@
   "deal": "mag-annual-25",
   "source_url": "https://www.magnific.com/pricing",
   "text": "Magnific renamed Premium+ to Plus; prices unchanged (Premium $14.50, Plus $33.75, Pro $82.50 a month billed annually). The annual toggle now says \"Up to 27%\" instead of \"Save 25% with annual\". Checked Dec 10, 2026, 9:05 PM ET (6:05 PM PT)."
+ },
+ {
+  "date": "2026-12-13",
+  "row": "r073",
+  "model": "seedance-2-5",
+  "platform": "Atlas Cloud",
+  "variant": "Seedance 2.5 T2V",
+  "resolution": "480p",
+  "old_usd_per_second": 0.117,
+  "new_usd_per_second": 0.131,
+  "source_url": "https://www.atlascloud.ai/pricing",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-13",
+  "row": "r074",
+  "model": "seedance-2-5",
+  "platform": "Atlas Cloud",
+  "variant": "Seedance 2.5 T2V",
+  "resolution": "720p",
+  "old_usd_per_second": 0.2516,
+  "new_usd_per_second": 0.2817,
+  "source_url": "https://www.atlascloud.ai/pricing",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-13",
+  "row": "r075",
+  "model": "seedance-2-5",
+  "platform": "Atlas Cloud",
+  "variant": "Seedance 2.5 T2V",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.6228,
+  "new_usd_per_second": 0.6972,
+  "source_url": "https://www.atlascloud.ai/pricing",
+  "type": "price"
  }
 ]
