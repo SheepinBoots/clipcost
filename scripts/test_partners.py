@@ -55,6 +55,7 @@ EXCLUDED_GUIDES = [
     "cheapest-magi-2",
     "cheapest-kling-4-0",
     "kling-4-0-vs-kling-3-0",
+    "ai-short-drama-generator-cost",
     "happywan-vs-wan-3-0",
     "fal-ai-pricing",
     "google-flow-credits-calculator",
