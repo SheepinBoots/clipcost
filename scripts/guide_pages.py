@@ -221,6 +221,7 @@ def render(g):
             ("Is HappyWan (Wan 4.0) worth the price over Wan 3.0?", "/guides/happywan-vs-wan-3-0/", g["happywan_vs_wan3_blurb"]()),
             ("What is the cheapest way to use MAGI-2?", "/guides/cheapest-magi-2/", g["magi2_blurb"]()),
             ("What is the cheapest way to use Kling 4.0?", "/guides/cheapest-kling-4-0/", g["kling4_blurb"]()),
+            ("How much more does Kling 4.0 cost than Kling 3.0?", "/guides/kling-4-0-vs-kling-3-0/", g["kling4_vs_kling3_blurb"]()),
             ("What does the Higgsfield Black Friday 2026 sale save per second?", "/guides/higgsfield-black-friday/", g["hf_black_friday_blurb"]()),
             ("How much does a Grok Imagine video cost?", "/guides/grok-imagine-video-cost/", g["grok_imagine_blurb"]()),
             ("How does Higgsfield pricing work?", "/guides/higgsfield-pricing/", g["hf_pricing_blurb"]()),

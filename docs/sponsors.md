@@ -101,7 +101,8 @@ It does not appear on the home page, `/deals/`, the `/guides/` or `/models/`
 indexes, or pricing/promo/budget guides (fal-ai-pricing, google-flow-credits-calculator,
 higgsfield-black-friday, higgsfield-pricing, higgsfield-promo-code, kling-ai-pricing,
 runway-pricing, ai-video-project-budget, cheapest-happywan,
-cheapest-magi-2, happywan-vs-wan-3-0, cheapest-kling-4-0).
+cheapest-magi-2, happywan-vs-wan-3-0, cheapest-kling-4-0,
+kling-4-0-vs-kling-3-0).
 
 The name is the only link. It uses `rel="sponsored nofollow noopener"` and
 `data-vf-partner="<id>"`. Clicks are counted as `partner-click/<id>/<page>`,
