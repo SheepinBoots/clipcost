@@ -60,6 +60,7 @@ GUIDE_LINKS = [
     ("/guides/cheapest-happywan/", "Cheapest HappyWan (Wan 4.0)"),
     ("/guides/happywan-vs-wan-3-0/", "HappyWan vs Wan 3.0"),
     ("/guides/cheapest-magi-2/", "Cheapest MAGI-2"),
+    ("/guides/cheapest-kling-4-0/", "Cheapest Kling 4.0"),
     ("/guides/higgsfield-black-friday/", "Higgsfield Black Friday"),
     ("/guides/grok-imagine-video-cost/", "Grok Imagine cost"),
     ("/guides/higgsfield-pricing/", "Higgsfield pricing"),
@@ -1708,6 +1709,7 @@ GUIDE_CRUMBS = {
     "/guides/cheapest-happywan/": "Cheapest HappyWan (Wan 4.0)",
     "/guides/happywan-vs-wan-3-0/": "HappyWan vs Wan 3.0",
     "/guides/cheapest-magi-2/": "Cheapest MAGI-2",
+    "/guides/cheapest-kling-4-0/": "Cheapest Kling 4.0",
     "/guides/higgsfield-black-friday/": "Higgsfield Black Friday",
     "/guides/grok-imagine-video-cost/": "Grok Imagine video cost",
     "/guides/higgsfield-pricing/": "Higgsfield pricing",
@@ -1776,6 +1778,7 @@ def guide_page(path, title, desc, body, faqs):
             ("What is the cheapest way to use HappyWan (Wan 4.0)?", "/guides/cheapest-happywan/"),
             ("HappyWan (Wan 4.0) vs Wan 3.0: is it worth the price?", "/guides/happywan-vs-wan-3-0/"),
             ("What is the cheapest way to use MAGI-2?", "/guides/cheapest-magi-2/"),
+            ("What is the cheapest way to use Kling 4.0?", "/guides/cheapest-kling-4-0/"),
             ("Higgsfield Black Friday 2026: what you save per second?", "/guides/higgsfield-black-friday/"),
             ("How much does a Grok Imagine video cost?", "/guides/grok-imagine-video-cost/"),
             ("Higgsfield pricing explained", "/guides/higgsfield-pricing/"),
@@ -4042,6 +4045,7 @@ def write_llms():
         f"- [The cheapest way to use HappyWan (Wan 4.0)]({SITE_URL}/guides/cheapest-happywan/): {happywan_blurb()}",
         f"- [HappyWan (Wan 4.0) vs Wan 3.0: is it worth the price?]({SITE_URL}/guides/happywan-vs-wan-3-0/): {happywan_vs_wan3_blurb()}",
         f"- [The cheapest way to use MAGI-2]({SITE_URL}/guides/cheapest-magi-2/): {magi2_blurb()}",
+        f"- [The cheapest way to use Kling 4.0]({SITE_URL}/guides/cheapest-kling-4-0/): {kling4_blurb()}",
         f"- [Higgsfield Black Friday 2026: what you save per second]({SITE_URL}/guides/higgsfield-black-friday/): {hf_black_friday_blurb()}",
         f"- [How much does a Grok Imagine video cost?]({SITE_URL}/guides/grok-imagine-video-cost/): {grok_imagine_blurb()}",
         f"- [Higgsfield pricing explained]({SITE_URL}/guides/higgsfield-pricing/): {hf_pricing_blurb()}",
@@ -4123,6 +4127,9 @@ def happywan_vs_wan3_blurb():
 import magi2_guide
 def magi2_blurb():
     return magi2_guide.blurb(globals())
+import kling4_guide
+def kling4_blurb():
+    return kling4_guide.blurb(globals())
 import grok_imagine_guide
 def grok_imagine_blurb():
     return grok_imagine_guide.blurb(globals())
@@ -4187,6 +4194,7 @@ cheapest_seedance_guide.render(globals())
 happywan_guide.render(globals())
 happywan_vs_wan3_guide.render(globals())
 magi2_guide.render(globals())
+kling4_guide.render(globals())
 import grok_imagine_guide
 grok_imagine_guide.render(globals())
 import hf_pricing_guide
