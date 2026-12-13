@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "note": "Unconfirmed. These snippets are not published as deals.",
  "pages": [
   {
@@ -14,7 +14,7 @@
    "vendor": "Krea",
    "url": "https://www.krea.ai/pricing",
    "status": "fetched",
-   "snippets": 25
+   "snippets": 26
   },
   {
    "id": "magnific",
@@ -43,33 +43,25 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "sha": "ea94a91f91f64988",
-   "snippet": "kie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences 365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M",
-   "seen": "2026-12-11"
+   "sha": "c477e41531699027",
+   "snippet": "ore Pricing 60% OFF Get started Limited time offer 00 d 17 h 58 m 18 s 365-day Seedance 2.5 480p +",
+   "seen": "2026-12-12"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "sha": "e66330d6467dc1f4",
    "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 16 h 12 m 02 s 365-day Seedance 2.5 480p +",
-   "seen": "2026-12-11"
+   "seen": "2026-12-12"
   },
   {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "8f8c8646b94f1c3f",
-   "snippet": "365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M",
-   "seen": "2026-12-11"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "c7420f8a3ec9cfef",
-   "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 17 h 16 m 02 s 365-day Seedance 2.5 480p +",
-   "seen": "2026-12-11"
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "sha": "8ffff65c9538eebc",
+   "snippet": "K 150K 200K 250K 300K 350K 400K 450K 500K Price $19.99 $24.95 Full price $24.95 20% off ~32 Seedance 2.5 videos ~400 Nano Banana 2.1 images Valid for 90 days Sign in r",
+   "seen": "2026-12-12"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "run": "2026-12-12T07:45:02Z",
+ "run": "2026-12-13T05:59:39Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 5193
+   "chars": 5187
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -39,11 +39,11 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1622
+   "chars": 1621
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4610
+   "chars": 4617
   },
   "runway": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23852
+   "chars": 23281
   },
   "magnific": {
    "status": "fetched",
@@ -91,8 +91,8 @@
    "chars": 3354
   },
   "gflow_credits": {
-   "status": "error",
-   "error": "render returned too little text"
+   "status": "fetched",
+   "chars": 6110
   },
   "google_ai_plans": {
    "status": "fetched",
@@ -101,32 +101,37 @@
  },
  "findings": [
   {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "kie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences 365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
+   "kind": "row",
+   "id": "r008",
+   "source": "hf_api",
+   "status": "missing",
+   "needle": "Seedance 2.5 5 modes 4–30s · Up to 1080p List price from ${N} / s",
+   "old": 0.118,
+   "new": null,
+   "model": "seedance-2-5",
+   "platform": "Higgsfield API",
+   "variant": "List price (lowest mode)"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ore Pricing 60% OFF Get started Limited time offer 00 d 17 h 58 m 18 s 365-day Seedance 2.5 480p +"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 16 h 12 m 02 s 365-day Seedance 2.5 480p +"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 17 h 16 m 02 s 365-day Seedance 2.5 480p +"
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "K 150K 200K 250K 300K 350K 400K 450K 500K Price $19.99 $24.95 Full price $24.95 20% off ~32 Seedance 2.5 videos ~400 Nano Banana 2.1 images Valid for 90 days Sign in r"
   }
  ],
  "deal_scan": {
@@ -143,7 +148,7 @@
     "vendor": "Krea",
     "url": "https://www.krea.ai/pricing",
     "status": "fetched",
-    "snippets": 25
+    "snippets": 26
    },
    {
     "id": "magnific",
@@ -167,12 +172,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 4
+  "candidates": 3
  },
  "counts": {
-  "ok": 380,
+  "ok": 399,
   "changed": 0,
-  "missing": 0,
-  "skipped": 25
+  "missing": 1,
+  "skipped": 14
  }
 }
