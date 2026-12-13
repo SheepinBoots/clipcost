@@ -78,6 +78,16 @@ def main():
                   guide.NF_QUOTE, guide.FREEBEAT_QUOTE):
         if quote not in text:
             errors.append(f"quote missing: {quote[:50]}")
+    # Every other seller of the same models is listed, fal included.
+    for table_id in ("seedance-sellers-table", "kling4-sellers-table"):
+        m = re.search(rf'<table id="{table_id}">(.*?)</table>', raw, re.S)
+        if not m:
+            errors.append(f"{table_id} missing")
+        elif ">fal" not in m.group(1) and "fal (pay as you go)" not in m.group(1):
+            errors.append(f"{table_id} has no fal row")
+    fal_k4 = cost_money(Decimal("0.235") * 180)
+    if fal_k4 not in text:
+        errors.append(f"fal Kling 4.0 1080p pass {fal_k4} missing")
     if "not in its public credit table (not verified)" not in text:
         errors.append("Freebeat not-verified line missing")
 

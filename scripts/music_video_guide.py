@@ -102,6 +102,25 @@ FREEBEAT_QUOTE = ("Pro $26.99 Limited: 23% OFF $34.99 /month · 10,000 credits/m
 
 TRIES = [1, 2, 3, 5]
 
+# ------------------------------------------------- Every other video seller
+# Seedance 2.5 sellers come from the price catalog (data/prices.json rows), so
+# they follow the daily check. Kling 4.0 sellers come from the cheapest Kling 4.0
+# guide's seller list (kling4_guide.ROWS), read on its own CHECKED_AT.
+SD25_RES = ["480p", "720p", "1080p"]
+SKIP_PLATFORMS = ("Higgsfield", "Higgsfield API")  # shown in their own rows from the figures above
+
+# Krea app (subscription): its pricing FAQ, read at CHECKED_AT. Not in the catalog as a per-second row.
+KREA_PRICING = "https://www.krea.ai/pricing"
+KREA_PLAN_ID = "krea-max-yearly"  # the yearly plan whose monthly units cover a 3-minute song
+KREA_UNITS_5S_720P = 856
+KREA_QUOTE = ("A 5-second 720p Seedance 2.5 video with no video reference uses about 856 compute units. "
+              "On Basic, Pro, and Max, that is $0.17 to $0.18 per second of video billed yearly")
+KLING_APP_NOTE = "Kling's own app plans: no Kling 4.0 credit cost per second published that we could read (not verified)."
+
+# Live re-checks for this page at CHECKED_AT (each matched the catalog or the Kling 4.0 guide).
+RECHECKED = ("fal Seedance 2.5 ($0.2205/$0.4730/$1.164 per second), fal Kling 4.0 ($0.157/$0.235), WaveSpeed Kling 4.0 "
+             "($0.1413/$0.2115, 10% off), Replicate Seedance 2.5 ($0.1028/$0.2312), Runway API, Kie.ai")
+
 
 def checked_label():
     return timefmt.day_label(CHECKED)
@@ -152,6 +171,69 @@ def freebeat_lipsync(row):
     return float(Decimal(FREEBEAT_LIPSYNC_CPS * SONG_S) * Decimal(str(usd)) / Decimal(credits))
 
 
+def usd_song(rate, seconds=SONG_S):
+    return float(Decimal(str(rate)) * seconds)
+
+
+def sd25_sellers(g):
+    """Seedance 2.5 sellers other than Higgsfield, from the catalog: one entry per platform and plan.
+
+    Each entry: {"seller", "url", "approx", "checked", "rates": {res: $/s}}. Rows that need an input
+    video, and discontinued rows, are left out. Sorted by the 720p rate (sellers without one last).
+    """
+    groups = {}
+    for r in g["rows"]:
+        if r.get("model") != "seedance-2-5" or r.get("platform") in SKIP_PLATFORMS:
+            continue
+        if r.get("status") == "discontinued" or r.get("resolution") not in SD25_RES:
+            continue
+        variant = (r.get("variant") or "").lower()
+        if "video_in" in variant and "non_video_in" not in variant:
+            continue
+        pid = r.get("plan")
+        plan_name = (g["plans"].get(pid) or {}).get("plan") if pid else None
+        key = (r["platform"], plan_name or "pay as you go")
+        e = groups.setdefault(key, {"seller": f"{r['platform']} {plan_name}" if plan_name else f"{r['platform']} (pay as you go)",
+                                    "url": r.get("source_url") or "", "approx": False, "checked": r.get("checked") or "",
+                                    "rates": {}, "notes": []})
+        res = r["resolution"]
+        if res not in e["rates"] or r["usd_per_second"] < e["rates"][res]:
+            e["rates"][res] = r["usd_per_second"]
+        e["approx"] = e["approx"] or r.get("status") == "estimate"
+        e["checked"] = max(e["checked"], r.get("checked") or "")
+    out = list(groups.values())
+    # Several yearly plans of one seller: keep the cheapest per credit only, so the table stays one row per seller and billing.
+    best = {}
+    for e_ in out:
+        plat = e_["seller"].split(" ")[0]
+        k = (plat, "plan" if "(pay as you go)" not in e_["seller"] else "api")
+        if k not in best or (e_["rates"].get("720p") or 9e9) < (best[k]["rates"].get("720p") or 9e9):
+            best[k] = e_
+    out = list(best.values())
+    kp = g["plans"].get(KREA_PLAN_ID)
+    if kp:
+        units_s = Decimal(KREA_UNITS_5S_720P) / 5
+        out.append({"seller": f"Krea {kp['plan']}", "url": KREA_PRICING, "approx": True, "checked": CHECKED,
+                    "rates": {"720p": float(units_s * Decimal(str(kp["usd_month"])) / Decimal(kp["credits_month"]))},
+                    "quote": KREA_QUOTE})
+    return sorted(out, key=lambda x: (x["rates"].get("720p") is None, x["rates"].get("720p") or 0, x["seller"]))
+
+
+def kling4_sellers():
+    import kling4_guide
+    rows = [{"seller": r["platform"], "url": r["url"], "rates": {"720p": r.get("r720"), "1080p": r.get("r1080")},
+             "quote": r.get("quote", ""), "status": r.get("status", "")} for r in kling4_guide.ROWS]
+    return sorted(rows, key=lambda x: (x["rates"]["720p"] is None, x["rates"]["720p"] or 0, x["seller"])), kling4_guide.CHECKED_AT
+
+
+def cheapest_sd25(g, res="720p"):
+    """(seller, $ for 180 s) cheapest Seedance 2.5 pass at res, Higgsfield plan and API included."""
+    rows = [(f"Higgsfield {plan_label(plan(g, HF_MAIN))}", hf_pass(g, f"sd25-{res}")),
+            ("Higgsfield API", api_pass(f"sd25-{res}"))]
+    rows += [(s["seller"], usd_song(s["rates"][res])) for s in sd25_sellers(g) if s["rates"].get(res)]
+    return min(rows, key=lambda r: r[1])
+
+
 def plan_label(p):
     return p["plan"].replace("Ultra", "Ultra 3,000") if p["credits_month"] == 3000 else p["plan"]
 
@@ -188,8 +270,8 @@ def description(g):
     cm = g["cost_money"]
     options = [
         f"A 3-minute AI music video costs {cm(hf_pass(g, 'sd25-720p'))} per try at 720p on Higgsfield. "
-        f"Tries, API cost, Neural Frames and Freebeat, checked {checked_label()}.",
-        "What a 3-minute AI music video costs per try on Higgsfield, its API, Neural Frames and Freebeat, and how many tries to expect.",
+        f"Tries, the API, fal and other sellers compared, checked {checked_label()}.",
+        "What a 3-minute AI music video costs per try on Higgsfield, its API, fal and other sellers, and how many tries to expect.",
     ]
     for text in options:
         if 120 <= len(text) <= 160:
@@ -329,6 +411,65 @@ def render(g):
     nf_sd_ninja = nf_song("Seedance 2.5", ninja)
     nf_k4_ninja = nf_song("Kling 4.0", ninja)
 
+    # 5. Every other seller of the same models: one 180 s pass.
+    def song_cell(rate, approx=False):
+        if rate is None:
+            return '<td class="num">not listed</td>'
+        return f'<td class="num">{"~" if approx else ""}{cost_money(usd_song(rate))}<br><span class="small">{rate_money(rate)}/s</span></td>'
+
+    hf_sd_rows = (
+        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}</td>"
+        + "".join(f'<td class="num">{cost_money(hf_pass(g, "sd25-" + r))}</td>' for r in SD25_RES)
+        + f"<td>{e(CHECKED)}</td></tr>"
+        f"<tr><td>{g['plat_link']('Higgsfield API', HF_API_SD25)} (pay as you go)</td>"
+        + "".join(song_cell(HF_API["sd25-" + r]) for r in SD25_RES)
+        + f"<td>{e(CHECKED)}</td></tr>"
+    )
+    sellers = sd25_sellers(g)
+    sd_rows = ""
+    for s in sellers:
+        quote = s.get("quote")
+        srcbit = details(quote, s["url"], "source", CHECKED) if quote else src(s["url"], "source")
+        sd_rows += (f"<tr><td>{e(s['seller'])} {srcbit}</td>" + "".join(song_cell(s["rates"].get(r), s["approx"]) for r in SD25_RES)
+                    + f"<td>{e(s['checked'])}</td></tr>")
+    sd_table = (
+        '<div class="tblwrap fit"><table id="seedance-sellers-table"><thead><tr><th>Seller and plan</th>'
+        "<th>480p, 180 s</th><th>720p, 180 s</th><th>1080p, 180 s</th><th>Checked</th></tr></thead>"
+        f"<tbody>{hf_sd_rows}{sd_rows}</tbody></table></div>"
+    )
+    k4_rows_data, k4_checked_at = kling4_sellers()
+    k4_rows = (
+        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}</td>"
+        f'<td class="num">{cost_money(hf_pass(g, "k4-720p"))}</td><td class="num">{cost_money(hf_pass(g, "k4-1080p"))}</td><td>credits quoted by Higgsfield\'s estimator</td></tr>'
+    )
+    for s in k4_rows_data:
+        k4_rows += (f"<tr><td>{src(s['url'], s['seller'])}</td>" + song_cell(s["rates"]["720p"]) + song_cell(s["rates"]["1080p"])
+                    + f"<td>{details(s['quote'], s['url'], s['seller'], k4_checked_at)}</td></tr>")
+    k4_table = (
+        '<div class="tblwrap fit"><table id="kling4-sellers-table"><thead><tr><th>Seller</th>'
+        "<th>720p, 180 s</th><th>1080p, 180 s</th><th>Source</th></tr></thead>"
+        f"<tbody>{k4_rows}</tbody></table></div>"
+    )
+    c720 = cheapest_sd25(g, "720p")
+    c1080 = cheapest_sd25(g, "1080p")
+    k4_api = [s for s in k4_rows_data if s["rates"]["1080p"] is not None]
+    k4_cheap = min(k4_api, key=lambda s: s["rates"]["1080p"])
+    fal_sd = next((s for s in sellers if s["seller"].startswith("fal")), None)
+    fal_k4 = next((s for s in k4_rows_data if s["seller"] == "fal"), None)
+    a_sellers = (
+        "Yes. The same models are sold by API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed and Kie.ai, "
+        "and by subscription apps such as Magnific and Krea. "
+        f"For Seedance 2.5, the cheapest 180-second 720p pass we found is {c720[0]} at {cost_money(c720[1])}, and at 1080p "
+        f"{c1080[0]} at {cost_money(c1080[1])}. "
+        + (f"On fal, the same pass is about {cost_money(usd_song(fal_sd['rates']['720p']))} at 720p and about "
+           f"{cost_money(usd_song(fal_sd['rates']['1080p']))} at 1080p. " if fal_sd and fal_sd["rates"].get("1080p") else "")
+        + f"For Kling 4.0 at 1080p, Higgsfield {main_name} is {cost_money(hf_pass(g, 'k4-1080p'))} and the cheapest pay-as-you-go "
+        f"seller is {k4_cheap['seller']} at {cost_money(usd_song(k4_cheap['rates']['1080p']))}"
+        + (f"; fal is {cost_money(usd_song(fal_k4['rates']['1080p']))}" if fal_k4 else "")
+        + ". Plan figures assume you use every credit; pay-as-you-go figures need no plan. "
+        "None of these API sellers is a music video tool: you cut the clips to the song yourself."
+    )
+
     lead = (
         f"On a Higgsfield subscription, one pass of a 3-minute music video costs {num(hf_credits('sd25-720p'))} credits with "
         f"Seedance 2.5 at 720p, {num(hf_credits('sd25-1080p'))} at 1080p, or {num(hf_credits('k4-1080p'))} with Kling 4.0 at 1080p. "
@@ -397,6 +538,7 @@ def render(g):
         ("How many tries does an AI music video take?", a_tries),
         ("Does Higgsfield have a music video generator?", a_studio),
         ("Does the Higgsfield API cost more than a subscription?", a_api),
+        ("Where else can I generate the same footage?", a_sellers),
         ("Do other tools have an AI music video generator?", a_comp),
         ("Does unlimited Seedance 2.5 Draft make tries free?", a_unlim),
         ("How do we calculate this?", a_how),
@@ -409,6 +551,7 @@ def render(g):
 <li><b>Expect 2 to 3 passes.</b> At 720p with Seedance 2.5 that is {cost_money(hf_pass(g, 'sd25-720p', n=2))} to {cost_money(hf_pass(g, 'sd25-720p', n=3))}. Test shots at 480p ({num(hf_credits('sd25-480p'))} credits a song) and finish once.</li>
 <li><b>Lip sync is cheap next to the footage.</b> {num(lipsync_credits())} credits ({cost_money(credits_usd(g, lipsync_credits()))}) for the whole song with Kling Avatars 2.0.</li>
 <li><b>The API costs more.</b> {cost_money(api_pass('sd25-720p'))} for the same 720p Seedance 2.5 pass, {api_pass('sd25-720p') / hf_pass(g, 'sd25-720p'):.1f}× the plan cost, and it lists no lip-sync model.</li>
+<li><b>Higgsfield is not the only seller.</b> The cheapest 720p Seedance 2.5 pass we found is {e(c720[0])} at {cost_money(c720[1])}; fal, Replicate, Runway, Atlas Cloud, Magnific, Krea, WaveSpeed and Kie.ai are compared below.</li>
 <li><b>Neural Frames costs more per pass but edits for you.</b> Its Autopilot prices a 3-minute Seedance 2.5 video at {NF_SONG['Seedance 2.5'][0]:,} credits ({cost_money(nf_sd_ninja)} on Neural Ninja, yearly).</li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
@@ -458,12 +601,21 @@ def render(g):
 <p>With 3 passes at 720p, Seedance 2.5 on the API is {cost_money(api_3)} a song. Three 480p drafts plus one 1080p pass on the API is {cost_money(api_draft)}. Model list: {src(HF_API_PRICING, "Higgsfield API pricing")}.</p>
 
 <h2>{e(faqs[4][0])}</h2>
+<p>{e(a_sellers)}</p>
+<h3>Seedance 2.5: one 180-second pass on every seller we track</h3>
+<p>Each cell is the per-second rate × 180. “~” marks rates the seller labels approximate or that we convert from credits. Plan rows assume you use every credit. Rows that need an input video are left out. Sellers other than Higgsfield come from our daily price check; the Checked column is that seller's last check.</p>
+{sd_table}
+<h3>Kling 4.0: one 180-second pass, no input video</h3>
+{k4_table}
+<p class="small">Kling 4.0 rates are from our <a href="{root("/guides/cheapest-kling-4-0/")}">cheapest Kling 4.0</a> seller list, read {e(k4_checked_at)}. {e(KLING_APP_NOTE)} Re-read live for this page at {e(CHECKED_AT)}: {e(RECHECKED)}.</p>
+
+<h2>{e(faqs[5][0])}</h2>
 <p>{e(a_comp)}</p>
 <p>One 180-second pass on each seller, at its own published rate. Higgsfield is {e(main_name)}; Neural Frames is its yearly plans; Freebeat lists monthly plans at a limited-time discount.</p>
 {comp_table}
 <p class="small">Neural Frames' own table shows {cost_money(NF_SONG['Seedance 2.5'][1])} (Ninja) and {cost_money(NF_SONG['Seedance 2.5'][2])} (Nirvana) for Seedance 2.5, and {cost_money(NF_SONG['Kling 4.0'][1])} and {cost_money(NF_SONG['Kling 4.0'][2])} for Kling 4.0, for “video duration only”; the figures above price every credit it lists, scene images included. Its calculator prices one render of the song and does not mention retries.</p>
 
-<h2>{e(faqs[5][0])}</h2>
+<h2>{e(faqs[6][0])}</h2>
 <p>{e(a_unlim)}</p>
 
 <h2>What this page does not cover</h2>
