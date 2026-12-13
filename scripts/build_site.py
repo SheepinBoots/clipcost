@@ -4500,6 +4500,11 @@ def stamp_page_dates(paths):
             open(fp, "w", encoding="utf-8").write(new)
 stamp_page_dates(urls)
 page_dates.apply(globals(), urls)
+# Lengthen short meta descriptions (Bing: too short). Head metadata only, so it
+# runs after the content hash and does not move page dates. It runs before the
+# Article schema step, which copies the meta description.
+import meta_descriptions
+meta_descriptions.lengthen(globals(), urls)
 # Complete the homepage Organization (contact, sameAs, logo size). Added after
 # the content hash so it does not move the homepage dates.
 import org_schema
@@ -5016,7 +5021,9 @@ def audit_site():
             errors.append("contact page title")
         if len(CONTACT_TITLE) > TITLE_LIMIT:
             errors.append(f"contact page title is {len(CONTACT_TITLE)} characters")
-        if f'<meta name="description" content="{e(contact_desc)}">' not in contact:
+        # meta_descriptions.lengthen() may have replaced a short contact description.
+        contact_meta = meta_descriptions.new_description(globals(), "/contact/", contact_desc) or contact_desc
+        if f'<meta name="description" content="{e(contact_meta)}">' not in contact:
             errors.append("contact page meta description")
         if f'<link rel="canonical" href="{SITE_URL}/contact/">' not in contact:
             errors.append("contact page canonical")
