@@ -869,13 +869,13 @@
    "math": null,
    "checks": [
     {
-     "needle": "Seedance 2.5 5 modes 4–30s · Up to 1080p List price from ${N} / s",
+     "needle": "Seedance 2.5 6 modes 4–30s · Up to 4k List price from ${N} / s",
      "expect": 0.118
     }
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r008",
-   "checked": "2026-12-11",
+   "checked": "2026-12-13",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
