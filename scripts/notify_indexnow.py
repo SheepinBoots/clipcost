@@ -30,6 +30,7 @@ GUIDE_URLS = (
     "https://vidfare.com/guides/cheapest-happywan/",
     "https://vidfare.com/guides/happywan-vs-wan-3-0/",
     "https://vidfare.com/guides/cheapest-magi-2/",
+    "https://vidfare.com/guides/cheapest-kling-4-0/",
     "https://vidfare.com/guides/wan-3-0-unlimited/",
     "https://vidfare.com/guides/higgsfield-black-friday/",
     "https://vidfare.com/guides/grok-imagine-video-cost/",

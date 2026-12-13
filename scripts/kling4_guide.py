@@ -1,0 +1,286 @@
+"""Guide: The cheapest way to use Kling 4.0.
+
+Imported by scripts/build_site.py. Built on the layout of the cheapest MAGI-2
+guide. Kling 4.0 is not in the VidFare catalog (data/prices.json lists it under
+"unverified" because input video changes the billed duration), so every Kling 4.0
+figure below is a vendor-page fact typed in from the page named next to it, with
+the date it was read. Rates here are for output with no input video, where the
+billed duration is the output duration. The input-video rule is explained in its
+own section instead of being folded into a single $/s.
+"""
+import timefmt
+
+PATH = "/guides/cheapest-kling-4-0/"
+LABEL = "Cheapest Kling 4.0"
+PHRASE = "The cheapest way to use Kling 4.0"
+QUESTION = "What is the cheapest way to use Kling 4.0?"
+
+CHECKED = "2026-12-13"
+CHECKED_AT = "Dec 13, 2026, 12:45 PM ET (9:45 AM PT)"
+
+KLING_API = "https://kling.ai/document-api/pricing/base/video.md"
+KREA = "https://www.krea.ai/docs/api-reference/video/kling-40.md"
+WAVE = "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video"
+KIE = "https://kie.ai/kling-4-0"
+FAL = "https://fal.ai/models/kling/v4/image-to-video"
+RUNWAY = "https://docs.dev.runwayml.com/guides/pricing/"
+RUNWARE = "https://runware.ai/models/klingai-video-4-0"
+RUNWARE_FLASH = "https://runware.ai/models/klingai-video-4-0-flash"
+SEGMIND = "https://www.segmind.com/models/kling-4-reference-to-video/pricing"
+HF_EXPLORE = "https://open.higgsfield.ai/explore"
+HF_FLASH = "https://open.higgsfield.ai/models/kling-video/v4.0-flash/text-to-video/playground"
+HF_BLOG = "https://higgsfield.ai/blog/kling-4-0-on-higgsfield"
+ATLAS = "https://www.atlascloud.ai/models/kling-v4"
+KLING_PLANS = "https://kling.ai/app/membership/membership-plan"
+
+# Dollars per second of output with no input video, as each page states it.
+# None = the page lists no price at that resolution.
+ROWS = [
+    {"platform": "Krea API", "url": KREA, "r720": 0.126, "r1080": 0.188, "r4k": 0.439,
+     "variant": "kling-4 (SDR)", "status": "list price",
+     "quote": "$0.126/sec at 720p, $0.188/sec at 1080p, $0.439/sec at 4k"},
+    {"platform": "WaveSpeed", "url": WAVE, "r720": 0.1413, "r1080": 0.2115, "r4k": 0.4941,
+     "variant": "Text to video", "status": "10% off sale, end date not stated (list $0.157 / $0.235 / $0.549)",
+     "quote": "720p $0.1413/s · 1080p $0.2115/s · 4K $0.4941/s · 10% OFF"},
+    {"platform": "Kie.ai", "url": KIE, "r720": 0.1425, "r1080": 0.2125, "r4k": 0.495,
+     "variant": "Kling 4.0, no video input", "status": "list price (credits at $0.005 each)",
+     "quote": "720P 28.5 credits/s ($0.1425/s, no video) · 1080P 42.5 credits/s ($0.2125/s, no video) · 4K 99 credits/s ($0.495/s, no video)"},
+    {"platform": "Kling API (official)", "url": KLING_API, "r720": 0.157, "r1080": 0.235, "r4k": 0.549,
+     "variant": "Kling 4.0, no input video", "status": "official list price; sold in prepaid packs",
+     "quote": "720p 1.0 Unit ($0.157)/s · 1080p 1.5 Units ($0.235)/s · 4K 3.5 Units ($0.549)/s"},
+    {"platform": "fal", "url": FAL, "r720": 0.157, "r1080": 0.235, "r4k": 0.549,
+     "variant": "Image to video", "status": "list price",
+     "quote": "Each second of output costs $0.157 at 720p, $0.235 at 1080p, or $0.549 at 4K."},
+    {"platform": "Runway API", "url": RUNWAY, "r720": 0.157, "r1080": 0.235, "r4k": None,
+     "variant": "Kling 4.0, no input video", "status": "list price since Dec 1, 2026 (1 credit = $0.01)",
+     "quote": "15.7 credits per second at 720p and 23.5 at 1080p with no input video"},
+    {"platform": "Runware", "url": RUNWARE, "r720": 0.157, "r1080": None, "r4k": None,
+     "variant": "720p, no video input", "status": "list price",
+     "quote": "$0.157/ second720p · No video input"},
+    {"platform": "Segmind", "url": SEGMIND, "r720": 0.1661375661, "r1080": 0.2486772487, "r4k": None,
+     "variant": "Reference to video, no reference videos", "status": "list price",
+     "quote": "$0.1661375661 per second (720p) · $0.2486772487 per second (1080p)"},
+]
+
+# Kling 4.0 Flash: 720p only, no input video.
+FLASH_ROWS = [
+    {"platform": "Kling API (official)", "url": KLING_API, "r720": 0.094,
+     "quote": "Kling 4.0 Flash · 720p 0.6 Units ($0.094)/s"},
+    {"platform": "Higgsfield API", "url": HF_FLASH, "r720": 0.094,
+     "quote": "Video costs $0.094 per second at 720p, for 3, 10 or 20 second clips."},
+    {"platform": "Runway API", "url": RUNWAY, "r720": 0.094,
+     "quote": "Kling 4.0 Flash (720p): 9.4 credits per second with no input video"},
+    {"platform": "Runware", "url": RUNWARE_FLASH, "r720": 0.094,
+     "quote": "$0.094/ second720p · No video input"},
+]
+
+# Official rates with an input video (reference video or video character element).
+INPUT_RATES = [("720p", 0.094), ("1080p", 0.141), ("4K", 0.329)]
+FLASH_INPUT = 0.063
+HDR = [("1080p", 0.047), ("4K", 0.078)]
+
+
+def _strip(html_text):
+    import re
+    return re.sub(r"\s*\(<a [^>]*>[^<]*</a>\)", "", html_text)
+
+
+def checked_label(date=CHECKED):
+    return timefmt.day_label(date)
+
+
+def cheapest(key="r720"):
+    rows = [r for r in ROWS if r.get(key) is not None]
+    return min(rows, key=lambda r: (r[key], r["platform"]))
+
+
+def official():
+    return next(r for r in ROWS if r["platform"] == "Kling API (official)")
+
+
+def blurb(g):
+    b, f = cheapest(), FLASH_ROWS[0]
+    return (
+        f"The lowest Kling 4.0 rate we found is {g['rate_money'](b['r720'])}/s at 720p on {b['platform']} "
+        f"({g['rate_money'](cheapest('r1080')['r1080'])}/s at 1080p), against {g['rate_money'](official()['r720'])}/s "
+        f"on Kling's own API. Kling 4.0 Flash is {g['rate_money'](f['r720'])}/s at 720p."
+    )
+
+
+def description(g):
+    b = cheapest()
+    options = [
+        f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p ({b['platform']}) vs {g['rate_money'](official()['r720'])}/s "
+        f"official. {len(ROWS)} sellers, Flash and 30 s clip costs. Checked {checked_label()}.",
+        f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p on {b['platform']}. Sellers, Flash and 30 s clip costs compared.",
+    ]
+    for text in options:
+        if len(text) <= 160:
+            return text
+    raise SystemExit(f"{PATH} meta description is over 160 characters")
+
+
+def render(g):
+    e, root, rate_money, plat_link, outbound = g["e"], g["root"], g["rate_money"], g["plat_link"], g["outbound"]
+    cost_money = g["cost_money"]
+    g["SITEMAP_LASTMOD"][PATH] = CHECKED
+
+    def src(url, text="source"):
+        href, rel = outbound(url)
+        return f'<a href="{e(href)}" rel="{rel}" target="_blank">{e(text)}</a>'
+
+    def cell(v, secs=None):
+        if v is None:
+            return '<td class="num">not listed</td>'
+        return f'<td class="num">{rate_money(v) if secs is None else cost_money(v * secs)}</td>'
+
+    head = ("<thead><tr><th>Where</th><th>Variant</th><th>$/s 720p</th><th>$/s 1080p</th><th>$/s 4K</th>"
+            "<th>30 s at 720p</th><th>30 s at 1080p</th><th>Status</th><th>Source</th></tr></thead>")
+    ordered = sorted(ROWS, key=lambda r: (r["r720"], r["platform"]))
+    body_rows = "".join(
+        "<tr>"
+        f"<td>{plat_link(r['platform'], r['url'])}</td>"
+        f"<td>{e(r['variant'])}</td>"
+        + cell(r["r720"]) + cell(r["r1080"]) + cell(r["r4k"]) + cell(r["r720"], 30) + cell(r["r1080"], 30) +
+        f"<td>{e(r['status'])}</td>"
+        f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])}. '
+        f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+        "</tr>"
+        for r in ordered
+    )
+    table = f'<div class="tblwrap fit"><table>{head}<tbody>{body_rows}</tbody></table></div>'
+
+    fhead = "<thead><tr><th>Where</th><th>$/s 720p</th><th>10 s clip</th><th>20 s clip</th><th>Source</th></tr></thead>"
+    fbody = "".join(
+        f"<tr><td>{plat_link(r['platform'], r['url'])}</td><td class=\"num\">{rate_money(r['r720'])}</td>"
+        f"<td class=\"num\">{cost_money(r['r720'] * 10)}</td><td class=\"num\">{cost_money(r['r720'] * 20)}</td>"
+        f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])}. '
+        f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td></tr>'
+        for r in FLASH_ROWS
+    )
+    ftable = f'<div class="tblwrap fit"><table>{fhead}<tbody>{fbody}</tbody></table></div>'
+
+    b720, b1080, off = cheapest("r720"), cheapest("r1080"), official()
+    list_sellers = sorted(r["platform"] for r in ROWS if r["r720"] == off["r720"])
+    save = 1 - b720["r720"] / off["r720"]
+    flash = FLASH_ROWS[0]["r720"]
+
+    lead = (
+        f"The lowest Kling 4.0 price we found on {checked_label()} is {rate_money(b720['r720'])}/s at 720p and "
+        f"{rate_money(b1080['r1080'])}/s at 1080p on the {b720['platform']}, about {save:.0%} under Kling's own API "
+        f"({rate_money(off['r720'])}/s and {rate_money(off['r1080'])}/s). A full 30-second clip at 720p is "
+        f"{cost_money(b720['r720'] * 30)} there, against {cost_money(off['r720'] * 30)} at list price. "
+        f"If 720p is enough, Kling 4.0 Flash is {rate_money(flash)}/s on every seller we checked. "
+        "Every rate here is for output with no input video. Affiliate links never change this price order."
+    )
+
+    a1 = (
+        f"Full Kling 4.0, pay as you go: {rate_money(b720['r720'])}/s at 720p and {rate_money(b1080['r1080'])}/s at 1080p on the "
+        f"{b720['platform']}. WaveSpeed is next with a 10% sale, then Kie.ai. "
+        f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p "
+        f"(and {rate_money(off['r1080'])}/s at 1080p where they list it). "
+        f"Kling 4.0 Flash, 720p only: {rate_money(flash)}/s ({cost_money(flash * 10)} for 10 seconds)."
+    )
+
+    a_input = (
+        "Kling 4.0 bills more seconds than it makes when you add an input video (a reference video or a video character element). "
+        "Kling's API lists a lower per-second rate for those jobs, "
+        + ", ".join(f"{rate_money(v)}/s at {res}" for res, v in INPUT_RATES)
+        + ", but the billed duration is the output duration times 2 when the input is no longer than the output, "
+        "or the input duration plus the output duration when the input is longer. "
+        f"So a 10-second 720p clip with a 5-second reference video bills 20 seconds: {cost_money(0.094 * 20)}, "
+        f"against {cost_money(off['r720'] * 10)} with no input video. Kling 4.0 Flash with an input video is {rate_money(FLASH_INPUT)}/s "
+        "under the same rule. Runway's API and Krea apply the same rule; Kie.ai bills input video too. "
+        "That is why the VidFare catalog does not list a single Kling 4.0 rate."
+    )
+
+    a_hdr = (
+        "HDR is an extra charge on top of the base rate, on the output duration. Kling's API adds "
+        + " and ".join(f"{rate_money(v)}/s at {res}" for res, v in HDR)
+        + ". HDR is not offered at 720p."
+    )
+
+    a_hf = (
+        f"Higgsfield's API lists Kling 4.0 Flash at {rate_money(0.094)}/s, the same as everyone else, and its model index shows "
+        f"full Kling 4.0 “from 0.126 / s” ({src(HF_EXPLORE, 'Higgsfield API models')}). We could not read a per-resolution rate "
+        "for full Kling 4.0 on its model page, so it is not ranked. "
+        "In the Higgsfield web app, the Kling 4.0 launch post's table shows 13.75 credits for 5 seconds at 720p and 20 credits at 1080p, "
+        "but the same post's FAQ gives 25 and 37.5 credits, and it says the exact cost appears on the Generate button. "
+        f"Because the two figures disagree, the web-app rate is not ranked here ({src(HF_BLOG, 'Higgsfield Kling 4.0 post')})."
+    )
+
+    faqs = [
+        (QUESTION, a1),
+        ("How does input video change the price?", a_input),
+        ("What does HDR cost?", a_hdr),
+        ("What does Kling 4.0 cost on Higgsfield?", _strip(a_hf)),
+        ("How do we calculate this?", (
+            "Each rate is the dollars per second the seller's own page states for Kling 4.0 output with no input video. "
+            "A 30-second clip cost is that rate times 30. "
+            f"Kling 4.0 is not in the VidFare price catalog, so these figures were read from each seller's page on {checked_label()}. "
+            "The full method is on the about page."
+        )),
+    ]
+
+    hidden = [
+        ("Prepaid packs on Kling's own API",
+         f"Kling's developer API sells Kling 4.0 time in prepaid resource packs, not per call ({src(KLING_API, 'Kling API pricing')}). "
+         "The resellers above bill as you go from a balance."),
+        ("Sales end",
+         f"WaveSpeed's 10% off is shown on the Generate button with no end date ({src(WAVE, 'WaveSpeed')}). Runway's API had 20% off "
+         f"Kling 4.0 through Nov 30, 2026; it is back to list price ({src(RUNWAY, 'Runway API pricing')})."),
+        ("Clip length",
+         "Full Kling 4.0 makes clips up to 30 seconds. Kling 4.0 Flash is 720p only, and Higgsfield lists it for 3, 10 or 20 second clips."),
+    ]
+    hidden_html = "".join(f"<h3>{e(t)}</h3><p>{b}</p>" for t, b in hidden)
+
+    not_ranked = [
+        f"Higgsfield API, full Kling 4.0: listed “from 0.126 / s”, no per-resolution rate we could read ({src(HF_EXPLORE, 'Higgsfield API models')}).",
+        f"Higgsfield web app: the launch post gives two different credit costs ({src(HF_BLOG, 'Higgsfield post')}).",
+        f"Atlas Cloud: the page shows both $0.11/s and $0.091/s for Kling 4.0, with no resolution ({src(ATLAS, 'Atlas Cloud')}). Its Flash rate is $0.094/s.",
+        f"Kling's web app and plans: Kling has not published a credit cost per second for Kling 4.0 that we could read ({src(KLING_PLANS, 'Kling plans')}).",
+    ]
+
+    body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
+<h1>{e(PHRASE)}</h1>
+<p class="lead">{e(lead)}</p>
+<p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}.</p>
+{g["checked_line"]()}
+<p>Related: <a href="{root("/guides/cheapest-kling-3-0/")}">Kling 3.0 cost per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
+
+<h2>{e(QUESTION)}</h2>
+<p>{e(a1)}</p>
+
+<h2>Every Kling 4.0 price, cheapest first</h2>
+<p>Dollars per second of output with no input video, lowest 720p rate first, with the cost of a full 30-second clip.</p>
+{table}
+<p>Who each option suits: Krea for the lowest list rate at every resolution; WaveSpeed while its sale lasts; Kling's own API if you want to buy direct and can prepay.</p>
+
+<h2>Kling 4.0 Flash: the cheaper 720p version</h2>
+<p>Kling 4.0 Flash is a faster, lower-cost version that only makes 720p. Every seller we checked lists the same rate.</p>
+{ftable}
+
+<h2>{e(faqs[1][0])}</h2>
+<p>{e(a_input)}</p>
+
+<h2>{e(faqs[2][0])}</h2>
+<p>{e(a_hdr)}</p>
+
+<h2>{e(faqs[3][0])}</h2>
+<p>{a_hf}</p>
+
+<h2>Hidden costs</h2>
+{hidden_html}
+
+<h2>What is confirmed, and what is not</h2>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the quote under each row's source link.</p>
+<p><b>Checked, but not ranked:</b></p>
+<ul class="small">{"".join(f"<li>{x}</li>" for x in not_ranked)}</ul>
+<p><b>Unknown:</b> when WaveSpeed's sale ends; Kling's own app credit cost for Kling 4.0. Invented figures are not shown for those gaps.</p>
+{g["how_block"](faqs[4][1])}
+"""
+
+    title = g["page_title"](PHRASE)
+    desc = description(g)
+    g["guide_page"](PATH, title, desc, body, faqs)
+    return PATH
