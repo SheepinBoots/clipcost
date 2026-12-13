@@ -1,4 +1,4 @@
-"""Guide: The cheapest way to use HappyWan.
+"""Guide: The cheapest way to use HappyWan (Wan 4.0).
 
 Imported by scripts/build_site.py. Built on the layout of the cheapest Seedance 2.5
 guide. HappyWan (Alibaba's Wan 4.0) is not in the VidFare catalog yet, so every
@@ -11,9 +11,9 @@ price / credits x credits per second, and assume every paid credit is used.
 import timefmt
 
 PATH = "/guides/cheapest-happywan/"
-LABEL = "Cheapest HappyWan"
-PHRASE = "The cheapest way to use HappyWan"
-QUESTION = "What is the cheapest way to use HappyWan?"
+LABEL = "Cheapest HappyWan (Wan 4.0)"
+PHRASE = "The cheapest way to use HappyWan (Wan 4.0)"
+QUESTION = "What is the cheapest way to use HappyWan (Wan 4.0)?"
 RES_ORDER = {"480p": 0, "720p": 1, "1080p": 2}
 
 # Every vendor page below was read on this date (US Eastern).
@@ -191,9 +191,9 @@ def blurb(g):
 def description(g):
     best = cheapest_api()
     options = [
-        f"HappyWan from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). "
+        f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). "
         f"fal, Higgsfield, Atlas, WaveSpeed, Runway and Magnific compared, plus free videos. Checked {checked_label()}.",
-        f"HappyWan from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). APIs, credit plans and free videos compared.",
+        f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). APIs, credit plans and free videos compared.",
     ]
     for text in options:
         if len(text) <= 160:
@@ -400,7 +400,7 @@ def render(g):
 <p class="lead">{e(lead)}</p>
 <p class="small">HappyWan seller pages checked {e(CHECKED_AT)}.</p>
 {g["checked_line"]()}
-<p>Related: <a href="{root("/guides/cheapest-wan-3-0/")}">cheapest Wan 3.0</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal AI pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
+<p>Related: <a href="{root("/guides/happywan-vs-wan-3-0/")}">HappyWan vs Wan 3.0</a> · <a href="{root("/guides/cheapest-wan-3-0/")}">cheapest Wan 3.0</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal AI pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
