@@ -3720,6 +3720,20 @@ bf_body = (
     "The posts and pricing pages linked here are the vendors' own sources. "
     f'<a class="tap" href="{root("/about/#disclosure")}">Disclosure</a>.</div>'
 )
+# ItemList of the live deals this page lists, in page order: the holiday-named
+# deals, then the other live deals with an end date (Ahrefs: category page
+# missing ItemList schema). It restates the visible list, so it is added after
+# page_dates.apply() and does not move this page's dates.
+_bf_seen = set()
+_bf_listed = []
+for _deal in holiday_live + dated_live:
+    if _deal["id"] not in _bf_seen:
+        _bf_seen.add(_deal["id"])
+        _bf_listed.append(_deal)
+BF_ITEM_LIST = deals_item_list(_bf_listed) if _bf_listed else None
+if BF_ITEM_LIST:
+    BF_ITEM_LIST["name"] = "Live AI video holiday deals and deals with an end date"
+    BF_ITEM_LIST["url"] = SITE_URL + "/deals/black-friday/"
 page("/deals/black-friday/", page_title("AI Video Black Friday Deals"),
      bf_desc, bf_body, "/deals/",
      extra_head=ld_join(
@@ -4566,6 +4580,10 @@ article_schema.add_article_ld(globals(), urls)
 # after the content hash and does not move page dates.
 for _path, _ld in MODEL_PRODUCT_LD.items():
     schema_ld.inject_ld(globals(), _path, _ld)
+# ItemList on the Black Friday deals page, added after the content hash like the
+# schema above.
+if BF_ITEM_LIST:
+    schema_ld.inject_ld(globals(), "/deals/black-friday/", BF_ITEM_LIST)
 def check_sponsor_renderer():
     live = render_sponsor(
         "home",
@@ -5158,6 +5176,12 @@ def audit_site():
     bf_last = SITEMAP_LASTMOD.get("/deals/black-friday/")
     if not bf_last or f"<loc>{SITE_URL}/deals/black-friday/</loc><lastmod>{bf_last}</lastmod>" not in sitemap:
         errors.append("sitemap lastmod for /deals/black-friday/")
+    if BF_ITEM_LIST:
+        bf_page = open(os.path.join(DIST, "deals", "black-friday", "index.html"), encoding="utf-8").read()
+        if '"@type": "ItemList"' not in bf_page:
+            errors.append("/deals/black-friday/ is missing its ItemList JSON-LD")
+        if BF_ITEM_LIST["numberOfItems"] != len(BF_ITEM_LIST["itemListElement"]):
+            errors.append("/deals/black-friday/ ItemList numberOfItems does not match its items")
     for dirpath, _, filenames in os.walk(DIST):
         for name in filenames:
             if not name.endswith(".html"):
