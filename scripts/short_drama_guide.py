@@ -14,6 +14,7 @@ about output quality.
 """
 from decimal import Decimal
 
+import deal_copy
 import timefmt
 import typed_sales
 
@@ -221,12 +222,22 @@ def launch_passes(g):
     return HF_LAUNCH_LOW / cost, HF_LAUNCH_HIGH / cost
 
 
-def cheapest_pass(g, res):
-    """(seller, $) cheapest 60 s Seedance 2.5 pass at res: Higgsfield plan and API, drama tools, and every API seller."""
+def ranked_passes(g, res):
+    """[(seller, $)] for one 60 s Seedance 2.5 pass at res, cheapest first: Higgsfield plan and API, drama tools, every API seller."""
     rows = [(f"Higgsfield {plan_label(plan(g, HF_MAIN))}", hf_pass(g, res)), ("Higgsfield API", api_pass(res))]
     rows += [(c["seller"], comp_pass(c, res)) for c in COMPETITORS]
     rows += [(s["seller"], usd_ep(s["rates"][res])) for s in sd25_sellers(g) if s["rates"].get(res)]
-    return min(rows, key=lambda r: r[1])
+    return sorted(rows, key=lambda r: r[1])
+
+
+def cheapest_pass(g, res):
+    """(seller, $) cheapest 60 s Seedance 2.5 pass at res: Higgsfield plan and API, drama tools, and every API seller."""
+    return ranked_passes(g, res)[0]
+
+
+def hf_plan_cheapest(g, res="720p"):
+    """True when the Higgsfield plan pass (HF_MAIN) is the cheapest pass at res, for example during a sale."""
+    return cheapest_pass(g, res)[0] == f"Higgsfield {plan_label(plan(g, HF_MAIN))}"
 
 
 def blurb(g):
@@ -277,6 +288,12 @@ def render(g):
     lo, hi = launch_passes(g)
     cheap720 = cheapest_pass(g, "720p")
     cheap1080 = cheapest_pass(g, "1080p")
+    hf_first = hf_plan_cheapest(g, "720p")
+    next720 = ranked_passes(g, "720p")[1]
+    hf_first_bullet = (f"<b>Higgsfield {e(main_name)} is the cheapest 720p pass we found{' at its current sale price' if plan(g, HF_MAIN).get('sale') else ''}.</b> "
+                       f"The next is {e(next720[0])} at {cost_money(next720[1])}"
+                       if hf_first else
+                       f"<b>Higgsfield is not the cheapest per pass.</b> {e(cheap720[0])} is {cost_money(cheap720[1])} at 720p")
 
     # 1. Subscription first: credits and dollars per 60 s pass, every plan.
     plan_rows = ""
@@ -434,7 +451,10 @@ def render(g):
         f"{cost_money(hf_pass(g, '480p'))}, {cost_money(hf_pass(g, '720p'))} and {cost_money(hf_pass(g, '1080p'))}. "
         f"Few episodes come out right on the first pass. Expect 2 to 5 passes, so {cost_money(hf_pass(g, '720p', n=2))} to "
         f"{cost_money(hf_pass(g, '720p', n=5))} an episode at 720p. The same 720p pass on Higgsfield's pay-as-you-go API is {cost_money(api_pass('720p'))}. "
-        f"Higgsfield is not the cheapest per pass: {cheap720[0]} is {cost_money(cheap720[1])} at 720p."
+        + (f"At its current {'sale ' if plan(g, HF_MAIN).get('sale') else ''}price, Higgsfield {main_name} is the cheapest 720p pass we found; "
+           f"the next is {next720[0]} at {cost_money(next720[1])}."
+           if hf_first else
+           f"Higgsfield is not the cheapest per pass: {cheap720[0]} is {cost_money(cheap720[1])} at 720p.")
     )
 
     a1 = (
@@ -470,7 +490,7 @@ def render(g):
         f"against {cost_money(hf_pass(g, '720p'))} on Higgsfield. At 1080p the cheapest drama tool is {drama1080[0]} at about {cost_money(drama1080[1])}. "
         "OpenArt sells Director by the minute without stating the model or resolution, and Picsart publishes no per-episode price."
     )
-    a_unlim = (
+    a_unlim = deal_copy.hf_draft_unlimited_ended_sentence("the regular video generator and Short Drama Studio") if not deal_copy.hf_draft_unlimited_live(g) else (
         "Plus (annual) includes 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p on the Higgsfield website, "
         "one generation at a time. That makes extra 480p tries free in Higgsfield's regular video generator. Higgsfield does not say whether "
         "Short Drama Studio's 480p drafts count as unlimited, so this page does not price them at $0 (not verified)."
@@ -502,7 +522,7 @@ def render(g):
 <li><b>One pass of a 1-minute episode on Higgsfield</b> is {hf_credits('720p')} credits at 720p ({cost_money(hf_pass(g, '720p'))} on {e(main_name)}) and {hf_credits('1080p')} credits at 1080p ({cost_money(hf_pass(g, '1080p'))}).</li>
 <li><b>Expect 2 to 5 passes.</b> At 720p that is {cost_money(hf_pass(g, '720p', n=2))} to {cost_money(hf_pass(g, '720p', n=5))} an episode. Draft at 480p ({hf_credits('480p')} credits a pass) and go to 1080p once.</li>
 <li><b>The API costs more.</b> {cost_money(api_pass('720p'))} for the same 720p pass, {api_pass('720p') / hf_pass(g, '720p'):.1f}× the plan cost.</li>
-<li><b>Higgsfield is not the cheapest per pass.</b> {e(cheap720[0])} is {cost_money(cheap720[1])} at 720p; fal, Replicate, Runway, Atlas Cloud, Magnific and Krea (Seedance 2.5), and Kling's API, WaveSpeed, Kie.ai and Segmind (Kling 4.0) are compared below. Higgsfield's case is the Short Drama Studio workflow and unlimited 480p Seedance 2.5 Draft on annual plans.</li>
+<li>{hf_first_bullet}; fal, Replicate, Runway, Atlas Cloud, Magnific and Krea (Seedance 2.5), and Kling's API, WaveSpeed, Kie.ai and Segmind (Kling 4.0) are compared below. Higgsfield's case is the Short Drama Studio workflow{' and unlimited 480p Seedance 2.5 Draft on annual plans' if deal_copy.hf_draft_unlimited_live(g) else ''}.</li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
 </div>"""

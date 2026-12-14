@@ -121,12 +121,9 @@ def main():
         errors.append("cheapest HappyWan guide does not link the comparison")
 
     # The "current sale prices" line follows the Higgsfield sale deals, not typed text.
-    import datetime
-    import deals as dealmod
-    today = datetime.date.today().isoformat()
-    doc = dealmod.load()
-    sale_live = any(dealmod.is_current(d, today) for d in doc["deals"]
-                    if d["id"] in ("hf-draft-plus-annual", "hf-draft-ultra-annual", "hf-draft-ultra-monthly-first"))
+    # Whichever Higgsfield sale set is current (deal_copy picks it), on the site's US Pacific date.
+    import deal_copy
+    sale_live = any(deal_copy.is_live({}, i) for i in ("hf-plus-annual", "hf-ultra-annual", "hf-plus-monthly-first", "hf-ultra-monthly-first"))
     if ("current sale prices" in text) != sale_live:
         errors.append("Credit plans note says sale prices while no Higgsfield sale is live" if not sale_live
                       else "Credit plans note does not say sale prices while the Higgsfield sale is live")

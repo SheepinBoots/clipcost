@@ -44,10 +44,12 @@ def _today(g):
 # under its own id prefix. Newest set first: (prefix, name, short name).
 # The plain Black Friday ids have no prefix.
 HF_SALE_SETS = (
+    ("hf-global-", "Special Global Sale", "Special Global"),
     ("hf-draft-", "Seedance 2.5 Draft sale", "Seedance 2.5 Draft"),
     ("hf-dec-", "December sale", "December"),
     ("", "Black Friday sale", "Black Friday"),
 )
+HF_GLOBAL_PREFIX = "hf-global-"
 HF_DRAFT_PREFIX = "hf-draft-"
 HF_DEC_PREFIX = "hf-dec-"
 HF_SALE_PREFIXES = tuple(p for p, _, _ in HF_SALE_SETS if p)
@@ -219,3 +221,20 @@ def hf_prices_sentence(g):
         bits.append(f"{p['label']} {money(p['usd_month'])}/mo{cr}")
     checked = max((p["checked"] for p in hf_current_prices(g) if p.get("checked")), default="unknown")
     return "Current plan prices on Higgsfield's pricing page (checked " + checked + "): " + "; ".join(bits) + "."
+
+
+HF_DRAFT_UNLIMITED_ENDED = "Dec 13, 2026, 7:00 PM ET (4:00 PM PT)"
+
+
+def hf_draft_unlimited_live(g):
+    """True while the Seedance 2.5 Draft sale (and its unlimited Seedance 2.5 Draft offer on annual plans) is current."""
+    d = _deals_by_id(g).get(HF_DRAFT_PREFIX + "plus-annual")
+    return bool(d) and dealmod.is_current(d, _today(g))
+
+
+def hf_draft_unlimited_ended_sentence(where):
+    """Plain sentence for guides once the unlimited Seedance 2.5 Draft offer is gone. `where` names the tool or generator."""
+    return ("No longer. Plus (annual) came with 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p only "
+            "during Higgsfield's Seedance 2.5 Draft sale, which ended about " + HF_DRAFT_UNLIMITED_ENDED + " (estimated from the "
+            "page countdown). The pricing page that replaced it lists no unlimited Seedance 2.5 on individual plans, so 480p tries "
+            "in " + where + " cost credits like any other pass.")
