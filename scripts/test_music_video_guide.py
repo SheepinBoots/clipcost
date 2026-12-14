@@ -63,8 +63,8 @@ def main():
     if {k: p.generations(k) for k in gens} != gens:
         errors.append("generations per scenario changed")
     for k, n in gens.items():
-        if f"({n} generations)" not in text:
-            errors.append(f"{k} header '({n} generations)' missing")
+        if f"{n} generations, {n * 5:,} seconds billed" not in text:
+            errors.append(f"{k} assumption '{n} generations' missing")
     usual_s = gens["usual"] * 5
 
     # Pay-as-you-go cells, recomputed from the catalog and the typed lists.
@@ -73,7 +73,8 @@ def main():
         "Higgsfield API Seedance 2.5 1080p, usual": Decimal(str(guide.HF_API["sd25-1080p"])) * usual_s,
         "fal Veo 3.1 sound off, usual": Decimal(str(row["r020"]["usd_per_second"])) * usual_s,
         "fal Veo 3.1 sound on, usual": Decimal(str(row["r021"]["usd_per_second"])) * usual_s,
-        "Higgsfield API Kling 4.0 1080p, usual": Decimal(str(kling4_guide.ROWS[1]["r1080"])) * usual_s,
+        "Higgsfield API Kling 4.0 1080p, usual": Decimal(str(next(r for r in kling4_guide.ROWS
+                                                                if r["platform"] == "Higgsfield API")["r1080"])) * usual_s,
     }
     for label, money in expected.items():
         if cost_money(money) not in text:
@@ -86,11 +87,13 @@ def main():
 
     # The lead and the description give what you pay, not credit value.
     lead = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r'<p class="lead">(.*?)</p>', raw, re.S).group(1)))
-    if "least you pay" not in lead:
-        errors.append("lead does not say least you pay")
     for ln in guide.HEADLINE_LINES:
         if ln not in lead:
             errors.append(f"lead does not name {ln}")
+    if "Batch" in lead:
+        errors.append("lead names an offline batch route")
+    if "cut them to the song yourself" not in lead:
+        errors.append("lead lost the API caveat")
 
     # Every model line in the data appears in the detail tables.
     rows_count = len(re.findall(r"<details class=\"more\">", raw))

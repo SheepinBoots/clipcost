@@ -152,7 +152,7 @@ def catalog_offers(g):
     out = []
     plan_groups = {}
     for r in g["rows"]:
-        if r.get("resolution") == "lowest mode":
+        if r.get("resolution") == "lowest mode" or "lowest mode" in (r.get("variant") or "").lower():
             continue  # a "from" price; the same seller's per-resolution rates are listed separately
         variant = (r.get("variant") or "")
         if "video_in" in variant.lower() and "non_video_in" not in variant.lower():
@@ -245,9 +245,11 @@ def typed_offers(g):
             for res, rate in (row.get("rates") or {}).items():
                 if rate is None:
                     continue
+                snd = row.get("audio")
                 add(line=line, seller=row["platform"], kind="payg", res=res, rate=Decimal(str(rate)), url=row["url"],
                     quote=row["quote"], checked=hw.CHECKED, variant=row.get("variant", ""),
-                    note=row.get("status", "") or row.get("input", ""))
+                    note=(row.get("status", "") or row.get("input", ""))
+                    + (f"; sound: {snd}" if snd and snd != "not stated" else ""))
     for line, credits_5s in (("HappyWan (Wan 4.0)", hw.HF_CREDITS_5S), ("HappyWan Prime", hw.HF_PRIME_CREDITS_5S)):
         for res, c in credits_5s.items():
             add(line=line, seller="Higgsfield", kind="plan", family="Higgsfield", res=res,
@@ -260,10 +262,16 @@ def typed_offers(g):
     # MAGI-2 (1080p only).
     for row in m2.API_ROWS:
         member = row.get("kind") == "member"
+        batch = "batch" in row["platform"].lower()
+        enterprise = "enterprise" in (row.get("status") or "").lower()
+        why = ("needs a paid membership, left out of the cheapest picks" if member else
+               "offline batch with no completion time, left out of the cheapest picks" if batch else
+               "Higgsfield's help center says API access is on the Enterprise plan, left out of the cheapest picks" if enterprise else
+               row.get("status", ""))
         add(line="MAGI-2", seller=row["platform"], kind="payg", res="1080p", rate=Decimal(str(row["usd"])),
             url=row["url"], quote=row["quote"], checked=m2.CHECKED, variant=row.get("variant", ""),
-            note=row.get("status", ""), rank=not member,
-            audio=None)
+            note=why + (f"; sound: {row['audio']}" if row.get("audio") and row["audio"] != "not stated" else ""),
+            rank=not (member or batch or enterprise), audio=None)
     add(line="MAGI-2", seller="Higgsfield", kind="plan", family="Higgsfield", res="1080p",
         cps=Decimal(str(m2.HF_CREDITS_PER_S)), plan_ids=[pid for pid, _ in m2.HF_PLAN_IDS], url=m2.HF_PLANS,
         quote="MAGI-2: 2.5 credits per second (4 s = 10, 10 s = 25, 30 s = 75 credits)", checked=m2.CHECKED)
@@ -310,18 +318,56 @@ def _live_hf_deals(g):
             and d.get("price_after") is not None]
 
 
-def plan_choices(g, offer):
-    """Every way to buy credits for an offer: [(label, plan dict, first-month price or None, pool rule)].
+def _sale_ended(g, p):
+    """True when a catalog plan's sale price no longer applies (its deal is not current), so the regular price does."""
+    sale = p.get("sale")
+    if not sale:
+        return False
+    d = (g.get("DEAL_BY_ID") or {}).get(sale.get("deal_id"))
+    dm, today = g.get("dealmod"), g.get("TODAY")
+    if d is not None and dm is not None and today:
+        return not dm.is_current(d, today)
+    end = sale.get("ends_at")
+    return bool(end and end < datetime.datetime.now(datetime.timezone.utc).isoformat())
 
-    Catalog tiers that sell the model, plus live Higgsfield deal tiers the catalog does not list:
-    Ultra 6K / 9K on annual billing (for models Ultra sells), and first-month prices on monthly plans.
+
+def effective_plan(g, p):
+    """A catalog plan at the price that applies now: an ended sale falls back to its regular price."""
+    if _sale_ended(g, p):
+        reg = ((p.get("sale") or {}).get("regular") or {}).get("usd_month")
+        if reg is not None:
+            q = dict(p)
+            q["usd_month"] = reg
+            q.pop("sale", None)
+            return q
+    return p
+
+
+def _hf_tier_deals(g):
+    """Higgsfield deal records for tiers the catalog does not list (Ultra 6K, 9K), newest first, live or not."""
+    out = [d for d in (g.get("DEAL_BY_ID") or {}).values()
+           if d.get("vendor") == "Higgsfield" and d.get("type") == "plan_sale" and d.get("credits_month")
+           and not d.get("full_plan_id") and d.get("price_before") is not None]
+    return sorted(out, key=lambda d: (d.get("verified_date") or "", d["id"]), reverse=True)
+
+
+def plan_choices(g, offer):
+    """Every way to buy credits for an offer: [{"id", "plan", "first", "deal"}].
+
+    Catalog tiers that sell the model (an ended sale at its regular price), plus Higgsfield tiers the
+    catalog does not list, from deal records: Ultra 6K and 9K. On monthly billing they are sold at
+    the deal's first-month price while the deal is live, and at its stated regular monthly price
+    ("then $250/mo") after; on annual billing only while a deal states the annual price.
+    First-month prices on catalog monthly plans come from live deals too.
     """
     plans = _plans(g)
+    live = {d["id"] for d in _live_hf_deals(g)}
     out = []
     for pid in offer["plan_ids"]:
         p = plans.get(pid)
         if not p or not p.get("usd_month") or not p.get("credits_month"):
             continue
+        p = effective_plan(g, p)
         first = None
         if offer["family"] == "Higgsfield" and not plan_spend.is_annual(p):
             for d in _live_hf_deals(g):
@@ -329,11 +375,23 @@ def plan_choices(g, offer):
                 if d.get("full_plan_id") == pid and c.get("first_months") == 1 and not d.get("credits_month"):
                     first = Decimal(str(d["price_after"]))
         out.append({"id": pid, "plan": p, "first": first, "deal": None})
-    if offer["family"] == "Higgsfield" and "hf-ultra-annual" in offer["plan_ids"]:
-        for d in _live_hf_deals(g):
+    if offer["family"] == "Higgsfield" and ("hf-ultra-annual" in offer["plan_ids"] or "hf-ultra-monthly" in offer["plan_ids"]):
+        seen = set()
+        for d in _hf_tier_deals(g):
             c = d.get("conditions") or {}
-            if d.get("credits_month") and c.get("annual_only") and not d.get("full_plan_id"):
-                k = int(d["credits_month"]) // 1000
+            k = int(d["credits_month"]) // 1000
+            monthly = c.get("first_months") == 1
+            key = (k, monthly)
+            if key in seen:
+                continue
+            if monthly:
+                seen.add(key)
+                p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (monthly)", "usd_month": d["price_before"],
+                     "credits_month": d["credits_month"], "billing": "monthly", "source_url": d.get("source_url")}
+                first = Decimal(str(d["price_after"])) if d["id"] in live else None
+                out.append({"id": d["id"], "plan": p, "first": first, "deal": d if d["id"] in live else None})
+            elif c.get("annual_only") and d["id"] in live:
+                seen.add(key)
                 p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (annual)", "usd_month": d["price_after"],
                      "credits_month": d["credits_month"], "billing": "annual", "source_url": d.get("source_url")}
                 out.append({"id": d["id"], "plan": p, "first": None, "deal": d})
@@ -383,7 +441,8 @@ def price(g, project, offer, scenario):
         if best is None or usd < best["usd"]:
             best = {"usd": usd, "seconds": seconds, "credits": credits, "plan_label": ch["plan"]["plan"],
                     "months": months, "annual": plan_spend.is_annual(ch["plan"]) or offer["family"] == "Magnific",
-                    "first": ch["first"], "deal": ch["deal"]}
+                    "first": ch["first"], "deal": ch["deal"], "regular": Decimal(str(ch["plan"]["usd_month"])),
+                    "sale": bool(ch["plan"].get("sale")) or ch["deal"] is not None or ch["first"] is not None}
     return best
 
 
