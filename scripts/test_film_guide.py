@@ -83,9 +83,27 @@ def main():
             errors.append(f"{label} {cost_money(money)} missing")
 
     lead = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r'<p class="lead">(.*?)</p>', raw, re.S).group(1)))
-    if "cut it yourself" not in lead:
+    if "Editing, voice and music are not priced" not in lead:
         errors.append("lead lost the editing caveat")
+    if "at regular prices" not in lead or "per finished minute" not in lead:
+        errors.append("lead must give regular prices and a per-minute figure")
+    m = re.search(r"Of the (\d+) models priced at 1080p, (\d+) are sold only pay as you go here; of the other (\d+), (\d+) cost less", lead)
+    if not m or int(m.group(1)) != int(m.group(2)) + int(m.group(3)) or int(m.group(4)) > int(m.group(3)):
+        errors.append("plan-or-pay-as-you-go counts in the lead do not add up")
     popular = re.search(r'id="popular-models".*?</table>', raw, re.S).group(0)
+    low = re.search(r"For the feature that runs from (.+?) on ", lead)
+    if not low or f"<td>{html.escape(low.group(1))}, 1080p</td>" not in popular:
+        errors.append("popular-models table does not show the lead's cheapest model")
+    plan_table = re.search(r'id="hf-plan-table".*?</table>', raw, re.S).group(0)
+    if re.search(r'<td class="num">[^<]*/mo', plan_table):
+        errors.append("plan price cells use the nowrap num class (they overflow on phones)")
+    if "(affiliate link)" in text:
+        errors.append("“(affiliate link)” on text that is not a link")
+    if not re.search(r"\(monthly\)[^;<]*?, \d+ months", text):
+        errors.append("multi-month plan cells do not say how many months")
+    estimated = [r for r in db["rows"] if r.get("status") == "estimate" and "higgsfield" in (r.get("platform") or "").lower()]
+    if estimated and "(estimated credit rate)" not in text:
+        errors.append("plan cells built on an estimated credit rate are not marked")
     for ln in guide.HEADLINE_LINES:
         if f"<td>{html.escape(ln)}, 1080p</td>" not in popular:
             errors.append(f"popular-models table does not name {ln}")

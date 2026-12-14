@@ -379,6 +379,8 @@ def plan_choices(g, offer, promos=True):
     First-month prices on catalog monthly plans come from live deals too.
     """
     plans = _plans(g)
+    no_sales = promos == "none"  # regular prices only: no first-month, sale or deal-only tiers
+    first_ok = promos is True
     live = {d["id"] for d in _live_hf_deals(g)}
     out = []
     for pid in offer["plan_ids"]:
@@ -386,12 +388,18 @@ def plan_choices(g, offer, promos=True):
         if not p or not p.get("usd_month") or not p.get("credits_month"):
             continue
         p = effective_plan(g, p)
+        if no_sales and p.get("sale"):
+            reg = ((p.get("sale") or {}).get("regular") or {}).get("usd_month")
+            if reg is None:
+                continue
+            p = dict(p, usd_month=reg)
+            p.pop("sale", None)
         first = None
         if offer["family"] == "Higgsfield" and not plan_spend.is_annual(p):
             for d in _live_hf_deals(g):
                 c = d.get("conditions") or {}
                 if d.get("full_plan_id") == pid and c.get("first_months") == 1 and not d.get("credits_month"):
-                    first = Decimal(str(d["price_after"])) if promos else None
+                    first = Decimal(str(d["price_after"])) if first_ok else None
         out.append({"id": pid, "plan": p, "first": first, "deal": None})
     if offer["family"] == "Higgsfield" and ("hf-ultra-annual" in offer["plan_ids"] or "hf-ultra-monthly" in offer["plan_ids"]):
         seen = set()
@@ -406,9 +414,9 @@ def plan_choices(g, offer, promos=True):
                 seen.add(key)
                 p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (monthly)", "usd_month": d["price_before"],
                      "credits_month": d["credits_month"], "billing": "monthly", "source_url": d.get("source_url")}
-                first = Decimal(str(d["price_after"])) if d["id"] in live and promos else None
+                first = Decimal(str(d["price_after"])) if d["id"] in live and first_ok else None
                 out.append({"id": d["id"], "plan": p, "first": first, "deal": d if first is not None else None})
-            elif c.get("annual_only") and d["id"] in live:
+            elif c.get("annual_only") and d["id"] in live and not no_sales:
                 seen.add(key)
                 p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (annual)", "usd_month": d["price_after"],
                      "credits_month": d["credits_month"], "billing": "annual", "source_url": d.get("source_url")}
@@ -459,6 +467,7 @@ def plan_price(g, offer, credits, window, promos=True):
     """Least you pay across a plan seller's tiers for credits within window months, or None.
 
     promos=False leaves out first-month prices: for work that runs month after month.
+    promos="none" also leaves out sale prices and sale-only tiers: regular prices only.
     """
     best = None
     for ch in plan_choices(g, offer, promos):
