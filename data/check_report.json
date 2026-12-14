@@ -1,9 +1,9 @@
 {
- "run": "2026-12-13T05:59:39Z",
+ "run": "2026-12-14T05:44:18Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16689
+   "chars": 16619
   },
   "hf_api": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4617
+   "chars": 4618
   },
   "runway": {
    "status": "fetched",
@@ -59,11 +59,11 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 107971
+   "chars": 111414
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1816770
+   "chars": 1770332
   },
   "krea": {
    "status": "fetched",
@@ -101,20 +101,177 @@
  },
  "findings": [
   {
-   "kind": "row",
-   "id": "r008",
-   "source": "hf_api",
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Plus ${N}/month",
+   "old": 35,
+   "new": 30.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-plus-monthly",
+   "source": "hf_plans",
    "status": "missing",
-   "needle": "Seedance 2.5 5 modes 4–30s · Up to 1080p List price from ${N} / s",
-   "old": 0.118,
+   "needle": "${N} $35",
+   "old": 59,
    "new": null,
-   "model": "seedance-2-5",
-   "platform": "Higgsfield API",
-   "variant": "List price (lowest mode)"
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Ultra BEST VALUE ${N}/month",
+   "old": 59,
+   "new": 45.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-monthly",
+   "source": "hf_plans",
+   "status": "missing",
+   "needle": "${N} $59",
+   "old": 129,
+   "new": null,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-draft-plus-annual",
+   "ends_at": "2026-12-14T00:00:00Z",
+   "regular_checks": [
+    {
+     "needle": "Plus ${N}/month",
+     "expect": 45,
+     "status": "changed",
+     "found": 30.0
+    },
+    {
+     "needle": "Credit discount 0 270 {N} 3000",
+     "expect": 1200,
+     "status": "ok",
+     "found": 1200.0
+    }
+   ]
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-draft-ultra-annual",
+   "ends_at": "2026-12-14T00:00:00Z",
+   "regular_checks": [
+    {
+     "needle": "Ultra BEST VALUE ${N}/month",
+     "expect": 90,
+     "status": "changed",
+     "found": 45.0
+    },
+    {
+     "needle": "Credit discount 0 270 1200 {N}",
+     "expect": 3000,
+     "status": "ok",
+     "found": 3000.0
+    }
+   ]
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Cookie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences Sale Up to -70% Home Image Video Audio MCP Agentic Studios Community Contests Arena"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Learn More Pricing 70% OFF Get started SPECIAL GLOBAL SALE UP TO 70% OFF UNLIMITED, FREE GENERATIONS & MORE Up to 70% OFF plans with unlimited Nano Banana 3 & mor"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "e Get with up to 70% OFF Up to 70% OFF plans end in... 01 Days 01 Days 18 Hours 18 Hours 13 Minutes 13 Minutes 48 Seco"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Seconds All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "month 540 images Nano Banana 3 54 videos Seedance 2.0 Fast 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 Seedre"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "mited GPT Image 2.6 2K 5 other unlimited models Availability Free generations Happy Wan 1080p 4 free gens Higgsfield Gen"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited Nano Banana 3 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "kie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences 365 Unlimited New Home Image Video Audio MCP Agentic Studios Community Contests Arena Learn M"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "ore Pricing 60% OFF Get started Limited time offer 00 d 17 h 58 m 18 s 365-day Seedance 2.5 480p +"
@@ -124,14 +281,63 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ore Pricing 60% OFF Get started Limited time offer 01 d 16 h 12 m 02 s 365-day Seedance 2.5 480p +"
+   "snippet": "annual All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 60% Starter For first-time AI"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "K 150K 200K 250K 300K 350K 400K 450K 500K Price $19.99 $24.95 Full price $24.95 20% off ~32 Seedance 2.5 videos ~400 Nano Banana 2.1 images Valid for 90 days Sign in r"
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "tarter 270 credits / month 540 images Nano Banana 3 54 videos Seedance 2.0 Fast Unlimited offer 60 DAYS 60 DAYS Seedance 2.5 Draft Unlimited Available from Plus annual U"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "nlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 Seedream 5.0 Pro GPT Image 2.6 Availability Free ge"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "1,200 credits / month 2,400 images Nano Banana 3 80 videos Seedance 2.5 60-day Unlimited offer 60 DAYS 60 DAYS Seedance 2.5 Draft Unlimited 480p, up to 30s, 1 in parall"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "el Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": ",000 credits / month 6,000 images Nano Banana 3 200 videos Seedance 2.5 365-day Unlimited offer 365 DAYS 365 DAYS Seedance 2.5 Draft Unlimited 480p, up to 30s, 1 in para"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "llel Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 60-day unlimited Seedance 2.5 Draft Unlimited 480p 7-day unlimited Nano Banana"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 60% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $35/month"
   }
  ],
  "deal_scan": {
@@ -141,7 +347,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 21
+    "snippets": 20
    },
    {
     "id": "krea",
@@ -172,12 +378,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 3
+  "candidates": 21
  },
  "counts": {
-  "ok": 399,
-  "changed": 0,
-  "missing": 1,
+  "ok": 396,
+  "changed": 2,
+  "missing": 2,
   "skipped": 14
  }
 }
