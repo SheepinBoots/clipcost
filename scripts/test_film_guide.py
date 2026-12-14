@@ -21,8 +21,9 @@ HF_FPR = "rosana-6fd80f"
 
 
 def cost_money(v):
+    """Same display as build_site.cost_money: two decimals, half up, no thousands separator ($1014.66)."""
     d = Decimal(str(v)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    return f"${d:,.2f}"
+    return f"${d:.2f}"
 
 
 def on_plan(credits, p):
