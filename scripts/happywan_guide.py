@@ -8,6 +8,7 @@ data/prices.json (the plans the daily check keeps current); only the HappyWan
 credit counts per clip are typed in here. Credit-plan dollars per second are plan
 price / credits x credits per second, and assume every paid credit is used.
 """
+import deal_copy
 import timefmt
 import typed_sales
 
@@ -93,10 +94,12 @@ HF_PLAN_IDS = [
     ("hf-ultra-monthly", "Ultra 3K monthly"),
     ("hf-ultra-annual", "Ultra 3K annual"),
 ]
+# Plan id -> logical sale tier. deal_copy picks the tier's record in whichever Higgsfield sale is current.
 HF_SALE_DEALS = {
-    "hf-plus-annual": "hf-draft-plus-annual",
-    "hf-ultra-annual": "hf-draft-ultra-annual",
-    "hf-ultra-monthly": "hf-draft-ultra-monthly-first",
+    "hf-plus-annual": "hf-plus-annual",
+    "hf-ultra-annual": "hf-ultra-annual",
+    "hf-plus-monthly": "hf-plus-monthly-first",
+    "hf-ultra-monthly": "hf-ultra-monthly-first",
 }
 
 # Magnific annual plans come from the price catalog (data/prices.json "plans"): (catalog id, name).
@@ -130,7 +133,7 @@ def _hf_plans(g):
             continue
         sale = None
         did = HF_SALE_DEALS.get(pid)
-        d = g["DEAL_BY_ID"].get(did) if did else None
+        d = deal_copy.deal(g, did) if did else None
         if d and g["dealmod"].is_current(d, g["TODAY"]):
             sale = d
         out.append({
@@ -149,7 +152,7 @@ def plan_rows(g):
             per_s = credits / 5
             note = (f"${p['usd_month']:g}/mo ÷ {p['credits']:,} credits × {credits:g} credits per 5 s "
                     f"÷ 5 s.")
-            if p["id"] == "hf-ultra-monthly" and p["sale"] and p["sale"].get("price_after") is not None:
+            if p["id"] in ("hf-plus-monthly", "hf-ultra-monthly") and p["sale"] and p["sale"].get("price_after") is not None:
                 first = p["sale"]["price_after"]
                 note += (f" First month on sale at ${first:g} until about {timefmt.day_label(p['sale'].get('end'))}: "
                          f"{g['rate_money'](first / p['credits'] * per_s)}/s that month.")

@@ -19,6 +19,7 @@ about output quality.
 import datetime
 from decimal import Decimal
 
+import deal_copy
 import timefmt
 import typed_sales
 
@@ -539,7 +540,7 @@ def render(g):
         f"{FREEBEAT_LIPSYNC_CPS} credits a second ({cost_money(freebeat_lipsync(fb_ult))} for 180 s on Ultimate, monthly), but its public "
         "credit table has no Seedance 2.5 or Kling 4.0 rate and no price per music video."
     )
-    a_unlim = (
+    a_unlim = deal_copy.hf_draft_unlimited_ended_sentence("the regular video generator and MV Director") if not deal_copy.hf_draft_unlimited_live(g) else (
         "Plus (annual) includes 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p on the Higgsfield website, "
         "one generation at a time. That makes extra 480p test shots free in the regular video generator. Higgsfield says unlimited "
         "and free generations do not work in MCP, Canvas or Supercomputer, and it does not say whether MV Director counts, so this "
