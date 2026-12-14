@@ -224,6 +224,7 @@ def render(g):
             ("How much more does Kling 4.0 cost than Kling 3.0?", "/guides/kling-4-0-vs-kling-3-0/", g["kling4_vs_kling3_blurb"]()),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/", g["short_drama_blurb"]()),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/", g["music_video_blurb"]()),
+            ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/", g["film_blurb"]()),
             ("What does the Higgsfield Black Friday 2026 sale save per second?", "/guides/higgsfield-black-friday/", g["hf_black_friday_blurb"]()),
             ("How much does a Grok Imagine video cost?", "/guides/grok-imagine-video-cost/", g["grok_imagine_blurb"]()),
             ("How does Higgsfield pricing work?", "/guides/higgsfield-pricing/", g["hf_pricing_blurb"]()),

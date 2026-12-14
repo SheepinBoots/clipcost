@@ -103,7 +103,7 @@ higgsfield-black-friday, higgsfield-pricing, higgsfield-promo-code, kling-ai-pri
 runway-pricing, ai-video-project-budget, cheapest-happywan,
 cheapest-magi-2, happywan-vs-wan-3-0, cheapest-kling-4-0,
 kling-4-0-vs-kling-3-0, ai-short-drama-generator-cost,
-ai-music-video-generator-cost).
+ai-music-video-generator-cost, ai-movie-generator-cost).
 
 The name is the only link. It uses `rel="sponsored nofollow noopener"` and
 `data-vf-partner="<id>"`. Clicks are counted as `partner-click/<id>/<page>`,

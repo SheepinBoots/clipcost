@@ -64,6 +64,7 @@ GUIDE_LINKS = [
     ("/guides/kling-4-0-vs-kling-3-0/", "Kling 4.0 vs Kling 3.0"),
     ("/guides/ai-short-drama-generator-cost/", "AI short drama cost"),
     ("/guides/ai-music-video-generator-cost/", "AI music video cost"),
+    ("/guides/ai-movie-generator-cost/", "AI film cost"),
     ("/guides/higgsfield-black-friday/", "Higgsfield Black Friday"),
     ("/guides/grok-imagine-video-cost/", "Grok Imagine cost"),
     ("/guides/higgsfield-pricing/", "Higgsfield pricing"),
@@ -1716,6 +1717,7 @@ GUIDE_CRUMBS = {
     "/guides/kling-4-0-vs-kling-3-0/": "Kling 4.0 vs Kling 3.0",
     "/guides/ai-short-drama-generator-cost/": "AI short drama cost",
     "/guides/ai-music-video-generator-cost/": "AI music video cost",
+    "/guides/ai-movie-generator-cost/": "AI film cost",
     "/guides/higgsfield-black-friday/": "Higgsfield Black Friday",
     "/guides/grok-imagine-video-cost/": "Grok Imagine video cost",
     "/guides/higgsfield-pricing/": "Higgsfield pricing",
@@ -1788,6 +1790,7 @@ def guide_page(path, title, desc, body, faqs):
             ("How much more does Kling 4.0 cost than Kling 3.0?", "/guides/kling-4-0-vs-kling-3-0/"),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/"),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/"),
+            ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/"),
             ("Higgsfield Black Friday 2026: what you save per second?", "/guides/higgsfield-black-friday/"),
             ("How much does a Grok Imagine video cost?", "/guides/grok-imagine-video-cost/"),
             ("Higgsfield pricing explained", "/guides/higgsfield-pricing/"),
@@ -4072,6 +4075,7 @@ def write_llms():
         f"- [Kling 4.0 vs Kling 3.0: what the upgrade costs]({SITE_URL}/guides/kling-4-0-vs-kling-3-0/): {kling4_vs_kling3_blurb()}",
         f"- [Best AI short drama generators: cost per episode compared]({SITE_URL}/guides/ai-short-drama-generator-cost/): {short_drama_blurb()}",
         f"- [AI music video generator cost: a 3-minute song, priced]({SITE_URL}/guides/ai-music-video-generator-cost/): {music_video_blurb()}",
+        f"- [AI movie generator cost: short films and features priced]({SITE_URL}/guides/ai-movie-generator-cost/): {film_blurb()}",
         f"- [Higgsfield Black Friday 2026: what you save per second]({SITE_URL}/guides/higgsfield-black-friday/): {hf_black_friday_blurb()}",
         f"- [How much does a Grok Imagine video cost?]({SITE_URL}/guides/grok-imagine-video-cost/): {grok_imagine_blurb()}",
         f"- [Higgsfield pricing explained]({SITE_URL}/guides/higgsfield-pricing/): {hf_pricing_blurb()}",
@@ -4165,6 +4169,9 @@ def short_drama_blurb():
 import music_video_guide
 def music_video_blurb():
     return music_video_guide.blurb(globals())
+import film_guide
+def film_blurb():
+    return film_guide.blurb(globals())
 import grok_imagine_guide
 def grok_imagine_blurb():
     return grok_imagine_guide.blurb(globals())
@@ -4233,6 +4240,7 @@ kling4_guide.render(globals())
 kling4_vs_kling3_guide.render(globals())
 short_drama_guide.render(globals())
 music_video_guide.render(globals())
+film_guide.render(globals())
 import grok_imagine_guide
 grok_imagine_guide.render(globals())
 import hf_pricing_guide
