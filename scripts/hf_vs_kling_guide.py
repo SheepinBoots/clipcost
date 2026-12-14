@@ -69,6 +69,7 @@ def description(g):
 
 
 import deal_copy  # noqa: E402
+import plan_spend  # noqa: E402
 
 
 def render(g):
@@ -160,7 +161,7 @@ def render(g):
     a_q = (
         f"For Kling 3.0, Higgsfield’s cheapest catalog estimate is "
         f"{rate_money(r111['usd_per_second'])}/s at 720p on Ultra (annual), using about "
-        f"7.5 credits per 5-second clip and assuming every paid credit is used. Audio is "
+        f"7.5 credits per 5-second clip and assuming every paid credit is used{plan_spend.row_clause(g, r111)}. Audio is "
         f"not stated on that row. The official Kling API is {rate_money(r059['usd_per_second'])}/s "
         f"at 720p without audio, or {rate_money(r062['usd_per_second'])}/s at 720p with audio. "
         f"Official app-plan cost per second is unknown, because Kling does not publish how "

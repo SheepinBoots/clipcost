@@ -1,4 +1,5 @@
 import guide_tables
+import plan_spend
 """Guide: Higgsfield pricing explained.
 
 Imported by scripts/build_site.py. Plan prices come from data/prices.json
@@ -581,7 +582,9 @@ def render(g):
         f"Higgsfield’s current individual plan prices are taken from the official pricing page, re-read {BF_CHECKED_WHEN}; business seat prices were last read {BUSINESS_CHECKED_WHEN}. "
         + deal_copy.hf_sale_sentence(st) + " " +
         f"The lowest Higgsfield plan rate already in this catalog is {rate_money(best_plan['usd_per_second'])}/s "
-        f"({best_plan['variant']}, {shown_resolution(best_plan)}), assuming every paid credit is used. "
+        f"({best_plan['variant']}, {shown_resolution(best_plan)}), assuming every paid credit is used; "
+        + (plan_spend.needs_plan(g["plans"][best_plan["plan"]], g["cost_money"]) + ". " if best_plan.get("plan") in g["plans"] else "")
+        + 
         "Unlimited bonuses apply only on higgsfield.ai. Affiliate links never change this price order."
     )
 

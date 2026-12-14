@@ -1,4 +1,5 @@
 import guide_tables
+import plan_spend  # noqa: E402
 import deal_copy
 """Guide: Is Kling AI free?
 
@@ -267,7 +268,7 @@ def render(g):
         f"{rate_money(cheapest['usd_per_second'])} per second on {cheapest['platform']}, "
         f"plan tier {guide_tables.plan_label(cheapest)}, {shown_resolution(cheapest)}, {guide_tables.prose_audio_label(g, cheapest)}, "
         f"{_status_label(cheapest)}, priced at 5 seconds: about {_clip5(g, cheapest)} for a 5s clip. "
-        f"It assumes every credit you pay for is used{sale_clause}. "
+        f"It assumes every credit you pay for is used{sale_clause}{plan_spend.row_clause(g, cheapest)}. "
         f"The next-cheapest catalog row is {rate_money(nxt['usd_per_second'])} per second on {nxt['platform']}, "
         f"plan tier {guide_tables.plan_label(nxt)}, {shown_resolution(nxt)}, {guide_tables.prose_audio_label(g, nxt)}, "
         f"{_status_label(nxt)}, about {_clip5(g, nxt)} for a 5s clip, checked {checked_pt(nxt.get('checked'))}. "

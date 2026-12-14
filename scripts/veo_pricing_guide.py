@@ -8,6 +8,7 @@ prices.json "flow" section. Google Cloud "/ 1 count" list lines are vendor
 list prices, not catalog rows, and are not ranked.
 """
 import deal_copy
+import plan_spend  # noqa: E402
 import guide_tables
 from timefmt import day_label, utc_span
 
@@ -399,7 +400,7 @@ def render(g):
         f"{cheap_s} per second for {e(cheapest.get('variant') or 'Veo 3.1')} at {e(g['shown_resolution'](cheapest))} "
         f"on {e(cheapest['platform'])}’s {e(g['shown_tier'](cheapest))} plan, {guide_tables.prose_audio_label(g, cheapest)}, "
         f"{e(g['rate_label'](cheapest))} and priced on a {e(str(cheapest.get('clip_seconds') or 4))}-second clip "
-        f"({clip4} a clip), assuming every credit you pay for is used.{sale_lead} "
+        f"({clip4} a clip), assuming every credit you pay for is used{plan_spend.row_clause(g, cheapest)}.{sale_lead} "
         f"The cheapest pay-as-you-go rate is {api_s} per second for {e(guide_tables.variant_with_audio(api.get('variant') or 'Veo 3.1', guide_tables.prose_audio_label(g, api)))} "
         f"on the {e(api['platform'])}, a published rate "
         f"({_clip(g, api, 8)} for an 8-second clip). "

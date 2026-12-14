@@ -70,6 +70,7 @@ def description(g):
 
 
 import deal_copy  # noqa: E402
+import plan_spend  # noqa: E402
 
 
 def render(g):
@@ -169,7 +170,7 @@ def render(g):
         f"It depends on the model. Higgsfield has no Runway Gen-4 row in our catalog, "
         f"so there is no like-for-like Higgsfield price for Gen-4 or Gen-4.5. "
         f"Higgsfield’s cheapest catalog rate overall is {rate_money(r096['usd_per_second'])}/s "
-        f"for Wan 3.0 at 480p on Ultra (annual), if you use every paid credit. Runway’s "
+        f"for Wan 3.0 at 480p on Ultra (annual), if you use every paid credit{plan_spend.row_clause(g, r096)}. Runway’s "
         f"cheapest catalog API row is {rate_money(r055['usd_per_second'])}/s for Grok Imagine "
         f"1.5 Lite at 480p. Runway Gen-4 Turbo on the official API is "
         f"{rate_money(r047['usd_per_second'])}/s, and Gen-4.5 is {rate_money(r046['usd_per_second'])}/s, "

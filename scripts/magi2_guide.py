@@ -8,6 +8,7 @@ the daily check keeps current); only the MAGI-2 credit count per second is typed
 here. Credit-plan dollars per second are plan price / credits x credits per second,
 and assume every paid credit is used. MAGI-2 has one resolution, 1080p.
 """
+import plan_spend
 import timefmt
 
 PATH = "/guides/cheapest-magi-2/"
@@ -132,6 +133,7 @@ def hf_plans(g):
         out.append({"id": pid, "name": name, "usd_month": usd, "credits": p["credits_month"],
                     "per_credit": usd / p["credits_month"], "sale": sale,
                     "regular": ((p.get("sale") or {}).get("regular") or {}).get("usd_month"),
+                    "bill": plan_spend.bill_phrase({"usd_month": usd, "billing": p.get("billing")}, g.get("cost_money")),
                     "checked": max(p.get("checked") or CHECKED, CHECKED)})
     return out
 
@@ -148,12 +150,13 @@ def plan_rows(g):
             if p["regular"]:
                 note += (f" Sale price; the regular annual price is ${p['regular']:g}/mo, "
                          f"{g['rate_money'](p['regular'] / p['credits'] * HF_CREDITS_PER_S)}/s.")
-        rows.append({"platform": "Higgsfield", "plan": p["name"], "usd": usd, "note": note,
+        rows.append({"platform": "Higgsfield", "plan": p["name"], "usd": usd, "note": note, "bill": p["bill"],
                      "status": status, "url": HF_PLANS, "checked": p["checked"], "sale": bool(p["sale"])})
     m, c = CREAA_MAX
     rows.append({"platform": "Creaa", "plan": "MAX monthly", "usd": m / c * CREAA_CREDITS_PER_S,
                  "note": f"${m}/mo (was ${CREAA_MAX_LIST}) ÷ {c:,} credits × {CREAA_CREDITS_PER_S} credits per second "
                          "(“MAGI-2 1080P · 20 credits/s”).",
+                 "bill": f"billed {(g.get('cost_money') or plan_spend.money)(m)} a month",
                  "status": "plan rate", "url": CREAA, "checked": CHECKED, "sale": False})
     return rows
 
@@ -180,7 +183,8 @@ def blurb(g):
     return (
         f"The lowest MAGI-2 rate we found is {g['rate_money'](best['usd'])}/s on {best['platform']} (async batch); "
         f"real-time APIs start at {g['rate_money'](cheapest_realtime()['usd'])}/s. "
-        f"The best credit-plan rate is {g['rate_money'](plan['usd'])}/s on {plan['platform']} {plan['plan']} if every credit is used."
+        f"The best credit-plan rate is {g['rate_money'](plan['usd'])}/s on {plan['platform']} {plan['plan']} if every credit is used "
+        f"({plan['bill']})."
     )
 
 
@@ -228,7 +232,7 @@ def render(g):
     def plan_tr(r):
         return (
             "<tr>"
-            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}</td>"
+            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}<div class=\"small\">{e(r['bill'])}</div></td>"
             "<td>MAGI-2, plan credits</td>"
             "<td>credit plan</td>"
             "<td>not stated</td>"
@@ -257,7 +261,8 @@ def render(g):
     sale_on = any(r["sale"] for r in hf)
 
     def plan_clause(r):
-        return f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used"
+        return (f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used "
+                f"(the plan is {r['bill']}, and unused credits do not roll over)")
 
     lead = (
         f"The lowest MAGI-2 price we found on {checked_label()} is {rate_money(best['usd'])}/s on Sand.ai's own Batch API, "

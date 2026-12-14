@@ -1,4 +1,5 @@
 import guide_tables
+import plan_spend
 """Guide: Best AI video generator by value.
 
 Imported by scripts/build_site.py. Quality scores were read from
@@ -410,7 +411,8 @@ def render(g):
         f"in our catalog, at {rate_money(wan['usd_per_second'])}/s on {wan['platform']} "
         f"({guide_tables.plan_tier_phrase(guide_tables.plan_label(wan), g['shown_tier'](wan))}) at {g['shown_resolution'](wan)}, "
         f"{guide_tables.prose_audio_label(g, wan)}, if you use every credit you "
-        "pay for. If you only want the lowest dollar figure, use the cheapest-by-model "
+        "pay for" + (f"; {plan_spend.needs_plan(g['plans'][wan['plan']], g['cost_money'])}" if wan.get("plan") in g["plans"] else "")
+        + ". If you only want the lowest dollar figure, use the cheapest-by-model "
         "guide instead."
     )
 

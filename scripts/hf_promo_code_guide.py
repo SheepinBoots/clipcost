@@ -20,6 +20,7 @@ RECHECK_WHEN = CHECKED_WHEN
 EARLIER_WHEN = "Nov 19, 2026, 7:20 PM ET (4:20 PM PT)"
 from timefmt import et_pt  # noqa: E402,F401
 import deal_copy  # noqa: E402
+import plan_spend  # noqa: E402
 KLING4_ENDS_UTC = "2026-10-29T00:00:00Z"
 KLING4_ENDS_LOCAL = "Oct 28, 2026, 8:00 PM ET (5:00 PM PT)"
 
@@ -365,10 +366,10 @@ def render(g):
     if st["live"]:
         tk_sale = (f"<li><b>No code needed for the sale.</b> {e(sale_sentence)}</li>"
                    f"<li><b>Ends {e(bf_end)}.</b> From the sale record in the pricing page. Vendors sometimes extend sales.</li>")
-        tk_rate = f"<li><b>Per second.</b> At the sale price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s on Ultra 3K annual if you use every credit.</li>"
+        tk_rate = f"<li><b>Per second.</b> At the sale price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s on Ultra 3K annual if you use every credit{e(plan_spend.row_clause(g, r111))}.</li>"
     else:
         tk_sale = f"<li><b>The {e(st['name'])} has ended.</b> {e(sale_sentence)}</li><li><b>Current prices.</b> {e(prices_sentence)}</li>"
-        tk_rate = f"<li><b>Per second.</b> At the current Ultra 3K annual price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s if you use every credit.</li>"
+        tk_rate = f"<li><b>Per second.</b> At the current Ultra 3K annual price, Kling 3.0 at 720p works out to {e(rate_money(r111['usd_per_second']))}/s if you use every credit{e(plan_spend.row_clause(g, r111))}.</li>"
 
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>

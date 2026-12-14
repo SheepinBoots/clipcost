@@ -35,6 +35,9 @@ HAILUO_ROWS = ("r132", "r023", "r178", "r076", "r050")
 SEED_ROWS = ("r202", "r008", "r169", "r073", "r039", "r017")
 
 
+import plan_spend  # noqa: E402
+
+
 def _src(g, url, text="source"):
     e = g["e"]
     href, rel = g["outbound"](url)
@@ -159,7 +162,7 @@ def render(g):
     a_q = (
         f"Higgsfield still has the lowest catalog rate we track: "
         f"{rate_money(r096['usd_per_second'])}/s for Wan 3.0 at 480p on Ultra (annual), "
-        f"audio not stated, from a credit plan, if you use every credit you pay for. "
+        f"audio not stated, from a credit plan, if you use every credit you pay for{plan_spend.row_clause(g, r096)}. "
         f"The cheapest catalog Veo 3.1 rate is Higgsfield’s Veo 3.1 Fast row at "
         f"{rate_money(r127['usd_per_second'])}/s at 720p on Ultra (annual). "
         f"Krea does not publish a per-second or per-model video price, so it is not in this ranking. Replicate’s Seedance 2.5 "
