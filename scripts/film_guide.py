@@ -17,6 +17,7 @@ episode), the unit here is a finished film, priced per finished minute.
 A "pass" is generating every second of the film once. Passes are a planning
 range, not a measured rate. The page makes no claim about output quality.
 """
+import math
 from decimal import Decimal
 
 import deal_copy
@@ -36,6 +37,10 @@ CHECKED_AT = mv.CHECKED_AT
 RUNTIMES = [("short5", "5-minute short", 300), ("short20", "20-minute short", 1200), ("feature", "90-minute feature", 5400)]
 RUNTIME_S = {k: s for k, _, s in RUNTIMES}
 RUNTIME_LABEL = {k: label for k, label, _ in RUNTIMES}
+# Re-quoted live for this page through Higgsfield's cost estimator (16:9, no input media). They match HF_CPS.
+RECHECKED = "2026-12-14"
+RECHECKED_AT = "Dec 14, 2026, 1:25 PM ET (10:25 AM PT)"
+RECHECK_QUOTE = "Kling 4.0, 1080p: 10 s 37.5 credits · 30 s 112.5 credits; Seedance 2.5, 720p: 10 s 70 credits"
 SHOT_S = 10  # a 10-second clip, the length Higgsfield's estimator was quoted at
 
 HF_PRICING = mv.HF_PRICING
@@ -108,6 +113,20 @@ def months_for(p, key, runtime="feature", n=1):
     return hf_credits(key, runtime) * n / p["credits_month"]
 
 
+def cycles(p, key, runtime, n=1):
+    """Whole credit cycles of a plan that n passes need. Subscription credits do not roll over."""
+    return math.ceil(hf_credits(key, runtime) * n / p["credits_month"])
+
+
+def min_spend(g, pid, key, runtime, n=1):
+    """The least you actually pay a plan for n passes: whole credit cycles, and annual plans bill 12 at a time."""
+    p = plan(g, pid)
+    c = cycles(p, key, runtime, n)
+    if p.get("billing") == "annual":
+        c = math.ceil(c / 12) * 12
+    return float(Decimal(str(p["usd_month"])) * c)
+
+
 def sd25_sellers(g):
     return mv.sd25_sellers(g)
 
@@ -117,7 +136,7 @@ def kling4_sellers():
 
 
 def page_date(g):
-    return max([CHECKED] + [plan(g, pid).get("checked") or CHECKED for pid in HF_PLAN_IDS])
+    return max([CHECKED, RECHECKED] + [plan(g, pid).get("checked") or CHECKED for pid in HF_PLAN_IDS])
 
 
 def ranked_feature(g, res="720p"):
@@ -141,20 +160,21 @@ def cheapest_kling4_feature(g):
 
 def blurb(g):
     cm = g["cost_money"]
+    main = plan(g, HF_MAIN)
     return (
-        f"One pass of a 5-minute AI short film costs {cm(hf_pass(g, 'k4-1080p', 'short5'))} with Kling 4.0 at 1080p on Higgsfield "
-        f"{plan_label(plan(g, HF_MAIN))}, and a 90-minute feature {cm(hf_pass(g, 'k4-1080p', 'feature'))}. A feature needs "
-        f"{months_for(plan(g, HF_MAIN), 'k4-1080p'):.1f} months of that plan's credits per pass."
+        f"One pass of a 90-minute AI feature with Kling 4.0 at 1080p uses {cm(hf_pass(g, 'k4-1080p', 'feature'))} of Higgsfield "
+        f"{plan_label(main)} credits, but that is {cycles(main, 'k4-1080p', 'feature')} months of credits, so the least you pay is "
+        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. A 5-minute short fits in one month."
     )
 
 
 def description(g):
     cm = g["cost_money"]
     options = [
-        f"A 90-minute AI movie costs {cm(hf_pass(g, 'k4-1080p', 'feature'))} per pass with Kling 4.0 on Higgsfield. "
-        f"Short films, features, tries and every seller, checked {checked_label()}.",
-        f"A 90-minute AI movie costs {cm(hf_pass(g, 'k4-1080p', 'feature'))} per pass on Higgsfield. "
-        "5- and 20-minute shorts, tries, the API, fal and more compared.",
+        f"A 90-minute AI movie takes {cycles(plan(g, HF_MAIN), 'k4-1080p', 'feature')} months of Higgsfield credits a pass: at least "
+        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. Shorts, tries, the API and other sellers, checked {checked_label()}.",
+        f"A 90-minute AI movie takes {cycles(plan(g, HF_MAIN), 'k4-1080p', 'feature')} months of Higgsfield credits a pass: at least "
+        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. Shorts, tries, the API and other sellers compared.",
         "What an AI short film or 90-minute movie costs per pass on Higgsfield, its API, fal and other sellers, and how many tries to expect.",
     ]
     for text in options:
@@ -201,7 +221,7 @@ def render(g):
         '<div class="tblwrap fit"><table id="hf-runtime-table"><thead><tr><th>Model and resolution</th><th>Credits / finished minute</th>'
         + "".join(f"<th>{e(label)}: credits and $ on {e(main_name)}</th>" for _, label, _ in RUNTIMES)
         + f"</tr></thead><tbody>{credit_rows}</tbody></table></div>"
-        f'<p class="small">Higgsfield\'s cost estimator quoted: {e(HF_CPS_QUOTE)}. Read {e(CHECKED_AT)}. Credits grow in a straight line with length.</p>'
+        f'<p class="small">Higgsfield\'s cost estimator quoted: {e(HF_CPS_QUOTE)}. Read {e(CHECKED_AT)}. Re-quoted for this page {e(RECHECKED_AT)}: {e(RECHECK_QUOTE)}. Credits grow in a straight line with length.</p>'
     )
 
     # 2. Months of credits: what each plan's monthly credits cover.
@@ -213,13 +233,15 @@ def render(g):
             f"<tr><td>{e(plan_label(p))}</td><td class=\"num\">{cost_money(p['usd_month'])}/mo</td>"
             f"<td class=\"num\">{p['credits_month']:,}</td><td class=\"num\">{rate_money(per_credit(p))}</td>"
             f"<td class=\"num\">{minutes_per_month(p, 'sd25-720p'):.1f}</td><td class=\"num\">{minutes_per_month(p, 'k4-1080p'):.1f}</td>"
-            f"<td class=\"num\">{months_for(p, 'sd25-720p'):.1f}</td><td class=\"num\">{months_for(p, 'k4-1080p'):.1f}</td>"
+            f"<td class=\"num\">{cycles(p, 'sd25-720p', 'feature')}</td><td class=\"num\">{cycles(p, 'k4-1080p', 'feature')}</td>"
+            f"<td class=\"num\">{cost_money(min_spend(g, pid, 'k4-1080p', 'feature'))}</td><td class=\"num\">{cost_money(min_spend(g, pid, 'k4-1080p', 'feature', 3))}</td>"
             f"<td>{details(quote, p.get('source_url') or HF_PRICING, 'Higgsfield pricing', p.get('checked') or CHECKED, 'Price catalog row')}</td></tr>"
         )
     plan_table = (
         '<div class="tblwrap fit"><table id="hf-plan-table"><thead><tr><th>Plan</th><th>Price</th><th>Credits / month</th>'
         "<th>$ / credit</th><th>Finished minutes / month, Seedance 2.5 720p</th><th>Finished minutes / month, Kling 4.0 1080p</th>"
-        "<th>Months for one 90-min pass, Seedance 2.5 720p</th><th>Months for one 90-min pass, Kling 4.0 1080p</th>"
+        "<th>Months of credits, one 90-min pass, Seedance 2.5 720p</th><th>Months of credits, one 90-min pass, Kling 4.0 1080p</th>"
+        "<th>Least you pay, 1 Kling 4.0 feature pass</th><th>Least you pay, 3 passes</th>"
         f"<th>Source</th></tr></thead><tbody>{plan_rows}</tbody></table></div>"
     )
 
@@ -315,32 +337,44 @@ def render(g):
     months_k4 = months_for(main, "k4-1080p")
     months_sd = months_for(main, "sd25-720p")
 
+    def spend(key, runtime, pid=HF_MAIN, n=1):
+        return cost_money(min_spend(g, pid, key, runtime, n))
+
+    def fits(key, runtime, p=main):
+        c = cycles(p, key, runtime)
+        return "fits in one month of credits" if c == 1 else f"needs {c} months of credits"
+
+    annual_note = (f"{main_name} is billed a year at a time ({cost_money(main['usd_month'] * 12)})"
+                   if main.get("billing") == "annual" else f"{main_name} is billed monthly")
     lead = (
-        f"On a Higgsfield subscription, one pass of a 5-minute short film is {num(hf_credits('k4-1080p', 'short5'))} credits with "
-        f"Kling 4.0 at 1080p or {num(hf_credits('sd25-720p', 'short5'))} with Seedance 2.5 at 720p. On {main_name}, that is "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'short5'))} and {cost_money(hf_pass(g, 'sd25-720p', 'short5'))}. A 20-minute short is "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'short20'))} and {cost_money(hf_pass(g, 'sd25-720p', 'short20'))}, and a 90-minute feature "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} and {cost_money(hf_pass(g, 'sd25-720p', 'feature'))}, per pass. "
-        f"A feature is more footage than one month of credits covers: {months_k4:.1f} months of {main_name} credits with Kling 4.0, "
-        f"{months_sd:.1f} with Seedance 2.5. Few films come out right in one pass, so plan on 2 to 3."
+        f"There are two numbers for an AI film on Higgsfield: the credits it uses and what you actually pay. One pass of a 90-minute "
+        f"feature with Kling 4.0 at 1080p uses {num(hf_credits('k4-1080p', 'feature'))} credits, worth "
+        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} on {main_name}. But {main_name} gives {main['credits_month']:,} credits a month and "
+        f"unused credits do not roll over, so that pass takes {cycles(main, 'k4-1080p', 'feature')} months of credits, and {annual_note}: "
+        f"the least you pay is {spend('k4-1080p', 'feature')}. With Seedance 2.5 at 720p a pass takes {cycles(main, 'sd25-720p', 'feature')} "
+        f"months and at least {spend('sd25-720p', 'feature')}. A 5-minute Kling 4.0 short uses {num(hf_credits('k4-1080p', 'short5'))} credits "
+        f"({cost_money(hf_pass(g, 'k4-1080p', 'short5'))}) and {fits('k4-1080p', 'short5')}. Few films come out right in one pass, so plan on 2 to 3."
     )
 
     a1 = (
-        f"Per pass on Higgsfield {main_name}, if you use every credit: a 5-minute short is {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} "
-        f"with Kling 4.0 at 1080p or {cost_money(hf_pass(g, 'sd25-720p', 'short5'))} with Seedance 2.5 at 720p; a 20-minute short is "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'short20'))} or {cost_money(hf_pass(g, 'sd25-720p', 'short20'))}; a 90-minute feature is "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} or {cost_money(hf_pass(g, 'sd25-720p', 'feature'))}. With 2 to 3 passes, "
-        f"a 90-minute Kling 4.0 feature is {cost_money(hf_pass(g, 'k4-1080p', 'feature', n=2))} to "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature', n=3))} in footage. On Higgsfield's pay-as-you-go API, one Kling 4.0 1080p "
-        f"feature pass is {cost_money(api_pass('k4-1080p', 'feature'))}."
+        f"On Higgsfield {main_name}, one pass with Kling 4.0 at 1080p uses {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} of credits for a "
+        f"5-minute short, {cost_money(hf_pass(g, 'k4-1080p', 'short20'))} for a 20-minute short and "
+        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} for a 90-minute feature. Those figures assume you use every credit. What you "
+        f"actually pay is whole months of the plan: at least {spend('k4-1080p', 'short5')} for the short and {spend('k4-1080p', 'feature')} "
+        f"for one feature pass ({cycles(main, 'k4-1080p', 'feature')} months of credits). Three feature passes need "
+        f"{cycles(main, 'k4-1080p', 'feature', 3)} months of credits, at least {spend('k4-1080p', 'feature', n=3)}. "
+        f"With Seedance 2.5 at 720p, one feature pass is {cost_money(hf_pass(g, 'sd25-720p', 'feature'))} of credits and at least "
+        f"{spend('sd25-720p', 'feature')} to pay. On Higgsfield's pay-as-you-go API, one Kling 4.0 1080p feature pass is "
+        f"{cost_money(api_pass('k4-1080p', 'feature'))}, paid as you go."
     )
     a_months = (
-        f"A plan's monthly credits cap how much film you can make each month. {main_name} has {main['credits_month']:,} credits a month, "
-        f"which covers {minutes_per_month(main, 'k4-1080p'):.1f} finished minutes of Kling 4.0 at 1080p or "
-        f"{minutes_per_month(main, 'sd25-720p'):.1f} minutes of Seedance 2.5 at 720p, one pass. One pass of a 90-minute feature takes "
-        f"{num(hf_credits('k4-1080p', 'feature'))} credits with Kling 4.0 ({months_k4:.1f} months of {main_name}) or "
-        f"{num(hf_credits('sd25-720p', 'feature'))} with Seedance 2.5 ({months_sd:.1f} months). A 5-minute or 20-minute short fits in one "
-        "month. Pay-as-you-go sellers have no monthly cap: you pay per second for as much footage as you generate."
+        f"Higgsfield subscription credits do not roll over: they expire at the end of each credit cycle. {main_name} has "
+        f"{main['credits_month']:,} credits a month, which covers {minutes_per_month(main, 'k4-1080p'):.1f} finished minutes of Kling 4.0 "
+        f"at 1080p or {minutes_per_month(main, 'sd25-720p'):.1f} minutes of Seedance 2.5 at 720p, one pass. A 5-minute Kling 4.0 short "
+        f"{fits('k4-1080p', 'short5')}; a 20-minute short {fits('k4-1080p', 'short20')}; a 90-minute feature "
+        f"{fits('k4-1080p', 'feature')} ({fits('sd25-720p', 'feature').replace('needs ', '')} with Seedance 2.5 at 720p). "
+        "Higgsfield also sells extra credit packs, but its pricing page does not list their price, so they are not priced here (not verified). "
+        "Pay-as-you-go sellers have no monthly cap: you pay per second for as much footage as you generate."
     )
     a_tries = (
         "No seller publishes an average, so treat this as a range, not a measured rate. At 10-second clips, a 5-minute short is "
@@ -402,8 +436,9 @@ def render(g):
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>A 5-minute AI short is {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} a pass</b> with Kling 4.0 at 1080p on Higgsfield {e(main_name)} ({num(hf_credits('k4-1080p', 'short5'))} credits), or {cost_money(hf_pass(g, 'sd25-720p', 'short5'))} with Seedance 2.5 at 720p.</li>
-<li><b>A 90-minute feature is {cost_money(hf_pass(g, 'k4-1080p', 'feature'))} a pass</b> with Kling 4.0 at 1080p, but that is {months_k4:.1f} months of {e(main_name)} credits. Seedance 2.5 at 720p is {cost_money(hf_pass(g, 'sd25-720p', 'feature'))} and {months_sd:.1f} months.</li>
+<li><b>A 90-minute feature costs at least {spend('k4-1080p', 'feature')} on Higgsfield {e(main_name)}</b> for one Kling 4.0 1080p pass. The pass uses {num(hf_credits('k4-1080p', 'feature'))} credits ({cost_money(hf_pass(g, 'k4-1080p', 'feature'))} worth), {cycles(main, 'k4-1080p', 'feature')} months of the plan's credits, and credits do not roll over.</li>
+<li><b>Three feature passes</b> need {cycles(main, 'k4-1080p', 'feature', 3)} months of credits: at least {spend('k4-1080p', 'feature', n=3)}. Seedance 2.5 at 720p takes {cycles(main, 'sd25-720p', 'feature')} months a pass.</li>
+<li><b>A 5-minute short uses {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} of credits</b> with Kling 4.0 at 1080p ({num(hf_credits('k4-1080p', 'short5'))} credits) and {fits('k4-1080p', 'short5')}.</li>
 <li><b>Expect 2 to 3 passes.</b> Recurring characters drive retries. Test at 480p and finish once.</li>
 <li><b>The API has no monthly cap but costs more.</b> One Kling 4.0 1080p feature pass is {cost_money(api_pass('k4-1080p', 'feature'))} on Higgsfield's API.</li>
 <li>{hf_bullet}; fal, Replicate, Runway, Atlas Cloud, Magnific and Krea (Seedance 2.5), and Kling's API, WaveSpeed, Kie.ai, Segmind and Runware (Kling 4.0) are compared below.</li>
@@ -439,7 +474,7 @@ def render(g):
 
 <h2>{e(faqs[1][0])}</h2>
 <p>{e(a_months)}</p>
-<p>Each plan's monthly credits, as finished minutes of film and as months per 90-minute pass:</p>
+<p>Each plan's monthly credits as finished minutes of film, the whole months of credits a 90-minute pass needs, and the least you pay for them. Annual plans are billed 12 months at a time.</p>
 {plan_table}
 
 <h2>{e(faqs[2][0])}</h2>

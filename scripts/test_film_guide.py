@@ -77,9 +77,17 @@ def main():
     for label, money in expected.items():
         if money not in text:
             errors.append(f"{label} {money} missing")
-    months = f"{20250 / ultra['credits_month']:.1f} months"
-    if months not in text:
-        errors.append(f"months of Ultra credits for a feature ({months}) missing")
+    # What you actually pay: whole credit cycles (credits do not roll over); annual plans bill 12 at a time.
+    cyc = -(-20250 // ultra["credits_month"])
+    if f"{cyc} months of credits" not in text:
+        errors.append(f"{cyc} months of credits for a feature missing")
+    least = Decimal(str(ultra["usd_month"])) * (12 * -(-cyc // 12))
+    if f"the least you pay is {cost_money(least)}" not in text:
+        errors.append(f"least you pay for a feature pass {cost_money(least)} missing")
+    if "fits in one month of credits; a 20-minute short needs" not in text:
+        errors.append("20-minute short should need more than one month of Ultra credits")
+    if guide.RECHECK_QUOTE not in text:
+        errors.append("live estimator re-quote missing")
     for quote in (guide.HF_CPS_QUOTE, guide.mv.HF_API_SD25_QUOTE, guide.mv.HF_API_KLING4_QUOTE):
         if quote not in text:
             errors.append(f"quote missing: {quote[:50]}")
