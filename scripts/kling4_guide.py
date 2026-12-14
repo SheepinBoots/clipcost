@@ -121,7 +121,7 @@ def plan_rows(g):
     out = []
     for p in magi2_guide.hf_plans(g):
         row = {"platform": "Higgsfield", "plan": p["name"], "url": HF_PLANS, "sale": p["sale"],
-               "regular": p["regular"], "usd_month": p["usd_month"], "credits": p["credits"],
+               "regular": p["regular"], "usd_month": p["usd_month"], "credits": p["credits"], "bill": p["bill"],
                "checked": p["checked"]}
         for key, cps in HF_CREDITS.items():
             row[key] = p["per_credit"] * cps
@@ -138,7 +138,7 @@ def blurb(g):
     return (
         f"The lowest pay-as-you-go Kling 4.0 rate we found is {g['rate_money'](b['r720'])}/s at 720p on {b['platform']}, "
         f"against {g['rate_money'](official()['r720'])}/s on Kling's own API. Higgsfield {bp['plan']} works out to "
-        f"{g['rate_money'](bp['r720'])}/s if every credit is used. Kling 4.0 Flash starts at {g['rate_money'](f['r720'])}/s."
+        f"{g['rate_money'](bp['r720'])}/s if every credit is used ({bp['bill']}). Kling 4.0 Flash starts at {g['rate_money'](f['r720'])}/s."
     )
 
 
@@ -198,7 +198,7 @@ def render(g):
             note += f" The regular annual price is ${r['regular']:g}/mo, {rate_money(r['regular'] / r['credits'] * HF_CREDITS['r720'])}/s at 720p."
         return (
             "<tr>"
-            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}</td>"
+            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}<div class=\"small\">{e(r['bill'])}</div></td>"
             "<td>credit plan</td>"
             + cell(r["r720"], plan=True) + cell(r["r1080"], plan=True) + cell(None) + cell(r["r720"], 30) + cell(r["r1080"], 30) +
             f"<td>{e(status)}</td>"
@@ -216,7 +216,7 @@ def render(g):
     for r in plans:
         flash_items.append((f"Higgsfield · {r['plan']}", HF_PLANS, r["flash"],
                             f"${r['usd_month']:g}/mo ÷ {r['credits']:,} credits × {HF_CREDITS['flash']:g} credits per second. Pricing page: “{HF_CREDIT_QUOTE}”.",
-                            "credit plan, every credit used"))
+                            f"credit plan, every credit used; {r['bill']}"))
     flash_items.sort(key=lambda x: (x[2], x[0]))
     fhead = "<thead><tr><th>Where</th><th>Type</th><th>$/s 720p</th><th>10 s clip</th><th>20 s clip</th><th>Source</th></tr></thead>"
     fbody = "".join(
@@ -244,6 +244,7 @@ def render(g):
         f"That is about {save:.0%} under Kling's own API ({rate_money(off['r720'])}/s and {rate_money(off['r1080'])}/s). "
         f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r720'])}/s at 720p on {bp['plan']}"
         + (" (a sale price)" if bp["sale"] else "")
+        + f", but that plan is {bp['bill']} and unused credits do not roll over"
         + f". If 720p is enough, Kling 4.0 Flash starts at {rate_money(fl['r720'])}/s on {fl['platform']}. "
         "Every rate here is for output with no input video. Affiliate links never change this price order."
     )
@@ -254,7 +255,8 @@ def render(g):
         + f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p. "
         f"With a subscription: Higgsfield plans work out to "
         + "; ".join(f"{rate_money(r['r720'])}/s on {r['plan']}" for r in hf)
-        + " at 720p, if every credit is used. "
+        + " at 720p, if every credit is used. Those rates need the plan: "
+        + "; ".join(f"{r['plan']} is {r['bill']}" for r in hf) + ", and unused credits do not roll over. "
         f"Kling 4.0 Flash, 720p only: from {rate_money(fl['r720'])}/s on {fl['platform']}."
     )
 

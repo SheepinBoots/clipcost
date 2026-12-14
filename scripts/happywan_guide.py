@@ -9,6 +9,7 @@ credit counts per clip are typed in here. Credit-plan dollars per second are pla
 price / credits x credits per second, and assume every paid credit is used.
 """
 import deal_copy
+import plan_spend
 import timefmt
 import typed_sales
 
@@ -140,6 +141,7 @@ def _hf_plans(g):
             "id": pid, "name": name, "usd_month": p["usd_month"], "credits": p["credits_month"],
             "per_credit": p["usd_month"] / p["credits_month"], "checked": p.get("checked") or CHECKED,
             "billing": p.get("billing") or "", "sale": sale,
+            "bill": plan_spend.bill_phrase(p, g.get("cost_money")),
         })
     return out
 
@@ -159,7 +161,7 @@ def plan_rows(g):
             elif p["sale"]:
                 note += f" Sale price until about {timefmt.day_label(p['sale'].get('end'))} (estimated from the page countdown)."
             rows.append({"platform": "Higgsfield", "plan": p["name"], "res": res, "edition": "HappyWan",
-                         "usd": p["per_credit"] * per_s, "note": note, "url": HF_PLANS,
+                         "usd": p["per_credit"] * per_s, "note": note, "url": HF_PLANS, "bill": p["bill"],
                          "checked": max(p["checked"], CHECKED)})
     for name, month, credits in mag_plans(g):
         c, secs = MAG_HAPPYWAN_720
@@ -167,7 +169,7 @@ def plan_rows(g):
         rows.append({"platform": "Magnific", "plan": f"{name} (annual)", "res": "720p", "edition": "HappyWan",
                      "usd": usd,
                      "note": f"${month:.2f}/mo × 12 ÷ {credits:,} credits × {c} credits per {secs} s ÷ {secs} s. Credits valid for 1 year.",
-                     "url": MAG, "checked": CHECKED})
+                     "bill": f"billed {(g.get('cost_money') or plan_spend.money)(month * 12)} a year", "url": MAG, "checked": CHECKED})
     return rows
 
 
@@ -178,13 +180,13 @@ def prime_plan_rows(g):
             rows.append({"platform": "Higgsfield", "plan": p["name"], "res": res, "edition": "HappyWan Prime",
                          "usd": p["per_credit"] * credits / 5,
                          "note": f"${p['usd_month']:g}/mo ÷ {p['credits']:,} credits × {credits:g} credits per 5 s ÷ 5 s.",
-                         "url": HF_PLANS, "checked": max(p["checked"], CHECKED)})
+                         "bill": p["bill"], "url": HF_PLANS, "checked": max(p["checked"], CHECKED)})
     for name, month, credits in mag_plans(g):
         c, secs = MAG_PRIME_1080
         rows.append({"platform": "Magnific", "plan": f"{name} (annual)", "res": "1080p", "edition": "HappyWan Prime",
                      "usd": month * 12 / credits * c / secs,
                      "note": f"${month:.2f}/mo × 12 ÷ {credits:,} credits × {c} credits per {secs} s ÷ {secs} s.",
-                     "url": MAG, "checked": CHECKED})
+                     "bill": f"billed {(g.get('cost_money') or plan_spend.money)(month * 12)} a year", "url": MAG, "checked": CHECKED})
     return rows
 
 
@@ -258,7 +260,7 @@ def render(g):
     def plan_tr(r):
         return (
             "<tr>"
-            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}</td>"
+            f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}<div class=\"small\">{e(r['bill'])}</div></td>"
             f"<td>{e(r['edition'])}, plan credits</td>"
             "<td>credit plan</td>"
             f"<td>{e(r['res'])}</td>"
@@ -302,13 +304,14 @@ def render(g):
         return f"{rate_money(r['usd'])}/s on {r['platform']} ({r['status']})"
 
     def plan_clause(r):
-        return f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used"
+        return (f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used "
+                f"(the plan is {r['bill']}, and unused credits do not roll over)")
 
     lead = (
         f"The lowest pay-as-you-go HappyWan rate we found on {checked_label()} is {rate_money(best['usd'])}/s "
         f"on {best['platform']} at {best['res']}"
         + (f", a launch discount on a list price of {rate_money(best['list'][best['res']])}/s. " if best.get('list') else ". ")
-        + f"Credit plans go lower only if you use every credit: {plan_clause(best_plan)} ({best_plan['res']}). "
+        + f"Credit plans go lower only if you use every credit: at {best_plan['res']}, {plan_clause(best_plan)}. "
         "Most sellers list the same $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p. "
         "No seller we checked offers unlimited HappyWan, but fal and Higgsfield give a few free videos. "
         "Affiliate links never change this price order."

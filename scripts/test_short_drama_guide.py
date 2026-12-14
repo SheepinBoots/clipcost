@@ -76,6 +76,26 @@ def main():
     for label, money in expected.items():
         if money not in text:
             errors.append(f"{label} {money} missing")
+    # What a buyer actually pays: whole credit cycles (credits do not roll over), annual plans a year at a time.
+    def least(credits, p):
+        months = -(-credits // p["credits_month"])
+        if p["billing"] == "annual":
+            months = -(-months // 12) * 12
+        return Decimal(str(p["usd_month"])) * months
+    hf = [data["plans"][pid] for pid in guide.HF_PLAN_IDS]
+    one, five = min(least(420, p) for p in hf), min(least(2100, p) for p in hf)
+    lead = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r'<p class="lead">(.*?)</p>', raw, re.S).group(1)))
+    if cost_money(one) not in lead or "least you pay" not in lead:
+        errors.append(f"lead does not give the least you pay for one 720p pass ({cost_money(one)})")
+    if lead.find(cost_money(one)) > lead.find(cost_money(on_plan(420, ultra))):
+        errors.append("lead gives the credit value before what you pay")
+    for label, money in {"Ultra annual, least you pay": cost_money(least(420, ultra)),
+                         "least you pay, 5 passes": cost_money(five),
+                         "Topview Ultra, billed a year": cost_money(Decimal("599.90"))}.items():
+        if money not in text:
+            errors.append(f"{label} {money} missing")
+    if cost_money(one) not in desc:
+        errors.append("meta description does not give the least you pay")
     for quote in (guide.HF_API_QUOTE, guide.HF_CPS_QUOTE, guide.HF_LAUNCH_QUOTE, guide.PELTON_QUOTE):
         if quote not in text:
             errors.append(f"quote missing: {quote[:50]}")

@@ -112,7 +112,7 @@ def hf_plan_pairs(g, prime=False):
             out.append({"plan": p["name"], "res": res, "per_credit": p["per_credit"],
                         "usd_month": p["usd_month"], "credits": p["credits"],
                         "hw": p["per_credit"] * hw_c[res] / 5, "wan3": p["per_credit"] * w_c[res] / 5,
-                        "hw_c": hw_c[res], "w_c": w_c[res], "checked": max(p["checked"], CHECKED)})
+                        "hw_c": hw_c[res], "w_c": w_c[res], "bill": p["bill"], "checked": max(p["checked"], CHECKED)})
     return out
 
 
@@ -227,7 +227,7 @@ def render(g):
                     f"from the Higgsfield pricing table. Assumes every credit is used.")
             body += (
                 "<tr>"
-                f"<td>{plat_link('Higgsfield', HF_PLANS)} · {e(p['plan'])}</td>"
+                f"<td>{plat_link('Higgsfield', HF_PLANS)} · {e(p['plan'])}<div class=\"small\">{e(p['bill'])}</div></td>"
                 f"<td>{e(p['res'])}</td>"
                 f'<td class="num">{rate_money(p["hw"])}</td>'
                 f'<td class="num">{rate_money(p["wan3"])}</td>'
@@ -276,7 +276,8 @@ def render(g):
         + ", and HappyWan is "
         + ", ".join(f"{rate_money(p['hw'])}/s" for p in sorted(std, key=lambda p: RES.index(p['res'])) if p['platform'] == 'Higgsfield API')
         + f". On Higgsfield plans at 720p, HappyWan works out to {rate_money(p720[0]['hw'])}/s and Wan 3.0 to "
-        f"{rate_money(p720[0]['wan3'])}/s on {p720[0]['plan']} if every credit is used. "
+        f"{rate_money(p720[0]['wan3'])}/s on {p720[0]['plan']} if every credit is used; that plan is {p720[0]['bill']}, "
+        "and unused credits do not roll over. "
         f"Higgsfield's web app does not list HappyWan at 480p; Wan 3.0 is listed there at {WAN3_CREDITS_5S['480p']:g} credits per 5 s. "
         f"The lowest HappyWan rate anywhere we checked is {rate_money(cheapest_hw['usd'])}/s on {cheapest_hw['platform']} "
         f"({cheapest_hw['res']}, {cheapest_hw['status']}); see the cheapest HappyWan guide."

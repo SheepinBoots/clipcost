@@ -103,6 +103,7 @@ def blurb(g):
 
 
 def render(g):
+    import plan_spend
     e, LAST = g["e"], g["LAST"]
     ended = _ended(g)
     live = _live_wan_unlimited(g)
@@ -179,7 +180,7 @@ def render(g):
         plan_bits.append(
             f"{label} on Higgsfield Ultra 3K annual is {rate(prid)}/s "
             f"(catalog {prid}, checked {checked(prid)}, {src_row(prid, 'Higgsfield pricing page')}), "
-            f"assuming every paid credit is used. The cheapest {label.split(' 480p')[0]} API "
+            f"assuming every paid credit is used ({plan_spend.needs_plan(g['plans']['hf-ultra-annual'], g['cost_money'])}). The cheapest {label.split(' 480p')[0]} API "
             f"at 480p is {rate(aid)}/s on {plat(aid)} (catalog {aid}, checked {checked(aid)}, {src_row(aid)})."
         )
 

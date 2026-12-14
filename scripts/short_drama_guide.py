@@ -15,6 +15,7 @@ about output quality.
 from decimal import Decimal
 
 import deal_copy
+import plan_spend
 import timefmt
 import typed_sales
 
@@ -240,22 +241,60 @@ def hf_plan_cheapest(g, res="720p"):
     return cheapest_pass(g, res)[0] == f"Higgsfield {plan_label(plan(g, HF_MAIN))}"
 
 
+def hf_spend(g, res, pid=HF_MAIN, n=1):
+    """The least you actually pay a Higgsfield plan for n passes (whole credit cycles, annual plans a year at a time)."""
+    return plan_spend.min_spend(plan(g, pid), hf_credits(res) * n)
+
+
+def hf_cheapest_spend(g, res, n=1):
+    """(plan, least you pay) for the Higgsfield plan that costs least for n passes."""
+    return plan_spend.cheapest([plan(g, pid) for pid in HF_PLAN_IDS], hf_credits(res) * n)
+
+
+def comp_spend(c, res, n=1):
+    """Least you pay a drama tool's annual plan for n passes: its plans bill a year at a time."""
+    return plan_spend.spend(c["cps"][res] * EPISODE_S * n, Decimal(str(c["year_usd"])) / 12, c["credits_month"], annual=True)
+
+
+def ranked_spend(g, res, n=1):
+    """[(seller, least you pay)] for n 60 s Seedance 2.5 passes at res, cheapest first.
+
+    Unlike ranked_passes (credit value), a plan counts as whole billing periods: Higgsfield's cheapest plan for
+    the job, the drama tools' annual plans, and the plan sellers' (Krea, Magnific) plan bills.
+    """
+    hp, hs = hf_cheapest_spend(g, res, n)
+    rows = [(f"Higgsfield {plan_label(hp)}", hs), ("Higgsfield API", api_pass(res, n))]
+    rows += [(c["seller"], comp_spend(c, res, n)) for c in COMPETITORS]
+    for sl in sd25_sellers(g):
+        rate = sl["rates"].get(res)
+        if not rate:
+            continue
+        p = g["plans"].get(sl.get("pid")) if sl.get("pid") else None
+        if p:
+            credits = Decimal(str(usd_ep(rate, n))) * Decimal(str(p["credits_month"])) / Decimal(str(p["usd_month"]))
+            rows.append((sl["seller"], plan_spend.min_spend(p, float(credits))))
+        else:
+            rows.append((sl["seller"].replace(" (pay as you go)", ""), usd_ep(rate, n)))
+    return sorted(rows, key=lambda r: r[1])
+
+
 def blurb(g):
     cm = g["cost_money"]
     return (
-        f"One pass of a 60-second episode with Seedance 2.5 costs {cm(hf_pass(g, '720p'))} at 720p on Higgsfield "
-        f"{plan_label(plan(g, HF_MAIN))}, {cm(api_pass('720p'))} on Higgsfield's API, and {cm(comp_pass(COMPETITORS[0], '720p'))} "
-        "on Topview Ultra. Most episodes take more than one try."
+        f"One 720p Seedance 2.5 pass of a 60-second episode uses {cm(hf_pass(g, '720p'))} of Higgsfield "
+        f"{plan_label(plan(g, HF_MAIN))} credits, but plans bill whole months or years: the least you pay is "
+        f"{cm(hf_cheapest_spend(g, '720p')[1])}, on {plan_label(hf_cheapest_spend(g, '720p')[0])}. "
+        f"Higgsfield's API charges {cm(api_pass('720p'))} with no plan."
     )
 
 
 def description(g):
     cm = g["cost_money"]
     options = [
-        f"A 1-minute AI short drama episode costs {cm(hf_pass(g, '720p'))} per try at 720p on Higgsfield. "
-        f"Tries, the API, drama tools and API sellers, checked {checked_label()}.",
-        f"A 1-minute AI short drama episode costs {cm(hf_pass(g, '720p'))} per try at 720p on Higgsfield. "
-        "Tries, the API, Topview, invideo, fal and more compared.",
+        f"A 1-minute AI short drama episode costs at least {cm(hf_cheapest_spend(g, '720p')[1])} on a Higgsfield plan or "
+        f"{cm(api_pass('720p'))} on its API at 720p. Drama tools compared, checked {checked_label()}.",
+        f"A 1-minute AI short drama episode costs at least {cm(hf_cheapest_spend(g, '720p')[1])} on a Higgsfield plan or "
+        f"{cm(api_pass('720p'))} on its API at 720p. Topview, invideo, fal and more compared.",
         "What an AI short drama episode costs per try on Higgsfield, its API, Topview, invideo, fal and others, and how many tries to expect.",
     ]
     for text in options:
@@ -290,10 +329,10 @@ def render(g):
     cheap1080 = cheapest_pass(g, "1080p")
     hf_first = hf_plan_cheapest(g, "720p")
     next720 = ranked_passes(g, "720p")[1]
-    hf_first_bullet = (f"<b>Higgsfield {e(main_name)} is the cheapest 720p pass we found{' at its current sale price' if plan(g, HF_MAIN).get('sale') else ''}.</b> "
+    hf_first_bullet = (f"<b>Higgsfield {e(main_name)} has the lowest credit value per 720p pass{' at its current sale price' if plan(g, HF_MAIN).get('sale') else ''}.</b> "
                        f"The next is {e(next720[0])} at {cost_money(next720[1])}"
                        if hf_first else
-                       f"<b>Higgsfield is not the cheapest per pass.</b> {e(cheap720[0])} is {cost_money(cheap720[1])} at 720p")
+                       f"<b>Higgsfield does not have the lowest credit value per pass.</b> {e(cheap720[0])} is {cost_money(cheap720[1])} at 720p")
 
     # 1. Subscription first: credits and dollars per 60 s pass, every plan.
     plan_rows = ""
@@ -307,12 +346,13 @@ def render(g):
             f"<tr><td>{e(plan_label(p))}</td><td>{e(p.get('billing', ''))}</td><td class=\"num\">{cost_money(p['usd_month'])}/mo</td>"
             f"<td class=\"num\">{p['credits_month']:,}</td><td class=\"num\">{rate_money(pc)}</td>{cells}"
             f"<td class=\"num\">{passes:.1f}</td>"
+            f"<td class=\"num\">{cost_money(hf_spend(g, '720p', pid))}<br><span class=\"small\">{e(plan_spend.bill_phrase(p, cost_money))}</span></td>"
             f"<td>{details(quote, p.get('source_url') or HF_PRICING, 'Higgsfield pricing', p.get('checked') or CHECKED, 'Price catalog row')}</td></tr>"
         )
     plan_table = (
         '<div class="tblwrap fit"><table id="hf-plan-table"><thead><tr><th>Plan</th><th>Billing</th><th>Price</th>'
-        "<th>Credits / month</th><th>$ / credit</th><th>60 s at 480p</th><th>60 s at 720p</th><th>60 s at 1080p</th>"
-        f"<th>720p episodes / month (1 try)</th><th>Source</th></tr></thead><tbody>{plan_rows}</tbody></table></div>"
+        "<th>Credits / month</th><th>$ / credit</th><th>Credit value, 60 s at 480p</th><th>Credit value, 60 s at 720p</th><th>Credit value, 60 s at 1080p</th>"
+        f"<th>720p episodes / month (1 try)</th><th>Least you pay, one 720p episode</th><th>Source</th></tr></thead><tbody>{plan_rows}</tbody></table></div>"
     )
 
     credit_rows = "".join(
@@ -330,11 +370,12 @@ def render(g):
         try_rows += (
             f"<tr><td class=\"num\">{n}</td>"
             f"<td class=\"num\">{hf_credits('720p') * n:,}</td><td class=\"num\">{cost_money(hf_pass(g, '720p', n=n))}</td>"
-            f"<td class=\"num\">{hf_credits('1080p') * n:,}</td><td class=\"num\">{cost_money(hf_pass(g, '1080p', n=n))}</td></tr>"
+            f"<td class=\"num\">{hf_credits('1080p') * n:,}</td><td class=\"num\">{cost_money(hf_pass(g, '1080p', n=n))}</td>"
+            f"<td class=\"num\">{cost_money(hf_cheapest_spend(g, '720p', n)[1])}<br><span class=\"small\">{e(plan_label(hf_cheapest_spend(g, '720p', n)[0]))}</span></td></tr>"
         )
     try_table = (
         '<div class="tblwrap fit"><table id="tries-table"><thead><tr><th>Full passes</th><th>Credits at 720p</th>'
-        "<th>Cost at 720p</th><th>Credits at 1080p</th><th>Cost at 1080p</th></tr></thead>"
+        "<th>Credit value at 720p</th><th>Credits at 1080p</th><th>Credit value at 1080p</th><th>Least you pay, 720p</th></tr></thead>"
         f"<tbody>{try_rows}</tbody></table></div>"
     )
     draft_credits = {n: hf_credits("480p") * n for n in (2, 3, 4)}
@@ -344,11 +385,12 @@ def render(g):
     for r in RES:
         api_rows += (
             f"<tr><td>{e(r)}</td><td class=\"num\">{usd4(HF_API[r])}</td><td class=\"num\">{cost_money(api_pass(r))}</td>"
-            f"<td class=\"num\">{cost_money(hf_pass(g, r))}</td><td class=\"num\">{api_pass(r) / hf_pass(g, r):.1f}×</td></tr>"
+            f"<td class=\"num\">{cost_money(hf_pass(g, r))}</td><td class=\"num\">{api_pass(r) / hf_pass(g, r):.1f}×</td>"
+            f"<td class=\"num\">{cost_money(hf_cheapest_spend(g, r)[1])}<br><span class=\"small\">{e(plan_label(hf_cheapest_spend(g, r)[0]))}</span></td></tr>"
         )
     api_table = (
         '<div class="tblwrap fit"><table id="api-table"><thead><tr><th>Resolution</th><th>Higgsfield API $/s</th>'
-        f"<th>API, 60 s</th><th>{e(main_name)}, 60 s</th><th>API costs</th></tr></thead>"
+        f"<th>API, 60 s</th><th>{e(main_name)}, credit value, 60 s</th><th>API vs credit value</th><th>Least you pay a plan, 60 s</th></tr></thead>"
         f"<tbody>{api_rows}</tbody></table></div>"
         f'<p class="small">API page lists: {e(HF_API_QUOTE)} ({src(HF_API_SD25, "Higgsfield API, Seedance 2.5")}, read {e(CHECKED_AT)}).</p>'
     )
@@ -360,6 +402,7 @@ def render(g):
         f"<tr><td>{g['plat_link']('Higgsfield', HF_SHORT_DRAMA)} {e(main_name)}</td><td>Short Drama Studio</td>"
         f'<td class="num">{rate_money(main_pc)}</td>'
         + "".join(f'<td class="num">{cost_money(hf_pass(g, r))}</td>' for r in RES)
+        + f'<td class="num">{cost_money(hf_spend(g, "720p"))}<br><span class="small">{e(plan_spend.bill_phrase(main, cost_money))}</span></td>'
         + f"<td>{details(HF_CPS_QUOTE, HF_PRICING, 'Higgsfield pricing', prefix='Higgsfield estimator')}</td></tr>"
     )
     for c in COMPETITORS:
@@ -368,20 +411,26 @@ def render(g):
             f"<tr><td>{src(c['url'], c['seller'])}</td><td>{src(c['drama_url'], c['tool'])}</td>"
             f'<td class="num">{rate_money(comp_per_credit(c))}</td>'
             + "".join(f'<td class="num">{pre}{cost_money(comp_pass(c, r))}</td>' for r in RES)
+            + f'<td class="num">{pre}{cost_money(comp_spend(c, "720p"))}<br><span class="small">billed {cost_money(c["year_usd"])} a year</span></td>'
             + f"<td>{details(c['quote'] + (' ' + c['note'] if c.get('note') else ''), c['url'], c['seller'] + ' pricing')}</td></tr>"
         )
     oa_lo = min(openart_per_min(p) for p in OPENART["plans"])
     oa_hi = max(openart_per_min(p) for p in OPENART["plans"])
+    # Least you pay OpenArt for one minute of Director: its smallest plan, a month on monthly billing.
+    oa_small = min(OPENART["plans"], key=lambda p: p[2])
+    oa_least, oa_least_plan = oa_small[2], f"{oa_small[0]}, monthly"
     comp_rows += (
         f"<tr><td>{src(OPENART['url'], OPENART['seller'])}</td><td>{src(OPENART['drama_url'], 'AI Drama Generator')}</td>"
         f'<td class="num">not stated</td><td colspan="3">~{cost_money(oa_lo)} to ~{cost_money(oa_hi)} per Director minute; resolution and model not stated</td>'
+        f'<td class="num">{cost_money(oa_least)}<br><span class="small">{e(oa_least_plan)}</span></td>'
         f"<td>{details(OPENART['quote'], OPENART['url'], 'OpenArt pricing')}</td></tr>"
         f"<tr><td>{src(PICSART_DRAMA, 'Picsart')}</td><td>AI Microdrama agent</td>"
-        '<td class="num">not stated</td><td colspan="3">not published per episode (not verified)</td><td></td></tr>'
+        '<td class="num">not stated</td><td colspan="3">not published per episode (not verified)</td><td class="num">not published</td><td></td></tr>'
     )
     comp_table = (
         '<div class="tblwrap fit"><table id="drama-tools-table"><thead><tr><th>Seller and plan</th><th>Drama tool</th>'
-        "<th>$ / credit</th><th>60 s at 480p</th><th>60 s at 720p</th><th>60 s at 1080p</th><th>Source</th></tr></thead>"
+        "<th>$ / credit</th><th>Credit value, 60 s at 480p</th><th>Credit value, 60 s at 720p</th><th>Credit value, 60 s at 1080p</th>"
+        "<th>Least you pay, one 720p episode</th><th>Source</th></tr></thead>"
         f"<tbody>{comp_rows}</tbody></table></div>"
     )
 
@@ -392,8 +441,11 @@ def render(g):
             return '<td class="num">not listed</td>'
         return f'<td class="num">{"~" if approx else ""}{cost_money(usd_ep(rate))}<br><span class="small">{rate_money(rate)}/s</span></td>'
 
+    def plan_bill(p):
+        return f'<br><span class="small">credit value; plan {e(plan_spend.bill_phrase(p, cost_money))}</span>'
+
     sd_rows = (
-        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}</td>"
+        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}{plan_bill(main)}</td>"
         + "".join(f'<td class="num">{cost_money(hf_pass(g, res))}</td>' for res in RES)
         + f"<td>{e(CHECKED)}</td></tr>"
         f"<tr><td>{g['plat_link']('Higgsfield API', HF_API_SD25)} (pay as you go)</td>"
@@ -404,7 +456,8 @@ def render(g):
     for sl in sellers:
         quote = sl.get("quote")
         srcbit = details(quote, sl["url"], "source") if quote else src(sl["url"], "source")
-        sd_rows += (f"<tr><td>{e(sl['seller'])} {srcbit}</td>" + "".join(ep_cell(sl["rates"].get(res), sl["approx"]) for res in RES)
+        bill = plan_bill(g["plans"][sl["pid"]]) if sl.get("pid") in g["plans"] else ""
+        sd_rows += (f"<tr><td>{e(sl['seller'])} {srcbit}{bill}</td>" + "".join(ep_cell(sl["rates"].get(res), sl["approx"]) for res in RES)
                     + f"<td>{e(sl['checked'])}</td></tr>")
     sd_table = (
         '<div class="tblwrap fit"><table id="seedance-sellers-table"><thead><tr><th>Seller and plan</th>'
@@ -413,7 +466,7 @@ def render(g):
     )
     k4_data, k4_checked_at = kling4_sellers()
     k4_rows = (
-        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}</td>"
+        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}{plan_bill(main)}</td>"
         + "".join(f'<td class="num">{cost_money(credits_usd(g, K4_CPS[res] * EPISODE_S))}</td>' for res in ("720p", "1080p"))
         + f"<td>{details(K4_CPS_QUOTE, HF_PRICING, 'Higgsfield pricing', prefix='Higgsfield estimator')}</td></tr>"
     )
@@ -427,41 +480,50 @@ def render(g):
     )
     k4_1080 = [sl for sl in k4_data if sl["rates"]["1080p"] is not None]
     k4_cheap = min(k4_1080, key=lambda sl: sl["rates"]["1080p"])
-    api_only = [(sl["seller"], usd_ep(sl["rates"]["720p"])) for sl in sellers if sl["rates"].get("720p")]
+    api_only = [(sl["seller"].replace(" (pay as you go)", ""), usd_ep(sl["rates"]["720p"])) for sl in sellers
+                if sl["rates"].get("720p") and not sl.get("pid")]
     api_cheap = min(api_only + [("Higgsfield API", api_pass("720p"))], key=lambda x: x[1])
     fal_sd = next((sl for sl in sellers if sl["seller"].startswith("fal")), None)
     a_sellers = (
         "Yes. Seedance 2.5 is also sold by fal, Replicate, Runway and Atlas Cloud, which bill per second, and by the subscription "
         "apps Magnific and Krea. Kling 4.0 is sold by Kling's own API, fal, Runway, WaveSpeed, Kie.ai, Krea, Segmind and Runware. "
         "None of them is a drama studio: you write the shots, keep faces consistent and cut the "
-        f"episode yourself. For a 60-second Seedance 2.5 pass at 720p, the cheapest seller other than Higgsfield is {api_cheap[0]} at "
+        f"episode yourself. For a 60-second Seedance 2.5 pass at 720p, the cheapest seller that needs no plan is {api_cheap[0]} at "
         f"{cost_money(api_cheap[1])}"
         + (f", and fal is about {cost_money(usd_ep(fal_sd['rates']['720p']))}" if fal_sd and fal_sd["rates"].get("720p") else "")
-        + f", against {cost_money(hf_pass(g, '720p'))} on Higgsfield {main_name}. For Kling 4.0 at 1080p, the cheapest "
+        + f", against {cost_money(hf_pass(g, '720p'))} of Higgsfield {main_name} credits (the plan bills "
+        f"{cost_money(plan_spend.first_bill(main))} up front). For Kling 4.0 at 1080p, the cheapest "
         f"pay-as-you-go seller is {k4_cheap['seller']} at {cost_money(usd_ep(k4_cheap['rates']['1080p']))} a pass, and Higgsfield "
-        f"{main_name} is {cost_money(credits_usd(g, K4_CPS['1080p'] * EPISODE_S))}. "
-        "Plan figures assume you use every credit; pay-as-you-go figures need no plan."
+        f"{main_name} is {cost_money(credits_usd(g, K4_CPS['1080p'] * EPISODE_S))} of credits. "
+        "Plan figures are credit values that assume you use every credit; pay-as-you-go figures are what you pay."
     )
     drama_rows = [(f"Higgsfield {main_name}", hf_pass(g, "1080p"))] + [(c["seller"], comp_pass(c, "1080p")) for c in COMPETITORS]
     drama1080 = min(drama_rows, key=lambda x: x[1])
 
+    cheap1, cheap1_usd = hf_cheapest_spend(g, "720p")
+    cheap5, cheap5_usd = hf_cheapest_spend(g, "720p", n=5)
+    real720 = ranked_spend(g, "720p")
     lead = (
-        f"On a Higgsfield subscription, one pass of a 60-second episode with Seedance 2.5 costs {hf_credits('480p')} credits at 480p, "
-        f"{hf_credits('720p')} at 720p and {hf_credits('1080p')} at 1080p. On {main_name}, that is "
-        f"{cost_money(hf_pass(g, '480p'))}, {cost_money(hf_pass(g, '720p'))} and {cost_money(hf_pass(g, '1080p'))}. "
-        f"Few episodes come out right on the first pass. Expect 2 to 5 passes, so {cost_money(hf_pass(g, '720p', n=2))} to "
-        f"{cost_money(hf_pass(g, '720p', n=5))} an episode at 720p. The same 720p pass on Higgsfield's pay-as-you-go API is {cost_money(api_pass('720p'))}. "
-        + (f"At its current {'sale ' if plan(g, HF_MAIN).get('sale') else ''}price, Higgsfield {main_name} is the cheapest 720p pass we found; "
-           f"the next is {next720[0]} at {cost_money(next720[1])}."
-           if hf_first else
-           f"Higgsfield is not the cheapest per pass: {cheap720[0]} is {cost_money(cheap720[1])} at 720p.")
+        f"On a Higgsfield subscription, one pass of a 60-second episode with Seedance 2.5 uses {hf_credits('480p')} credits at 480p, "
+        f"{hf_credits('720p')} at 720p and {hf_credits('1080p')} at 1080p. Subscription credits do not roll over and annual plans bill "
+        f"the year up front, so the least you pay for one 720p pass is {cost_money(cheap1_usd)}, a month of {plan_label(cheap1)}"
+        + ("" if plan_spend.cycles(hf_credits('720p'), cheap1['credits_month']) == 1 else
+           f" ({plan_spend.cycles(hf_credits('720p'), cheap1['credits_month'])} months)")
+        + f". On {main_name} you pay {cost_money(hf_spend(g, '720p'))}{' up front' if plan_spend.is_annual(main) else ''}, which covers up to "
+        f"{plan_spend.covered(main, hf_credits('720p'))} such passes; used in full, a pass is {cost_money(hf_pass(g, '720p'))} of its credits "
+        f"({cost_money(hf_pass(g, '480p'))} at 480p, {cost_money(hf_pass(g, '1080p'))} at 1080p). "
+        f"Few episodes come out right on the first pass. Expect 2 to 5 passes: at least {cost_money(cheap5_usd)} for 5 at 720p, on "
+        f"{plan_label(cheap5)}. Higgsfield's pay-as-you-go API charges {cost_money(api_pass('720p'))} for the same 720p pass, with no plan. "
+        f"Counting what you pay rather than credit value, the cheapest single 720p pass we found is {real720[0][0]} at {cost_money(real720[0][1])}."
     )
 
     a1 = (
-        f"{cost_money(hf_pass(g, '720p'))} per pass at 720p and {cost_money(hf_pass(g, '1080p'))} at 1080p on Higgsfield {main_name}, "
-        f"if you use every credit. With 2 to 5 passes, a 720p episode costs {cost_money(hf_pass(g, '720p', n=2))} to "
-        f"{cost_money(hf_pass(g, '720p', n=5))}. On Higgsfield's API the same pass is {cost_money(api_pass('720p'))} at 720p and "
-        f"{cost_money(api_pass('1080p'))} at 1080p."
+        f"At least {cost_money(cheap1_usd)} on a Higgsfield plan for one 720p pass, on {plan_label(cheap1)}, or {cost_money(api_pass('720p'))} "
+        f"on Higgsfield's pay-as-you-go API ({cost_money(api_pass('1080p'))} at 1080p). Plan credits do not roll over and annual plans bill the "
+        f"year up front, so on {main_name} you pay {cost_money(hf_spend(g, '720p'))} for up to {plan_spend.covered(main, hf_credits('720p'))} passes. "
+        f"Used in full, a pass is {cost_money(hf_pass(g, '720p'))} of {main_name} credits at 720p and {cost_money(hf_pass(g, '1080p'))} at 1080p; "
+        f"2 to 5 passes at 720p are {cost_money(hf_pass(g, '720p', n=2))} to {cost_money(hf_pass(g, '720p', n=5))} of credits, and the least "
+        f"you pay for 5 is {cost_money(cheap5_usd)}, on {plan_label(cheap5)}."
     )
     a_tries = (
         "There is no published average, so treat this as a range. One pass is the best case and rarely the real one. "
@@ -478,16 +540,23 @@ def render(g):
         "made through Higgsfield MCP runs up to 180 seconds. Higgsfield does not publish a fixed price per episode."
     )
     a_api = (
-        f"More. Higgsfield's API bills Seedance 2.5 per second with no plan: {usd4(HF_API['480p'])} at 480p, "
+        f"Per credit used, yes. Higgsfield's API bills Seedance 2.5 per second with no plan: {usd4(HF_API['480p'])} at 480p, "
         f"{usd4(HF_API['720p'])} at 720p and {usd4(HF_API['1080p'])} at 1080p. A 60-second 720p pass is "
-        f"{cost_money(api_pass('720p'))}, {api_pass('720p') / hf_pass(g, '720p'):.1f}× the {main_name} credit cost. "
+        f"{cost_money(api_pass('720p'))}, {api_pass('720p') / hf_pass(g, '720p'):.1f}× the {main_name} credit value. "
+        + (f"For a single pass that is less than the least you pay for a plan, {cost_money(cheap1_usd)} on {plan_label(cheap1)}; "
+           "the plan wins once you use most of its credits. " if api_pass('720p') < cheap1_usd else
+           f"The least you pay for a plan is {cost_money(cheap1_usd)}, on {plan_label(cheap1)}, and its credits cover more than one pass. ")
+        + 
         "The API makes sense for automation, not for one person making a series by hand."
     )
     a_comp = (
         f"Yes. Topview has Drama Studio, invideo has an AI Microdrama agent, OpenArt has an AI Drama Generator built on Director, "
         f"and Picsart has an AI Microdrama agent. Per 60-second pass with Seedance 2.5, Topview Ultra (annual) is "
-        f"{cost_money(comp_pass(COMPETITORS[0], '720p'))} at 720p and invideo (annual) is about {cost_money(comp_pass(COMPETITORS[1], '720p'))}, "
-        f"against {cost_money(hf_pass(g, '720p'))} on Higgsfield. At 1080p the cheapest drama tool is {drama1080[0]} at about {cost_money(drama1080[1])}. "
+        f"{cost_money(comp_pass(COMPETITORS[0], '720p'))} of credits at 720p and invideo (annual) about {cost_money(comp_pass(COMPETITORS[1], '720p'))}, "
+        f"against {cost_money(hf_pass(g, '720p'))} of Higgsfield {main_name} credits. At 1080p the lowest credit value is {drama1080[0]} at about "
+        f"{cost_money(drama1080[1])}. Those are credit values: Topview Ultra bills {cost_money(COMPETITORS[0]['year_usd'])} a year and invideo "
+        f"{cost_money(COMPETITORS[1]['year_usd'])} a year up front, so the least you pay for one episode is that bill, against "
+        f"{cost_money(cheap1_usd)} on Higgsfield {plan_label(cheap1)}. "
         "OpenArt sells Director by the minute without stating the model or resolution, and Picsart publishes no per-episode price."
     )
     a_unlim = deal_copy.hf_draft_unlimited_ended_sentence("the regular video generator and Short Drama Studio") if not deal_copy.hf_draft_unlimited_live(g) else (
@@ -497,7 +566,10 @@ def render(g):
     )
     a_how = (
         f"An episode is {EPISODE_S} seconds of finished vertical video, and a pass is generating all of it once with Seedance 2.5. "
-        "A plan's cost per credit is its monthly price ÷ its monthly credits, so it assumes you use every credit you pay for. "
+        "A plan's cost per credit is its monthly price ÷ its monthly credits, so a credit value assumes you use every credit you pay for. "
+        "What you actually pay is whole credit cycles: subscription credits do not roll over, and annual plans bill 12 months at a time, "
+        "so the least you pay is the plan price × the months of credits a job needs, rounded up to a year on annual billing. "
+        "Extra credit packs are not counted: Higgsfield's pricing page lists none with a price. "
         "Higgsfield plan prices come from our price catalog, checked against Higgsfield's pricing page. "
         "Script analysis, casting and planning cost extra on Higgsfield and are not in the per-pass figures. Competitor figures use each "
         "seller's own credits per second for Seedance 2.5 on its pricing page; their drama tools publish no separate episode price. "
@@ -519,9 +591,9 @@ def render(g):
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>One pass of a 1-minute episode on Higgsfield</b> is {hf_credits('720p')} credits at 720p ({cost_money(hf_pass(g, '720p'))} on {e(main_name)}) and {hf_credits('1080p')} credits at 1080p ({cost_money(hf_pass(g, '1080p'))}).</li>
-<li><b>Expect 2 to 5 passes.</b> At 720p that is {cost_money(hf_pass(g, '720p', n=2))} to {cost_money(hf_pass(g, '720p', n=5))} an episode. Draft at 480p ({hf_credits('480p')} credits a pass) and go to 1080p once.</li>
-<li><b>The API costs more.</b> {cost_money(api_pass('720p'))} for the same 720p pass, {api_pass('720p') / hf_pass(g, '720p'):.1f}× the plan cost.</li>
+<li><b>One 720p pass of a 1-minute episode costs at least {cost_money(cheap1_usd)} on a Higgsfield plan</b> ({e(plan_label(cheap1))}) or {cost_money(api_pass('720p'))} on its API. It uses {hf_credits('720p')} credits, worth {cost_money(hf_pass(g, '720p'))} on {e(main_name)}, but credits do not roll over and {e(main_name)} is {e(plan_spend.bill_phrase(main, cost_money))}.</li>
+<li><b>Expect 2 to 5 passes.</b> Five 720p passes cost at least {cost_money(cheap5_usd)} on {e(plan_label(cheap5))}; their credits are worth {cost_money(hf_pass(g, '720p', n=5))} on {e(main_name)}. Draft at 480p ({hf_credits('480p')} credits a pass) and go to 1080p once.</li>
+<li><b>The API costs more per pass but needs no plan.</b> {cost_money(api_pass('720p'))} for the same 720p pass, {api_pass('720p') / hf_pass(g, '720p'):.1f}× the {e(main_name)} credit value.</li>
 <li>{hf_first_bullet}; fal, Replicate, Runway, Atlas Cloud, Magnific and Krea (Seedance 2.5), and Kling's API, WaveSpeed, Kie.ai and Segmind (Kling 4.0) are compared below. Higgsfield's case is the Short Drama Studio workflow{' and unlimited 480p Seedance 2.5 Draft on annual plans' if deal_copy.hf_draft_unlimited_live(g) else ''}.</li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
@@ -531,7 +603,7 @@ def render(g):
 <h2>What to do next</h2>
 <ul>
 <li><b>Try it.</b> {hf_cta}, upload a script and check the cost on each button before you spend.</li>
-<li><b>Pick a plan.</b> Current plans are on {hf_plans_link}. Ultra on annual billing has the lowest cost per credit.</li>
+<li><b>Pick a plan.</b> Current plans are on {hf_plans_link}. Ultra on annual billing has the lowest cost per credit, but it bills a year up front; for one episode, a month of a monthly plan or the API costs less.</li>
 <li><b>Skip Starter for this.</b> Higgsfield's Starter plan lists “{e(HF_STARTER_QUOTE)}”, not Seedance 2.5.</li>
 <li><b>Compare Seedance 2.5 sellers.</b> <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> lists every per-second price we track.</li>
 <li><b>See current deals.</b> <a href="{root("/deals/")}">See current AI video deals</a>.</li>
@@ -552,14 +624,14 @@ def render(g):
 <h2>Higgsfield subscription: cost per 60-second pass</h2>
 <p>Seedance 2.5 bills the same credits per second whether audio is on or off, and the price grows in a straight line with length.</p>
 {credit_table}
-<p>Each plan's cost per credit, and what one 60-second pass costs on it. The last column is how many 720p passes the plan's monthly credits cover.</p>
+<p>Each plan's cost per credit, the credit value of one 60-second pass, how many 720p passes the monthly credits cover, and the least you pay for one 720p episode. Credits do not roll over, and annual plans are billed 12 months at a time.</p>
 {plan_table}
 
 <h2>{e(faqs[1][0])}</h2>
 <p>{e(a_tries)} <span class="small">Sources: {src(HF_LAUNCH, "Higgsfield launch post")}, quote “{e(HF_LAUNCH_QUOTE)}”; {src(PELTON, "James Pelton")}, quote “{e(PELTON_QUOTE)}”.</span></p>
-<p>Full passes on Higgsfield {e(main_name)}, at {rate_money(main_pc)} a credit:</p>
+<p>Full passes valued at Higgsfield {e(main_name)}'s {rate_money(main_pc)} a credit, and the least you pay on the Higgsfield plan that costs least for them:</p>
 {try_table}
-<p>A cheaper way to spend the tries: draft at 480p and finish once. Three 480p drafts are {draft_credits[3]:,} credits, so three drafts plus one 1080p pass is {draft_credits[3] + hf_credits('1080p'):,} credits ({cost_money(credits_usd(g, draft_credits[3] + hf_credits('1080p')))}), against {hf_credits('1080p') * 3:,} credits for three 1080p passes. Fix one scene at a time when you can: regenerating a 10-second clip at 720p is {HF_CPS['720p'] * 10} credits, not {hf_credits('720p')}.</p>
+<p>A cheaper way to spend the tries: draft at 480p and finish once. Three 480p drafts are {draft_credits[3]:,} credits, so three drafts plus one 1080p pass is {draft_credits[3] + hf_credits('1080p'):,} credits ({cost_money(credits_usd(g, draft_credits[3] + hf_credits('1080p')))} of credits), against {hf_credits('1080p') * 3:,} credits for three 1080p passes. Fix one scene at a time when you can: regenerating a 10-second clip at 720p is {HF_CPS['720p'] * 10} credits, not {hf_credits('720p')}.</p>
 
 <h2>{e(faqs[2][0])}</h2>
 <p>{e(a_studio)} {hf_cta}.</p>
@@ -572,14 +644,14 @@ def render(g):
 
 <h2>{e(faqs[4][0])}</h2>
 <p>{e(a_comp)}</p>
-<p>One 60-second pass with Seedance 2.5, on each seller's cheapest annual tier that includes it. “~” marks figures the seller labels approximate.</p>
+<p>One 60-second pass with Seedance 2.5, on each seller's cheapest annual tier that includes it, as credit value and as the least you pay for one episode. “~” marks figures the seller labels approximate.</p>
 {comp_table}
 <p class="small">Topview and invideo publish credits per second for Seedance 2.5, but not which model their drama tools use for each clip. OpenArt figures are its own “~” minutes of Director per month.</p>
 
 <h2>{e(faqs[5][0])}</h2>
 <p>{e(a_sellers)}</p>
 <h3>Seedance 2.5: one 60-second pass on every seller we track</h3>
-<p>Each cell is the per-second rate × 60. “~” marks rates the seller labels approximate or that we convert from credits. Plan rows assume you use every credit. Rows that need an input video are left out. The Checked column is that seller's last check.</p>
+<p>Each cell is the per-second rate × 60. “~” marks rates the seller labels approximate or that we convert from credits. Plan rows are credit values that assume you use every credit; the plan's bill is under its name. Rows that need an input video are left out. The Checked column is that seller's last check.</p>
 {sd_table}
 <h3>Kling 4.0: one 60-second pass, no input video</h3>
 {k4_table}
@@ -589,7 +661,7 @@ def render(g):
 <p>{e(a_unlim)}</p>
 
 <h2>What this page does not cover</h2>
-<p>Picture quality, voice and music. Script analysis, casting and planning add credits on Higgsfield (one creator's came to {sum(v for _, v in PELTON_STEPS[:3])} credits for one episode). Monthly billing costs more per credit: Higgsfield {e(plan_label(plan(g, 'hf-ultra-monthly')))} is {rate_money(per_credit(plan(g, 'hf-ultra-monthly')))} a credit, so a 720p pass is {cost_money(hf_pass(g, '720p', 'hf-ultra-monthly'))}.</p>
+<p>Picture quality, voice and music. Script analysis, casting and planning add credits on Higgsfield (one creator's came to {sum(v for _, v in PELTON_STEPS[:3])} credits for one episode). Monthly billing costs more per credit: Higgsfield {e(plan_label(plan(g, 'hf-ultra-monthly')))} is {rate_money(per_credit(plan(g, 'hf-ultra-monthly')))} a credit, so a 720p pass is {cost_money(hf_pass(g, '720p', 'hf-ultra-monthly'))} of credits, but you can stop after one month: {cost_money(hf_spend(g, '720p', 'hf-ultra-monthly'))}.</p>
 {next_steps}
 {g["how_block"](a_how)}
 """

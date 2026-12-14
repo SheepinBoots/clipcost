@@ -6,6 +6,7 @@ from data/deals.json via seedance_unlimited_guide.live_windows. Extra
 vendor-page facts that are not catalog rows are labeled as such and cited.
 """
 import seedance_unlimited_guide as unlimited
+import plan_spend  # noqa: E402
 
 PATH = "/guides/cheapest-seedance-2-5/"
 LABEL = "Cheapest Seedance 2.5"
@@ -100,7 +101,7 @@ def blurb(g):
     res = g["shown_resolution"](best)
     return (
         f"The cheapest published Seedance 2.5 rate in the catalog is {rate}/s on "
-        f"{best['platform']} ({res}, {best['variant']}). Credit-plan rates assume every paid credit is used. "
+        f"{best['platform']} ({res}, {best['variant']}){plan_spend.row_clause(g, best)}. Credit-plan rates assume every paid credit is used. "
         "Unlimited windows are capped; they are not $0/s."
     )
 
