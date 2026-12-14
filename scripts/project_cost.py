@@ -53,20 +53,38 @@ RES_ORDER = {"480p": 0, "720p": 1, "768p": 2, "1080p": 3, "2K": 4, "4K": 5, None
 
 
 class Project:
-    def __init__(self, key, label, seconds, hard_share, audio, window_months, unit):
+    def __init__(self, key, label, seconds, hard_share, audio, window_months, unit, count=1):
         self.key, self.label, self.seconds = key, label, seconds
+        self.count = count                  # how many of these (episodes) are made in the window
         self.hard_share = Decimal(str(hard_share))
         self.audio = audio                  # False: the project brings its own sound (prefer audio-off rates)
         self.window = window_months         # production window for plan credits
         self.unit = unit                    # "song", "episode", "film"
+        self.promos = True                  # False: month after month, so first-month prices do not apply
 
     @property
-    def shots(self):
+    def per_shots(self):
+        """Shots in one unit (one song, one episode)."""
         return math.ceil(Decimal(self.seconds) * TRIM / CLIP_S)
 
     @property
+    def per_hard(self):
+        return math.ceil(self.per_shots * self.hard_share)
+
+    @property
+    def shots(self):
+        return self.per_shots * self.count
+
+    @property
     def hard(self):
-        return math.ceil(self.shots * self.hard_share)
+        return self.per_hard * self.count
+
+    def times(self, count, window_months=None, promos=True):
+        """The same project made count times within window_months."""
+        p = Project(self.key, self.label, self.seconds, self.hard_share, self.audio,
+                    window_months or self.window, self.unit, count)
+        p.promos = promos
+        return p
 
     @property
     def easy(self):
@@ -266,7 +284,7 @@ def typed_offers(g):
         enterprise = "enterprise" in (row.get("status") or "").lower()
         why = ("needs a paid membership, left out of the cheapest picks" if member else
                "offline batch with no completion time, left out of the cheapest picks" if batch else
-               "Higgsfield's help center says API access is on the Enterprise plan, left out of the cheapest picks" if enterprise else
+               "Higgsfield's MAGI-2 help page says its API access is on the Enterprise plan, left out of the cheapest picks" if enterprise else
                row.get("status", ""))
         add(line="MAGI-2", seller=row["platform"], kind="payg", res="1080p", rate=Decimal(str(row["usd"])),
             url=row["url"], quote=row["quote"], checked=m2.CHECKED, variant=row.get("variant", ""),
@@ -351,7 +369,7 @@ def _hf_tier_deals(g):
     return sorted(out, key=lambda d: (d.get("verified_date") or "", d["id"]), reverse=True)
 
 
-def plan_choices(g, offer):
+def plan_choices(g, offer, promos=True):
     """Every way to buy credits for an offer: [{"id", "plan", "first", "deal"}].
 
     Catalog tiers that sell the model (an ended sale at its regular price), plus Higgsfield tiers the
@@ -373,7 +391,7 @@ def plan_choices(g, offer):
             for d in _live_hf_deals(g):
                 c = d.get("conditions") or {}
                 if d.get("full_plan_id") == pid and c.get("first_months") == 1 and not d.get("credits_month"):
-                    first = Decimal(str(d["price_after"]))
+                    first = Decimal(str(d["price_after"])) if promos else None
         out.append({"id": pid, "plan": p, "first": first, "deal": None})
     if offer["family"] == "Higgsfield" and ("hf-ultra-annual" in offer["plan_ids"] or "hf-ultra-monthly" in offer["plan_ids"]):
         seen = set()
@@ -388,8 +406,8 @@ def plan_choices(g, offer):
                 seen.add(key)
                 p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (monthly)", "usd_month": d["price_before"],
                      "credits_month": d["credits_month"], "billing": "monthly", "source_url": d.get("source_url")}
-                first = Decimal(str(d["price_after"])) if d["id"] in live else None
-                out.append({"id": d["id"], "plan": p, "first": first, "deal": d if d["id"] in live else None})
+                first = Decimal(str(d["price_after"])) if d["id"] in live and promos else None
+                out.append({"id": d["id"], "plan": p, "first": first, "deal": d if first is not None else None})
             elif c.get("annual_only") and d["id"] in live:
                 seen.add(key)
                 p = {"platform": "Higgsfield", "plan": f"Ultra {k}K (annual)", "usd_month": d["price_after"],
@@ -431,15 +449,25 @@ def price(g, project, offer, scenario):
     if offer["kind"] == "payg":
         return {"usd": offer["rate"] * seconds, "seconds": seconds, "credits": None, "plan_label": None,
                 "months": None, "annual": False}
-    credits = offer["cps"] * seconds
+    best = plan_price(g, offer, offer["cps"] * seconds, project.window, getattr(project, "promos", True))
+    if best:
+        best["seconds"] = seconds
+    return best
+
+
+def plan_price(g, offer, credits, window, promos=True):
+    """Least you pay across a plan seller's tiers for credits within window months, or None.
+
+    promos=False leaves out first-month prices: for work that runs month after month.
+    """
     best = None
-    for ch in plan_choices(g, offer):
-        c = plan_cost(ch, offer["family"], credits, project.window)
+    for ch in plan_choices(g, offer, promos):
+        c = plan_cost(ch, offer["family"], credits, window)
         if c is None:
             continue
         usd, months = c
         if best is None or usd < best["usd"]:
-            best = {"usd": usd, "seconds": seconds, "credits": credits, "plan_label": ch["plan"]["plan"],
+            best = {"usd": usd, "seconds": None, "credits": credits, "plan_label": ch["plan"]["plan"],
                     "months": months, "annual": plan_spend.is_annual(ch["plan"]) or offer["family"] == "Magnific",
                     "first": ch["first"], "deal": ch["deal"], "regular": Decimal(str(ch["plan"]["usd_month"])),
                     "sale": bool(ch["plan"].get("sale")) or ch["deal"] is not None or ch["first"] is not None}
@@ -464,7 +492,10 @@ def pick_audio(offers, project):
                     out.append(dict(o, rank=False, note=(o.get("note") or "") + " Not used: this project " +
                                     ("brings its own sound." if not want else "needs sound.")))
         else:
-            out.extend(grp)
+            for o in grp:
+                if want and o.get("audio") is False and o["rank"]:
+                    o = dict(o, rank=False, note=(o.get("note") or "") + " Not used: this project needs sound.")
+                out.append(o)
     return out
 
 

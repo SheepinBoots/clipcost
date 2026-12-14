@@ -17,12 +17,11 @@ HF_API, sd25_sellers, kling4_sellers, plan_label, sale_note); keep them until th
 to project_cost.
 """
 import datetime
-import math
 from decimal import Decimal
 
-import deal_copy
 import plan_spend
 import project_cost as pc
+import project_page as pp
 import timefmt
 import typed_sales
 
@@ -316,10 +315,7 @@ INVIDEO_FAQ = "https://invideo.io/faq/how-many-ai-video-generations-do-you-need-
 INVIDEO_QUOTE = ("Budget roughly 3 video generations per usable shot and expect about 25% of your clips to reach the final cut. "
                  "· 164 clips were generated and 41 made the cut (a 3-minute animated episode)")
 INVIDEO_CHECKED = "2026-12-14"
-PLAN_NOTES = {
-    "Magnific": "annual plans only: Magnific's monthly plans are not in our price catalog",
-    "Krea": "the Krea plans in our price catalog (Basic, Pro and Max yearly, Pro monthly)",
-}
+PLAN_NOTES = pp.PLAN_NOTES
 
 
 def _table(g):
@@ -330,8 +326,7 @@ def _table(g):
     return g[key]
 
 
-def money(v):
-    return float(v)
+money, who, _usd, _cell_money = pp.money, pp.who, pp.usd, pp.cell_money
 
 
 def page_date(g):
@@ -340,41 +335,12 @@ def page_date(g):
     return max(dates)
 
 
-def who(r, k, cm=None):
-    """'fal', or 'Higgsfield Ultra 6K (monthly), 1st month on sale, then $250.00/mo' for a priced cell."""
-    o, c = r["offer"], r[k]
-    if o["kind"] == "payg":
-        return o["seller"] + (" (estimated rate)" if o["approx"] else "")
-    tail = ""
-    if c.get("first") is not None:
-        tail = ", 1st month on sale" + (f", then {cm(c['regular'])}/mo" if cm else "")
-    elif c.get("annual"):
-        tail = ", billed for the year"
-    elif c.get("sale"):
-        tail = ", sale price"
-    return f"{o['seller']} {c['plan_label']}{tail}"
-
-
-def _usd(r, k):
-    return money(r[k]["usd"])
-
-
-def _cell_money(r, k, cm):
-    """'~' only on pay-as-you-go rates the seller labels approximate; a plan bill is exact."""
-    approx = r["offer"]["approx"] and r["offer"]["kind"] == "payg"
-    return f"{'~' if approx else ''}{cm(r[k]['usd'])}"
-
-
 def _popular(rows):
-    """{line: (row at 1080p or None, row at 720p or None)} for the headline models, usual case."""
-    return {ln: (pc.cheapest(rows, "usual", ["1080p"], ln), pc.cheapest(rows, "usual", ["720p", "768p"], ln))
-            for ln in HEADLINE_LINES}
+    return pp.popular(rows, HEADLINE_LINES)
 
 
 def _range_1080(rows, k="usual"):
-    per = [pc.cheapest(rows, k, ["1080p"], ln) for ln in pc.lines(rows)]
-    per = [r for r in per if r]
-    return min(per, key=lambda r: _usd(r, k)), max(per, key=lambda r: _usd(r, k))
+    return pp.range_at(rows, ("1080p",), k)
 
 
 def blurb(g):
@@ -404,59 +370,27 @@ def description(g):
 
 
 def render(g):
-    e, root, rate_money, cost_money, outbound = g["e"], g["root"], g["rate_money"], g["cost_money"], g["outbound"]
+    e, root, cost_money = g["e"], g["root"], g["cost_money"]
     g["SITEMAP_LASTMOD"][PATH] = page_date(g)
     cm = lambda v: cost_money(money(v))
     P = PROJECT
     rows = _table(g)
     raw_offers = pc.all_offers(g)
-    ht = {s[0]: s for s in pc.SCENARIOS}
-
-    def src(url, text="source"):
-        href, rel = outbound(url)
-        return f'<a href="{e(href)}" rel="{rel}" target="_blank">{e(text)}</a>'
-
-    def details(text, url, label, when=CHECKED, prefix="Page lists"):
-        return (f'<details class="src"><summary>source</summary><div class="math">'
-                f'{e(prefix)}: {e(text)} {src(url, label)} · {e(when)}</div></details>')
-
-    def num(v):
-        v = float(v)
-        return f"{int(v):,}" if v == int(v) else f"{v:,.2f}".rstrip("0").rstrip(".")
-
-    def seller_link(o):
-        if o["seller"].startswith("Higgsfield"):
-            return g["plat_link"](o["seller"], o["url"])
-        return src(o["url"], o["seller"]) if o["url"] else e(o["seller"])
-
-    def W(r, k):
-        return who(r, k, cm)
-
-    def fig(r, k="usual"):
-        aff = " (affiliate link)" if r["offer"]["seller"].startswith("Higgsfield") else ""
-        return f"{_cell_money(r, k, cm)} with {r['offer']['line']} on {W(r, k)}{aff}"
+    C = pp.Ctx(g, P, rows, CHECKED)
+    src, details, num, W, fig = C.src, C.details, pp.num, C.W, C.fig
+    ht = C.ht
 
     # ---------------------------------------------------------- sale notes
-    sale_bits = []
-    main_sale = sale_note(plan(g, HF_MAIN))
-    if main_sale:
-        sale_bits.append(main_sale)
-    deal_ends = sorted({(d.get("end"), bool(d.get("end_is_estimate"))) for d in pc._live_hf_deals(g) if d.get("end")})
-    if deal_ends:
-        end, est = deal_ends[0]
-        sale_bits.append(f"Higgsfield's first-month prices, and its Ultra 6K and 9K sale prices, are due to end "
-                         f"{timefmt.day_label(end)}{' (estimated)' if est else ''}; after that this page uses the regular prices.")
-    sale_text = " ".join(sale_bits)
+    sale_text = pp.sale_text(g, sale_note(plan(g, HF_MAIN)))
 
     # ---------------------------------------------------------- headline figures
     lo = {res: {k: pc.cheapest(rows, k, rs) for k in pc.SCENARIO_KEYS} for res, rs, _ in TABLE_RES}
     lo_plan = pc.cheapest(rows, "usual", ["1080p"], kind="plan")
     payg_u = pc.cheapest(rows, "usual", ["1080p"], kind="payg")
     pop = _popular(rows)
-    gens = {k: P.generations(k) for k in pc.SCENARIO_KEYS}
-    secs = {k: gens[k] * pc.CLIP_S for k in pc.SCENARIO_KEYS}
+    gens = C.gens
     lo1080, hi1080 = _range_1080(rows)
-    u1080, u720 = lo["1080p"]["usual"], lo["720p"]["usual"]
+    u720 = lo["720p"]["usual"]
 
     def pop_text(ln):
         r1, r7 = pop[ln]
@@ -477,65 +411,14 @@ def render(g):
     )
 
     # ---------------------------------------------------------- scenario tables
-    def scen_table(res_key, rs, label):
-        per_line = []
-        for ln in pc.lines(rows):
-            cells = {k: pc.cheapest(rows, k, rs, ln) for k in pc.SCENARIO_KEYS}
-            if all(c is None for c in cells.values()):
-                continue
-            per_line.append((ln, cells))
-        per_line.sort(key=lambda t: (t[1]["usual"] is None, _usd(t[1]["usual"], "usual") if t[1]["usual"] else 0, t[0]))
-        body = ""
-        for ln, cells in per_line:
-            tds = ""
-            for k in pc.SCENARIO_KEYS:
-                r = cells[k]
-                if r is None:
-                    tds += '<td class="num">no seller we track can supply it within a month</td>'
-                    continue
-                tds += f'<td class="num">{_cell_money(r, k, cm)}<span class="assume">{e(W(r, k))}</span></td>'
-            body += f"<tr><td>{e(ln)}</td>{tds}</tr>"
-        shown = {t[0] for t in per_line}
-        why = {}
-        for r in rows:
-            o = r["offer"]
-            if o["line"] in shown:
-                continue
-            if o["res"] in rs and o["legacy"]:
-                why.setdefault(o["line"], "older version")
-            elif o["res"] is None:
-                why.setdefault(o["line"], "resolution not stated")
-            elif o["res"] in rs and not o["rank"]:
-                why.setdefault(o["line"], (o.get("note") or "not ranked").split(",")[0])
-        absent = [ln for ln in pc.lines(rows) if ln not in shown and ln not in why]
-        notes = []
-        if why:
-            notes.append("Not ranked here: " + "; ".join(f"{ln} ({w})" for ln, w in sorted(why.items()))
-                         + ". Their prices are in the per-model tables below.")
-        if absent:
-            notes.append(f"Not sold at {res_key} by any seller we track: {', '.join(absent)}.")
-        miss = "".join(f'<p class="small">{e(n)}</p>' for n in notes)
-        return (f'<div class="tblwrap"><table id="scenarios-{res_key}"><thead><tr><th>Model</th>'
-                + "".join(f"<th>{e(pc.SCENARIO_LABEL[k])}</th>" for k in pc.SCENARIO_KEYS)
-                + f"</tr></thead><tbody>{body}</tbody></table></div>{miss}")
-
-    tables_html = "".join(f"<h3>At {e(label)}</h3>" + scen_table(res_key, rs, label) for res_key, rs, label in TABLE_RES)
+    tables_html = "".join(f"<h3>At {e(label)}</h3>" + C.scen_table(res_key, rs) for res_key, rs, label in TABLE_RES)
 
     # ---------------------------------------------------------- assumptions
-    assume_rows = (
-        f"<tr><td>Finished length</td><td>{SONG_S} seconds</td></tr>"
-        f"<tr><td>Footage generated</td><td>{pc.TRIM}× the finished length, because you trim every clip in the edit</td></tr>"
-        f"<tr><td>Length of each generation</td><td>{pc.CLIP_S} seconds, raised to a seller's minimum or next allowed length where it states one</td></tr>"
-        f"<tr><td>Shots</td><td>{P.shots} ({SONG_S} × {pc.TRIM} ÷ {pc.CLIP_S}, rounded up)</td></tr>"
-        f"<tr><td>Hard shots</td><td>{P.hard} (half): {e(pc.HARD_SHOTS)}</td></tr>"
-        f"<tr><td>Easy shots</td><td>{P.easy}: {e(pc.EASY_SHOTS)}</td></tr>"
-        + "".join(f"<tr><td>{e(pc.SCENARIO_LABEL[k])}</td><td>{ht[k][2]} tries per hard shot, {ht[k][3]} per easy shot: "
-                  f"{gens[k]} generations, {secs[k]:,} seconds billed (about {num(round(P.multiplier(k), 2))} tries per shot)</td></tr>"
-                  for k in pc.SCENARIO_KEYS)
-        + "<tr><td>Sound</td><td>Off where a seller prices it separately: your song is the soundtrack</td></tr>"
+    assume_rows = C.assume_rows(
+        f"{SONG_S} seconds",
+        "<tr><td>Sound</td><td>Off where a seller prices it separately: your song is the soundtrack</td></tr>",
         "<tr><td>Subscriptions</td><td>The credits must come within one month of billing (finish the video in a month); "
-        "annual plans are billed for the whole year</td></tr>"
-    )
+        "annual plans are billed for the whole year</td></tr>")
     assume_table = f'<div class="tblwrap fit"><table id="assumptions"><tbody>{assume_rows}</tbody></table></div>'
 
     a_tries = (
@@ -551,16 +434,8 @@ def render(g):
     )
 
     # ---------------------------------------------------------- plan vs pay as you go
-    ultra_a_raw, ultra_m = plan(g, "hf-ultra-annual"), pc.effective_plan(g, plan(g, "hf-ultra-monthly"))
-    ultra_a = pc.effective_plan(g, ultra_a_raw)
-    monthly = Decimal(str(ultra_m["usd_month"]))
-    annual_bill = Decimal(str(ultra_a["usd_month"])) * 12
-    breakeven = math.ceil(annual_bill / monthly)
-    reg = ((ultra_a.get("sale") or {}).get("regular") or {}).get("usd_month")
-    be_regular = ""
-    if reg:
-        be_reg = math.ceil(Decimal(str(reg)) * 12 / monthly)
-        be_regular = (f" At the regular annual price ({cm(Decimal(str(reg)) * 12)} a year) it is about {be_reg} videos.")
+    ultra_a, ultra_m, annual_bill, monthly, breakeven, reg_bill, be_reg = C.breakeven(plan)
+    be_regular = (f" At the regular annual price ({cm(reg_bill)} a year) it is about {be_reg} videos." if reg_bill else "")
     a_plan = (
         "For one music video, usually pay as you go. A subscription bills whole months, annual plans bill the whole year up "
         "front, and unused Higgsfield and Krea credits do not roll over. "
@@ -573,55 +448,30 @@ def render(g):
 
     # ---------------------------------------------------------- ways to spend less
     tactics = []
-    audio_pairs = {}
-    for o in raw_offers:
-        if o["kind"] != "payg" or o.get("audio") is None or o["legacy"]:
-            continue
-        audio_pairs.setdefault((o["line"], o["seller"], o["res_label"]), {})[o["audio"]] = o
-    audio_lines, seen_a = [], set()
-    for (ln, seller, res), d in sorted(audio_pairs.items(), key=lambda kv: (pc.RES_ORDER.get(kv[1].get(False, kv[1].get(True))["res"], 9), kv[0])):
-        if True in d and False in d and d[False]["res"] is not None and (ln, seller) not in seen_a:
-            on = pc.price(g, P, d[True], "usual")["usd"]
-            off = pc.price(g, P, d[False], "usual")["usd"]
-            if off < on:
-                seen_a.add((ln, seller))
-                audio_lines.append(f"{ln} on {seller} ({res}): {cm(off)} with sound off, {cm(on)} with it on")
+    audio_lines = [f"{ln} on {seller} ({res}): {cm(off)} with sound off, {cm(on)} with it on"
+                   for ln, seller, res, _, _, off, on in C.audio_savings(raw_offers)]
     if audio_lines:
         tactics.append(("Generate without sound where it costs extra",
                         "Your song is the soundtrack, so you do not need generated sound. Some sellers charge less without it "
-                        "(usual case): " + "; ".join(audio_lines[:4]) + ". The tables above already use the sound-off price "
+                        "(usual case): " + "; ".join(audio_lines) + ". The tables above already use the sound-off price "
                         "where a seller lists one. Seedance 2.5 on Higgsfield costs the same either way."))
-    by = {}
-    for o in raw_offers:
-        if o["kind"] == "payg" and o["rank"] and o["res"] in ("480p", "1080p") and o.get("audio") in (None, False):
-            by.setdefault((o["line"], o["seller"]), {})[o["res"]] = o
-    hard_tests = ht["usual"][2] - 2
-    best_low = {}
-    for (ln, seller), d in by.items():
-        if "480p" in d and "1080p" in d:
-            lo_r, hi_r = d["480p"]["rate"], d["1080p"]["rate"]
-            full = Decimal(gens["usual"] * pc.CLIP_S) * hi_r
-            mixed = (Decimal(P.hard * hard_tests * pc.CLIP_S) * lo_r
-                     + Decimal((P.hard * 2 + P.easy * ht["usual"][3]) * pc.CLIP_S) * hi_r)
-            if mixed < full and (ln not in best_low or mixed < best_low[ln][4]):
-                best_low[ln] = (full - mixed, ln, seller, full, mixed)
-    low_lines = sorted(best_low.values(), key=lambda t: (t[1] not in HEADLINE_LINES, -t[0], t[1]))[:4]
+    low_lines, hard_tests = C.low_res_tests(raw_offers, HEADLINE_LINES)
     if low_lines:
         tactics.append(("Try hard shots at 480p, then make the keepers at 1080p",
                         f"In the usual case each hard shot takes {ht['usual'][2]} tries. If the first {hard_tests} are 480p tests of the "
                         "prompt and only the last 2 are at 1080p (a new 1080p generation is a new take, so plan on 2), the usual case "
                         "costs: " + "; ".join(f"{ln} on {seller}: {cm(mixed)} instead of {cm(full)}" for _, ln, seller, full, mixed in low_lines)
                         + ". We compare price, not picture: check that your 480p tests tell you what you need."))
-    sd_payg = pc.cheapest(rows, "usual", ["1080p"], "Seedance 2.5", kind="payg")
-    if sd_payg:
-        per = (ht["usual"][2] - ht["usual"][3]) * pc.CLIP_S
+    swap = C.swap_saving("Seedance 2.5")
+    if swap:
+        sd_payg, per, saved = swap
         tactics.append(("Swap some close-ups for wide shots",
                         f"Each hard shot you turn into an easy one saves {ht['usual'][2] - ht['usual'][3]} generations in the usual case, "
-                        f"{per} seconds of footage: {cm(Decimal(per) * sd_payg['offer']['rate'])} with Seedance 2.5 at 1080p on "
+                        f"{per} seconds of footage: {cm(saved)} with Seedance 2.5 at 1080p on "
                         f"{sd_payg['offer']['seller']}."))
     tactics.append(("Redo one shot, not the whole song",
                     f"Regenerate only the {pc.CLIP_S}-second clip that failed. Every figure on this page assumes you do; "
-                    f"generating all {SONG_S} seconds again costs {SONG_S // pc.CLIP_S} times as much as one shot."))
+                    f"generating the whole song again costs all {P.shots} shots, not one."))
     tactics.append(("Buy a year only if you will use it",
                     f"Higgsfield {plan_label(ultra_a)} is cheaper than {plan_label(ultra_m)} from about {breakeven} videos a year."
                     f"{be_regular} For one video, a monthly plan or pay as you go costs less."))
@@ -688,56 +538,13 @@ def render(g):
         f"{fb_ult[0]} ({cost_money(fb_ult[1])} a month), but publishes no price per video."
     )
     a_sellers = (
-        "Yes. Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
+        "Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
         "xAI and Google, and apps with plans such as Higgsfield, Magnific and Krea. The per-model tables below list every seller "
         "we track. None of the API sellers is a music video tool: you get clips and cut them to the song yourself."
     )
 
     # ---------------------------------------------------------- every seller
-    by_line = {}
-    for r in rows:
-        by_line.setdefault(r["offer"]["line"], []).append(r)
-    order = sorted(by_line, key=lambda ln: (pc.cheapest(rows, "usual", ["720p", "768p", "1080p"], ln) is None,
-                                             _usd(pc.cheapest(rows, "usual", ["720p", "768p", "1080p"], ln), "usual")
-                                             if pc.cheapest(rows, "usual", ["720p", "768p", "1080p"], ln) else 0, ln))
-    detail_html = ""
-    for ln in order:
-        rs = sorted(by_line[ln], key=lambda r: (pc.RES_ORDER.get(r["offer"]["res"], 9), r["offer"]["res_label"],
-                                               _usd(r, "usual") if r["usual"] else 9e9, r["offer"]["seller"]))
-        trs = ""
-        for r in rs:
-            o = r["offer"]
-            rate = (f"{'~' if o['approx'] else ''}{rate_money(money(o['rate']))}/s" if o["kind"] == "payg"
-                    else f"{num(o['cps'])} credits/s on plans")
-            notes = []
-            if o.get("audio") is not None:
-                notes.append(f"sound {'on' if o['audio'] else 'off'}")
-            if o["legacy"]:
-                notes.append("older version, not ranked")
-            if o["res"] is None:
-                notes.append("resolution not stated, not ranked")
-            if o.get("note") and (not o["rank"] and not o["legacy"] and o["res"] is not None or "sound:" in o["note"]):
-                notes.append(o["note"].strip("; "))
-            if o["kind"] == "plan" and o.get("family") in PLAN_NOTES:
-                notes.append(PLAN_NOTES[o["family"]])
-            note = f'<br><span class="small">{e("; ".join(notes))}</span>' if notes else ""
-            order_k = ["usual", "best", "expensive"]
-            cells = "".join(
-                (f'<td class="num">{_cell_money(r, k, cm)}'
-                 + (f'<span class="assume">{e(W(r, k))}</span>' if o["kind"] == "plan" else "") + "</td>")
-                if r[k] else '<td class="num">not within a month</td>' for k in order_k)
-            quote = o.get("quote") or ""
-            srcbit = details(quote, o["url"], o["seller"], o.get("checked") or CHECKED) if quote and o["url"] else ""
-            trs += (f"<tr><td>{seller_link(o)}{note}</td><td>{e(o['res_label'])}</td>{cells}"
-                    f'<td class="num">{e(rate)}</td><td>{srcbit}</td></tr>')
-        c = pc.cheapest(rows, "usual", ["720p", "768p", "1080p"], ln)
-        summary = (f"{ln}: {len(rs)} price{'s' if len(rs) != 1 else ''}"
-                   + (f", usual case from {_cell_money(c, 'usual', cm)} ({c['offer']['res_label']})" if c else ""))
-        detail_html += (
-            f'<details class="more"><summary>{e(summary)}</summary><div class="tblwrap"><table>'
-            "<thead><tr><th>Seller</th><th>Res.</th><th>Usual</th><th>Best</th><th>Expensive</th><th>Price</th>"
-            f"<th>Source</th></tr></thead><tbody>{trs}</tbody></table></div></details>"
-        )
+    detail_html = C.detail_html()
 
     # ---------------------------------------------------------- text blocks
     model_rank = sorted((_usd(r, "usual"), ln, r) for ln in pc.lines(rows)
@@ -782,7 +589,7 @@ def render(g):
 <li><b>Usual case at 1080p: {e(_cell_money(lo1080, 'usual', cm))} to {e(_cell_money(hi1080, 'usual', cm))}</b>, depending on the model. The cheapest 720p route is {e(fig(u720))}.</li>
 <li><b>Retries are most of the bill.</b> The usual case is {gens['usual']} generations for {P.shots} shots, about {num(round(P.multiplier('usual'), 1))} tries per shot.</li>
 <li><b>For one video, pay as you go usually wins.</b> Plans bill whole months or a year up front.</li>
-<li><b>Higgsfield's sale prices end soon.</b> Cells marked “sale price” or “1st month on sale” go back to the regular price after the sale.</li>
+{pp.sale_takeaway(g)}
 <li><b>Lip sync adds {num(lip['best'][0])} to {num(lip['expensive'][0])} Higgsfield credits.</b></li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>

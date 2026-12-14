@@ -21,6 +21,19 @@ def main():
     if [p.generations(k) for k in pc.SCENARIO_KEYS] != [10 * 3 + 6, 10 * 5 + 12, 10 * 8 + 18]:
         errors.append("generations")
 
+    # A series: count episodes, each rounded to whole shots on its own.
+    t = p.times(10, promos=False)
+    if (t.shots, t.hard, t.easy, t.generations("usual")) != (160, 100, 60, 620) or t.promos or not p.promos:
+        errors.append("Project.times")
+
+    # A project with sound never ranks a sound-off price, even when the seller lists no sound-on price.
+    off = {"line": "X", "seller": "S", "kind": "payg", "res_label": "720p", "audio": False, "rank": True, "rate": 1, "note": ""}
+    if pc.pick_audio([off], p)[0]["rank"]:
+        errors.append("sound-off price ranked for a project with sound")
+    quiet = pc.Project("q", "q", 60, "0.5", False, 1, "song")
+    if not pc.pick_audio([off], quiet)[0]["rank"]:
+        errors.append("sound-off price dropped for a project without sound")
+
     # Billed length: minimum and allowed lengths round a 5-second clip up.
     if pc.billed_seconds({"min_s": None, "allowed": None}) != 5:
         errors.append("plain clip")
