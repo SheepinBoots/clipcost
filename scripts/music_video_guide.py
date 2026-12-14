@@ -471,7 +471,7 @@ def render(g):
                         f"{sd_payg['offer']['seller']}."))
     tactics.append(("Redo one shot, not the whole song",
                     f"Regenerate only the {pc.CLIP_S}-second clip that failed. Every figure on this page assumes you do; "
-                    f"generating all {SONG_S} seconds again costs {SONG_S // pc.CLIP_S} times as much as one shot."))
+                    f"generating the whole song again costs all {P.shots} shots, not one."))
     tactics.append(("Buy a year only if you will use it",
                     f"Higgsfield {plan_label(ultra_a)} is cheaper than {plan_label(ultra_m)} from about {breakeven} videos a year."
                     f"{be_regular} For one video, a monthly plan or pay as you go costs less."))
@@ -538,7 +538,7 @@ def render(g):
         f"{fb_ult[0]} ({cost_money(fb_ult[1])} a month), but publishes no price per video."
     )
     a_sellers = (
-        "Yes. Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
+        "Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
         "xAI and Google, and apps with plans such as Higgsfield, Magnific and Krea. The per-model tables below list every seller "
         "we track. None of the API sellers is a music video tool: you get clips and cut them to the song yourself."
     )
@@ -589,7 +589,7 @@ def render(g):
 <li><b>Usual case at 1080p: {e(_cell_money(lo1080, 'usual', cm))} to {e(_cell_money(hi1080, 'usual', cm))}</b>, depending on the model. The cheapest 720p route is {e(fig(u720))}.</li>
 <li><b>Retries are most of the bill.</b> The usual case is {gens['usual']} generations for {P.shots} shots, about {num(round(P.multiplier('usual'), 1))} tries per shot.</li>
 <li><b>For one video, pay as you go usually wins.</b> Plans bill whole months or a year up front.</li>
-<li><b>Higgsfield's sale prices end soon.</b> Cells marked “sale price” or “1st month on sale” go back to the regular price after the sale.</li>
+{pp.sale_takeaway(g)}
 <li><b>Lip sync adds {num(lip['best'][0])} to {num(lip['expensive'][0])} Higgsfield credits.</b></li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>

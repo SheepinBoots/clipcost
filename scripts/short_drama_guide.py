@@ -144,11 +144,14 @@ def sale_note(g, pid=HF_MAIN):
     return music_video_guide.sale_note(plan(g, pid))
 
 
-def _table(g, count=1):
-    """Priced rows for count episodes in a month, cached per build (g is the build's globals)."""
-    key = f"_short_drama_rows_{count}"
+def _table(g, count=1, promos=True):
+    """Priced rows for count episodes in a month, cached per build (g is the build's globals).
+
+    promos=False drops first-month prices: a series runs month after month at the regular price.
+    """
+    key = f"_short_drama_rows_{count}_{promos}"
     if key not in g:
-        g[key] = pc.table(g, PROJECT if count == 1 else PROJECT.times(count))
+        g[key] = pc.table(g, PROJECT if count == 1 and promos else PROJECT.times(count, promos=promos))
     return g[key]
 
 
@@ -166,14 +169,21 @@ def hf_studio_offer(g, res):
     return None
 
 
-def hf_studio(g, res, scenario, project=PROJECT):
-    """Least you pay Higgsfield for an episode in Short Drama Studio: its clips plus the setup steps."""
+def hf_studio(g, res, scenario, project=PROJECT, draft=False):
+    """Least you pay Higgsfield for one episode in Short Drama Studio: its clips plus the setup steps.
+
+    draft=True: every try at 480p, then one pass of every shot at res.
+    """
     o = hf_studio_offer(g, res)
     if not o:
         return None
-    seconds = project.generations(scenario) * pc.billed_seconds(o)
-    credits = o["cps"] * seconds + SETUP_CREDITS * project.count
-    return pc.plan_price(g, o, credits, project.window)
+    if draft:
+        d = hf_studio_offer(g, "480p")
+        credits = (d["cps"] * project.generations(scenario) * pc.billed_seconds(d)
+                   + o["cps"] * project.shots * pc.billed_seconds(o))
+    else:
+        credits = o["cps"] * project.generations(scenario) * pc.billed_seconds(o)
+    return pc.plan_price(g, o, credits + SETUP_CREDITS, project.window)
 
 
 def tool_cost(tool, res, scenario, project=PROJECT):
@@ -227,14 +237,20 @@ def render(g):
     u720 = lo["720p"]["usual"]
     pop = pp.popular(rows, HEADLINE_LINES)
     studio = {res: {k: hf_studio(g, res, k) for k in pc.SCENARIO_KEYS} for res in ("720p", "1080p")}
+    studio_draft = {k: hf_studio(g, "720p", k, draft=True) for k in pc.SCENARIO_KEYS}
+
+    def plan_tail(s):
+        if s.get("first") is not None:
+            return f", 1st month on sale, then {cm(s['regular'])}/mo"
+        if s.get("annual"):
+            return ", billed for the year"
+        return ", sale price" if s.get("sale") else ""
 
     def studio_text(res, k="usual"):
         s = studio[res][k]
         if not s:
             return None
-        tail = f", 1st month on sale, then {cm(s['regular'])}/mo" if s.get("first") is not None else (
-            ", billed for the year" if s.get("annual") else "")
-        return f"{cm(s['usd'])} ({num(s['credits'])} credits, Higgsfield {s['plan_label']}{tail})"
+        return f"{cm(s['usd'])} ({num(s['credits'])} credits, Higgsfield {s['plan_label']}{plan_tail(s)})"
 
     def pop_text(ln):
         r1, r7 = pop[ln]
@@ -248,13 +264,21 @@ def render(g):
     pop_all = "; ".join(t for t in (pop_text(ln) for ln in HEADLINE_LINES) if t)
     st720 = studio_text("720p")
     lead = (
-        f"With the retries dialogue usually takes, a 1-minute AI short drama episode costs {cell(lo1080)} to {cell(hi1080)} "
-        "in generation fees at 1080p, depending on the model, at the cheapest seller of each. "
-        f"The popular models: {pop_all}. "
-        + (f"In Higgsfield Short Drama Studio, which plans the episode and keeps the cast's faces for you, the usual case at "
-           f"720p is {st720}. " if st720 else "")
-        + "Most of the cheapest routes are pay-as-you-go APIs, which give you clips, not an episode: you keep faces "
+        f"A 1-minute AI short drama episode costs {cell(lo1080)} to {cell(hi1080)} in generation fees at 1080p, depending on "
+        f"the model, at the cheapest seller of each. That is our usual case: {gens['usual']} generations for {P.shots} shots. "
+        + (f"In Higgsfield Short Drama Studio, which plans the episode and keeps the cast's faces for you, it is {st720} at "
+           "720p. " if st720 else "")
+        + "Most of the cheapest prices are pay-as-you-go APIs, which give you clips, not an episode: you keep faces "
         f"consistent and cut it yourself. Prices checked {checked_label()}."
+    )
+    pop_table = (
+        '<div class="tblwrap fit"><table id="popular-models"><thead><tr><th>Model</th><th>720p, usual case</th>'
+        "<th>1080p, usual case</th></tr></thead><tbody>"
+        + "".join(f"<tr><td>{e(ln)}</td>"
+                  + "".join((f'<td class="num">{cell(r)}<span class="assume">{e(W(r, "usual"))}</span></td>' if r
+                             else '<td class="num">not sold</td>') for r in (pop[ln][1], pop[ln][0]))
+                  + "</tr>" for ln in HEADLINE_LINES)
+        + "</tbody></table></div>"
     )
 
     tables_html = "".join(f"<h3>At {e(label)}</h3>" + C.scen_table(res_key, rs) for res_key, rs, label in TABLE_RES)
@@ -262,40 +286,48 @@ def render(g):
     # ---------------------------------------------------------- assumptions and tries
     assume_rows = C.assume_rows(
         f"{EPISODE_S} seconds of vertical (9:16) video",
-        "<tr><td>Sound</td><td>On: characters speak. Where a seller prices sound separately we use the price with sound; "
-        "most sellers do not say</td></tr>",
+        "<tr><td>Sound</td><td>Characters speak, so we use the price with sound where a seller lists one. Most sellers do "
+        "not say whether a clip speaks; voice and lip sync are not priced</td></tr>",
         "<tr><td>Subscriptions</td><td>The credits must come within one month of billing; annual plans are billed for the "
         "whole year</td></tr>", hard_text=HARD_SHOTS, easy_text=EASY_SHOTS)
     assume_table = f'<div class="tblwrap fit"><table id="assumptions"><tbody>{assume_rows}</tbody></table></div>'
     cps720 = hf_studio_offer(g, "720p")["cps"]
-    pelton_720 = int(PELTON_720_CLIPS // cps720)
-    best_720_credits = int(gens["best"] * pc.CLIP_S * cps720)
+    cps720 = hf_studio_offer(g, "720p")["cps"]
+    studio_best = studio["720p"]["best"]
     a_tries = (
-        "No seller publishes a retry rate, so these are planning scenarios, not measurements. A drama episode is mostly "
-        f"people talking, so we count {int(P.hard_share * 100)}% of its shots as hard ({HARD_SHOTS}) and the rest as easy "
-        f"({EASY_SHOTS}). The best case is {ht['best'][2]} tries per hard shot and {ht['best'][3]} per easy shot, the usual "
-        f"case {ht['usual'][2]} and {ht['usual'][3]}, the expensive case {ht['expensive'][2]} and {ht['expensive'][3]}: "
-        f"{gens['best']}, {gens['usual']} and {gens['expensive']} generations for {P.shots} shots. Earlier versions of this "
-        f"page planned on {OLD_PASSES} passes of the whole episode; counting tries per shot, and the footage you trim away, "
-        "comes out higher. A short, simple episode can cost less: one creator's Higgsfield Short Drama episode used "
-        f"{PELTON_TOTAL} credits in all, with its clips quoted at {PELTON_720_CLIPS} credits at 720p (about {pelton_720} "
-        f"seconds of footage), against {best_720_credits:,} credits of 720p clips in our best case. Higgsfield's own launch "
-        f"post puts the cost at {HF_LAUNCH_QUOTE}."
+        f"We plan on {gens['best']}, {gens['usual']} or {gens['expensive']} generations for the {P.shots} shots of an "
+        "episode. No seller publishes a retry rate, so these are planning scenarios, not measurements. A drama episode is "
+        f"mostly people talking, so we count {int(P.hard_share * 100)}% of its shots as hard ({HARD_SHOTS}) and the rest as "
+        f"easy ({EASY_SHOTS}). The best case is {ht['best'][2]} tries per hard shot and {ht['best'][3]} per easy shot, the "
+        f"usual case {ht['usual'][2]} and {ht['usual'][3]}, the expensive case {ht['expensive'][2]} and {ht['expensive'][3]}; "
+        "a shot that takes more than 8 tries costs more again. Earlier versions of this page planned on "
+        f"{OLD_PASSES} passes of the whole episode; counting tries per shot, and the footage you trim away, comes out higher. "
+        f"A short, simple episode can come in below our best case. The one real episode we found used {PELTON_TOTAL} credits "
+        "in Higgsfield Short Drama Studio, drafts at 480p, one scene fix and an upscale included; its 720p clips were quoted "
+        f"at {PELTON_720_CLIPS} credits before anything was charged (about {int(PELTON_720_CLIPS // cps720)} seconds). Our "
+        + (f"best case there is {num(studio_best['credits'])} credits. " if studio_best else "best case is more. ")
+        + f"Higgsfield's own launch post puts the cost at {HF_LAUNCH_QUOTE}, without stating a plan, a resolution or a "
+        "number of tries."
     )
 
     # ---------------------------------------------------------- a series
+    # Month after month, so regular prices: a first-month offer applies once.
+    def ser(n):
+        return _table(g, n, promos=False)
+
     series_rows = ""
-    series_cheap = {}
-    for res_key, rs, label in TABLE_RES:
-        for n in SERIES:
-            series_cheap[(res_key, n)] = pc.cheapest(_table(g, n), "usual", rs)
+    series_cheap = {(res_key, n): pc.cheapest(ser(n), "usual", rs) for res_key, rs, _ in TABLE_RES for n in SERIES}
+    plan_wins = []
     for ln in HEADLINE_LINES:
         for res_key, rs, label in TABLE_RES:
             tds = ""
             for n in SERIES:
-                r = pc.cheapest(_table(g, n), "usual", rs, ln)
+                r = pc.cheapest(ser(n), "usual", rs, ln)
                 tds += (f'<td class="num">{cm(r["usual"]["usd"] / n)}<span class="assume">{e(W(r, "usual"))}</span></td>'
                         if r else '<td class="num">no seller we track within a month</td>')
+            last = pc.cheapest(ser(SERIES[-1]), "usual", rs, ln)
+            if last and last["offer"]["kind"] == "plan":
+                plan_wins.append(f"{ln} at {res_key}")
             series_rows += f"<tr><td>{e(ln)}, {e(res_key)}</td>{tds}</tr>"
     for res_key, rs, label in TABLE_RES:
         tds = "".join(f'<td class="num">{cm(series_cheap[(res_key, n)]["usual"]["usd"] / n)}<span class="assume">'
@@ -307,15 +339,19 @@ def render(g):
         + "".join(f"<th>{n} episode{'s' if n > 1 else ''} a month</th>" for n in SERIES)
         + f"</tr></thead><tbody>{series_rows}</tbody></table></div>"
     )
-    hf_month = max(int(ch["plan"]["credits_month"]) for ch in pc.plan_choices(g, hf_studio_offer(g, "720p")))
-    ep_credits_720 = int(gens["usual"] * pc.CLIP_S * cps720)
-    one, ten = series_cheap[("720p", 1)], series_cheap[("720p", SERIES[-1])]
+    hf_month = max(int(ch["plan"]["credits_month"]) for ch in pc.plan_choices(g, hf_studio_offer(g, "720p"), promos=False))
+    ep_credits_720 = int(gens["usual"] * pc.CLIP_S * cps720) + SETUP_CREDITS
+    n_cheap = SERIES[-1]
     a_series = (
-        f"Less per episode only while a plan's credits last. In the usual case one 720p Seedance 2.5 episode is "
-        f"{ep_credits_720:,} Higgsfield credits, and the largest Higgsfield plan we price gives {hf_month:,} a month, so it "
-        f"covers about {hf_month // ep_credits_720} such episodes; past that, the cheapest route is pay as you go again, at the "
-        "same price per episode as one. Unused subscription credits do not roll over. The cheapest 720p route of any model is "
-        f"{cm(one['usual']['usd'])} for one episode and {cm(ten['usual']['usd'] / SERIES[-1])} an episode at {SERIES[-1]} a month."
+        f"At regular prices, making {n_cheap} episodes a month, the cheapest 720p episode of any model is "
+        f"{cm(series_cheap[('720p', n_cheap)]['usual']['usd'] / n_cheap)} and the cheapest 1080p episode "
+        f"{cm(series_cheap[('1080p', n_cheap)]['usual']['usd'] / n_cheap)}, against "
+        f"{cm(series_cheap[('720p', 1)]['usual']['usd'])} and {cm(series_cheap[('1080p', 1)]['usual']['usd'])} for one episode a month. "
+        + (f"At {n_cheap} a month a plan is the cheapest way to make {', '.join(plan_wins)}; for the rest, pay as you go "
+           "stays cheapest. " if plan_wins else f"At {n_cheap} a month pay as you go stays cheapest for every popular model. ")
+        + f"A plan's credits run out fast: one usual 720p episode in Short Drama Studio is about {ep_credits_720:,} Higgsfield "
+        f"credits, and the largest Higgsfield plan we price gives {hf_month:,} a month, enough for {hf_month // ep_credits_720}. "
+        "We price each month on one seller; topping up a plan with pay as you go can cost less, and is not priced here."
     )
 
     # ---------------------------------------------------------- plan vs pay as you go
@@ -328,7 +364,7 @@ def render(g):
         "and unused Higgsfield and Krea credits do not roll over. "
         + (f"In the usual case at 1080p, the cheapest pay-as-you-go route is {fig(payg_u)}, and the cheapest subscription route "
            f"is {fig(lo_plan)}. " if payg_u and lo_plan else "")
-        + f"An annual plan pays off only if you use it most months: Higgsfield {plan_label(ultra_a)} is billed {cm(annual_bill)} "
+        + f"An annual plan pays off only if you use it for months: Higgsfield {plan_label(ultra_a)} is billed {cm(annual_bill)} "
         f"for the year, against {cm(monthly)} for one month of {plan_label(ultra_m)}, so annual is cheaper from about "
         f"{breakeven} months of use a year.{be_regular}"
     )
@@ -345,17 +381,25 @@ def render(g):
     quiet.sort(key=lambda t: (t[1] not in HEADLINE_LINES, -t[0]))
     if quiet:
         tactics.append(("Turn sound off on shots nobody speaks in",
-                        f"Establishing shots, B-roll and reaction shots can be generated silent and laid under the scene's sound "
+                        f"Establishing shots and other shots with no lines can be generated silent and laid under the scene's sound "
                         f"in the edit. In the usual case that is {easy_s} seconds of easy shots; where a seller charges less "
                         "without sound, it saves: " + "; ".join(f"{ln} on {seller} ({res}): {cm(v)}" for v, ln, seller, res in quiet[:4])
                         + ". Seedance 2.5 on Higgsfield costs the same either way."))
     low_lines, tests = C.low_res_tests(raw_offers, HEADLINE_LINES, sound=(None, True))
     if low_lines:
-        tactics.append(("Try dialogue shots at 480p, then make the keepers at 1080p",
-                        f"In the usual case each hard shot takes {ht['usual'][2]} tries. If the first {tests} are 480p tests of the "
-                        "blocking and the line and only the last 2 are at 1080p, the usual case costs: "
+        tactics.append(("Test dialogue shots at 480p, then make the final takes at 1080p",
+                        f"In the usual case each hard shot takes {ht['usual'][2]} tries. If the first {tests} are 480p tests of where "
+                        "the actors stand and how the line plays, and only the last 2 are at 1080p, the usual case costs, at the "
+                        "same seller: "
                         + "; ".join(f"{ln} on {seller}: {cm(mixed)} instead of {cm(full)}" for _, ln, seller, full, mixed in low_lines)
-                        + ". We compare price, not picture: check that your 480p tests tell you what you need."))
+                        + ". On a plan, the saving shows only if it moves you to a smaller plan. We compare price, not picture: "
+                        "check that your 480p tests tell you what you need."))
+    sd_u, sd_d = studio["720p"]["usual"], studio_draft["usual"]
+    if sd_u and sd_d and sd_d["usd"] < sd_u["usd"]:
+        tactics.append(("In Short Drama Studio, draft at 480p and finish once at 720p",
+                        f"Making every try at 480p, then one 720p pass of all {P.shots} shots, takes the usual case from "
+                        f"{num(sd_u['credits'])} to {num(sd_d['credits'])} credits: {cm(sd_d['usd'])} ({sd_d['plan_label']}"
+                        f"{plan_tail(sd_d)}) instead of {cm(sd_u['usd'])}. This is close to how the one real episode we found was made."))
     swap = C.swap_saving("Seedance 2.5")
     if swap:
         sd_payg, per, saved = swap
@@ -364,7 +408,7 @@ def render(g):
                         f"case, {per} seconds of footage: {cm(saved)} with Seedance 2.5 at 1080p on {sd_payg['offer']['seller']}."))
     tactics.append(("Redo one shot, not the whole scene",
                     f"Regenerate only the {pc.CLIP_S}-second clip that failed. Every figure on this page assumes you do; "
-                    f"generating all {EPISODE_S} seconds again costs {EPISODE_S // pc.CLIP_S} times as much as one shot."))
+                    f"generating the whole episode again costs all {P.shots} shots, not one."))
     tactics.append(("Buy a year only if you will use it",
                     f"Higgsfield {plan_label(ultra_a)} is cheaper than {plan_label(ultra_m)} from about {breakeven} months of use "
                     f"a year.{be_regular} For one episode, a monthly plan or pay as you go costs less."))
@@ -384,6 +428,32 @@ def render(g):
             tds += (f'<td class="num">{cm(s["usd"])}<span class="assume">{num(s["credits"])} credits; '
                     f'{e(s["plan_label"] + tail)}</span></td>')
         studio_rows += f"<tr><td>Seedance 2.5, {e(res)}</td>{tds}</tr>"
+    tds = ""
+    for k in pc.SCENARIO_KEYS:
+        s = studio_draft[k]
+        tds += (f'<td class="num">{cm(s["usd"])}<span class="assume">{num(s["credits"])} credits; '
+                f'{e(s["plan_label"] + plan_tail(s))}</span></td>' if s else
+                '<td class="num">more than a month of any Higgsfield plan</td>')
+    studio_rows += f"<tr><td>Tries at 480p, one final pass at 720p</td>{tds}</tr>"
+    # Higgsfield plans that sell Seedance 2.5, and how many usual 720p Studio episodes a month's credits cover.
+    o720 = hf_studio_offer(g, "720p")
+    cps_txt = ", ".join(f"{num(hf_studio_offer(g, r)['cps'])} at {r}" for r in ("480p", "720p", "1080p"))
+    per_ep = studio["720p"]["usual"]["credits"] if studio["720p"]["usual"] else None
+    plan_trs = ""
+    for ch in sorted(pc.plan_choices(g, o720), key=lambda c: (int(c["plan"]["credits_month"]), c["plan"].get("billing", ""))):
+        pl = ch["plan"]
+        price_txt = (f"{cm(ch['first'])} 1st month, then {cm(pl['usd_month'])}/mo" if ch["first"] is not None
+                     else f"{cm(pl['usd_month'])}/mo" + (" billed for the year" if pc.plan_spend.is_annual(pl) else "")
+                     + (", sale price" if pl.get("sale") or ch["deal"] else ""))
+        covers = int(Decimal(str(pl["credits_month"])) // per_ep) if per_ep else 0
+        plan_trs += (f"<tr><td>{e(pl['plan'])}</td><td class=\"num\">{e(price_txt)}</td>"
+                     f"<td class=\"num\">{int(pl['credits_month']):,}</td><td class=\"num\">{covers}</td></tr>")
+    plan_table = (
+        '<div class="tblwrap fit"><table id="hf-plan-table"><thead><tr><th>Higgsfield plan</th><th>Price</th>'
+        f"<th>Credits a month</th><th>Usual 720p episodes a month</th></tr></thead><tbody>{plan_trs}</tbody></table></div>"
+        f'<p class="small">Seedance 2.5 uses {e(cps_txt)} credits a second on Higgsfield, with sound on or off. Credits do not '
+        "roll over. Starter is left out: it lists Seedance 2.0 models only.</p>"
+    )
     studio_table = (
         '<div class="tblwrap"><table id="studio-table"><thead><tr><th>Footage</th>'
         + "".join(f"<th>{e(pc.SCENARIO_LABEL[k])}</th>" for k in pc.SCENARIO_KEYS)
@@ -395,7 +465,7 @@ def render(g):
         "shows its credit cost on the button before you spend, and a Usage counter shows what the project has used. Quality is "
         "480p draft, 720p or 1080p. Higgsfield does not publish a fixed price per episode. Priced with our scenarios, plus "
         f"{SETUP_CREDITS} credits for script analysis, casting and planning (what one creator's episode used), the least you pay "
-        "for one episode is in the table below."
+        "for one episode is in the table below, followed by what each Higgsfield plan gives."
     )
     a_unlim = deal_copy.hf_draft_unlimited_ended_sentence("the regular video generator and Short Drama Studio") if not deal_copy.hf_draft_unlimited_live(g) else (
         "Plus (annual) includes 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p on the Higgsfield "
@@ -405,6 +475,7 @@ def render(g):
 
     # ---------------------------------------------------------- other drama tools
     tool_rows = ""
+    near = []
     for t in DRAMA_TOOLS:
         pre = "~" if t["approx"] else ""
         for res in ("720p", "1080p"):
@@ -412,41 +483,48 @@ def render(g):
             for k in pc.SCENARIO_KEYS:
                 credits, tier, year = tool_cost(t, res, k)
                 if tier is None:
-                    tds += (f'<td class="num">more than a month of its largest plan<span class="assume">'
+                    tds += (f'<td>over a month of the plans we typed<br><span class="small">'
                             f'{pre}{num(round(credits))} credits</span></td>')
-                else:
-                    tds += (f'<td class="num">{cost_money(float(year))}<span class="assume">{pre}{num(round(credits))} credits; '
-                            f'{e(tier)}, billed for the year</span></td>')
-            note = f'<br><span class="small">{e(t["note"])}</span>' if t.get("note") and res == "720p" else ""
-            tool_rows += (f"<tr><td>{src(t['url'], t['seller'])} {src(t['drama_url'], t['tool'])}, {e(res)}{note}</td>{tds}"
-                          f"<td>{details(t['quote'], t['url'], t['seller'] + ' pricing')}</td></tr>")
-    oa_lo = min(a / m for _, a, _, m in OPENART["plans"])
-    oa_hi = max(a / m for _, a, _, m in OPENART["plans"])
+                    continue
+                tds += (f'<td>{cost_money(float(year))}<br><span class="small">{pre}{num(round(credits))} credits; '
+                        f'{e(tier)}, billed for the year</span></td>')
+                smaller = [(name, cmon) for name, _, cmon in t["tiers"] if cmon < credits <= cmon * Decimal("1.05")]
+                if t["approx"] and smaller:
+                    near.append(f"{t['seller']} at {res}, {pc.SCENARIO_LABEL[k].lower()}: {pre}{num(round(credits))} credits, "
+                                f"within 5% of {smaller[0][0]}'s {smaller[0][1]:,}")
+            tool_rows += (f"<tr><td>Seedance 2.5 on {src(t['url'], t['seller'])}, {e(res)}"
+                          f"<br><span class=\"small\">{src(t['drama_url'], t['tool'])} "
+                          f"{details(t['quote'] + (' ' + t['note'] if t.get('note') else ''), t['url'], t['seller'] + ' pricing')}"
+                          f"</span></td>{tds}</tr>")
+    oa_small = min(OPENART["plans"], key=lambda pl: pl[2])
     tool_rows += (
-        f"<tr><td>{src(OPENART['url'], 'OpenArt')} {src(OPENART['drama_url'], 'AI Drama Generator')}</td>"
-        f'<td colspan="3">~{cost_money(oa_lo)} to ~{cost_money(oa_hi)} per minute of Director, billed annually; it does not '
-        "state the model, the resolution or how retries count</td>"
-        f"<td>{details(OPENART['quote'], OPENART['url'], 'OpenArt pricing')}</td></tr>"
-        f"<tr><td>{src(PICSART_DRAMA, 'Picsart')} AI Microdrama agent</td>"
-        '<td colspan="3">no price per episode published</td><td></td></tr>'
+        f"<tr><td>{src(OPENART['url'], 'OpenArt')}<br><span class=\"small\">{src(OPENART['drama_url'], 'AI Drama Generator')} "
+        f"{details(OPENART['quote'], OPENART['url'], 'OpenArt pricing')}</span></td>"
+        f'<td colspan="3">{cost_money(oa_small[2])} for a month of {e(oa_small[0])} on monthly billing, about '
+        f"{oa_small[3]} minutes of Director; it does not state the model, the resolution or how retries count</td></tr>"
+        f"<tr><td>{src(PICSART_DRAMA, 'Picsart')}<br><span class=\"small\">AI Microdrama agent</span></td>"
+        '<td colspan="3">no price per episode published</td></tr>'
     )
     tools_table = (
         '<div class="tblwrap"><table id="drama-tools-table"><thead><tr><th>Tool</th>'
         + "".join(f"<th>{e(pc.SCENARIO_LABEL[k])}</th>" for k in pc.SCENARIO_KEYS)
-        + f"<th>Source</th></tr></thead><tbody>{tool_rows}</tbody></table></div>"
+        + f"</tr></thead><tbody>{tool_rows}</tbody></table></div>"
+        + (f'<p class="small">Close to a smaller plan, on a rate the seller marks approximate: {e("; ".join(near))}.</p>' if near else "")
     )
     a_tools = (
         "Yes. Topview has Drama Studio, invideo an AI Microdrama agent, OpenArt an AI Drama Generator built on its Director, and "
         "Picsart an AI Microdrama agent. Topview and invideo publish credits per second for Seedance 2.5 but not which model "
-        "their drama tools use for each clip, so we price the same generations with their Seedance 2.5 rates. Their plans are "
-        "billed a year at a time and give credits month by month, so an episode must fit in one month's credits. OpenArt "
-        "sells Director by the minute without stating the model or resolution, and Picsart publishes no per-episode price."
+        "their drama tools use for each clip, so the rows below price our scenarios at their Seedance 2.5 rates. We typed only "
+        "their annual plans, which give credits month by month, so an episode must fit in one month's credits and the price is "
+        "the year's bill. Higgsfield's figures above use its monthly plans, so for a single episode the two are not like for "
+        "like. OpenArt sells Director by the minute without stating the model or resolution, and Picsart publishes no "
+        "per-episode price."
     )
 
     # ---------------------------------------------------------- every seller
     detail_html = C.detail_html()
     a_sellers = (
-        "Yes. Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
+        "Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
         "xAI and Google, and apps with plans such as Higgsfield, Magnific and Krea. The per-model tables below list every seller "
         "we track. None of the API sellers is a drama studio: you write the shots, keep faces consistent and cut the episode yourself."
     )
@@ -492,14 +570,16 @@ def render(g):
     ]
 
     st_usual = studio["720p"]["usual"]
+    ser_bullet = (f"<li><b>Making {SERIES[-1]} episodes a month, at regular prices,</b> the cheapest 720p episode is "
+                  f"{e(cm(series_cheap[('720p', SERIES[-1])]['usual']['usd'] / SERIES[-1]))}"
+                  + (f"; a plan is cheapest for {e(', '.join(plan_wins))}" if plan_wins else "") + ".</li>\n")
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>Usual case at 1080p: {e(cell(lo1080))} to {e(cell(hi1080))}</b> an episode, depending on the model. The cheapest 720p route is {e(fig(u720))}.</li>
+<li><b>Usual case at 1080p: {e(cell(lo1080))} to {e(cell(hi1080))}</b> an episode, depending on the model. The cheapest 720p price is {e(fig(u720))}.</li>
 <li><b>Retries are most of the bill.</b> The usual case is {gens['usual']} generations for {P.shots} shots, about {num(round(P.multiplier('usual'), 1))} tries per shot.</li>
-""" + (f"""<li><b>Higgsfield Short Drama Studio, usual case at 720p: {e(cm(st_usual['usd']))}</b>, with the cast and planning steps included.</li>
-""" if st_usual else "") + """<li><b>A series costs less per episode only while a plan's credits last.</b> Past a few episodes a month, pay as you go is cheapest again.</li>
-<li><b>Higgsfield's sale prices end soon.</b> Cells marked “sale price” or “1st month on sale” go back to the regular price after the sale.</li>
+""" + (f"""<li><b>Higgsfield Short Drama Studio, usual case at 720p: {e(cm(st_usual['usd']))}</b> ({e(st_usual['plan_label'] + plan_tail(st_usual))}), with the cast and planning steps included.</li>
+""" if st_usual else "") + ser_bullet + f"""{pp.sale_takeaway(g)}
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
 </div>"""
@@ -525,7 +605,8 @@ def render(g):
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
-<p>Each cell is the least you pay for that model in that scenario, at the seller and plan named under it. “~” marks a rate the seller labels approximate.</p>
+{pop_table}
+<p>Every model below: each cell is the least you pay for that model in that scenario, among the sellers we track that state a resolution, at the seller and plan named under it. “~” marks a rate the seller labels approximate.</p>
 {tables_html}
 
 <h2>{e(faqs[1][0])}</h2>
@@ -534,7 +615,7 @@ def render(g):
 
 <h2>{e(faqs[2][0])}</h2>
 <p>{e(a_series)}</p>
-<p>The least you pay per episode, usual case, when you make several episodes in one month.</p>
+<p>The least you pay per episode, usual case, when you make several episodes in one month, month after month: regular prices, because a first-month offer applies once.</p>
 {series_table}
 
 <h2>{e(faqs[3][0])}</h2>
@@ -549,6 +630,7 @@ def render(g):
 <h2>{e(faqs[5][0])}</h2>
 <p>{e(a_studio)} {hf_cta}.</p>
 {studio_table}
+{plan_table}
 <p class="small">Sources: {src(HF_SD_BLOG, "Short Drama Studio walkthrough")} (Nov 15, 2026), {src(HF_SD_HOWTO, "how to make an AI short drama series")} (Nov 17, 2026), {src(PELTON, "James Pelton")} (script analysis {PELTON_STEPS[0][1]}, cast {PELTON_STEPS[1][1]} and planning {PELTON_STEPS[2][1]} credits).</p>
 
 <h2>{e(faqs[6][0])}</h2>

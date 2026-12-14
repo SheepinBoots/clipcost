@@ -94,6 +94,19 @@ def main():
     if guide.SETUP_CREDITS != 20 + 24 + 76:
         errors.append("setup credits changed")
 
+    # The series table uses regular prices: a first-month offer applies once.
+    series = re.search(r'id="series-table".*?</table>', raw, re.S).group(0)
+    if "1st month on sale" in series:
+        errors.append("series table uses a first-month price")
+    if "Tries at 480p, one final pass at 720p" not in raw:
+        errors.append("Studio draft row missing")
+    if 'id="popular-models"' not in raw or 'id="hf-plan-table"' not in raw:
+        errors.append("popular-models or Higgsfield plan table missing")
+    draft_credits = (Decimal(str(mv.HF_CPS["sd25-480p"])) * usual_s
+                     + Decimal(str(mv.HF_CPS["sd25-720p"])) * p.shots * 5 + guide.SETUP_CREDITS)
+    if f"{int(draft_credits):,} credits" not in text:
+        errors.append(f"Studio draft usual {int(draft_credits):,} credits missing")
+
     # Drama tools: Topview Ultra's monthly 500 credits cover the usual 720p episode, billed for the year.
     tv = guide.DRAMA_TOOLS[0]
     tv_credits = tv["cps"]["720p"] * usual_s
@@ -102,9 +115,10 @@ def main():
 
     # The lead gives what you pay and keeps the API caveat.
     lead = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r'<p class="lead">(.*?)</p>', raw, re.S).group(1)))
+    popular = re.search(r'id="popular-models".*?</table>', raw, re.S)
     for ln in guide.HEADLINE_LINES:
-        if ln not in lead:
-            errors.append(f"lead does not name {ln}")
+        if not popular or f"<td>{html.escape(ln)}</td>" not in popular.group(0):
+            errors.append(f"popular-models table does not name {ln}")
     if "Batch" in lead:
         errors.append("lead names an offline batch route")
     if "cut it yourself" not in lead:

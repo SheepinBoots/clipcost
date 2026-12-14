@@ -67,6 +67,16 @@ def range_at(rows, res=("1080p",), k="usual"):
     return min(per, key=lambda r: usd(r, k)), max(per, key=lambda r: usd(r, k))
 
 
+def sale_takeaway(g):
+    """The takeaway about Higgsfield sale prices, or "" when no Higgsfield deal is live."""
+    ends = sorted({(d.get("end"), bool(d.get("end_is_estimate"))) for d in pc._live_hf_deals(g) if d.get("end")})
+    if not ends:
+        return ""
+    end, est = ends[0]
+    return (f"<li><b>Some Higgsfield prices here are sale prices.</b> Cells marked “sale price” or “1st month on sale” are due "
+            f"to go back to the regular price {timefmt.day_label(end)}{' (estimated)' if est else ''}.</li>")
+
+
 def sale_text(g, main_sale):
     bits = [main_sale] if main_sale else []
     ends = sorted({(d.get("end"), bool(d.get("end_is_estimate"))) for d in pc._live_hf_deals(g) if d.get("end")})
@@ -130,7 +140,10 @@ class Ctx:
                 if r is None:
                     tds += f'<td class="num">no seller we track can supply it within {window}</td>'
                     continue
-                tds += f'<td class="num">{cell_money(r, k, self.cm)}<span class="assume">{e(self.W(r, k))}</span></td>'
+                snd = ""
+                if self.P.audio:
+                    snd = "; with sound" if r["offer"].get("audio") else "; sound not stated"
+                tds += f'<td class="num">{cell_money(r, k, self.cm)}<span class="assume">{e(self.W(r, k) + snd)}</span></td>'
             body += f"<tr><td>{e(ln)}</td>{tds}</tr>"
         shown = {t[0] for t in per_line}
         why = {}
@@ -145,10 +158,25 @@ class Ctx:
             elif o["res"] in rs and not o["rank"]:
                 why.setdefault(o["line"], (o.get("note") or "not ranked").split(",")[0])
         absent = [ln for ln in pc.lines(rows) if ln not in shown and ln not in why]
+        # Shown models with a cheaper price we cannot rank because the seller states no resolution.
+        under = []
+        for ln, cells in per_line:
+            u = cells["usual"]
+            if not u:
+                continue
+            cheaper = [r for r in rows if r["offer"]["line"] == ln and r["offer"]["res"] is None and r["usual"]
+                       and r["usual"]["usd"] < u["usual"]["usd"]
+                       and (not self.P.audio or r["offer"].get("audio") is not False)]
+            if cheaper:
+                c = min(cheaper, key=lambda r: r["usual"]["usd"])
+                under.append(f"{ln}: {c['offer']['seller']} sells it for {cell_money(c, 'usual', self.cm)} in the usual case "
+                             "without stating a resolution")
         notes = []
         if why:
             notes.append("Not ranked here: " + "; ".join(f"{ln} ({w})" for ln, w in sorted(why.items()))
                          + ". Their prices are in the per-model tables below.")
+        if under:
+            notes.append("Cheaper, but not ranked: " + "; ".join(under) + ".")
         if absent:
             notes.append(f"Not sold at {res_key} by any seller we track: {', '.join(absent)}.")
         miss = "".join(f'<p class="small">{e(n)}</p>' for n in notes)
@@ -160,7 +188,7 @@ class Ctx:
     def assume_rows(self, unit_s, sound_row, window_row, count_row="", hard_text=pc.HARD_SHOTS, easy_text=pc.EASY_SHOTS):
         """The rows every guide shows; the guide adds its own sound and plan-window rows."""
         e, P, ht = self.e, self.P, self.ht
-        share = {Decimal("0.5"): "half"}.get(P.hard_share, f"{int(P.hard_share * 100)}%")
+        share = {Decimal("0.5"): "half"}.get(P.hard_share, f"{int(P.hard_share * 100)}% of each {P.unit}'s shots, rounded up")
         per = P.per_shots
         return (
             f"<tr><td>Finished length</td><td>{e(unit_s)}</td></tr>"
