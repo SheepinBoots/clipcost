@@ -53,20 +53,35 @@ RES_ORDER = {"480p": 0, "720p": 1, "768p": 2, "1080p": 3, "2K": 4, "4K": 5, None
 
 
 class Project:
-    def __init__(self, key, label, seconds, hard_share, audio, window_months, unit):
+    def __init__(self, key, label, seconds, hard_share, audio, window_months, unit, count=1):
         self.key, self.label, self.seconds = key, label, seconds
+        self.count = count                  # how many of these (episodes) are made in the window
         self.hard_share = Decimal(str(hard_share))
         self.audio = audio                  # False: the project brings its own sound (prefer audio-off rates)
         self.window = window_months         # production window for plan credits
         self.unit = unit                    # "song", "episode", "film"
 
     @property
-    def shots(self):
+    def per_shots(self):
+        """Shots in one unit (one song, one episode)."""
         return math.ceil(Decimal(self.seconds) * TRIM / CLIP_S)
 
     @property
+    def per_hard(self):
+        return math.ceil(self.per_shots * self.hard_share)
+
+    @property
+    def shots(self):
+        return self.per_shots * self.count
+
+    @property
     def hard(self):
-        return math.ceil(self.shots * self.hard_share)
+        return self.per_hard * self.count
+
+    def times(self, count, window_months=None):
+        """The same project made count times within window_months."""
+        return Project(self.key, self.label, self.seconds, self.hard_share, self.audio,
+                       window_months or self.window, self.unit, count)
 
     @property
     def easy(self):
@@ -431,15 +446,22 @@ def price(g, project, offer, scenario):
     if offer["kind"] == "payg":
         return {"usd": offer["rate"] * seconds, "seconds": seconds, "credits": None, "plan_label": None,
                 "months": None, "annual": False}
-    credits = offer["cps"] * seconds
+    best = plan_price(g, offer, offer["cps"] * seconds, project.window)
+    if best:
+        best["seconds"] = seconds
+    return best
+
+
+def plan_price(g, offer, credits, window):
+    """Least you pay across a plan seller's tiers for credits within window months, or None."""
     best = None
     for ch in plan_choices(g, offer):
-        c = plan_cost(ch, offer["family"], credits, project.window)
+        c = plan_cost(ch, offer["family"], credits, window)
         if c is None:
             continue
         usd, months = c
         if best is None or usd < best["usd"]:
-            best = {"usd": usd, "seconds": seconds, "credits": credits, "plan_label": ch["plan"]["plan"],
+            best = {"usd": usd, "seconds": None, "credits": credits, "plan_label": ch["plan"]["plan"],
                     "months": months, "annual": plan_spend.is_annual(ch["plan"]) or offer["family"] == "Magnific",
                     "first": ch["first"], "deal": ch["deal"], "regular": Decimal(str(ch["plan"]["usd_month"])),
                     "sale": bool(ch["plan"].get("sale")) or ch["deal"] is not None or ch["first"] is not None}
