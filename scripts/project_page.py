@@ -42,7 +42,7 @@ def who(r, k, cm=None):
     if c.get("first") is not None:
         tail = ", 1st month on sale" + (f", then {cm(c['regular'])}/mo" if cm else "")
     elif c.get("annual"):
-        tail = ", billed for the year"
+        tail = ", billed for the year" + (", sale price" if c.get("sale") else "")
     elif c.get("sale"):
         tail = ", sale price"
     return f"{o['seller']} {c['plan_label']}{tail}"
