@@ -42,16 +42,25 @@ def who(r, k, cm=None):
     if c.get("first") is not None:
         tail = ", 1st month on sale" + (f", then {cm(c['regular'])}/mo" if cm else "")
     elif c.get("annual"):
-        tail = ", billed for the year"
+        tail = ", billed for the year" + (", sale price" if c.get("sale") else "")
     elif c.get("sale"):
         tail = ", sale price"
+    if not c.get("annual") and (c.get("months") or 1) > 1:
+        tail += f", {c['months']} months"
+    if o["approx"]:
+        tail += " (estimated credit rate)"
     return f"{o['seller']} {c['plan_label']}{tail}"
 
 
 def cell_money(r, k, cm):
-    """'~' only on pay-as-you-go rates the seller labels approximate; a plan bill is exact."""
+    """'~' only on pay-as-you-go rates the seller labels approximate; a plan bill is exact (who() flags an estimated credit rate)."""
     approx = r["offer"]["approx"] and r["offer"]["kind"] == "payg"
     return f"{'~' if approx else ''}{cm(r[k]['usd'])}"
+
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
 def popular(rows, lines):
@@ -74,7 +83,8 @@ def sale_takeaway(g):
         return ""
     end, est = ends[0]
     return (f"<li><b>Some Higgsfield prices here are sale prices.</b> Cells marked “sale price” or “1st month on sale” are due "
-            f"to go back to the regular price {timefmt.day_label(end)}{' (estimated)' if est else ''}.</li>")
+            f"to end {timefmt.day_label(end)}{' (estimated)' if est else ''}. After that those cells use regular prices, "
+            "or another plan where a sale tier is no longer sold.</li>")
 
 
 def sale_text(g, main_sale):
@@ -118,8 +128,7 @@ class Ctx:
         return who(r, k, self.cm)
 
     def fig(self, r, k="usual"):
-        aff = " (affiliate link)" if r["offer"]["seller"].startswith("Higgsfield") else ""
-        return f"{cell_money(r, k, self.cm)} with {r['offer']['line']} on {self.W(r, k)}{aff}"
+        return f"{cell_money(r, k, self.cm)} with {r['offer']['line']} on {self.W(r, k)}"
 
     # ------------------------------------------------------------------ scenario tables
     def scen_table(self, res_key, rs, rows=None, table_id=None):
@@ -138,7 +147,7 @@ class Ctx:
             for k in pc.SCENARIO_KEYS:
                 r = cells[k]
                 if r is None:
-                    tds += f'<td class="num">no seller we track can supply it within {window}</td>'
+                    tds += f'<td class="num">no seller that states a resolution can supply it within {window}</td>'
                     continue
                 snd = ""
                 if self.P.audio:
@@ -151,7 +160,9 @@ class Ctx:
             o = r["offer"]
             if o["line"] in shown:
                 continue
-            if o["res"] in rs and o["legacy"]:
+            if o["res"] in rs and o["rank"] and not o["legacy"]:
+                why[o["line"]] = f"plan credits cannot cover it within {window}"
+            elif o["res"] in rs and o["legacy"]:
                 why.setdefault(o["line"], "older version")
             elif o["res"] is None:
                 why.setdefault(o["line"], "resolution not stated")
@@ -257,7 +268,7 @@ class Ctx:
         return out
 
     # ------------------------------------------------------------------ ways to spend less
-    def audio_savings(self, raw_offers, limit=4):
+    def audio_savings(self, raw_offers, limit=4, prefer=None):
         """['Kling 3.0 on fal (1080p): $x with sound off, $y with it on', ...], usual case."""
         pairs = {}
         for o in raw_offers:
@@ -265,7 +276,9 @@ class Ctx:
                 continue
             pairs.setdefault((o["line"], o["seller"], o["res_label"]), {})[o["audio"]] = o
         out, seen = [], set()
-        for (ln, seller, res), d in sorted(pairs.items(), key=lambda kv: (pc.RES_ORDER.get(kv[1].get(False, kv[1].get(True))["res"], 9), kv[0])):
+        for (ln, seller, res), d in sorted(pairs.items(), key=lambda kv: (
+                kv[1].get(False, kv[1].get(True))["res"] != prefer if prefer else False,
+                pc.RES_ORDER.get(kv[1].get(False, kv[1].get(True))["res"], 9), kv[0])):
             if True in d and False in d and d[False]["res"] is not None and (ln, seller) not in seen:
                 on = pc.price(self.g, self.P, d[True], "usual")["usd"]
                 off = pc.price(self.g, self.P, d[False], "usual")["usd"]

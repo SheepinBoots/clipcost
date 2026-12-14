@@ -17,6 +17,7 @@ HF_API, sd25_sellers, kling4_sellers, plan_label, sale_note); keep them until th
 to project_cost.
 """
 import datetime
+import os
 from decimal import Decimal
 
 import plan_spend
@@ -288,6 +289,8 @@ def sale_note(p, now=None):
     sale = p.get("sale")
     if not sale or not sale.get("ends_at"):
         return ""
+    if now is None and os.environ.get("VIDFARE_NOW"):  # the test hook deals.py honours
+        now = datetime.datetime.fromisoformat(os.environ["VIDFARE_NOW"].replace("Z", "+00:00"))
     now = now or datetime.datetime.now(datetime.timezone.utc)
     end = datetime.datetime.fromisoformat(sale["ends_at"].replace("Z", "+00:00"))
     if end <= now:

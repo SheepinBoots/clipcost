@@ -1,28 +1,21 @@
 """Guide: AI movie generator cost, short films and features priced.
 
-Imported by scripts/build_site.py. Prices film-length runtimes, not clips: a
-5-minute short, a 20-minute short and a 90-minute feature. Higgsfield's
-subscription first, then how many months of plan credits a feature takes, then
-the number of passes a film can take, then the same footage on Higgsfield's
-pay-as-you-go API and on every other seller we track.
+Imported by scripts/build_site.py. Prices film-length runtimes (a 5-minute short, a 20-minute short
+and a 90-minute feature) as whole projects with project_cost: shots x tries, at every seller of every
+model we track, as what a buyer actually pays (pay-as-you-go per second; plans as whole bills within
+a production window, no rollover, annual plans billed for the year).
 
-Nothing here is typed in twice. Higgsfield plan prices and credits come from
-data/prices.json (plans hf-*), so a sale price switches back to the regular
-price when the daily check sees it end. Credits per second, Higgsfield API
-rates and the Seedance 2.5 / Kling 4.0 seller lists come from the music video
-guide (music_video_guide), which quotes Higgsfield's own cost estimator and
-the catalog rows. Unlike the short drama guide (one 60-second vertical
-episode), the unit here is a finished film, priced per finished minute.
-
-A "pass" is generating every second of the film once. Passes are a planning
-range, not a measured rate. The page makes no claim about output quality.
+Nothing here types a price. Plan prices and credits come from data/prices.json and data/deals.json;
+pay-as-you-go rates from the catalog and the typed, quoted seller lists project_cost reads (Kling 4.0,
+HappyWan, MAGI-2, Higgsfield's web-app credits). Tries are planning scenarios, not a measured rate. The
+page makes no claim about output quality.
 """
-import math
 from decimal import Decimal
 
 import deal_copy
-import plan_spend
 import music_video_guide as mv
+import project_cost as pc
+import project_page as pp
 import timefmt
 
 PATH = "/guides/ai-movie-generator-cost/"
@@ -30,34 +23,39 @@ LABEL = "AI film cost"
 PHRASE = "AI movie generator cost: short films and features priced"
 QUESTION = "What does an AI short film or movie cost?"
 
-# Credit rates, API rates and seller lists are the music video guide's, read at its CHECKED_AT.
 CHECKED = mv.CHECKED
 CHECKED_AT = mv.CHECKED_AT
-
-# (key, label, seconds of finished film)
-RUNTIMES = [("short5", "5-minute short", 300), ("short20", "20-minute short", 1200), ("feature", "90-minute feature", 5400)]
-RUNTIME_S = {k: s for k, _, s in RUNTIMES}
-RUNTIME_LABEL = {k: label for k, label, _ in RUNTIMES}
 # Re-quoted live for this page through Higgsfield's cost estimator (16:9, no input media). They match HF_CPS.
 RECHECKED = "2026-12-14"
 RECHECKED_AT = "Dec 14, 2026, 1:25 PM ET (10:25 AM PT)"
 RECHECK_QUOTE = "Kling 4.0, 1080p: 10 s 37.5 credits · 30 s 112.5 credits; Seedance 2.5, 720p: 10 s 70 credits"
-SHOT_S = 10  # a 10-second clip, the length Higgsfield's estimator was quoted at
 
 HF_PRICING = mv.HF_PRICING
-HF_API_SD25 = mv.HF_API_SD25
-HF_API_KLING4 = mv.HF_API_KLING4
 HF_PLAN_IDS = mv.HF_PLAN_IDS
 HF_MAIN = mv.HF_MAIN
 HF_STARTER_QUOTE = mv.HF_STARTER_QUOTE
-HF_FOOTAGE = mv.HF_FOOTAGE
 HF_CPS = mv.HF_CPS
-HF_LABEL = mv.HF_LABEL
 HF_CPS_QUOTE = mv.HF_CPS_QUOTE
-HF_API = mv.HF_API
 
-TRIES = [1, 2, 3, 5]
-SD25_RES = mv.SD25_RES
+# (key, label, seconds of finished film, production window in months)
+RUNTIMES = [("short5", "5-minute short", 300, 1), ("short20", "20-minute short", 1200, 2),
+            ("feature", "90-minute feature", 5400, 6)]
+RUNTIME_S = {k: s for k, _, s, _ in RUNTIMES}
+RUNTIME_LABEL = {k: label for k, label, _, _ in RUNTIMES}
+# A film mixes dialogue close-ups with wides and B-roll: half the shots count as hard.
+PROJECTS = {k: pc.Project(f"film-{k}", label, s, hard_share="0.5", audio=True, window_months=w, unit="film")
+            for k, label, s, w in RUNTIMES}
+# The same films at regular prices: the headline must not rest on a sale that ends in days.
+REGULAR = {k: P.times(1, promos="none") for k, P in PROJECTS.items()}
+TABLE_RES = [("1080p", ["1080p"], "1080p"), ("720p", ["720p", "768p"], "720p (768p for Hailuo and MiniMax)")]
+HEADLINE_LINES = ["Seedance 2.5", "Kling 4.0", "Veo 3.1"]
+HARD_SHOTS = "close-ups, dialogue, hands, recurring characters and fast action"
+EASY_SHOTS = "wide and establishing shots, landscapes and B-roll"
+OLD_PASSES = "2 to 3"  # what earlier versions of this page planned for: whole-film passes
+DETAIL_RUNTIME = "short20"  # the per-seller tables price this runtime
+
+INVIDEO_FAQ = mv.INVIDEO_FAQ
+INVIDEO_CHECKED = mv.INVIDEO_CHECKED
 
 
 def checked_label():
@@ -68,124 +66,49 @@ def plan(g, pid):
     return g["plans"][pid]
 
 
-def per_credit(p):
-    return p["usd_month"] / p["credits_month"]
-
-
 def plan_label(p):
     return mv.plan_label(p)
 
 
-def sale_note(g, pid=HF_MAIN):
-    return mv.sale_note(plan(g, pid))
+def _table(g, key):
+    """Priced rows for one runtime, cached per build (g is the build's globals)."""
+    k = f"_film_rows_{key}"
+    if k not in g:
+        g[k] = pc.table(g, PROJECTS[key])
+    return g[k]
 
 
-def hf_credits(key, runtime):
-    """Higgsfield credits for one pass of a runtime (key into HF_CPS, runtime key or seconds)."""
-    seconds = RUNTIME_S[runtime] if isinstance(runtime, str) else runtime
-    return float(Decimal(str(HF_CPS[key])) * seconds)
-
-
-def credits_usd(g, credits, pid=HF_MAIN):
-    """Exact dollars for a credit count on a catalog plan (Decimal math, so half-cents round as written)."""
-    p = plan(g, pid)
-    return float(Decimal(str(credits)) * Decimal(str(p["usd_month"])) / Decimal(str(p["credits_month"])))
-
-
-def hf_pass(g, key, runtime, pid=HF_MAIN, n=1):
-    return credits_usd(g, hf_credits(key, runtime) * n, pid)
-
-
-def api_pass(key, runtime, n=1):
-    return float(Decimal(str(HF_API[key])) * RUNTIME_S[runtime] * n)
-
-
-def usd(rate, seconds):
-    return float(Decimal(str(rate)) * seconds)
-
-
-def minutes_per_month(p, key):
-    """Finished minutes one month of a plan's credits covers, one pass, at a footage key."""
-    return p["credits_month"] / (HF_CPS[key] * 60)
-
-
-def months_for(p, key, runtime="feature", n=1):
-    """Months of a plan's credits one runtime takes, n passes."""
-    return hf_credits(key, runtime) * n / p["credits_month"]
-
-
-def cycles(p, key, runtime, n=1):
-    """Whole credit cycles of a plan that n passes need. Subscription credits do not roll over."""
-    return math.ceil(hf_credits(key, runtime) * n / p["credits_month"])
-
-
-def min_spend(g, pid, key, runtime, n=1):
-    """The least you actually pay a plan for n passes: whole credit cycles, and annual plans bill 12 at a time."""
-    return plan_spend.min_spend(plan(g, pid), hf_credits(key, runtime) * n)
-
-
-def sd25_sellers(g):
-    return mv.sd25_sellers(g)
-
-
-def kling4_sellers():
-    return mv.kling4_sellers()
+def _regular(g, key):
+    k = f"_film_reg_{key}"
+    if k not in g:
+        g[k] = pc.table(g, REGULAR[key])
+    return g[k]
 
 
 def page_date(g):
-    return max([CHECKED, RECHECKED] + [plan(g, pid).get("checked") or CHECKED for pid in HF_PLAN_IDS])
-
-
-def seller_spend(g, s, rate, seconds):
-    """Least you pay a seller for `seconds` of footage: the per-second total, or whole billing periods of its plan."""
-    total = usd(rate, seconds)
-    p = g["plans"].get(s.get("pid")) if s.get("pid") else None
-    if not p:
-        return total
-    credits = Decimal(str(total)) * Decimal(str(p["credits_month"])) / Decimal(str(p["usd_month"]))
-    return plan_spend.min_spend(p, float(credits))
-
-
-def ranked_feature(g, res="720p"):
-    """[(seller, least you pay)] for one 90-minute Seedance 2.5 pass at res, cheapest first: Higgsfield plan and API, every other seller.
-
-    Plans count as whole billing periods (credits do not roll over; annual plans bill a year at a time), not credit value.
-    """
-    secs = RUNTIME_S["feature"]
-    rows = [(f"Higgsfield {plan_label(plan(g, HF_MAIN))}", min_spend(g, HF_MAIN, f"sd25-{res}", "feature")),
-            ("Higgsfield API", api_pass(f"sd25-{res}", "feature"))]
-    rows += [(s["seller"].replace(" (pay as you go)", ""), seller_spend(g, s, s["rates"][res], secs))
-             for s in sd25_sellers(g) if s["rates"].get(res)]
-    return sorted(rows, key=lambda r: r[1])
-
-
-def cheapest_kling4_feature(g):
-    """(seller, least you pay) for one 90-minute Kling 4.0 1080p pass: Higgsfield plan (whole billing periods) and every Kling 4.0 seller."""
-    secs = RUNTIME_S["feature"]
-    rows = [(f"Higgsfield {plan_label(plan(g, HF_MAIN))}", min_spend(g, HF_MAIN, "k4-1080p", "feature"))]
-    data, _ = kling4_sellers()
-    rows += [(s["seller"], usd(s["rates"]["1080p"], secs)) for s in data if s["rates"].get("1080p")]
-    return min(rows, key=lambda r: r[1])
+    dates = [CHECKED, RECHECKED] + [plan(g, pid).get("checked") or CHECKED for pid in HF_PLAN_IDS]
+    dates += [d for _, d in pc.typed_sources()]
+    return max(dates)
 
 
 def blurb(g):
     cm = g["cost_money"]
-    main = plan(g, HF_MAIN)
-    return (
-        f"One pass of a 90-minute AI feature with Kling 4.0 at 1080p uses {cm(hf_pass(g, 'k4-1080p', 'feature'))} of Higgsfield "
-        f"{plan_label(main)} credits, but that is {cycles(main, 'k4-1080p', 'feature')} months of credits, so the least you pay is "
-        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. A 5-minute short fits in one month."
-    )
+    lo, hi = pp.range_at(_regular(g, "feature"))
+    s_lo, s_hi = pp.range_at(_regular(g, "short5"))
+    return (f"With usual retries, at regular prices, a 90-minute AI feature costs {cm(pp.usd(lo, 'usual'))} to "
+            f"{cm(pp.usd(hi, 'usual'))} in generation fees at 1080p, and a 5-minute short {cm(pp.usd(s_lo, 'usual'))} to "
+            f"{cm(pp.usd(s_hi, 'usual'))}, depending on the model. Every model and seller we track, priced as what you pay.")
 
 
 def description(g):
     cm = g["cost_money"]
+    lo, hi = pp.range_at(_regular(g, "feature"))
+    s_lo, s_hi = pp.range_at(_regular(g, "short5"))
     options = [
-        f"A 90-minute AI movie takes {cycles(plan(g, HF_MAIN), 'k4-1080p', 'feature')} months of Higgsfield credits a pass: at least "
-        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. Shorts, tries, the API and other sellers, checked {checked_label()}.",
-        f"A 90-minute AI movie takes {cycles(plan(g, HF_MAIN), 'k4-1080p', 'feature')} months of Higgsfield credits a pass: at least "
-        f"{cm(min_spend(g, HF_MAIN, 'k4-1080p', 'feature'))}. Shorts, tries, the API and other sellers compared.",
-        "What an AI short film or 90-minute movie costs per pass on Higgsfield, its API, fal and other sellers, and how many tries to expect.",
+        f"A 90-minute AI movie costs {cm(pp.usd(lo, 'usual'))} to {cm(pp.usd(hi, 'usual'))} at 1080p with usual retries; a "
+        f"5-minute short {cm(pp.usd(s_lo, 'usual'))} to {cm(pp.usd(s_hi, 'usual'))}. Checked {checked_label()}.",
+        f"A 90-minute AI movie costs {cm(pp.usd(lo, 'usual'))} to {cm(pp.usd(hi, 'usual'))} at 1080p with usual retries, "
+        "by model. Shorts, plans and every seller compared.",
     ]
     for text in options:
         if 120 <= len(text) <= 160:
@@ -194,275 +117,271 @@ def description(g):
 
 
 def render(g):
-    e, root, rate_money, cost_money, outbound = g["e"], g["root"], g["rate_money"], g["cost_money"], g["outbound"]
+    e, root = g["e"], g["root"]
     g["SITEMAP_LASTMOD"][PATH] = page_date(g)
+    rows = {k: _table(g, k) for k in PROJECTS}
+    raw_offers = pc.all_offers(g)
+    ctx = {k: pp.Ctx(g, PROJECTS[k], rows[k], CHECKED) for k in PROJECTS}
+    C = ctx[DETAIL_RUNTIME]
+    cm, src, num, W, ht = C.cm, C.src, pp.num, C.W, C.ht
+    cell = lambda r, k="usual": pp.cell_money(r, k, cm)  # noqa: E731
+    sale_text = pp.sale_text(g, mv.sale_note(plan(g, HF_MAIN)))
+    reg = {k: _regular(g, k) for k in PROJECTS}
+    F, S5 = PROJECTS["feature"], PROJECTS["short5"]
 
-    def src(url, text="source"):
-        href, rel = outbound(url)
-        return f'<a href="{e(href)}" rel="{rel}" target="_blank">{e(text)}</a>'
+    # ---------------------------------------------------------- headline figures
+    rng = {k: pp.range_at(reg[k]) for k in PROJECTS}
+    rng_sale = {k: pp.range_at(rows[k]) for k in PROJECTS}
 
-    def usd4(v):
-        return f"${v:.4f}"
+    def rng_text(k):
+        lo, hi = rng[k]
+        return f"{cell(lo)} to {cell(hi)}"
 
-    def details(text, url, label, when=CHECKED, prefix="Page lists"):
-        return (f'<details class="src"><summary>source</summary><div class="math">'
-                f'{e(prefix)}: {e(text)} {src(url, label)} · {e(when)}</div></details>')
+    lo_f, hi_f = rng["feature"]
+    cell_per_min = lambda r: cm(Decimal(str(pp.usd(r, 'usual'))) / (F.seconds // 60))  # noqa: E731
+    sale_lows = [k for k in PROJECTS if pp.usd(rng_sale[k][0], "usual") < pp.usd(rng[k][0], "usual")]
+    sale_ends = sorted({(d.get("end"), bool(d.get("end_is_estimate"))) for d in pc._live_hf_deals(g) if d.get("end")})
+    sale_lead = ""
+    if sale_lows:
+        when = (f" until {timefmt.day_label(sale_ends[0][0])}{' (estimated)' if sale_ends[0][1] else ''}"
+                if sale_ends else "")
+        sale_lead = (f"Higgsfield sale prices{when} lower the low end to "
+                     + pp.and_list([f"{cell(rng_sale[k][0])} for the {RUNTIME_LABEL[k]}" for k in sale_lows]) + ". ")
 
-    def num(v):
-        return f"{int(v):,}" if v == int(v) else f"{v:,}"
-
-    main = plan(g, HF_MAIN)
-    main_pc = per_credit(main)
-    main_name = plan_label(main)
-    sale = sale_note(g)
-    hf_cta = src(HF_PRICING, "See Higgsfield plans")
-    feat = RUNTIME_S["feature"]
-
-    # 1. Subscription first: credits and dollars per runtime, every model and resolution.
-    credit_rows = ""
-    for k, label, cps in HF_FOOTAGE:
-        credit_rows += (
-            f"<tr><td>{e(label)}</td><td class=\"num\">{num(cps * 60)}</td>"
-            + "".join(f'<td class="num">{num(hf_credits(k, r))}<br><span class="small">{cost_money(hf_pass(g, k, r))}</span></td>'
-                      for r, _, _ in RUNTIMES)
-            + "</tr>"
-        )
-    credit_table = (
-        '<div class="tblwrap fit"><table id="hf-runtime-table"><thead><tr><th>Model and resolution</th><th>Credits / finished minute</th>'
-        + "".join(f"<th>{e(label)}: credits and $ on {e(main_name)}</th>" for _, label, _ in RUNTIMES)
-        + f"</tr></thead><tbody>{credit_rows}</tbody></table></div>"
-        f'<p class="small">Higgsfield\'s cost estimator quoted: {e(HF_CPS_QUOTE)}. Read {e(CHECKED_AT)}. Re-quoted for this page {e(RECHECKED_AT)}: {e(RECHECK_QUOTE)}. Credits grow in a straight line with length.</p>'
+    # Plan or pay as you go, feature at 1080p, usual case.
+    f_lines = [ln for ln in pc.lines(rows["feature"]) if pc.cheapest(rows["feature"], "usual", ["1080p"], ln)]
+    plan_sold = [ln for ln in f_lines if any(r["offer"]["line"] == ln and r["offer"]["kind"] == "plan"
+                                             and r["offer"]["res"] == "1080p" for r in rows["feature"])]
+    payg_only = len(f_lines) - len(plan_sold)
+    payg_wins = sum(1 for ln in plan_sold
+                    if pc.cheapest(rows["feature"], "usual", ["1080p"], ln)["offer"]["kind"] == "payg")
+    plan_or_payg = (
+        f"Of the {len(f_lines)} models priced at 1080p, {payg_only} are sold only pay as you go here; of the other "
+        f"{len(plan_sold)}, {payg_wins} cost less pay as you go than on a plan if you want the feature within six months, "
+        "because plan credits arrive a month at a time and do not roll over."
     )
-
-    # 2. Months of credits: what each plan's monthly credits cover.
-    plan_rows = ""
-    for pid in HF_PLAN_IDS:
-        p = plan(g, pid)
-        quote = f"{p['plan']} ${p['usd_month']:,}/mo · {p['credits_month']:,} credits/mo ({p.get('billing', '')})"
-        plan_rows += (
-            f"<tr><td>{e(plan_label(p))}</td><td class=\"num\">{cost_money(p['usd_month'])}/mo</td>"
-            f"<td class=\"num\">{p['credits_month']:,}</td><td class=\"num\">{rate_money(per_credit(p))}</td>"
-            f"<td class=\"num\">{minutes_per_month(p, 'sd25-720p'):.1f}</td><td class=\"num\">{minutes_per_month(p, 'k4-1080p'):.1f}</td>"
-            f"<td class=\"num\">{cycles(p, 'sd25-720p', 'feature')}</td><td class=\"num\">{cycles(p, 'k4-1080p', 'feature')}</td>"
-            f"<td class=\"num\">{cost_money(min_spend(g, pid, 'k4-1080p', 'feature'))}</td><td class=\"num\">{cost_money(min_spend(g, pid, 'k4-1080p', 'feature', 3))}</td>"
-            f"<td>{details(quote, p.get('source_url') or HF_PRICING, 'Higgsfield pricing', p.get('checked') or CHECKED, 'Price catalog row')}</td></tr>"
-        )
-    plan_table = (
-        '<div class="tblwrap fit"><table id="hf-plan-table"><thead><tr><th>Plan</th><th>Price</th><th>Credits / month</th>'
-        "<th>$ / credit</th><th>Finished minutes / month, Seedance 2.5 720p</th><th>Finished minutes / month, Kling 4.0 1080p</th>"
-        "<th>Months of credits, one 90-min pass, Seedance 2.5 720p</th><th>Months of credits, one 90-min pass, Kling 4.0 1080p</th>"
-        "<th>Least you pay, 1 Kling 4.0 feature pass</th><th>Least you pay, 3 passes</th>"
-        f"<th>Source</th></tr></thead><tbody>{plan_rows}</tbody></table></div>"
-    )
-
-    # 3. Passes.
-    try_keys = ("sd25-720p", "k4-1080p")
-    try_rows = ""
-    for n in TRIES:
-        try_rows += f'<tr><td class="num">{n}</td>' + "".join(
-            f'<td class="num">{cost_money(hf_pass(g, k, r, n=n))}</td>' for k in try_keys for r, _, _ in RUNTIMES
-        ) + "</tr>"
-    try_table = (
-        '<div class="tblwrap fit"><table id="tries-table"><thead><tr><th>Full passes</th>'
-        + "".join(f"<th>{e(HF_LABEL[k])}, {e(label)}</th>" for k in try_keys for _, label, _ in RUNTIMES)
-        + f"</tr></thead><tbody>{try_rows}</tbody></table></div>"
-    )
-    drafts3 = hf_credits("sd25-480p", "short20") * 3
-    draft_plan = drafts3 + hf_credits("sd25-1080p", "short20")
-    shot10 = HF_CPS["sd25-720p"] * SHOT_S
-    shots = {r: s // SHOT_S for r, _, s in RUNTIMES}
-
-    # 4. API.
-    api_rows = ""
-    for k, label, _ in HF_FOOTAGE:
-        api_rows += (
-            f"<tr><td>{e(label)}</td><td class=\"num\">{usd4(HF_API[k])}</td><td class=\"num\">{cost_money(usd(HF_API[k], 60))}</td>"
-            f"<td class=\"num\">{cost_money(api_pass(k, 'short20'))}</td><td class=\"num\">{cost_money(api_pass(k, 'feature'))}</td>"
-            f"<td class=\"num\">{cost_money(hf_pass(g, k, 'feature'))}</td><td class=\"num\">{api_pass(k, 'feature') / hf_pass(g, k, 'feature'):.1f}×</td></tr>"
-        )
-    api_table = (
-        '<div class="tblwrap fit"><table id="api-table"><thead><tr><th>Model and resolution</th><th>Higgsfield API $/s</th>'
-        f"<th>API, per finished minute</th><th>API, 20-minute short</th><th>API, 90-minute feature</th><th>{e(main_name)}, 90-minute feature</th>"
-        f"<th>API costs</th></tr></thead><tbody>{api_rows}</tbody></table></div>"
-        f'<p class="small">API pages list: {e(mv.HF_API_SD25_QUOTE)} ({src(HF_API_SD25, "Higgsfield API, Seedance 2.5")}); '
-        f'{e(mv.HF_API_KLING4_QUOTE)} ({src(HF_API_KLING4, "Higgsfield API, Kling 4.0")}). Read {e(CHECKED_AT)}.</p>'
-    )
-
-    # 5. Every other seller: per finished minute and per 90-minute feature.
-    def min_cell(rate, approx=False):
-        if rate is None:
-            return '<td class="num">not listed</td>'
-        return f'<td class="num">{"~" if approx else ""}{cost_money(usd(rate, 60))}<br><span class="small">{rate_money(rate)}/s</span></td>'
-
-    def feat_cell(rate, approx=False):
-        if rate is None:
-            return '<td class="num">not listed</td>'
-        return f'<td class="num">{"~" if approx else ""}{cost_money(usd(rate, feat))}</td>'
-
-    def plan_bill(p):
-        return f'<br><span class="small">credit value; plan {e(plan_spend.bill_phrase(p, cost_money))}</span>'
-
-    def least_cell(amount):
-        return f'<br><span class="small">least you pay {cost_money(amount)}</span>'
-
-    sd_rows = (
-        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}{plan_bill(main)}</td>"
-        + "".join(f'<td class="num">{cost_money(hf_pass(g, "sd25-" + r, 60))}</td>' for r in SD25_RES)
-        + f'<td class="num">{cost_money(hf_pass(g, "sd25-720p", "feature"))}{least_cell(min_spend(g, HF_MAIN, "sd25-720p", "feature"))}</td><td>{e(CHECKED)}</td></tr>'
-        f"<tr><td>{g['plat_link']('Higgsfield API', HF_API_SD25)} (pay as you go)</td>"
-        + "".join(min_cell(HF_API["sd25-" + r]) for r in SD25_RES)
-        + feat_cell(HF_API["sd25-720p"]) + f"<td>{e(CHECKED)}</td></tr>"
-    )
-    sellers = sd25_sellers(g)
-    for s in sellers:
-        quote = s.get("quote")
-        srcbit = details(quote, s["url"], "source") if quote else src(s["url"], "source")
-        sp = g["plans"].get(s.get("pid")) if s.get("pid") else None
-        fcell = feat_cell(s["rates"].get("720p"), s["approx"])
-        if sp and s["rates"].get("720p"):
-            fcell = fcell[:-5] + least_cell(seller_spend(g, s, s["rates"]["720p"], RUNTIME_S["feature"])) + "</td>"
-        sd_rows += (f"<tr><td>{e(s['seller'])} {srcbit}{plan_bill(sp) if sp else ''}</td>"
-                    + "".join(min_cell(s["rates"].get(r), s["approx"]) for r in SD25_RES)
-                    + fcell + f"<td>{e(s['checked'])}</td></tr>")
-    sd_table = (
-        '<div class="tblwrap fit"><table id="seedance-sellers-table"><thead><tr><th>Seller and plan</th>'
-        "<th>480p, per minute</th><th>720p, per minute</th><th>1080p, per minute</th><th>90-minute feature, 720p</th>"
-        f"<th>Checked</th></tr></thead><tbody>{sd_rows}</tbody></table></div>"
-    )
-    k4_data, k4_checked_at = kling4_sellers()
-    k4_rows = (
-        f"<tr><td>{g['plat_link']('Higgsfield', HF_PRICING)} {e(main_name)}{plan_bill(main)}</td>"
-        f'<td class="num">{cost_money(hf_pass(g, "k4-720p", 60))}</td><td class="num">{cost_money(hf_pass(g, "k4-1080p", 60))}</td>'
-        f'<td class="num">{cost_money(hf_pass(g, "k4-1080p", "feature"))}{least_cell(min_spend(g, HF_MAIN, "k4-1080p", "feature"))}</td>'
-        f"<td>{details(HF_CPS_QUOTE, HF_PRICING, 'Higgsfield pricing', prefix='Higgsfield estimator')}</td></tr>"
-    )  # Higgsfield API is already a row of the Kling 4.0 seller list.
-    for s in k4_data:
-        k4_rows += (f"<tr><td>{src(s['url'], s['seller'])}</td>" + min_cell(s["rates"]["720p"]) + min_cell(s["rates"]["1080p"])
-                    + feat_cell(s["rates"]["1080p"]) + f"<td>{details(s['quote'], s['url'], s['seller'], k4_checked_at)}</td></tr>")
-    k4_table = (
-        '<div class="tblwrap fit"><table id="kling4-sellers-table"><thead><tr><th>Seller</th>'
-        "<th>720p, per minute</th><th>1080p, per minute</th><th>90-minute feature, 1080p</th><th>Source</th></tr></thead>"
-        f"<tbody>{k4_rows}</tbody></table></div>"
-    )
-
-    ranked720 = ranked_feature(g, "720p")
-    cheap720 = ranked720[0]
-    hf_name = f"Higgsfield {main_name}"
-    hf_first = cheap720[0] == hf_name
-    next720 = ranked720[1]
-    k4_cheap = cheapest_kling4_feature(g)
-    k4_api = [s for s in k4_data if s["rates"].get("1080p")]
-    k4_api_cheap = min(k4_api, key=lambda s: s["rates"]["1080p"])
-    fal_sd = next((s for s in sellers if s["seller"].startswith("fal")), None)
-    months_k4 = months_for(main, "k4-1080p")
-    months_sd = months_for(main, "sd25-720p")
-
-    def spend(key, runtime, pid=HF_MAIN, n=1):
-        return cost_money(min_spend(g, pid, key, runtime, n))
-
-    def fits(key, runtime, p=main):
-        c = cycles(p, key, runtime)
-        return "fits in one month of credits" if c == 1 else f"needs {c} months of credits"
-
-    annual_note = (f"{main_name} is billed a year at a time ({cost_money(main['usd_month'] * 12)})"
-                   if main.get("billing") == "annual" else f"{main_name} is billed monthly")
     lead = (
-        f"There are two numbers for an AI film on Higgsfield: the credits it uses and what you actually pay. One pass of a 90-minute "
-        f"feature with Kling 4.0 at 1080p uses {num(hf_credits('k4-1080p', 'feature'))} credits, worth "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} on {main_name}. But {main_name} gives {main['credits_month']:,} credits a month and "
-        f"unused credits do not roll over, so that pass takes {cycles(main, 'k4-1080p', 'feature')} months of credits, and {annual_note}: "
-        f"the least you pay is {spend('k4-1080p', 'feature')}. With Seedance 2.5 at 720p a pass takes {cycles(main, 'sd25-720p', 'feature')} "
-        f"months and at least {spend('sd25-720p', 'feature')}. A 5-minute Kling 4.0 short uses {num(hf_credits('k4-1080p', 'short5'))} credits "
-        f"({cost_money(hf_pass(g, 'k4-1080p', 'short5'))}) and {fits('k4-1080p', 'short5')}. Few films come out right in one pass, so plan on 2 to 3."
+        f"With usual retries (our planning case), a 5-minute AI short film costs {rng_text('short5')} in generation fees at "
+        f"1080p, a 20-minute short {rng_text('short20')} and a 90-minute feature {rng_text('feature')}, at regular prices and "
+        f"the cheapest seller of each model. For the feature that runs from {lo_f['offer']['line']} on {lo_f['offer']['seller']} "
+        f"to {hi_f['offer']['line']} on {hi_f['offer']['seller']}, about {cell_per_min(lo_f)} to {cell_per_min(hi_f)} per "
+        f"finished minute. {sale_lead}"
+        f"A feature is {F.shots:,} shots and, in our usual case, {F.generations('usual'):,} generations. {plan_or_payg} "
+        "Editing, voice and music are not priced. "
+        f"Prices checked {checked_label()}."
     )
 
-    a1 = (
-        f"On Higgsfield {main_name}, one pass with Kling 4.0 at 1080p uses {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} of credits for a "
-        f"5-minute short, {cost_money(hf_pass(g, 'k4-1080p', 'short20'))} for a 20-minute short and "
-        f"{cost_money(hf_pass(g, 'k4-1080p', 'feature'))} for a 90-minute feature. Those figures assume you use every credit. What you "
-        f"actually pay is whole months of the plan: at least {spend('k4-1080p', 'short5')} for the short and {spend('k4-1080p', 'feature')} "
-        f"for one feature pass ({cycles(main, 'k4-1080p', 'feature')} months of credits). Three feature passes need "
-        f"{cycles(main, 'k4-1080p', 'feature', 3)} months of credits, at least {spend('k4-1080p', 'feature', n=3)}. "
-        f"With Seedance 2.5 at 720p, one feature pass is {cost_money(hf_pass(g, 'sd25-720p', 'feature'))} of credits and at least "
-        f"{spend('sd25-720p', 'feature')} to pay. On Higgsfield's pay-as-you-go API, one Kling 4.0 1080p feature pass is "
-        f"{cost_money(api_pass('k4-1080p', 'feature'))}, paid as you go."
+    def pop_cell(k, res, ln):
+        r = pc.cheapest(rows[k], "usual", res, ln)
+        if not r:
+            return '<td class="num">not sold</td>'
+        return f'<td class="num">{cell(r)}<span class="assume">{e(W(r, "usual"))}</span></td>'
+
+    pop_lines = list(HEADLINE_LINES)
+    for r in (lo_f, rng_sale["feature"][0]):
+        if r["offer"]["line"] not in pop_lines:
+            pop_lines.insert(0, r["offer"]["line"])
+    pop_rows = ""
+    for ln in pop_lines:
+        for res_key, rs, _ in TABLE_RES:
+            pop_rows += (f"<tr><td>{e(ln)}, {e(res_key)}</td>" + "".join(pop_cell(k, rs, ln) for k in PROJECTS) + "</tr>")
+    pop_table = (
+        '<div class="tblwrap"><table id="popular-models"><thead><tr><th>Model, usual case, cheapest seller</th>'
+        + "".join(f"<th>{e(RUNTIME_LABEL[k])}</th>" for k in PROJECTS)
+        + f"</tr></thead><tbody>{pop_rows}</tbody></table></div>"
     )
-    a_months = (
-        f"Higgsfield subscription credits do not roll over: they expire at the end of each credit cycle. {main_name} has "
-        f"{main['credits_month']:,} credits a month, which covers {minutes_per_month(main, 'k4-1080p'):.1f} finished minutes of Kling 4.0 "
-        f"at 1080p or {minutes_per_month(main, 'sd25-720p'):.1f} minutes of Seedance 2.5 at 720p, one pass. A 5-minute Kling 4.0 short "
-        f"{fits('k4-1080p', 'short5')}; a 20-minute short {fits('k4-1080p', 'short20')}; a 90-minute feature "
-        f"{fits('k4-1080p', 'feature')} ({fits('sd25-720p', 'feature').replace('needs ', '')} with Seedance 2.5 at 720p). "
-        "Higgsfield also sells extra credit packs, but its pricing page does not list their price, so they are not priced here (not verified). "
-        "Pay-as-you-go sellers have no monthly cap: you pay per second for as much footage as you generate."
+
+    # ---------------------------------------------------------- scenario tables by runtime
+    scen_html = ""
+    for k in PROJECTS:
+        c = ctx[k]
+        t1080 = c.scen_table("1080p", ["1080p"], table_id=f"scenarios-{k}-1080p")
+        if k == DETAIL_RUNTIME:  # the middle runtime: open on demand, to keep the page shorter
+            scen_html += (f'<details class="more"><summary>{e(RUNTIME_LABEL[k].capitalize())}, at 1080p</summary>'
+                          + t1080 + "</details>")
+        else:
+            scen_html += f"<h3>{e(RUNTIME_LABEL[k].capitalize())}, at 1080p</h3>" + t1080
+        scen_html += (f'<details class="more"><summary>{e(RUNTIME_LABEL[k].capitalize())}, at 720p</summary>'
+                      + c.scen_table("720p", ["720p", "768p"], table_id=f"scenarios-{k}-720p") + "</details>")
+
+    # ---------------------------------------------------------- assumptions and tries
+    def per(fn):
+        return " · ".join(f"{RUNTIME_LABEL[k]}: {fn(PROJECTS[k])}" for k in PROJECTS)
+
+    assume_rows = (
+        f"<tr><td>Finished length</td><td>{e(per(lambda P: f'{P.seconds:,} seconds'))}</td></tr>"
+        f"<tr><td>Footage generated</td><td>{pc.TRIM}× the finished length, because you trim every clip in the edit</td></tr>"
+        f"<tr><td>Length of each generation</td><td>{pc.CLIP_S} seconds, raised to a seller's minimum or next allowed length where it states one</td></tr>"
+        f"<tr><td>Shots</td><td>{e(per(lambda P: f'{P.shots:,}'))} (length × {pc.TRIM} ÷ {pc.CLIP_S}, rounded up)</td></tr>"
+        f"<tr><td>Hard shots</td><td>Half: {e(HARD_SHOTS)}</td></tr>"
+        f"<tr><td>Easy shots</td><td>The other half: {e(EASY_SHOTS)}</td></tr>"
+        + "".join(f"<tr><td>{e(pc.SCENARIO_LABEL[s])}</td><td>{ht[s][2]} tries per hard shot, {ht[s][3]} per easy shot "
+                  f"(about {num(round(S5.multiplier(s), 2))} per shot): {e(per(lambda P: f'{P.generations(s):,} generations'))}</td></tr>"
+                  for s in pc.SCENARIO_KEYS)
+        + "<tr><td>Sound</td><td>Characters speak, so we use the price with sound where a seller lists one. Most sellers do "
+        "not say whether a clip speaks; voice, music and lip sync are not priced</td></tr>"
+        f"<tr><td>Subscriptions</td><td>Credits must come within the production window ({e(per(lambda P: f'{P.window} month' + ('s' if P.window > 1 else '')))}); "
+        "credits do not roll over, and annual plans are billed for the whole year</td></tr>"
     )
+    assume_table = f'<div class="tblwrap fit"><table id="assumptions"><tbody>{assume_rows}</tbody></table></div>'
     a_tries = (
-        "No seller publishes an average, so treat this as a range, not a measured rate. At 10-second clips, a 5-minute short is "
-        f"{shots['short5']} shots, a 20-minute short {shots['short20']} and a 90-minute feature {shots['feature']}. "
-        "Wide shots and landscapes can land on the first try. Recurring characters are the hidden cost: every shot has to keep the same "
-        "face, costume and set, and shots that drift get redone. Dialogue close-ups, hands and action are the other shots most likely "
-        "to need another try. Our planning range is 2 to 3 full passes' worth of credits for a film, and up to 5 if it is mostly "
-        "close-up dialogue between the same characters."
+        f"We plan on {S5.generations('best'):,}, {S5.generations('usual'):,} or {S5.generations('expensive'):,} generations for "
+        f"the {S5.shots} shots of a 5-minute short, and {F.generations('best'):,}, {F.generations('usual'):,} or "
+        f"{F.generations('expensive'):,} for the {F.shots:,} shots of a feature. No seller publishes a retry rate, so these are "
+        f"planning scenarios, not measurements. Half the shots count as hard ({HARD_SHOTS}): every shot of a recurring "
+        "character has to keep the same face, costume and set, and shots that drift get redone. The best case is "
+        f"{ht['best'][2]} tries per hard shot and {ht['best'][3]} per easy shot, the usual case {ht['usual'][2]} and "
+        f"{ht['usual'][3]}, the expensive case {ht['expensive'][2]} and {ht['expensive'][3]}; a shot that takes more than 8 "
+        f"tries costs more again. Earlier versions of this page planned on {OLD_PASSES} passes of the whole film; counting "
+        "tries per shot, and the footage you trim away, comes out higher in the usual and expensive cases. For comparison, "
+        "invideo, which sells AI video credits, tells buyers to budget about 3 generations per usable shot and to expect "
+        "about a quarter of clips to reach the final cut."
     )
-    a_api = (
-        f"More per second, but with no monthly cap. Higgsfield's API bills Kling 4.0 at {usd4(HF_API['k4-1080p'])} a second at 1080p and "
-        f"Seedance 2.5 at {usd4(HF_API['sd25-720p'])} at 720p, with no plan. One 90-minute Kling 4.0 1080p pass is "
-        f"{cost_money(api_pass('k4-1080p', 'feature'))}, {api_pass('k4-1080p', 'feature') / hf_pass(g, 'k4-1080p', 'feature'):.1f}× the "
-        f"{main_name} credit value and {api_pass('k4-1080p', 'feature') / min_spend(g, HF_MAIN, 'k4-1080p', 'feature'):.1f}× the least you pay the plan "
-        f"({spend('k4-1080p', 'feature')}), but it does not wait {months_k4:.1f} months for credits. The API suits a scripted pipeline that "
-        "generates hundreds of shots, not one person making a short by hand."
+
+    # ---------------------------------------------------------- months of credits
+    o720 = next(o for o in raw_offers if o["line"] == "Seedance 2.5" and o["seller"] == "Higgsfield" and o["res"] == "720p")
+    ok1080 = next(o for o in raw_offers if o["line"] == "Kling 4.0" and o["seller"] == "Higgsfield" and o["kind"] == "plan"
+                  and o["res"] == "1080p")
+    per_min = {o["line"]: o["cps"] * S5.generations("usual") * pc.CLIP_S / (Decimal(S5.seconds) / 60) for o in (o720, ok1080)}
+    plan_trs = ""
+    for ch in sorted(pc.plan_choices(g, o720), key=lambda c: (int(c["plan"]["credits_month"]), c["plan"].get("billing", ""))):
+        pl = ch["plan"]
+        price_txt = (f"{cm(ch['first'])} 1st month, then {cm(pl['usd_month'])}/mo" if ch["first"] is not None
+                     else f"{cm(pl['usd_month'])}/mo" + (" billed for the year" if pc.plan_spend.is_annual(pl) else "")
+                     + (", sale price" if pl.get("sale") or ch["deal"] else ""))
+        mins = [Decimal(str(pl["credits_month"])) / per_min[ln] for ln in ("Seedance 2.5", "Kling 4.0")]
+        plan_trs += (f"<tr><td>{e(pl['plan'])}</td><td>{e(price_txt)}</td>"
+                     f"<td class=\"num\">{int(pl['credits_month']):,}</td>"
+                     + "".join(f'<td class="num">{num(round(m, 1))}</td>' for m in mins) + "</tr>")
+    plan_table = (
+        '<div class="tblwrap fit"><table id="hf-plan-table"><thead><tr><th>Higgsfield plan</th><th>Price</th>'
+        "<th>Credits a month</th><th>Finished minutes a month, Seedance 2.5 720p, usual case</th>"
+        f"<th>Finished minutes a month, Kling 4.0 1080p, usual case</th></tr></thead><tbody>{plan_trs}</tbody></table></div>"
+        f'<p class="small">Higgsfield\'s cost estimator quoted: {e(HF_CPS_QUOTE)}. Read {e(CHECKED_AT)}. Re-quoted for this '
+        f"page {e(RECHECKED_AT)}: {e(RECHECK_QUOTE)}. Starter is left out: it lists Seedance 2.0 models only.</p>"
+    )
+    feat_plan = pc.cheapest(rows["feature"], "usual", ["1080p"], kind="plan")
+    feat_payg = pc.cheapest(rows["feature"], "usual", ["1080p"], kind="payg")
+    s5_plan = pc.cheapest(rows["short5"], "usual", ["1080p"], kind="plan")
+    s5_payg = pc.cheapest(rows["short5"], "usual", ["1080p"], kind="payg")
+    big = max(int(ch["plan"]["credits_month"]) for ch in pc.plan_choices(g, o720))
+    a_months = (
+        "Only with the cheaper models, and only if you can wait. Subscription credits come month by month and do not roll over, so a plan caps how fast you can make a film. In our "
+        f"usual case one finished minute takes about {num(round(per_min['Seedance 2.5']))} Higgsfield credits with Seedance 2.5 "
+        f"at 720p and {num(round(per_min['Kling 4.0']))} with Kling 4.0 at 1080p; the largest Higgsfield plan we price gives "
+        f"{big:,} a month. "
+        + (f"For a 5-minute short at 1080p, the cheapest plan route is {C.fig(s5_plan)} and the cheapest pay-as-you-go route "
+           f"{C.fig(s5_payg)}. " if s5_plan and s5_payg else "")
+        + (f"For a feature at 1080p, the cheapest plan route within six months is {C.fig(feat_plan)}"
+           + (f", and the cheapest pay-as-you-go route {C.fig(feat_payg)}. " if feat_payg else ". ")
+           if feat_plan else "No plan we price gives enough credits for a feature within six months. ")
+        + "Pay-as-you-go sellers have no monthly cap: you pay per second for as much footage as you generate."
+    )
+
+    # ---------------------------------------------------------- ways to spend less
+    tactics = []
+    easy_s = F.easy * ht["usual"][3] * pc.CLIP_S
+    quiet = []
+    for ln, seller, res, off_o, on_o, _, _ in C.audio_savings(raw_offers, limit=0, prefer="1080p"):
+        saved = Decimal(easy_s) * (on_o["rate"] - off_o["rate"])
+        if saved > 0:
+            quiet.append((saved, ln, seller, res))
+    quiet.sort(key=lambda t: (t[3] != "1080p", t[1] not in HEADLINE_LINES, -t[0]))
+    if quiet:
+        tactics.append(("Turn sound off on shots nobody speaks in",
+                        f"Establishing shots and other shots with no lines can be generated silent and laid under the scene's "
+                        f"sound in the edit. On a feature that is {easy_s:,} seconds of easy shots in the usual case; where a "
+                        "seller charges less without sound, it saves: "
+                        + "; ".join(f"{ln} on {seller} ({res}): {cm(v)}" for v, ln, seller, res in quiet[:4])
+                        + ". Seedance 2.5 on Higgsfield costs the same either way."))
+    FC = ctx["feature"]
+    low_lines, tests = FC.low_res_tests(raw_offers, HEADLINE_LINES, sound=(None, True))
+    if low_lines:
+        tactics.append(("Test hard shots at 480p, then make the final takes at 1080p",
+                        f"In the usual case each hard shot takes {ht['usual'][2]} tries. If the first {tests} are 480p tests and "
+                        "only the last 2 are at 1080p, a feature in the usual case costs, at the same seller: "
+                        + "; ".join(f"{ln} on {seller}: {cm(mixed)} instead of {cm(full)}" for _, ln, seller, full, mixed in low_lines)
+                        + ". We compare price, not picture: check that your 480p tests tell you what you need."))
+    swap = FC.swap_saving("Seedance 2.5")
+    if swap:
+        sd_payg, per_s, saved = swap
+        tactics.append(("Cover some lines with a wide shot or a voice-over",
+                        f"Each hard shot you turn into an easy one saves {ht['usual'][2] - ht['usual'][3]} generations in the "
+                        f"usual case, {per_s} seconds of footage: about {cm(saved)} with Seedance 2.5 at 1080p on "
+                        f"{sd_payg['offer']['seller']}. On a feature, turning 100 close-ups into wides saves {cm(saved * 100)}. The page "
+                        "does not price the voice-over itself."))
+    ultra_a, ultra_m, annual_bill, monthly, breakeven, reg_bill, be_reg = C.breakeven(plan)
+    be_regular = f" At the regular annual price ({cm(reg_bill)} a year) it is about {be_reg} months." if reg_bill else ""
+    tactics.append(("Buy a year only if you will use it",
+                    f"Higgsfield {plan_label(ultra_a)} is billed {cm(annual_bill)} for the year, against {cm(monthly)} for a "
+                    f"month of {plan_label(ultra_m)}, so annual is cheaper from about {breakeven} months of use.{be_regular} "
+                    "For one short film, a month of a monthly plan or pay as you go costs less."))
+    tactics_html = "".join(f"<h3>{e(t)}</h3><p>{e(b)}</p>" for t, b in tactics)
+
+    # ---------------------------------------------------------- text blocks
+    model_rank = sorted((pp.usd(r, "usual"), ln, r) for ln in pc.lines(rows["feature"])
+                        for r in [pc.cheapest(rows["feature"], "usual", ["1080p"], ln)] if r)
+    u720 = {k: pc.cheapest(rows[k], "usual", ["720p", "768p"]) for k in PROJECTS}
+    a1 = (
+        f"With usual retries, at 1080p, regular prices and the cheapest seller of each model: a 5-minute short costs {rng_text('short5')}, a "
+        f"20-minute short {rng_text('short20')} and a 90-minute feature {rng_text('feature')}. At 720p the cheapest routes are "
+        + "; ".join(f"{C.fig(u720[k])} for a {RUNTIME_LABEL[k]}" for k in PROJECTS if u720[k])
+        + ". These are regular prices; the tables below include sale prices while they last."
+    )
+    a_models = (
+        "For a feature at 1080p in the usual case, the cheapest models are "
+        + "; ".join(f"{ln} ({cell(r)} on {W(r, 'usual')})" for _, ln, r in model_rank[:3])
+        + f". The most expensive is {model_rank[-1][1]} ({cell(model_rank[-1][2])}). This ranks price only, not what each "
+        "model produces, and most sellers do not say whether their price includes spoken dialogue: check that the model you "
+        "pick speaks, or budget a voice and lip-sync step."
+    )
+    unlim_live = deal_copy.hf_draft_unlimited_live(g)
+    a_unlim = "" if not unlim_live else (
+        "Plus (annual) includes 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p on the Higgsfield "
+        "website, one generation at a time. That makes 480p test shots free in Higgsfield's regular video generator, which "
+        "matters most on a feature with hundreds of shots. Higgsfield says unlimited and free generations do not work in MCP, "
+        "Canvas or Supercomputer, so this page still prices drafts in credits (not verified for every Higgsfield tool)."
     )
     a_sellers = (
-        "Yes. Seedance 2.5 is also sold by fal, Replicate, Runway and Atlas Cloud, which bill per second, and by the subscription apps "
-        "Magnific and Krea. Kling 4.0 is sold by Kling's own API, fal, Runway, WaveSpeed, Kie.ai, Krea, Segmind and Runware. "
-        f"For a 90-minute feature with Seedance 2.5 at 720p, the least you pay for one pass is {cost_money(cheap720[1])} on {cheap720[0]}"
-        + (f"; fal is about {cost_money(usd(fal_sd['rates']['720p'], feat))}" if fal_sd and fal_sd["rates"].get("720p") else "")
-        + f". With Kling 4.0 at 1080p, the least you pay is {cost_money(k4_cheap[1])} on {k4_cheap[0]}, and the cheapest pay-as-you-go "
-        f"seller is {k4_api_cheap['seller']} at {cost_money(usd(k4_api_cheap['rates']['1080p'], feat))}. "
-        "Plan totals here are whole billing periods, because plan credits do not roll over; pay-as-you-go figures need no plan and have no monthly cap. "
-        "None of these sellers edits the film for you: you write the shots, keep characters consistent and cut it yourself."
-    )
-    a_unlim = deal_copy.hf_draft_unlimited_ended_sentence("Higgsfield's video generator") if not deal_copy.hf_draft_unlimited_live(g) else (
-        "Plus (annual) includes 60 days, and Ultra (annual) 365 days, of unlimited Seedance 2.5 Draft at 480p on the Higgsfield website, "
-        "one generation at a time. That makes 480p test shots free in Higgsfield's regular video generator, which matters most on a "
-        "feature with hundreds of shots. Higgsfield says unlimited and free generations do not work in MCP, Canvas or Supercomputer, so "
-        "this page still prices drafts in credits (not verified for every Higgsfield tool)."
+        "Each model is sold by several sellers: API sellers such as fal, Replicate, Runway, Atlas Cloud, WaveSpeed, Kie.ai, "
+        "xAI and Google, and apps with plans such as Higgsfield, Magnific and Krea. The per-model tables below list every seller "
+        f"we track, priced for a {RUNTIME_LABEL[DETAIL_RUNTIME]}. API sellers are built for developers: you call them "
+        "from code or from a tool built on them. Apps such as Higgsfield work in a browser. Editing is not priced here: you "
+        "keep characters consistent and cut the film yourself."
     )
     a_how = (
-        "A film here is its finished runtime: 300 seconds for a 5-minute short, 1,200 for a 20-minute short and 5,400 for a 90-minute "
-        "feature. A pass is generating every second of it once. "
-        "A plan's cost per credit is its monthly price ÷ its monthly credits, so it assumes you use every credit you pay for. "
-        "Higgsfield plan prices come from our price catalog, checked against Higgsfield's pricing page; credits per second were quoted "
-        "by Higgsfield's cost estimator. Other sellers' rates are their per-second price × the runtime, from our daily price check and "
-        "our cheapest Kling 4.0 seller list. Script, storyboard images, voice, music, editing and upscaling are not included. "
-        f"Credit and API rates were read {CHECKED_AT}. The full method is on the about page."
+        "A film here is its finished runtime: 300 seconds for a 5-minute short, 1,200 for a 20-minute short and 5,400 for a "
+        f"90-minute feature. We turn it into shots of {pc.CLIP_S} seconds (generating {pc.TRIM}× what the edit keeps), split "
+        "them into hard and easy shots, and multiply by the tries per shot in each scenario. Pay-as-you-go prices are "
+        "generations × seconds × the seller's rate. Subscription prices are what you are billed to get those credits within "
+        "the production window (one month for the 5-minute short, two for the 20-minute short, six for the feature): whole "
+        "months, annual plans for the whole year, no rollover, across every tier that sells the model, including first-month "
+        "and sale prices while they last. Credits a seller quotes per 2, 4 or 6 seconds are prorated per second. Sound is on "
+        "where it is priced separately. Prices come from our daily-checked price catalog and, for Kling 4.0, HappyWan, MAGI-2 "
+        "and Higgsfield's web-app credits, from the seller pages quoted on our cheapest-seller guides, each with the date it was "
+        "read. Script, storyboard images, voice, music, editing and upscaling are not included. The full method is on the "
+        "about page."
     )
-
     faqs = [
         (QUESTION, a1),
-        ("How many months of Higgsfield credits does a feature film take?", a_months),
         ("How many tries does an AI film take?", a_tries),
-        ("Does the Higgsfield API cost more than a subscription?", a_api),
-        ("Where else can I generate the footage for a film?", a_sellers),
-        ("Does unlimited Seedance 2.5 Draft make test shots free?", a_unlim),
+        ("Can a subscription cover a feature film?", a_months),
+        ("Which AI video model is cheapest for a film?", a_models),
+        ("Which sellers offer these models?", a_sellers),
         ("How do we calculate this?", a_how),
     ]
+    if unlim_live:
+        faqs.insert(4, ("Does unlimited Seedance 2.5 Draft make test shots free?", a_unlim))
+    unlim_html = (f"<h2>{e(faqs[4][0])}</h2>\n<p>{e(a_unlim)}</p>" if unlim_live else "")
+    q_sellers = "Which sellers offer these models?"
 
-    hf_bullet = (
-        f"<b>{e(hf_name)} costs least for a 720p Seedance 2.5 feature pass, counting whole billing periods{' at its current sale price' if main.get('sale') else ''}.</b> "
-        f"The next is {e(next720[0])} at {cost_money(next720[1])}"
-        if hf_first else
-        f"<b>Higgsfield is not the cheapest per pass.</b> {e(cheap720[0])} costs at least {cost_money(cheap720[1])} for a 90-minute Seedance 2.5 720p pass"
-    )
     takeaways = f"""<div class="card" id="takeaways">
 <h2>Key takeaways</h2>
 <ul>
-<li><b>A 90-minute feature costs at least {spend('k4-1080p', 'feature')} on Higgsfield {e(main_name)}</b> for one Kling 4.0 1080p pass. The pass uses {num(hf_credits('k4-1080p', 'feature'))} credits ({cost_money(hf_pass(g, 'k4-1080p', 'feature'))} worth), {cycles(main, 'k4-1080p', 'feature')} months of the plan's credits, and credits do not roll over.</li>
-<li><b>Three feature passes</b> need {cycles(main, 'k4-1080p', 'feature', 3)} months of credits: at least {spend('k4-1080p', 'feature', n=3)}. Seedance 2.5 at 720p takes {cycles(main, 'sd25-720p', 'feature')} months a pass.</li>
-<li><b>A 5-minute short uses {cost_money(hf_pass(g, 'k4-1080p', 'short5'))} of credits</b> with Kling 4.0 at 1080p ({num(hf_credits('k4-1080p', 'short5'))} credits) and {fits('k4-1080p', 'short5')}.</li>
-<li><b>Expect 2 to 3 passes.</b> Recurring characters drive retries. Test at 480p and finish once.</li>
-<li><b>The API has no monthly cap but costs more.</b> One Kling 4.0 1080p feature pass is {cost_money(api_pass('k4-1080p', 'feature'))} on Higgsfield's API.</li>
-<li>{hf_bullet}; fal, Replicate, Runway, Atlas Cloud, Magnific and Krea (Seedance 2.5), and Kling's API, WaveSpeed, Kie.ai, Segmind and Runware (Kling 4.0) are compared below.</li>
+<li><b>A 90-minute feature, usual case at 1080p: {e(cell(lo_f))} to {e(cell(hi_f))}</b> at regular prices, depending on the model. A 5-minute short is {e(rng_text('short5'))}.</li>
+<li><b>Retries multiply the bill.</b> In our usual case a feature is {F.shots:,} shots and {F.generations('usual'):,} generations, about {num(round(F.multiplier('usual'), 1))} tries per shot.</li>
+<li><b>Subscriptions cap how fast you can work.</b> {e(plan_or_payg)}</li>
+{pp.sale_takeaway(g)}
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
 </div>"""
@@ -470,10 +389,9 @@ def render(g):
     next_steps = f"""<div class="card" id="next-steps">
 <h2>What to do next</h2>
 <ul>
-<li><b>Pick a plan.</b> {hf_cta}. Ultra on annual billing has the lowest cost per credit.</li>
-<li><b>Skip Starter for this.</b> Higgsfield's Starter plan lists “{e(HF_STARTER_QUOTE)}”, not Seedance 2.5.</li>
-<li><b>Budget your own runtime.</b> The <a href="{root("/guides/ai-video-project-budget/")}">AI video project budget</a> guide prices any length and number of tries.</li>
-<li><b>Compare per-second prices.</b> <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> and <a href="{root("/guides/cheapest-kling-4-0/")}">cheapest Kling 4.0</a> list every seller we track.</li>
+<li><b>Price your own runtime.</b> Change the length and tries in the <a href="{root("/guides/ai-video-project-budget/")}">AI video project budget</a> calculator.</li>
+<li><b>Compare one model in depth.</b> <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/cheapest-kling-4-0/")}">cheapest Kling 4.0</a> · <a href="{root("/guides/cheapest-happywan/")}">cheapest HappyWan</a> · <a href="{root("/guides/cheapest-magi-2/")}">cheapest MAGI-2</a>.</li>
+<li><b>Check Higgsfield's plans.</b> {src(HF_PRICING, "See Higgsfield plans")}. Its Starter plan lists “{e(HF_STARTER_QUOTE)}”, not Seedance 2.5.</li>
 <li><b>See current deals.</b> <a href="{root("/deals/")}">See current AI video deals</a>.</li>
 </ul>
 </div>"""
@@ -481,47 +399,40 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Higgsfield plan prices follow our price catalog. Credit and API rates were read {e(CHECKED_AT)}. {e(sale)} Check {src(HF_PRICING, "Higgsfield pricing")} before you buy. Affiliate links never change this price order. This page compares price, not picture quality.</p>
+<p class="small">Prices follow our daily price check; Kling 4.0, HappyWan, MAGI-2 and Higgsfield web-app credits were read on the dates in each source note. {e(sale_text)} Higgsfield links are affiliate links; affiliate links never change this price order. This page compares price, not picture quality.</p>
 {g["checked_line"]()}
 {takeaways}
 <p>Related: <a href="{root("/guides/ai-short-drama-generator-cost/")}">AI short drama cost</a> · <a href="{root("/guides/ai-music-video-generator-cost/")}">AI music video cost</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing explained</a> · <a href="{root("/guides/ai-video-project-budget/")}">AI video project budget</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
-
-<h2>Higgsfield subscription: cost per film, one pass</h2>
-<p>Each cell is the credits for one full pass of that runtime and what they cost on {e(main_name)}, at {rate_money(main_pc)} a credit.</p>
-{credit_table}
+{pop_table}
+<p>Every model below: each cell is the least you pay for that model in that scenario at a single seller, among the sellers we track that state a resolution, at the seller and plan named under it. Sale and first-month prices are included while they last. “~” marks a rate the seller labels approximate; “estimated credit rate” marks a plan whose credits per second we estimated. A plan cell can sit close to the plan's credit limit, so a few extra takes may need a bigger plan or pay as you go.</p>
+{scen_html}
 
 <h2>{e(faqs[1][0])}</h2>
-<p>{e(a_months)}</p>
-<p>Each plan's monthly credits as finished minutes of film, the whole months of credits a 90-minute pass needs, and the least you pay for them. Annual plans are billed 12 months at a time.</p>
-{plan_table}
+<p>{e(a_tries)} {src(INVIDEO_FAQ, "invideo")} <span class="small">(read {e(timefmt.day_label(INVIDEO_CHECKED))})</span></p>
+{assume_table}
 
 <h2>{e(faqs[2][0])}</h2>
-<p>{e(a_tries)}</p>
-<p>Full passes on Higgsfield {e(main_name)}:</p>
-{try_table}
-<p>A cheaper way to spend the tries: test at 480p and finish once. Three 480p Seedance 2.5 drafts of a 20-minute short are {num(drafts3)} credits, so three drafts plus one 1080p pass is {num(draft_plan)} credits ({cost_money(credits_usd(g, draft_plan))}), against {num(hf_credits('sd25-1080p', 'short20') * 3)} credits for three 1080p passes. Redo one shot at a time: a 10-second clip at 720p is {num(shot10)} credits.</p>
+<p>{e(a_months)}</p>
+{plan_table}
+
+<h2>Ways to spend less on an AI film</h2>
+{tactics_html}
 
 <h2>{e(faqs[3][0])}</h2>
-<p>{e(a_api)}</p>
-{api_table}
+<p>{e(a_models)}</p>
 
-<h2>{e(faqs[4][0])}</h2>
+{unlim_html}
+
+<h2>{e(q_sellers)}</h2>
 <p>{e(a_sellers)}</p>
-<h3>Seedance 2.5: per finished minute and per 90-minute feature</h3>
-<p>Each cell is the per-second rate × 60, or × {feat:,} for the feature. “~” marks rates the seller labels approximate or that we convert from credits. Plan rows are credit values that assume you use every credit; the plan's bill is under its name, and the least you pay for the feature is under the credit value. Rows that need an input video are left out. The Checked column is that seller's last check.</p>
-{sd_table}
-<h3>Kling 4.0: per finished minute and per 90-minute feature, no input video</h3>
-{k4_table}
-<p class="small">Kling 4.0 rates are from our <a href="{root("/guides/cheapest-kling-4-0/")}">cheapest Kling 4.0</a> seller list, read {e(k4_checked_at)}. {e(mv.KLING_APP_NOTE)}</p>
-
-<h2>{e(faqs[5][0])}</h2>
-<p>{e(a_unlim)}</p>
+<p>All {len(rows[DETAIL_RUNTIME])} prices behind the tables above, by model, priced for a {e(RUNTIME_LABEL[DETAIL_RUNTIME])}. Open a model to see each seller's rate and what the short costs there in each scenario.</p>
+{C.detail_html()}
 
 <h2>What this page does not cover</h2>
-<p>Picture quality, script and storyboard images, voice, music, sound, editing and upscaling. Monthly billing costs more per credit: Higgsfield {e(plan_label(plan(g, 'hf-ultra-monthly')))} is {rate_money(per_credit(plan(g, 'hf-ultra-monthly')))} a credit, so a 90-minute Kling 4.0 1080p pass is {cost_money(hf_pass(g, 'k4-1080p', 'feature', 'hf-ultra-monthly'))}.</p>
+<p>Picture quality, script and storyboard images, voice, music, editing, upscaling, and video-to-video or reference-video modes, which several sellers bill at a higher rate. Credit top-up packs are left out because the sellers we price publish no pack prices for them.</p>
 {next_steps}
 {g["how_block"](a_how)}
 """
