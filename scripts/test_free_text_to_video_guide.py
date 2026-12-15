@@ -16,6 +16,19 @@ PATH = free_text_to_video_guide.PATH
 PAGE = os.path.join(ROOT, "dist", "guides", "free-text-to-video-ai", "index.html")
 
 
+
+def guides_count_ok(guides):
+    """The /guides/ lead count equals the number of guides listed there, spelled out up to 27, digits after."""
+    words = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
+             11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen",
+             17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one",
+             22: "Twenty-two", 23: "Twenty-three", 24: "Twenty-four", 25: "Twenty-five",
+             26: "Twenty-six", 27: "Twenty-seven"}
+    listed = guides.count(">Full guide</a>")
+    want = words.get(listed, str(listed))
+    m = re.search(r"(?:^|>)\s*(\S+) comparisons built from the same price rows as the homepage\.", guides)
+    return listed > 0 and m is not None and m.group(1) == want
+
 def main():
     if not os.path.isfile(PAGE):
         raise SystemExit(f"{PAGE} is missing; build the site first")
@@ -128,7 +141,7 @@ def main():
     guides = open(os.path.join(ROOT, "dist", "guides", "index.html"), encoding="utf-8").read()
     if "comparisons built from the same price rows" not in guides:
         errors.append("guides index is missing the comparisons lead")
-    if not re.search(r"\b[A-Z][a-z]+(?:-[a-z]+)? comparisons built from the same price rows", guides):
+    if not guides_count_ok(guides):
         errors.append("guides index count text is missing")
 
     if errors:

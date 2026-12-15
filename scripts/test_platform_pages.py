@@ -108,10 +108,31 @@ for page in pp.PLATFORM_PAGES:
         check("$0" in tbt and "100 units/day" in tbt, f"{path}: Free plan")
         check("$5.25/mo" in tbt and "5,000" in tbt and "about 16 Seedance 2.5 videos" in tbt, f"{path}: Basic billed figures")
         check("$21/mo" in tbt and "20,000" in tbt and "about 65 Seedance 2.5 videos" in tbt, f"{path}: Pro billed figures")
-        check("$63/mo" in tbt and "60,000" in tbt and "about 197 Seedance 2.5 videos" in tbt, f"{path}: Max 60k billed figures")
-        check("regular $7/mo" in tbt and "regular $28/mo" in tbt and "regular $84/mo" in tbt, f"{path}: regular yearly prices")
-        check("3:00 AM ET (12:00 AM PT)" in tbt or "3:00 AM ET (12:00 AM PT)" in body, f"{path}: sale end ET-first")
-        check("plan card shows Max at $42" in body and "$63/mo" in body, f"{path}: Max card vs checkout note")
+        max_videos = db["plans"]["krea-max-yearly"].get("seedance_videos")
+        check("$63/mo" in tbt and "60,000" in tbt and f"about {max_videos} Seedance 2.5 videos" in tbt, f"{path}: Max 60k billed figures")
+        # Since Dec 3, 2026 Krea's yearly prices are its standing 40% yearly discount with no end date, so the
+        # page compares each yearly price with Krea's monthly price instead of a coupon's regular yearly price.
+        krea40 = next((d for d in deals if d["id"] == "krea-yearly-40"), {})
+        monthly = {p.get("deal_plan_id"): p.get("price_before") for p in krea40.get("price_pairs", [])}
+        yearly = {p.get("deal_plan_id"): p.get("price_after") for p in krea40.get("price_pairs", [])}
+        for pid in ("krea-basic-yearly", "krea-pro-yearly", "krea-max-yearly"):
+            check(yearly.get(pid) == db["plans"][pid]["usd_month"], f"{path}: {pid} deal price matches the plan")
+            check(monthly.get(pid) is not None and f"${pp.mo(db['plans'][pid]['usd_month'])} vs ${pp.mo(monthly[pid])}" in body,
+                  f"{path}: {pid} yearly vs monthly price")
+        check("standing annual rates" in body and "40% off the monthly price" in body, f"{path}: standing yearly discount wording")
+        check("regular $" not in tbt, f"{path}: no coupon regular price on a standing discount")
+        # No end date: the standing deal has none, and the page says so.
+        check(krea40.get("conditions", {}).get("standing") is True and not krea40.get("end") and not krea40.get("ends_at"),
+              f"{path}: krea-yearly-40 is standing with no end")
+        check("There is no end date on this yearly discount." in body, f"{path}: no end date stated")
+        check("3:00 AM ET (12:00 AM PT)" not in body and "Black Friday" not in body and "Cyber Monday" not in body,
+              f"{path}: no ended coupon deadline")
+        # The Max card-vs-checkout note belonged to the ended coupon; it is shown only if the plan still carries it.
+        card_note = db["plans"]["krea-max-yearly"].get("card_note")
+        if card_note:
+            check(card_note in body, f"{path}: Max card vs checkout note")
+        else:
+            check("plan card shows Max at $42" not in body and "$63/mo" in body, f"{path}: no stale Max card vs checkout note")
         # No Offer $/s schema; statement mirrored in JSON-LD.
         lds = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)]
         check(all(json.dumps(d) and True for d in lds), f"{path}: JSON-LD parses")

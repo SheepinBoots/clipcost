@@ -81,6 +81,7 @@ def main():
     # The Black Friday up to 69% phase (black_friday_69_phase_2) was due to end 2026-11-27T00:00:00Z but Higgsfield extended the sale again (phase black_friday_75, up to 75% off) to
     # 2026-11-28T00:00:00Z, then extended it again into phase big_saturday ("Up to 75% off premium plans") to 2026-11-29T00:00:00Z, then into phase mega_sunday ("Mega Sunday: up to 75% off") to 2026-11-30T00:00:00Z, then into phase cyber_monday ("Cyber Monday: Up to 75% off Premium plans") to 2026-12-01T00:00:00Z; the up to 70% phase ended 2026-11-26T00:00:00Z, the earlier 69% phase ended 2026-11-25T00:00:00Z and the 63% phase ended 2026-11-23T00:00:00Z.
     plus_deal = by_id(doc["deals"], "hf-plus-annual")
+    plus = next(r for r in db["rows"] if r["id"] == "r080")
     if plus_deal.get("status") == "live":
         if plus_deal.get("price_after") != 30 or plus_deal.get("end") != "2026-11-30" or plus_deal.get("ends_at") != "2026-12-01T00:00:00Z":
             raise SystemExit("hf-plus-annual should be the Black Friday $30/mo price ending 2026-12-01T00:00:00Z")
@@ -90,8 +91,7 @@ def main():
                 or not deals.is_current(plus_deal, "2026-11-30")
                 or deals.is_current(plus_deal, "2026-12-01")):
             raise SystemExit("hf-plus-annual should be live through Nov 30 and archived after that date")
-        plus = next(r for r in db["rows"] if r["id"] == "r080")
-        adj = deals.adjustment(plus_deal, plus, plans)
+        adj = deals.adjustment(plus_deal, next(r for r in db["rows"] if r["id"] == "r080"), plans)
         close(adj["usd"], 30 / 1200 * 6.25 / 5)
         close(adj["usd"], 0.03125)
     if [p.get("ends_at") for p in plus_deal.get("phases") or []] != ["2026-11-23T00:00:00Z", "2026-11-25T00:00:00Z", "2026-11-26T00:00:00Z", "2026-11-27T00:00:00Z", "2026-11-28T00:00:00Z", "2026-11-29T00:00:00Z", "2026-11-30T00:00:00Z"]:
@@ -118,12 +118,28 @@ def main():
             or plans["krea-pro-yearly"]["usd_month"] != 21
             or plans["krea-max-yearly"]["usd_month"] != 63):
         raise SystemExit("Krea yearly sale prices should be the billed $5.25, $21, and $63 monthly amounts")
-    if (plans["krea-basic-yearly"]["sale"]["regular"]["usd_month"] != 7
-            or plans["krea-pro-yearly"]["sale"]["regular"]["usd_month"] != 28
-            or plans["krea-max-yearly"]["sale"]["regular"]["usd_month"] != 84):
-        raise SystemExit("Krea regular yearly prices should be the billed $7, $28, and $84 monthly amounts")
-    if kdeal.get("ends_at") != "2026-12-03T08:00:00Z" or not deals.is_current(kdeal, "2026-12-02") or deals.is_current(kdeal, "2026-12-03"):
-        raise SystemExit("the Krea yearly sale ends Dec 3, 2026, 3:00 AM ET (12:00 AM PT)")
+    # Since Dec 3, 2026 the Cyber Monday coupon is gone and krea-yearly-40 is Krea's standing yearly
+    # discount, 40% off the monthly price, with no end date. The plans carry no timed sale block.
+    if any("sale" in plans[pid] for pid in ("krea-basic-yearly", "krea-pro-yearly", "krea-max-yearly")):
+        raise SystemExit("Krea yearly plans should not carry a timed sale block after the Dec 3, 2026 coupon end")
+    pairs = {p.get("deal_plan_id"): p for p in kdeal.get("price_pairs", []) if p.get("deal_plan_id")}
+    for pid in ("krea-basic-yearly", "krea-pro-yearly", "krea-max-yearly"):
+        pair = pairs.get(pid)
+        if not pair or pair.get("price_after") != plans[pid]["usd_month"]: 
+            raise SystemExit(f"{pid} price should match the krea-yearly-40 deal price")
+        yearly = [c["expect"] for c in plans[pid].get("checks", []) if "yearly ${N}/year" in c.get("needle", "")]
+        if len(yearly) != 1 or abs(yearly[0] / 12 - plans[pid]["usd_month"]) > 0.0051:
+            raise SystemExit(f"{pid} monthly amount should be its billed yearly price divided by 12")
+        if round(pair["price_before"] * (100 - kdeal["percent"]) / 100) != round(pair["price_after"]):
+            raise SystemExit(f"{pid} yearly price should be about {kdeal['percent']}% off its monthly price")
+    if (pairs.get("krea-pro-yearly", {}).get("price_before") != plans["krea-pro-monthly"]["usd_month"]
+            or pairs.get("krea-basic-yearly", {}).get("price_before") != 9
+            or pairs.get("krea-max-yearly", {}).get("price_before") != 105):
+        raise SystemExit("Krea yearly discount should be measured against the monthly prices (Basic $9, Pro $35, Max 60k $105)")
+    if (kdeal.get("conditions", {}).get("standing") is not True or kdeal.get("end") or kdeal.get("ends_at")
+            or kdeal.get("percent") != 40 or not deals.is_current(kdeal, "2026-12-03")
+            or not deals.is_current(kdeal, "2026-12-15")):
+        raise SystemExit("krea-yearly-40 should be the standing 40% yearly discount with no end date")
     flux50 = by_id(doc["deals"], "fal-flux3-50")
     if flux50.get("status") != "ended" or flux50.get("percent") != 50 or flux50.get("end") != "2026-11-21":
         raise SystemExit("fal-flux3-50 should stay the ended 50% record through November 21")
@@ -134,8 +150,9 @@ def main():
     if deals.is_current(flux50, "2026-11-08") or deals.is_current(flux50, "2026-11-21"):
         raise SystemExit("fal-flux3-50 is marked ended, so it is not live on its old check date")
     flux40 = by_id(doc["deals"], "fal-flux3-40")
-    if flux40.get("status") != "live" or flux40.get("type") != "percent_off" or flux40.get("percent") != 40:
-        raise SystemExit("fal-flux3-40 percent, type, or status")
+    # fal-flux3-40 ended December 7, 2026; fal now lists the 35% rate through December 31 (fal-flux3-35).
+    if flux40.get("status") != "ended" or flux40.get("type") != "percent_off" or flux40.get("percent") != 40:
+        raise SystemExit("fal-flux3-40 should be the ended 40% record through December 7")
     if flux40.get("end") != "2026-12-07" or flux40.get("end_is_estimate") or flux40.get("ends_at") or flux40.get("start"):
         raise SystemExit("fal-flux3-40 end should be December 7 with no clock, zone, or invented start")
     if flux40.get("verified_date") not in ("2026-11-22", "2026-11-24") or flux40.get("source_url") != "https://fal.ai/flux-3-max":
@@ -148,8 +165,12 @@ def main():
         raise SystemExit("fal-flux3-40 should be capped at 720p")
     if len(flux40.get("title") or "") > 60:
         raise SystemExit("fal-flux3-40 title is over 60 characters")
-    if not deals.is_current(flux40, "2026-11-22") or not deals.is_current(flux40, "2026-12-07") or deals.is_current(flux40, "2026-12-08"):
-        raise SystemExit("fal-flux3-40 should be live through December 7 and archived the next day")
+    if deals.is_current(flux40, "2026-11-22") or deals.is_current(flux40, "2026-12-07") or deals.is_current(flux40, "2026-12-08"):
+        raise SystemExit("fal-flux3-40 is marked ended, so it is not live on its old dates or after December 7")
+    flux35 = by_id(doc["deals"], "fal-flux3-35")
+    if (flux35.get("status") != "live" or flux35.get("percent") != 35 or flux35.get("end") != "2026-12-31"
+            or not deals.is_current(flux35, "2026-12-15") or deals.is_current(flux35, "2027-01-01")):
+        raise SystemExit("fal-flux3-35 should be the live 35% record through December 31, archived January 1")
     if any(deals.adjustment(flux40, row, plans) for row in db["rows"]):
         raise SystemExit("fal-flux3-40 matched a catalog row")
     if any(deals.adjustment(flux50, row, plans) for row in db["rows"]):
@@ -185,12 +206,16 @@ def main():
         raise SystemExit("build the site before checking the flux deal pages")
     deals_html = open(deals_page, encoding="utf-8").read()
     live_html, _, archive_html = deals_html.partition('id="archive"')
-    if 'id="fal-flux3-40"' not in live_html or "FLUX 3 Max 40% off until December 7" not in live_html:
-        raise SystemExit("live deals page is missing fal-flux3-40")
+    if 'id="fal-flux3-40"' in live_html or 'id="fal-flux3-40"' not in archive_html:
+        raise SystemExit("fal-flux3-40 ended December 7, so it belongs in past deals, not the live list")
+    if 'id="fal-flux3-35"' not in live_html or "FLUX 3 Max 35% off until December 31" not in live_html:
+        raise SystemExit("live deals page is missing fal-flux3-35")
     if 'id="fal-flux3-50"' in live_html or 'id="fal-flux3-50"' not in archive_html:
         raise SystemExit("fal-flux3-50 should be in past deals, not the live list")
-    if "$0.102 per second" not in live_html or "capped at 720p" not in live_html:
-        raise SystemExit("live fal-flux3-40 card is missing the 720p rate")
+    if "$0.102 per second" not in archive_html:
+        raise SystemExit("past fal-flux3-40 card is missing the 720p rate")
+    if "$0.1105 per second" not in live_html or "capped at 720p" not in live_html:
+        raise SystemExit("live fal-flux3-35 card is missing the 720p rate")
     if "pricingInfoOverride" not in archive_html and "pricingInfoOverride" not in live_html:
         raise SystemExit("deal notes should record the leftover pricingInfoOverride script")
     home_html = open(home_page, encoding="utf-8").read()
@@ -205,8 +230,10 @@ def main():
         raise SystemExit("December 7 is outside the 7-day homepage strip")
     bf_html = open(bf_page, encoding="utf-8").read()
     other = bf_html.split("Other live deals with an end date", 1)[-1].split("<h2>", 1)[0]
-    if 'href="/deals/#fal-flux3-40"' not in other or "2026-12-07" not in other:
-        raise SystemExit("Black Friday table is missing fal-flux3-40")
+    if 'href="/deals/#fal-flux3-40"' in other:
+        raise SystemExit("Black Friday live table still lists the ended fal-flux3-40")
+    if 'href="/deals/#fal-flux3-35"' not in other or "2026-12-31" not in other:
+        raise SystemExit("Black Friday table is missing fal-flux3-35")
     if "fal-flux3-50" in other:
         raise SystemExit("Black Friday live table still lists fal-flux3-50")
     changes_html = open(changes_page, encoding="utf-8").read()

@@ -17,11 +17,26 @@ PAGE = os.path.join(ROOT, "dist", "guides", "free-ai-video-generator-no-sign-up"
 
 UNPUBLISHED = (
     "/guides/is-higgsfield-free/",
-    "/guides/is-kling-ai-free/",
     "/guides/is-seedance-free/",
     "/guides/google-flow-pricing/",
 )
+# /guides/is-kling-ai-free/ was published on Nov 24, 2026 (PR #99), so links to it are allowed
+# only while the built page exists.
+PUBLISHED_SINCE = ("/guides/is-kling-ai-free/",)
 
+
+
+def guides_count_ok(guides):
+    """The /guides/ lead count equals the number of guides listed there, spelled out up to 27, digits after."""
+    words = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
+             11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen",
+             17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one",
+             22: "Twenty-two", 23: "Twenty-three", 24: "Twenty-four", 25: "Twenty-five",
+             26: "Twenty-six", 27: "Twenty-seven"}
+    listed = guides.count(">Full guide</a>")
+    want = words.get(listed, str(listed))
+    m = re.search(r"(?:^|>)\s*(\S+) comparisons built from the same price rows as the homepage\.", guides)
+    return listed > 0 and m is not None and m.group(1) == want
 
 def main():
     if not os.path.isfile(PAGE):
@@ -50,6 +65,9 @@ def main():
         errors.append("still says VidFare tracks 12 tools")
     for slug in UNPUBLISHED:
         if slug in raw:
+            errors.append(f"links unpublished {slug}")
+    for slug in PUBLISHED_SINCE:
+        if slug in raw and not os.path.isfile(os.path.join(ROOT, "dist", slug.strip("/"), "index.html")):
             errors.append(f"links unpublished {slug}")
 
     for needle in (
@@ -207,8 +225,8 @@ def main():
     guides = open(os.path.join(ROOT, "dist", "guides", "index.html"), encoding="utf-8").read()
     if "Which free AI video generators work with no sign-up?" not in guides:
         errors.append("guides hub is missing the question")
-    if "Twenty-five comparisons built from the same price rows" not in guides:
-        errors.append("guides hub count did not move to twenty-five")
+    if not guides_count_ok(guides):
+        errors.append("guides hub count does not match the number of guides listed")
 
     if errors:
         raise SystemExit("no sign-up guide:\n- " + "\n- ".join(errors))
