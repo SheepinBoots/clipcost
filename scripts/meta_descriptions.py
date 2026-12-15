@@ -76,7 +76,7 @@ SUFFIXES = {
         "This page lists holiday-sale wording in current AI video deals, then each live deal with its end date."
     ),
     "/guides/ai-video-project-budget/": (
-        "The list ranks every platform and plan by total cost, cheapest first."
+        "The list ranks each platform and plan, cheapest total first."
     ),
 }
 

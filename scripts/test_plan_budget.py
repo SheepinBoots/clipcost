@@ -403,18 +403,24 @@ def _check_built_page(errors):
                 if desc_node and desc_node != meta_desc:
                     errors.append("WebPage description does not restate the meta description")
                 if desc_node and desc_node not in visible:
-                    # Since PR #143 (Dec 12, 2026) the budget meta description is the page's own
-                    # data sentence plus one sentence restating the visible intro line. The data
-                    # sentence must still be visible, and the added sentence must restate the
-                    # visible "The list ranks ... cheapest ... first" line.
-                    import meta_descriptions
-                    suffix = "".join(meta_descriptions.SUFFIXES.get("/guides/ai-video-project-budget/", ()))
-                    base = desc_node[: -len(suffix)].strip() if suffix and desc_node.endswith(suffix) else ""
-                    intro = re.search(r"The list ranks [^.]*?cheapest[^.]*?first\.", visible)
-                    if not base or base not in visible:
-                        errors.append("WebPage description not visible")
-                    elif not intro or "platform and plan" not in intro.group(0) or "platform and plan" not in suffix:
-                        errors.append("WebPage description suffix does not restate the visible ranking line")
+                    # The description is the page's own data sentences plus the ranking sentence
+                    # added by PR #143. Each sentence must appear verbatim in the visible text,
+                    # and the ranking sentence must be the visible intro's wording, exactly.
+                    sentences = [x.strip() for x in re.split(r"(?<=\.)\s+", desc_node) if x.strip()]
+                    missing = [x for x in sentences if x not in visible]
+                    if not sentences or missing:
+                        errors.append("WebPage description not visible" + (": " + missing[0][:80] if missing else ""))
+                lead_m = re.search(r'<p class="lead">(.*?)</p>', main, re.S)
+                lead = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", lead_m.group(1)))) if lead_m else ""
+                ranking = [x.strip() for x in re.split(r"(?<=\.)\s+", desc_node) if "ranks" in x]
+                if len(ranking) != 1 or not lead or ranking[0] not in lead:
+                    errors.append("description ranking sentence is not the visible intro wording")
+                for tag in (r'<meta property="og:description" content="(.*?)"', r'<meta name="twitter:description" content="(.*?)"'):
+                    m = re.search(tag, raw)
+                    if not m or html.unescape(m.group(1)) != meta_desc:
+                        errors.append("og/twitter description differs from the meta description")
+                if len(meta_desc) > 160:
+                    errors.append(f"meta description is {len(meta_desc)} characters")
     home = os.path.join(ROOT, "dist", "index.html")
     calc = os.path.join(ROOT, "dist", "calculator", "index.html")
     mcp = os.path.join(ROOT, "dist", "mcp", "index.html")
