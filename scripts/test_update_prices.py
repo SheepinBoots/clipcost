@@ -142,10 +142,12 @@ def main():
         assert db3 == base and f3[0]["status"] == "sale_end_unconfirmed" and up.exit_code(f3, False) == 1
     finally:
         up.weekly_report.append_event = real_append
-    # The Krea yearly plans in the catalog carry a sale block that ends at Krea's own deadline.
-    for pid, month in (("krea-basic-yearly", 7), ("krea-pro-yearly", 28), ("krea-max-yearly", 84)):
-        sale = db["plans"][pid]["sale"]
-        assert sale["ends_at"] == "2026-11-26T08:00:00Z" and sale["regular"]["usd_month"] == month
+    # Since Dec 3, 2026 Krea's yearly prices are its standing 40% yearly discount with no deadline,
+    # so the Krea yearly plans carry no timed sale block for apply_plan_sales to switch back.
+    for pid, month in (("krea-basic-yearly", 5.25), ("krea-pro-yearly", 21), ("krea-max-yearly", 63)):
+        plan = db["plans"][pid]
+        assert "sale" not in plan, f"{pid} should not carry a timed sale block"
+        assert plan["usd_month"] == month, f"{pid} should be the standing yearly ${month}/mo"
     print("ok")
 
 

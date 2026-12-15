@@ -170,7 +170,29 @@ def main():
         "price:2026-11-26:r127:0.06:0.05333",
         "price:2026-11-26:r132:0.015:0.01333",
     }
-    assert {event["id"] for event in log if event["kind"] == "price"} == price_ids
+    logged_price_ids = {event["id"] for event in log if event["kind"] == "price"}
+    # Every price change known when this list was written is still logged, and nothing is logged twice.
+    assert price_ids <= logged_price_ids
+    assert len([event["id"] for event in log]) == len({event["id"] for event in log})
+    # Later price changes are checked against the log itself: each id restates its own fields, and for
+    # every row still in the catalog the latest logged price is the price in prices.json.
+    for event in log:
+        if event["kind"] == "price":
+            assert event["id"] == (
+                f"price:{event['date']}:{event['row_id']}:"
+                f"{event['old_usd_per_second']}:{event['new_usd_per_second']}"
+            ), event["id"]
+            assert event["source_url"].startswith("https://"), event["id"]
+    catalog = {row["id"]: row for row in json.load(open(os.path.join(ROOT, "data", "prices.json"), encoding="utf-8"))["rows"]}
+    latest_logged = {}
+    for event in log:
+        if event["kind"] == "price":
+            latest_logged[event["row_id"]] = event
+    for row_id, event in latest_logged.items():
+        if row_id in catalog and catalog[row_id].get("status") != "discontinued":
+            assert abs(float(catalog[row_id]["usd_per_second"]) - float(event["new_usd_per_second"])) < 1e-9, (
+                row_id, catalog[row_id]["usd_per_second"], event["new_usd_per_second"], event["id"]
+            )
     assert any(event["kind"] == "note" and "a4f84a1" in event["text"] for event in log)
     future_start = "promo_started:deal:fal-minimax-h3-30-nov:2026-11-01"
     nov1_ends = {
@@ -213,7 +235,19 @@ def main():
     hf_bf63_ends = {f"promo_ended:deal:{i}:2026-11-22" for i in (
         "hf-plus-annual", "hf-ultra-annual", "hf-plus-monthly-first", "hf-ultra-monthly-first",
         "hf-ultra-6k-annual", "hf-ultra-9k-annual", "hf-ultra-6k-monthly-first", "hf-ultra-9k-monthly-first")}
-    assert promo_ids == week_ids | {future_start} | nov1_ends | {hailuo_end, flux_end, krea_end, wan_api_end} | nov15_ends | {"promo_ended:deal:krea-bf-seedance-75:2026-11-19", flux50_end} | hf_bf63_ends
+    known_promo_ids = week_ids | {future_start} | nov1_ends | {hailuo_end, flux_end, krea_end, wan_api_end} | nov15_ends | {"promo_ended:deal:krea-bf-seedance-75:2026-11-19", flux50_end} | hf_bf63_ends
+    # Every promo event known when this list was written is still logged.
+    assert known_promo_ids <= promo_ids
+    # Later promo events restate their own kind, subject and end or start date, and name an https source.
+    for event in log:
+        if event["kind"] in ("promo_started", "promo_ended") and event["id"] not in known_promo_ids:
+            parts = event["id"].split(":")
+            assert len(parts) == 4 and parts[0] == event["kind"], event["id"]
+            when = event.get("ended") if event["kind"] == "promo_ended" else event.get("started")
+            assert when is None or parts[3] == when, (event["id"], when)
+            subject = event.get("deal_id") or event.get("row_id")
+            assert subject is None or parts[2] == subject, (event["id"], subject)
+            assert (event.get("source_url") or "https://").startswith("https://"), event["id"]
     flux50 = next(event for event in log if event["id"] == flux50_end)
     assert flux50["date"] == "2026-11-22" and flux50["ended"] == "2026-11-21"
     assert flux50["end_is_estimate"] is False and flux50["checked"] == "2026-11-22"

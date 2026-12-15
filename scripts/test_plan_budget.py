@@ -398,8 +398,23 @@ def _check_built_page(errors):
             if node.get("@type") == "WebPage":
                 if node.get("name") not in visible:
                     errors.append(f"WebPage name not visible: {node.get('name')}")
-                if node.get("description") and node["description"] not in visible:
-                    errors.append("WebPage description not visible")
+                desc_node = node.get("description") or ""
+                meta_desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', raw).group(1))
+                if desc_node and desc_node != meta_desc:
+                    errors.append("WebPage description does not restate the meta description")
+                if desc_node and desc_node not in visible:
+                    # Since PR #143 (Dec 12, 2026) the budget meta description is the page's own
+                    # data sentence plus one sentence restating the visible intro line. The data
+                    # sentence must still be visible, and the added sentence must restate the
+                    # visible "The list ranks ... cheapest ... first" line.
+                    import meta_descriptions
+                    suffix = "".join(meta_descriptions.SUFFIXES.get("/guides/ai-video-project-budget/", ()))
+                    base = desc_node[: -len(suffix)].strip() if suffix and desc_node.endswith(suffix) else ""
+                    intro = re.search(r"The list ranks [^.]*?cheapest[^.]*?first\.", visible)
+                    if not base or base not in visible:
+                        errors.append("WebPage description not visible")
+                    elif not intro or "platform and plan" not in intro.group(0) or "platform and plan" not in suffix:
+                        errors.append("WebPage description suffix does not restate the visible ranking line")
     home = os.path.join(ROOT, "dist", "index.html")
     calc = os.path.join(ROOT, "dist", "calculator", "index.html")
     mcp = os.path.join(ROOT, "dist", "mcp", "index.html")

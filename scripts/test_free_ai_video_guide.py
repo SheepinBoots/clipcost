@@ -18,6 +18,19 @@ PATH = free_ai_video_guide.PATH
 PAGE = os.path.join(ROOT, "dist", "guides", "free-ai-video-generators", "index.html")
 
 
+
+def guides_count_ok(guides):
+    """The /guides/ lead count equals the number of guides listed there, spelled out up to 27, digits after."""
+    words = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten",
+             11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen",
+             17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one",
+             22: "Twenty-two", 23: "Twenty-three", 24: "Twenty-four", 25: "Twenty-five",
+             26: "Twenty-six", 27: "Twenty-seven"}
+    listed = guides.count(">Full guide</a>")
+    want = words.get(listed, str(listed))
+    m = re.search(r"(?:^|>)\s*(\S+) comparisons built from the same price rows as the homepage\.", guides)
+    return listed > 0 and m is not None and m.group(1) == want
+
 def rate_money(v):
     # Same half-up rounding as build_site.rate_money (4 places under $0.10, else 3).
     from decimal import Decimal, ROUND_HALF_UP
@@ -244,7 +257,8 @@ def main():
             errors.append(f"{tool} free-allowance cell is missing freshness note: {needle}")
         if tool in ("Wan (create.wan.video)", "Kling AI", "Higgsfield", "Meta AI") and "Verified Dec 8" in cell:
             errors.append(f"{tool} says verified Dec 8 but was not re-read")
-    if "Last checked 2026-12-08 for catalog prices. Free plans verified Dec 8, 2026" not in text:
+    catalog_checked = json.load(open(os.path.join(ROOT, "data", "prices.json"), encoding="utf-8"))["last_full_check"]
+    if f"Last checked {catalog_checked} for catalog prices. Free plans verified {free_ai_video_guide.FREE_VERIFIED_DAY}" not in text:
         errors.append("top line does not separate prices checked from free plans verified")
     if "Prices checked" not in desc:
         errors.append("meta description does not say prices checked")
@@ -310,7 +324,7 @@ def main():
     guides = open(os.path.join(ROOT, "dist", "guides", "index.html"), encoding="utf-8").read()
     if "comparisons built from the same price rows" not in guides:
         errors.append("guides index is missing the comparisons lead")
-    if not re.search(r"\b[A-Z][a-z]+(?:-[a-z]+)? comparisons built from the same price rows", guides):
+    if not guides_count_ok(guides):
         errors.append("guides index count text is missing")
 
     # footer Guides line

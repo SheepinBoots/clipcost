@@ -47,6 +47,8 @@ OPT_IN_GUIDES = [
     "higgsfield-vs-runway",
     "is-higgsfield-worth-it",
     "seedance-2-5-unlimited",
+    # The Veo 3.1 pricing guide joined the partner line in PR #100 (Nov 24, 2026).
+    "veo-3-1-pricing",
     "wan-3-0-unlimited",
 ]
 EXCLUDED_GUIDES = [
