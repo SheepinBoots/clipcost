@@ -63,6 +63,7 @@ GUIDE_LINKS = [
     ("/guides/cheapest-kling-4-0/", "Cheapest Kling 4.0"),
     ("/guides/kling-4-0-vs-kling-3-0/", "Kling 4.0 vs Kling 3.0"),
     ("/guides/cheapest-kling-4-5/", "Cheapest Kling 4.5"),
+    ("/guides/kling-4-5-vs-kling-4-0/", "Kling 4.5 vs Kling 4.0"),
     ("/guides/ai-short-drama-generator-cost/", "AI short drama cost"),
     ("/guides/ai-music-video-generator-cost/", "AI music video cost"),
     ("/guides/ai-movie-generator-cost/", "AI film cost"),
@@ -1717,6 +1718,7 @@ GUIDE_CRUMBS = {
     "/guides/cheapest-kling-4-0/": "Cheapest Kling 4.0",
     "/guides/kling-4-0-vs-kling-3-0/": "Kling 4.0 vs Kling 3.0",
     "/guides/cheapest-kling-4-5/": "Cheapest Kling 4.5",
+    "/guides/kling-4-5-vs-kling-4-0/": "Kling 4.5 vs Kling 4.0",
     "/guides/ai-short-drama-generator-cost/": "AI short drama cost",
     "/guides/ai-music-video-generator-cost/": "AI music video cost",
     "/guides/ai-movie-generator-cost/": "AI film cost",
@@ -1791,6 +1793,7 @@ def guide_page(path, title, desc, body, faqs):
             ("What is the cheapest way to use Kling 4.0?", "/guides/cheapest-kling-4-0/"),
             ("How much more does Kling 4.0 cost than Kling 3.0?", "/guides/kling-4-0-vs-kling-3-0/"),
             ("What is the cheapest way to use Kling 4.5?", "/guides/cheapest-kling-4-5/"),
+            ("Does Kling 4.5 cost more than Kling 4.0?", "/guides/kling-4-5-vs-kling-4-0/"),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/"),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/"),
             ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/"),
@@ -4077,6 +4080,7 @@ def write_llms():
         f"- [The cheapest way to use Kling 4.0]({SITE_URL}/guides/cheapest-kling-4-0/): {kling4_blurb()}",
         f"- [Kling 4.0 vs Kling 3.0: what the upgrade costs]({SITE_URL}/guides/kling-4-0-vs-kling-3-0/): {kling4_vs_kling3_blurb()}",
         f"- [The cheapest way to use Kling 4.5]({SITE_URL}/guides/cheapest-kling-4-5/): {kling45_blurb()}",
+        f"- [Kling 4.5 vs Kling 4.0: what the upgrade costs]({SITE_URL}/guides/kling-4-5-vs-kling-4-0/): {kling45_vs_kling4_blurb()}",
         f"- [Best AI short drama generators: cost per episode compared]({SITE_URL}/guides/ai-short-drama-generator-cost/): {short_drama_blurb()}",
         f"- [AI music video generator cost: a 3-minute song, priced]({SITE_URL}/guides/ai-music-video-generator-cost/): {music_video_blurb()}",
         f"- [AI movie generator cost: short films and features priced]({SITE_URL}/guides/ai-movie-generator-cost/): {film_blurb()}",
@@ -4170,6 +4174,9 @@ def kling4_vs_kling3_blurb():
 import kling45_guide
 def kling45_blurb():
     return kling45_guide.blurb(globals())
+import kling45_vs_kling4_guide
+def kling45_vs_kling4_blurb():
+    return kling45_vs_kling4_guide.blurb(globals())
 import short_drama_guide
 def short_drama_blurb():
     return short_drama_guide.blurb(globals())
@@ -4246,6 +4253,7 @@ magi2_guide.render(globals())
 kling4_guide.render(globals())
 kling4_vs_kling3_guide.render(globals())
 kling45_guide.render(globals())
+kling45_vs_kling4_guide.render(globals())
 short_drama_guide.render(globals())
 music_video_guide.render(globals())
 film_guide.render(globals())

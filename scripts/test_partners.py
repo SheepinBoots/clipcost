@@ -56,6 +56,7 @@ EXCLUDED_GUIDES = [
     "cheapest-kling-4-0",
     "kling-4-0-vs-kling-3-0",
     "cheapest-kling-4-5",
+    "kling-4-5-vs-kling-4-0",
     "ai-short-drama-generator-cost",
     "ai-music-video-generator-cost",
     "ai-movie-generator-cost",
