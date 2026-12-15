@@ -173,6 +173,31 @@
    "checked_when": "Dec 13, 2026, 3:30 PM ET (12:30 PM PT)",
    "source_url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
    "quote": "Limited-time offer: Get 50% off this endpoint until January 14, 2027 at 00:00 UTC."
+  },
+  {
+   "id": "runware-kling45-20",
+   "vendor": "Runware",
+   "what": "Kling 4.5 Preview, $ per second (480p draft, 1080p, and finalizing a draft at 1080p)",
+   "used_in": [
+    "kling45_guide"
+   ],
+   "label": "20% off",
+   "sale": {
+    "draft": 0.0528,
+    "r1080": 0.197,
+    "final": 0.197
+   },
+   "list": {
+    "draft": 0.066,
+    "r1080": 0.246,
+    "final": 0.246
+   },
+   "ends_at": "2026-12-21T00:00:00Z",
+   "checked": "2026-12-15",
+   "checked_when": "Dec 15, 2026, 2:30 PM ET (11:30 AM PT)",
+   "source_url": "https://runware.ai/docs/models/klingai-video-4-5-preview",
+   "quote": "480p (draft) $0.066 $0.0528 · 1080p (final) $0.246 $0.197 (per second, list price struck through) · 20% OFF until December 21, 2026",
+   "note": "The page says only 'until December 21, 2026', with no hour; ends_at is the start of that day in UTC so the sale price is never shown after it may have ended."
   }
  ]
 }

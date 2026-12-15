@@ -222,6 +222,7 @@ def render(g):
             ("What is the cheapest way to use MAGI-2?", "/guides/cheapest-magi-2/", g["magi2_blurb"]()),
             ("What is the cheapest way to use Kling 4.0?", "/guides/cheapest-kling-4-0/", g["kling4_blurb"]()),
             ("How much more does Kling 4.0 cost than Kling 3.0?", "/guides/kling-4-0-vs-kling-3-0/", g["kling4_vs_kling3_blurb"]()),
+            ("What is the cheapest way to use Kling 4.5?", "/guides/cheapest-kling-4-5/", g["kling45_blurb"]()),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/", g["short_drama_blurb"]()),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/", g["music_video_blurb"]()),
             ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/", g["film_blurb"]()),
