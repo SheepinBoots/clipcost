@@ -194,10 +194,77 @@
    },
    "ends_at": "2026-12-21T00:00:00Z",
    "checked": "2026-12-15",
-   "checked_when": "Dec 15, 2026, 2:30 PM ET (11:30 AM PT)",
+   "checked_when": "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)",
    "source_url": "https://runware.ai/docs/models/klingai-video-4-5-preview",
-   "quote": "480p (draft) $0.066 $0.0528 · 1080p (final) $0.246 $0.197 (per second, list price struck through) · 20% OFF until December 21, 2026",
-   "note": "The page says only 'until December 21, 2026', with no hour; ends_at is the start of that day in UTC so the sale price is never shown after it may have ended."
+   "quote": "RATES per second · 480p $0.0528 $0.066 · 1080p $0.197 $0.246 · 20% OFF until December 21, 2026",
+   "note": "The page says only 'until December 21, 2026', with no hour; ends_at is the start of that day in UTC so the sale price is never shown after it may have ended. The guide writes its own status text instead of typed_sales.status, so the page never shows an invented hour."
+  },
+  {
+   "id": "kling-api-kling45-offer",
+   "vendor": "Kling API",
+   "what": "Kling 4.5 Preview, $ per second (480p draft, 1080p, draft to video at 1080p)",
+   "used_in": [
+    "kling45_guide",
+    "kling45_vs_kling4_guide"
+   ],
+   "label": "limited-time offer",
+   "sale": {
+    "draft": 0.049,
+    "r1080": 0.197,
+    "final": 0.197
+   },
+   "list": {
+    "draft": 0.066,
+    "r1080": 0.246,
+    "final": 0.246
+   },
+   "ends_at": null,
+   "checked": "2026-12-15",
+   "checked_when": "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)",
+   "source_url": "https://kling.ai/document-api/pricing/base/video.md",
+   "quote": "Kling 4.5 Preview | No Input Video | Per second (Total duration = Output duration) | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) | - | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s)"
+  },
+  {
+   "id": "atlas-kling45-30",
+   "vendor": "Atlas Cloud",
+   "what": "Kling 4.5 Preview, $ per second (480p, 1080p, draft complete)",
+   "used_in": [
+    "kling45_guide"
+   ],
+   "label": "30% off",
+   "sale": {
+    "draft": 0.06006,
+    "r1080": 0.22386,
+    "final": 0.224
+   },
+   "list": {
+    "draft": 0.086,
+    "r1080": 0.32,
+    "final": 0.32
+   },
+   "ends_at": null,
+   "checked": "2026-12-15",
+   "checked_when": "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)",
+   "source_url": "https://www.atlascloud.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "quote": "480p $0.06006 · 1080p $0.22386 · -30% · Draft Complete From $0.32/SEC $0.224/SEC -30%",
+   "note": "List figures are the struck-through 'From' prices on https://www.atlascloud.ai/models/kling-4.5-preview ($0.086 text-to-video, $0.32 draft complete); the 1080p list price is taken as the draft-complete list price, since the sale is 30% off both ($0.22386 / 0.7 = $0.3198)."
+  },
+  {
+   "id": "hf-kling45-68",
+   "vendor": "Higgsfield",
+   "what": "Kling 4.5 generation discount note (credit rates come from Higgsfield's Kling 4.5 post)",
+   "used_in": [
+    "kling45_guide"
+   ],
+   "label": "up to 68% off Kling 4.5 generations",
+   "sale": {},
+   "list": {},
+   "ends_at": "2026-12-21T00:00:00Z",
+   "checked": "2026-12-15",
+   "checked_when": "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)",
+   "source_url": "https://higgsfield.ai/pricing",
+   "quote": "Up to 68% OFF Kling 4.5 generation price, up to 70% OFF Happy Wan generation price until Dec 21",
+   "note": "No hour stated; ends_at is the start of Dec 21 UTC so the page stops saying the discount is running once it may have ended."
   }
  ]
 }
