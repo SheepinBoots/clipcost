@@ -32,6 +32,7 @@ GUIDE_URLS = (
     "https://vidfare.com/guides/cheapest-magi-2/",
     "https://vidfare.com/guides/cheapest-kling-4-0/",
     "https://vidfare.com/guides/kling-4-0-vs-kling-3-0/",
+    "https://vidfare.com/guides/cheapest-kling-4-5/",
     "https://vidfare.com/guides/ai-short-drama-generator-cost/",
     "https://vidfare.com/guides/ai-music-video-generator-cost/",
     "https://vidfare.com/guides/ai-movie-generator-cost/",
