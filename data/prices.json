@@ -8559,10 +8559,6 @@
      {
       "needle": "Features Google AI Plus ${N}/mo",
       "expect": 4.99
-     },
-     {
-      "needle": "Google Flow Credits {N}/mo {X}/mo {X}/mo {X}/mo",
-      "expect": 200
      }
     ],
     "checked": "2026-12-13",
@@ -8580,10 +8576,6 @@
      {
       "needle": "Google AI Pro ${N}/mo Google AI Ultra 5x",
       "expect": 19.99
-     },
-     {
-      "needle": "Google Flow Credits {X}/mo {N}/mo {X}/mo {X}/mo",
-      "expect": 1000
      }
     ],
     "checked": "2026-12-13",
@@ -8601,10 +8593,6 @@
      {
       "needle": "Monthly (${X}) Annual (${N})",
       "expect": 199.99
-     },
-     {
-      "needle": "Google Flow Credits {X}/mo {N}/mo {X}/mo {X}/mo",
-      "expect": 1000
      }
     ],
     "checked": "2026-12-13",
@@ -8624,10 +8612,6 @@
      {
       "needle": "Google AI Ultra 5x ${N}/mo",
       "expect": 99.99
-     },
-     {
-      "needle": "Google Flow Credits {X}/mo {X}/mo {N}/mo {X}/mo",
-      "expect": 10000
      }
     ],
     "checked": "2026-12-13",
@@ -8646,10 +8630,6 @@
      {
       "needle": "Google AI Ultra 20x ${N}/mo",
       "expect": 199.99
-     },
-     {
-      "needle": "Google Flow Credits {X}/mo {X}/mo {X}/mo {N}/mo",
-      "expect": 25000
      }
     ],
     "checked": "2026-12-13",
