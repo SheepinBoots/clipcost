@@ -150,10 +150,45 @@ def fetch(src):
             extra = number_flow_text(src)
             if extra:
                 text = text + " " + extra
+        if src.get("paginate"):
+            extra = later_pages_text(src, text)
+            if extra:
+                text = text + " " + extra
         return text
     if src["fetch"] == "render":
         return collapse(render_text(src))
     raise RuntimeError("manual source")
+
+PAGE_RANGE = re.compile(r"(\d+)\s*[–-]\s*(\d+)\s+of\s+(\d+)")
+MAX_PAGES = 20
+
+def later_pages_text(src, first_text):
+    """Read pages 2+ of a list that shows only part of its items per page.
+
+    Higgsfield's API price list shows 10 models per page and serves
+    ?page=N as plain HTML, with a "11–20 of 41" counter. Page 1 stays
+    first so existing needles keep the same match; later pages follow.
+    """
+    param = src["paginate"]
+    m = PAGE_RANGE.search(first_text)
+    if not m:
+        return ""
+    end, total = int(m.group(2)), int(m.group(3))
+    sep = "&" if "?" in src["url"] else "?"
+    texts, page = [], 2
+    while end < total and page <= MAX_PAGES:
+        r = requests.get(f"{src['url']}{sep}{param}={page}", headers={"User-Agent": UA}, timeout=40)
+        r.raise_for_status()
+        t = collapse(BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True))
+        m = PAGE_RANGE.search(t)
+        if not m or int(m.group(2)) <= end:
+            raise RuntimeError(f"page {page} of {src['url']} did not advance the list")
+        end = int(m.group(2))
+        texts.append(t)
+        page += 1
+    if end < total:
+        raise RuntimeError(f"{src['url']} has more than {MAX_PAGES} pages")
+    return " ".join(texts)
 
 def number_flow_text(src):
     """Read plan-card prices that exist only as shadow-DOM digits.
