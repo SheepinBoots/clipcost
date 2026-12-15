@@ -34,7 +34,9 @@ def main():
     if not os.path.isfile(PAGE):
         raise SystemExit(f"{PAGE} is missing; build the site first")
     raw = open(PAGE, encoding="utf-8").read()
-    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+    # Visible text only: JSON-LD repeats the FAQ answers, so it must not satisfy body checks.
+    body = re.sub(r"<script\b.*?</script>", " ", raw, flags=re.S)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
     errors = []
 
     title = html.unescape(re.search(r"<title>(.*?)</title>", raw).group(1))
@@ -52,22 +54,31 @@ def main():
     if "sora" in text.lower():
         errors.append("mentions Sora")
 
-    # Same-seller pairs: both 1080p rates and both page quotes appear, from the two guides' rows.
+    # Same-seller pairs: every seller that lists both models at 1080p, with both rates, the difference and both quotes.
     ps = guide.pairs()
-    if {p for p, *_ in ps} != {"fal", "Higgsfield API"}:
-        errors.append(f"unexpected seller pairs: {[p for p, *_ in ps]}")
+    if len(ps) < 2:
+        errors.append(f"only {len(ps)} same-seller pairs")
+    k4_1080 = {r["platform"] for r in k4.ROWS if r.get("r1080") is not None}
+    want = {r["platform"] for r in k45.ROWS if r.get("r1080") is not None and r["platform"] in k4_1080}
+    if {p for p, *_ in ps} != want:
+        errors.append(f"pairs {sorted(p for p, *_ in ps)} != sellers listing both {sorted(want)}")
+    table = raw.split("Same seller, both models", 1)[1].split("</table>", 1)[0]
     for platform, a, b, r, o in ps:
+        tr = next((x for x in table.split("<tr>")[2:] if html.escape(r["quote"], quote=True)[:30] in x), None)
+        if tr is None:
+            errors.append(f"{platform} row missing")
+            continue
         for v in (a, b):
-            if rate_money(v) not in text:
-                errors.append(f"{platform} rate {rate_money(v)} missing")
-        if r["quote"] not in text or o["quote"] not in text:
-            errors.append(f"{platform} page text missing")
-    # fal: 0.197 vs 0.235 is 16% less; Higgsfield API: 0.197 vs 0.1879 is 5% more.
-    for needle in ("-16%", "+5%", "about 2.1×", k4.HF_CREDIT_QUOTE, k45.HF_CREDIT_QUOTE):
+            if rate_money(v) not in tr:
+                errors.append(f"{platform} rate {rate_money(v)} missing from its row")
+        if guide.diff_text(a, b) not in tr:
+            errors.append(f"{platform} difference {guide.diff_text(a, b)} missing")
+        if html.escape(o["quote"], quote=True) not in tr:
+            errors.append(f"{platform} Kling 4.0 page text missing")
+    for needle in (f"about {guide.hf_ratio():.1f}×", k4.HF_CREDIT_QUOTE, k45.HF_CREDIT_QUOTE,
+                   "the only resolution both list"):
         if needle not in text:
-            errors.append(f"missing: {needle}")
-    if "only resolution both list" not in text:
-        errors.append("does not say 1080p is the only shared resolution")
+            errors.append(f"missing from visible text: {needle}")
 
     if os.path.isfile(SITEMAP) and f"https://vidfare.com{guide.PATH}" not in open(SITEMAP, encoding="utf-8").read():
         errors.append("missing from sitemap.xml")
