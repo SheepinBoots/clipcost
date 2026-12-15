@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SOURCES = {
  "hf_plans":   {"name":"Higgsfield plans","url":"https://higgsfield.ai/pricing","fetch":"render"},
- "hf_api":     {"name":"Higgsfield API pricing","url":"https://open.higgsfield.ai/pricing","fetch":"static"},
+ "hf_api":     {"name":"Higgsfield API pricing","url":"https://open.higgsfield.ai/pricing","fetch":"static","paginate":"page"},
  "hf_api_wan": {"name":"Higgsfield API: Wan 3.0 Prime","url":"https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video","fetch":"static"},
  "fal_wan3":   {"name":"fal: Wan 3.0","url":"https://fal.ai/models/alibaba/wan-3.0/text-to-video","fetch":"static"},
  "fal_wan3p":  {"name":"fal: Wan 3.0 Prime","url":"https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video","fetch":"static"},

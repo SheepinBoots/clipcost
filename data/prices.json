@@ -11,7 +11,8 @@
   "hf_api": {
    "name": "Higgsfield API pricing",
    "url": "https://open.higgsfield.ai/pricing",
-   "fetch": "static"
+   "fetch": "static",
+   "paginate": "page"
   },
   "hf_api_wan": {
    "name": "Higgsfield API: Wan 3.0 Prime",
