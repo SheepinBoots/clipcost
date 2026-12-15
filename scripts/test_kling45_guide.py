@@ -32,7 +32,9 @@ def main():
     if not os.path.isfile(PAGE):
         raise SystemExit(f"{PAGE} is missing; build the site first")
     raw = open(PAGE, encoding="utf-8").read()
-    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+    # Visible text only: JSON-LD repeats the FAQ answers, so it must not satisfy body checks.
+    body = re.sub(r"<script\b.*?</script>", " ", raw, flags=re.S)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
     errors = []
 
     title = html.unescape(re.search(r"<title>(.*?)</title>", raw).group(1))
@@ -57,9 +59,6 @@ def main():
                 errors.append(f"{r['platform']} {key} {rate_money(r[key])} missing")
         if r["quote"] not in text:
             errors.append(f"{r['platform']} page text missing")
-    for name, _url, quote, _why in guide.NOT_RANKED:
-        if quote not in text:
-            errors.append(f"not-ranked {name} page text missing")
     for name, _url, _why in guide.NOT_LISTED:
         if name not in text:
             errors.append(f"no-price-yet {name} missing")
@@ -67,7 +66,7 @@ def main():
         if needle not in text:
             errors.append(f"Higgsfield page text missing: {needle[:40]}")
     for _name, _n, free in guide.FREE_GENS:
-        if free not in text:
+        if free.rstrip(".") not in text:
             errors.append(f"free generations text missing: {free[:40]}")
 
     # The main table is ordered cheapest 1080p first.
@@ -80,11 +79,25 @@ def main():
     if "every credit used" not in table:
         errors.append("Higgsfield plan rows are missing or not marked as every-credit-used")
 
-    # Draft math: at fal / Higgsfield API rates a 45 s take is $8.87 at 1080p, $2.21 as a draft,
-    # and drafting first pays off above 0.197 / (0.197 - 0.049) = 1.33 takes per kept clip.
-    for needle in ("$8.87", "$2.21", "1.33 takes"):
-        if needle not in text:
-            errors.append(f"draft math {needle} missing")
+    # Each ranked row's table cells sit in its own <tr>, next to its quote.
+    rows_html = table.split("<tr>")[2:]
+    for r in guide.ROWS:
+        tr = next((x for x in rows_html if html.escape(r["quote"], quote=True)[:30] in x), None)
+        if tr is None:
+            errors.append(f"{r['platform']} row missing from the table")
+            continue
+        for key in ("r1080", "draft"):
+            want = rate_money(r[key]) if r[key] is not None else "not listed"
+            if want not in tr:
+                errors.append(f"{r['platform']} {key} cell is not {want}")
+
+    # Draft math on the cheapest drafting seller: drafting pays off above final / (1080p - draft) takes.
+    m = guide.draft_seller()
+    be = guide.break_even(m["draft"], m["final"], m["r1080"])
+    if f"{be:.2f} takes" not in text:
+        errors.append(f"draft break-even {be:.2f} missing")
+    if f"If a clip usually takes {guide.min_takes(m['draft'], m['final'], m['r1080'])} or more tries" not in text:
+        errors.append("minimum takes sentence missing")
     drafts = raw.split("<h2>When does a 480p draft save money?</h2>", 1)[-1].split("</table>", 1)[0]
     verdicts = re.findall(r"<td>(draft first|go straight to 1080p|same)</td>", drafts)
     if verdicts[:1] != ["go straight to 1080p"] or any(v != "draft first" for v in verdicts[1:]):

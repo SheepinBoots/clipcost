@@ -5,8 +5,11 @@ Kling 4.5 Preview launched on December 14, 2026 and is not in the VidFare catalo
 figure below is a vendor-page fact typed in from the page named next to it, with the date it
 was read. Kling 4.5 makes 1080p clips of 3 to 45 seconds, with an optional 480p "draft" that
 can be finalized to 1080p later. A draft and its finalization are billed separately, so the
-guide prices both and shows when drafting first saves money.
+guide prices both and shows when drafting first saves money. Sale and offer prices are typed
+sales (data/typed_sales.json), so each row falls back to its list price once a stated end passes.
 """
+import math
+
 import timefmt
 import typed_sales
 import magi2_guide
@@ -17,7 +20,7 @@ PHRASE = "The cheapest way to use Kling 4.5"
 QUESTION = "What is the cheapest way to use Kling 4.5?"
 
 CHECKED = "2026-12-15"
-CHECKED_AT = "Dec 15, 2026, 2:30 PM ET (11:30 AM PT)"
+CHECKED_AT = "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)"
 LAUNCHED = "December 14, 2026"
 MAX_S = 45
 
@@ -26,41 +29,76 @@ FAL_DRAFT = "https://fal.ai/models/kling/v4.5-preview/draft-to-video"
 FAL_HUB = "https://fal.ai/kling-4.5"
 HF_API = "https://open.higgsfield.ai/models/kling-video/v4.5-preview/text-to-video/playground"
 HF_PLANS = "https://higgsfield.ai/pricing"
+HF_MODEL = "https://higgsfield.ai/kling/4-5"
 HF_BLOG = "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5"
 RUNWARE = "https://runware.ai/docs/models/klingai-video-4-5-preview"
-KREA = "https://www.krea.ai/app/api/models/video/kling/kling-4-5-preview"
-ATLAS = "https://www.atlascloud.ai/models/kling-4.5-preview"
-WAVE = "https://wavespeed.ai/kling-4-5-api"
+KREA = "https://www.krea.ai/app/api/pricing"
+KREA_MODEL = "https://www.krea.ai/app/api/models/video/kling/kling-4-5-preview"
+ATLAS = "https://www.atlascloud.ai/models/kwaivgi/kling-v4.5-preview/text-to-video"
+WAVE = "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video"
 KLING_API = "https://kling.ai/document-api/pricing/base/video.md"
 PICSART = "https://picsart.com/ai-models/kling-4-5-preview/"
 
 RUNWARE_SALE = "runware-kling45-20"
+KLING_OFFER = "kling-api-kling45-offer"
+ATLAS_SALE = "atlas-kling45-30"
+HF_PROMO = "hf-kling45-68"
+
+
+def _runware_status():
+    # The page gives a day but no hour, so the status names the day only.
+    if typed_sales.active(RUNWARE_SALE):
+        return "20% off until December 21, 2026 (no hour stated; list $0.066 / $0.246)"
+    return "list price (its 20% off was due to end December 21, 2026)"
+
+
+def _offer_status(sale_id, list_text):
+    if typed_sales.active(sale_id):
+        return f"{typed_sales.get(sale_id)['label']}, no end date stated (list {list_text})"
+    return "list price"
+
 
 # Dollars per second of output, as each page states it.
 # draft = a 480p draft; r1080 = 1080p made directly; final = turning a draft into 1080p
 # (billed on the draft's duration). None = the page lists no price for it.
 ROWS = [
+    {"platform": "Krea API", "url": KREA, "draft": 0.0392, "r1080": 0.1576, "final": 0.1576,
+     "variant": "Text or image to video", "status": "list price",
+     "quote": "Kling 4.5 Preview 480p $0.0392 / s · Kling 4.5 Preview 1080p $0.1576 / s. "
+              "Draft to 1080p: “Billed at the 1080p rate for the draft's duration.”"},
     {"platform": "fal", "url": FAL, "draft": 0.049, "r1080": 0.197, "final": 0.197,
      "variant": "Text or image to video", "status": "list price",
      "quote": "Each second of output costs $0.049 at 480p (Draft Mode) and $0.197 at 1080p. "
               "Converting a 480p draft to 1080p with draft-to-video costs $0.197 per second."},
     {"platform": "Higgsfield API", "url": HF_API, "draft": 0.049, "r1080": 0.197, "final": 0.197,
      "variant": "Text or image to video", "status": "list price",
-     "quote": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. "
+     "quote": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. … "
               "A draft and its finalization are billed separately: the 480p draft at $0.049 per second, "
               "then Finalize Draft at $0.197 per second of the draft."},
-    # Runware's 20% off is a typed sale (data/typed_sales.json): its list price comes back on its own when the end passes.
+    {"platform": "Kling API (official)", "url": KLING_API, **typed_sales.figures(KLING_OFFER),
+     "variant": "No input video; sold in prepaid packs",
+     "status": _offer_status(KLING_OFFER, "$0.066 / $0.246"),
+     "quote": typed_sales.get(KLING_OFFER)["quote"]},
+    # Runware's 20% off is a typed sale: its list price comes back on its own when the end passes.
     {"platform": "Runware", "url": RUNWARE, **typed_sales.figures(RUNWARE_SALE),
-     "variant": "Text or image to video",
-     "status": typed_sales.status(RUNWARE_SALE) + " (list $0.066 / $0.246)",
+     "variant": "Text or image to video", "status": _runware_status(),
      "quote": typed_sales.get(RUNWARE_SALE)["quote"]},
+    {"platform": "Atlas Cloud", "url": ATLAS, **typed_sales.figures(ATLAS_SALE),
+     "variant": "Text to video; draft complete for finals",
+     "status": _offer_status(ATLAS_SALE, "about $0.086 / $0.32"),
+     "quote": typed_sales.get(ATLAS_SALE)["quote"]},
+    {"platform": "WaveSpeed", "url": WAVE, "draft": 0.066, "r1080": 0.246, "final": None,
+     "variant": "Text to video; a 480p run cannot be finalized", "status": "list price",
+     "quote": "480p $0.066 · 1080p $0.246 (1-second column). "
+              "To move from a 480p preview to 1080p, submit a new generation at 1080p."},
 ]
 
 # Higgsfield web app, from Higgsfield's own Kling 4.5 post (the pricing page's credit table
 # does not list Kling 4.5 yet): 2 credits per second for a 480p draft, 7.75 at 1080p.
 HF_CREDITS = {"draft": 2.0, "r1080": 7.75}
 HF_CREDIT_QUOTE = "Kling 4.5 Preview costs 2 credits per second for a 480p draft and 7.75 credits per second at 1080p."
-HF_PROMO_QUOTE = "Up to 68% OFF Kling 4.5 generation price, up to 70% OFF Happy Wan generation price until Dec 21"
+HF_PROMO_QUOTE = typed_sales.get(HF_PROMO)["quote"]
+HF_LAUNCH_QUOTE = "As part of the launch offer, eligible Higgsfield users can try Kling 4.5 Preview for free"
 
 # Free Kling 4.5 generations on Higgsfield plans (higgsfield.ai/pricing.md), web app only.
 FREE_GENS = [
@@ -69,36 +107,31 @@ FREE_GENS = [
 ]
 FREE_WHERE = "Unlimited access and free generations are not available in MCP/CLI, Canvas, or Supercomputer."
 
-# Checked, but not ranked: the page gives a "from" price with no resolution.
-NOT_RANKED = [
-    ("Krea API", KREA, "from $0.0392 / s",
-     "a single “from” price, with no rate per resolution; a finalized draft is “Billed at the 1080p rate for the draft's duration”, and that rate is not shown"),
-    ("Atlas Cloud", ATLAS, "From $0.086/SEC $0.06/SEC -30% · Draft Complete From $0.32/SEC $0.224/SEC -30%",
-     "“from” prices with no resolution and no end date for the 30% off"),
-    ("WaveSpeed", WAVE, "From $0.066/s",
-     "a single “from” price; the page says 480p costs less than 1080p but lists neither rate"),
-]
+# Checked, but no Kling 4.5 price shown.
 NOT_LISTED = [
-    ("Kling API (official)", KLING_API, "Kling's own API price list stops at Kling 4.0; it has no Kling 4.5 price yet"),
-    ("Picsart", PICSART, "the page says settings and pricing will appear when Kling 4.5 Preview opens there"),
+    ("Picsart", PICSART, "its Kling 4.5 Preview page shows no Kling 4.5 price"),
+    ("Kling app (kling.ai)", "https://kling.ai/app/membership/membership-plan",
+     "Kling's membership page shows no Kling 4.5 credit cost"),
 ]
-
-# Takes per kept clip, for the draft-first table.
-TAKES = [1, 2, 3, 4]
 
 
 def checked_label(date=CHECKED):
     return timefmt.day_label(date)
 
 
+def _key(key):
+    return lambda r: (r.get(key) is None, r.get(key) or 0, r.get("draft") or 0, r["platform"].lower())
+
+
 def cheapest(key="r1080", rows=None):
     rows = [r for r in (rows or ROWS) if r.get(key) is not None]
-    return min(rows, key=lambda r: (r[key], r["platform"]))
+    return min(rows, key=_key(key))
 
 
 def ties(key, value, rows=None):
-    """Sellers whose rate shows the same as `value` at four decimals."""
-    return sorted(r["platform"] for r in (rows or ROWS) if r.get(key) is not None and round(r[key], 4) == round(value, 4))
+    """Sellers whose rate shows the same as `value` at four decimals, cheapest draft first."""
+    return [r["platform"] for r in sorted((rows or ROWS), key=_key(key))
+            if r.get(key) is not None and round(r[key], 4) == round(value, 4)]
 
 
 def join(names):
@@ -113,9 +146,20 @@ def break_even(draft, final, direct):
     return final / (direct - draft)
 
 
+def min_takes(draft, final, direct):
+    """The smallest whole number of takes at which drafting first is cheaper."""
+    return math.floor(break_even(draft, final, direct)) + 1
+
+
 def take_costs(secs, draft, final, direct, takes):
     """(make every take at 1080p, draft every take then finalize one) for `takes` takes per kept clip."""
     return direct * secs * takes, draft * secs * takes + final * secs
+
+
+def draft_seller():
+    """The seller whose draft-then-finalize route is cheapest (it must sell all three)."""
+    rows = [r for r in ROWS if None not in (r.get("draft"), r.get("final"), r.get("r1080"))]
+    return min(rows, key=lambda r: (r["draft"] + r["final"], r["platform"].lower()))
 
 
 def plan_rows(g):
@@ -125,8 +169,8 @@ def plan_rows(g):
         row = {"platform": "Higgsfield", "plan": p["name"], "url": HF_PLANS, "sale": p["sale"],
                "regular": p["regular"], "usd_month": p["usd_month"], "credits": p["credits"], "bill": p["bill"]}
         for key, cps in HF_CREDITS.items():
-            row[key] = p["per_credit"] * cps
-        row["final"] = row["r1080"]
+            # usd × cps / credits keeps exact halves (e.g. $0.2325) for half-up rounding.
+            row[key] = p["usd_month"] * cps / p["credits"]
         out.append(row)
     return out
 
@@ -138,12 +182,13 @@ def best_plan(g):
 def blurb(g):
     b, d, bp = cheapest("r1080"), cheapest("draft"), best_plan(g)
     rm = g["rate_money"]
-    text = (f"Kling 4.5 Preview costs {rm(b['r1080'])}/s at 1080p pay as you go "
+    text = (f"Kling 4.5 Preview costs from {rm(b['r1080'])}/s at 1080p pay as you go on {b['platform']} "
             f"({g['cost_money'](b['r1080'] * MAX_S)} for a full {MAX_S}-second clip) and {rm(d['draft'])}/s for a 480p draft. ")
     if bp["r1080"] < b["r1080"]:
         text += f"Higgsfield {bp['plan']} works out to {rm(bp['r1080'])}/s at 1080p if every credit is used ({bp['bill']})."
     else:
-        text += f"No Higgsfield plan beats that per second at 1080p; the lowest is {rm(bp['r1080'])}/s on {bp['plan']}."
+        text += (f"No Higgsfield plan beats that per second at 1080p; the lowest is {rm(bp['r1080'])}/s on {bp['plan']}, "
+                 "if every credit is used.")
     return text
 
 
@@ -151,9 +196,9 @@ def description(g):
     b, d = cheapest("r1080"), cheapest("draft")
     rm = g["rate_money"]
     options = [
-        f"Kling 4.5 costs {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
-        f"APIs, Higgsfield plans, free gens and draft math. Checked {checked_label()}.",
-        f"Kling 4.5 costs {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
+        f"Kling 4.5 from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
+        f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label()}.",
+        f"Kling 4.5 from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
     ]
     for text in options:
         if len(text) <= 160:
@@ -202,7 +247,7 @@ def render(g):
                 f"({HF_CREDITS['draft']:g} for a 480p draft). Higgsfield: “{HF_CREDIT_QUOTE}”")
         if r["sale"] and r["regular"]:
             note += (f" The regular annual price is ${r['regular']:g}/mo, "
-                     f"{rate_money(r['regular'] / r['credits'] * HF_CREDITS['r1080'])}/s at 1080p.")
+                     f"{rate_money(r['regular'] * HF_CREDITS['r1080'] / r['credits'])}/s at 1080p.")
         return (
             "<tr>"
             f"<td>{plat_link(r['platform'], r['url'])} · {e(r['plan'])}<div class=\"small\">{e(r['bill'])}</div></td>"
@@ -215,7 +260,8 @@ def render(g):
         )
 
     items = [("a", r) for r in ROWS] + [("p", r) for r in plans]
-    items.sort(key=lambda x: (x[1]["r1080"], x[0], x[1]["platform"], x[1].get("plan", "")))
+    items.sort(key=lambda x: (x[1].get("r1080") is None, x[1].get("r1080") or 0, x[0],
+                              x[1].get("draft") or 0, x[1]["platform"].lower(), x[1].get("plan", "")))
     body_rows = "".join(api_tr(r) if k == "a" else plan_tr(r) for k, r in items)
     table = f'<div class="tblwrap fit"><table>{head}<tbody>{body_rows}</tbody></table></div>'
 
@@ -225,13 +271,16 @@ def render(g):
     hf = sorted(plans, key=lambda r: r["r1080"])
     plan_wins = bp["r1080"] < b["r1080"]
     beating = [r for r in hf if r["r1080"] < b["r1080"]]
+    official = next((r for r in ROWS if r["platform"] == "Kling API (official)"), None)
+    offer_on = typed_sales.active(KLING_OFFER)
+    hf_promo_on = typed_sales.active(HF_PROMO)
 
-    # Draft-first math on the cheapest API seller that lists all three rates.
-    m = min((r for r in ROWS if None not in (r["draft"], r["final"], r["r1080"])),
-            key=lambda r: (r["draft"] + r["final"], r["platform"]))
+    # Draft-first math on the cheapest seller that sells a draft, a finalization and 1080p.
+    m = draft_seller()
     be = break_even(m["draft"], m["final"], m["r1080"])
+    n_min = min_takes(m["draft"], m["final"], m["r1080"])
     dtable_rows = ""
-    for n in TAKES:
+    for n in (1, 2, 3, 4):
         direct, drafted = take_costs(MAX_S, m["draft"], m["final"], m["r1080"], n)
         better = "draft first" if drafted < direct - 1e-9 else ("same" if abs(drafted - direct) < 1e-9 else "go straight to 1080p")
         dtable_rows += (f"<tr><td class=\"num\">{n}</td><td class=\"num\">{cost_money(direct)}</td>"
@@ -242,15 +291,21 @@ def render(g):
     d1, f1 = take_costs(MAX_S, m["draft"], m["final"], m["r1080"], 1)
     d3, f3 = take_costs(MAX_S, m["draft"], m["final"], m["r1080"], 3)
 
+    official_text = ""
+    if official:
+        official_text = (f"Kling's own API lists {rate_money(official['r1080'])}/s at 1080p and {rate_money(official['draft'])}/s for a draft"
+                         + (", as a limited-time offer with no end date. " if offer_on else ". "))
+
     lead = (
-        f"Kling 4.5 Preview came out on {LAUNCHED}. On {checked_label()} the lowest pay-as-you-go price we could confirm is "
+        f"Kling 4.5 Preview came out on {LAUNCHED}. On {checked_label()} the lowest pay-as-you-go price we found is "
         f"{rate_money(b['r1080'])}/s at 1080p on {join(low1080)}, so a full {MAX_S}-second clip costs {cost_money(b['r1080'] * MAX_S)}. "
-        f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. "
+        f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. " + official_text
         + (f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r1080'])}/s at 1080p on {bp['plan']}"
            + (" (a sale price)" if bp["sale"] else "") + f", but that plan is {bp['bill']} and unused credits do not roll over. "
            if plan_wins else
-           f"No Higgsfield credit plan beats that at 1080p right now; the lowest is {rate_money(bp['r1080'])}/s on {bp['plan']}. ")
-        + "Kling has not published its own Kling 4.5 API price. Affiliate links never change this price order."
+           f"No Higgsfield credit plan beats that at 1080p right now; the lowest is {rate_money(bp['r1080'])}/s on {bp['plan']}, "
+           "if every credit is used. ")
+        + "Affiliate links never change this price order."
     )
 
     a1 = (
@@ -262,24 +317,26 @@ def render(g):
            + "; ".join(f"{r['plan']} at {rate_money(r['r1080'])}/s ({r['bill']})" for r in beating)
            + ". Unused credits do not roll over. "
            if beating else
-           f"No Higgsfield plan beats that per second at 1080p; the lowest is {rate_money(bp['r1080'])}/s on {bp['plan']} ({bp['bill']}). ")
-        + f"If a clip usually takes 2 or more tries, draft at 480p first: see the draft table below. "
-        f"Higgsfield's paid plans also include a few free Kling 4.5 generations on its website."
+           f"No Higgsfield plan beats that per second at 1080p; the lowest is {rate_money(bp['r1080'])}/s on {bp['plan']} "
+           f"({bp['bill']}), if every credit is used. ")
+        + f"If a clip usually takes {n_min} or more tries, draft at 480p first: see the draft table below. "
+        "Higgsfield's paid plans also include a few free Kling 4.5 generations on its website."
     )
 
     a_draft = (
         f"Draft mode makes a 480p version first, and you pay again to turn the one you like into 1080p. "
-        f"On {m['platform']}, a {MAX_S}-second take is {cost_money(m['r1080'] * MAX_S)} at 1080p or "
+        f"On {m['platform']}, the cheapest place to draft, a {MAX_S}-second take is {cost_money(m['r1080'] * MAX_S)} at 1080p or "
         f"{cost_money(m['draft'] * MAX_S)} as a draft, and finalizing a draft is {cost_money(m['final'] * MAX_S)}. "
         f"If your first take is a keeper, drafting costs more: {cost_money(f1)} against {cost_money(d1)}. "
         f"Drafting pays off once you average more than {be:.2f} takes per clip you keep: "
         f"at 3 takes it is {cost_money(f3)} against {cost_money(d3)}. "
-        "Finalizing reuses the draft's prompt, frames, duration and aspect ratio, and it has to happen within 14 days of the draft."
+        "Finalizing reuses the draft's prompt, frames, duration and aspect ratio, and it has to happen within 14 days of the draft. "
+        "WaveSpeed sells 480p and 1080p runs but no finalization, so a 480p run there is only a preview."
     )
 
-    free_text = " ".join(f"{name}: {n} free generations ({text})" for name, n, text in FREE_GENS)
+    free_text = "; ".join(f"{name}: {n} free generations, {text.rstrip('.')}" for name, n, text in FREE_GENS)
     a_free = (
-        "Yes, on Higgsfield's paid plans, as a launch offer. " + free_text + " "
+        f"Yes, on Higgsfield's paid plans. Higgsfield: “{HF_LAUNCH_QUOTE}”. {free_text}. "
         f"They work on higgsfield.ai only: “{FREE_WHERE}” Higgsfield's free plan does not list them, "
         "and Higgsfield states no end date for them. No other seller we checked lists free Kling 4.5 generations."
     )
@@ -290,20 +347,21 @@ def render(g):
         end = timefmt.et_pt(on_sale[0]["sale"]["ends_at"])
         sale_text = (
             f" The annual prices are a sale that ends about {end}; at the regular annual prices the 1080p rates are "
-            + "; ".join(f"{r['plan']} {rate_money(r['regular'] / r['credits'] * HF_CREDITS['r1080'])}/s" for r in on_sale if r["regular"])
+            + "; ".join(f"{r['plan']} {rate_money(r['regular'] * HF_CREDITS['r1080'] / r['credits'])}/s" for r in on_sale if r["regular"])
             + "."
         )
-    hf_api = next(r for r in ROWS if r["platform"] == "Higgsfield API")
+    hf_api = next((r for r in ROWS if r["platform"] == "Higgsfield API"), None)
+    promo_text = (f" Its pricing page also says “{HF_PROMO_QUOTE}”, without saying which rate that discount applies to, "
+                  "so these credit rates may change after December 21." if hf_promo_on else "")
     a_hf = (
         f"Higgsfield's Kling 4.5 post lists {HF_CREDITS['draft']:g} credits per second for a 480p draft and "
         f"{HF_CREDITS['r1080']:g} credits per second at 1080p, so a {MAX_S}-second 1080p clip takes {HF_CREDITS['r1080'] * MAX_S:g} credits. "
         "On its plans that is "
         + "; ".join(f"{rate_money(r['r1080'])}/s on {r['plan']}" for r in hf)
-        + " at 1080p." + sale_text +
-        f" Its pricing page also says “{HF_PROMO_QUOTE}”, without saying which rate that discount applies to, "
-        "so these credit rates may change after December 21. "
-        f"The Higgsfield API is {rate_money(hf_api['draft'])}/s for a draft and {rate_money(hf_api['r1080'])}/s at 1080p, the same as fal. "
-        "Where Higgsfield fits: a plan only beats the API per second if its credits are cheap enough and you spend them, "
+        + " at 1080p, if every credit is used." + sale_text + promo_text
+        + (f" The Higgsfield API is {rate_money(hf_api['draft'])}/s for a draft and {rate_money(hf_api['r1080'])}/s at 1080p."
+           if hf_api else "")
+        + " Where Higgsfield fits: a plan only beats the API per second if its credits are cheap enough and you spend them, "
         "and the credits also cover its other models."
     )
 
@@ -313,8 +371,9 @@ def render(g):
         ("Can you use Kling 4.5 for free?", a_free),
         ("What does Kling 4.5 cost on Higgsfield?", a_hf),
         ("How do we calculate this?", (
-            "Pay-as-you-go rates are the dollars per second each seller's own page states for Kling 4.5 Preview output. "
-            "A credit-plan figure is plan price ÷ credits × credits per second, and it assumes every credit you pay for is used. "
+            "Pay-as-you-go rates are the dollars per second each seller's own page states for Kling 4.5 Preview output, "
+            "which includes its native audio; no seller lists a separate audio charge. "
+            "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"A {MAX_S}-second clip cost is the rate times {MAX_S}. The draft table assumes every take is the full {MAX_S} seconds "
             "and that you finalize one draft per clip you keep. "
             f"Kling 4.5 is not in the VidFare price catalog, so these figures were read from each seller's page on {checked_label()}. "
@@ -322,21 +381,27 @@ def render(g):
         )),
     ]
 
+    sales_end = []
+    sales_end.append(f"Runware: {_runware_status()} ({src(RUNWARE, 'Runware')}).")
+    if official:
+        sales_end.append(f"Kling's own API: {official['status']} ({src(KLING_API, 'Kling API pricing')}).")
+    sales_end.append(f"Atlas Cloud: {next(r for r in ROWS if r['platform'] == 'Atlas Cloud')['status']} ({src(ATLAS, 'Atlas Cloud')}).")
+    if hf_promo_on:
+        sales_end.append(f"Higgsfield's Kling 4.5 discount runs until December 21, 2026 ({src(HF_PLANS, 'Higgsfield pricing')}).")
+
     hidden = [
         ("Drafts are billed twice",
          f"A draft and its 1080p finalization are separate charges. Finalizing bills the draft's full duration at the 1080p rate "
-         f"({src(FAL_DRAFT, 'fal draft-to-video')}, {src(HF_API, 'Higgsfield API')})."),
+         f"({src(FAL_DRAFT, 'fal draft-to-video')}, {src(HF_API, 'Higgsfield API')}, {src(KREA_MODEL, 'Krea')})."),
         ("Leaving duration empty",
          f"fal's Kling 4.5 page says the default duration is 10 seconds, but also that with no duration set the model reads it "
          f"from your prompt and uses 30 seconds if none is given ({src(FAL_HUB, 'fal Kling 4.5')}). Set the duration yourself "
          f"so a test clip does not bill 30 seconds ({cost_money(b['r1080'] * 30)} at 1080p)."),
         ("Preview prices",
-         "Kling 4.5 is a preview. Sellers set these launch prices before Kling published its own, so expect them to move."),
-        ("Sales end",
-         (f"Runware's 20% off runs until December 21, 2026 ({src(RUNWARE, 'Runware')}). "
-          if typed_sales.active(RUNWARE_SALE) else
-          f"Runware's 20% off has ended; it is back to list price ({src(RUNWARE, 'Runware')}). ")
-         + f"Higgsfield's Kling 4.5 discount runs until Dec 21 ({src(HF_PLANS, 'Higgsfield pricing')})."),
+         "Kling 4.5 is a preview, and several of these rates are launch offers"
+         + (f": Kling's own API shows a list price of {rate_money(0.246)}/s at 1080p behind its {rate_money(0.197)}/s offer" if offer_on else "")
+         + ". Expect them to move."),
+        ("Sales and offers", " ".join(sales_end)),
         ("Credit plans",
          f"Plan rates assume every credit is used on Kling 4.5. Higgsfield plan credits do not roll over ({src(HF_PLANS, 'Higgsfield pricing')})."),
         ("No reference images yet",
@@ -345,11 +410,17 @@ def render(g):
     ]
     hidden_html = "".join(f"<h3>{e(t)}</h3><p>{body}</p>" for t, body in hidden)
 
-    not_ranked = "".join(
-        f"<li>{e(name)}: the page lists “{e(q)}”, {e(why)} ({src(url, name)}).</li>" for name, url, q, why in NOT_RANKED)
     not_listed = "".join(f"<li>{e(name)}: {e(why)} ({src(url, name)}).</li>" for name, url, why in NOT_LISTED)
 
-    runware_unknown = "the exact hour on December 21 that Runware's 20% off ends; " if typed_sales.active(RUNWARE_SALE) else ""
+    unknown = []
+    if typed_sales.active(RUNWARE_SALE):
+        unknown.append("the hour on December 21 that Runware's 20% off ends")
+    if offer_on:
+        unknown.append("when Kling's own limited-time offer ends")
+    if hf_promo_on:
+        unknown.append("which Higgsfield rate its “up to 68% off” applies to")
+    unknown_text = ("; ".join(unknown) + ". " if unknown else "") + "Invented figures are not shown for those gaps."
+
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
@@ -361,9 +432,9 @@ def render(g):
 <p>{e(a1)}</p>
 
 <h2>Every Kling 4.5 price, cheapest first</h2>
-<p>Dollars per second of output, lowest 1080p rate first, with the cost of a full {MAX_S}-second clip. Plan rates assume every paid credit is used. None of these pages lists a separate charge for Kling 4.5's native audio.</p>
+<p>Dollars per second of output, lowest 1080p rate first, with the cost of a full {MAX_S}-second clip. Every rate includes Kling 4.5's native audio; no seller lists a separate audio charge. Plan rates assume every paid credit is used.</p>
 {table}
-<p>Who each option suits: fal or the Higgsfield API for the lowest rate with no subscription; a Higgsfield plan only if its per-second rate beats the API and you will spend its credits.</p>
+<p>Who each option suits: {e(join(low1080))} for the lowest rate with no subscription; Kling's own API if you want to buy direct and can prepay; a Higgsfield plan only if its per-second rate beats the API and you will spend its credits.</p>
 
 <h2>{e(faqs[1][0])}</h2>
 <p>{e(a_draft)}</p>
@@ -371,7 +442,7 @@ def render(g):
 <p class="small">{e(m['platform'])} rates, a full {MAX_S}-second take each time.</p>
 
 <h2>{e(faqs[2][0])}</h2>
-<p>{e(a_free)}</p>
+<p>{e(a_free)} <span class="small">({src(HF_MODEL, "Higgsfield Kling 4.5")}, {src(HF_PLANS, "Higgsfield pricing")})</span></p>
 
 <h2>{e(faqs[3][0])}</h2>
 <p>{e(a_hf)}</p>
@@ -381,11 +452,9 @@ def render(g):
 
 <h2>What is confirmed, and what is not</h2>
 <p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet.</p>
-<p><b>Checked, but not ranked:</b></p>
-<ul class="small">{not_ranked}</ul>
-<p><b>No Kling 4.5 price yet:</b></p>
+<p><b>Checked, but no Kling 4.5 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
-<p><b>Unknown:</b> {runware_unknown}Kling's own app credit cost for Kling 4.5; which Higgsfield rate its “up to 68% off” applies to. Invented figures are not shown for those gaps.</p>
+<p><b>Unknown:</b> {e(unknown_text)}</p>
 {g["how_block"](faqs[4][1])}
 """
 
