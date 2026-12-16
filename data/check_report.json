@@ -1,13 +1,13 @@
 {
- "run": "2026-12-15T12:04:30Z",
+ "run": "2026-12-16T07:24:40Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16166
+   "chars": 16726
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 5203
+   "chars": 16468
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -39,7 +39,7 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1613
+   "chars": 1620
   },
   "rep_seed25": {
    "status": "fetched",
@@ -47,7 +47,7 @@
   },
   "runway": {
    "status": "fetched",
-   "chars": 31914
+   "chars": 33477
   },
   "xai_imagine": {
    "status": "fetched",
@@ -55,19 +55,19 @@
   },
   "kling_api": {
    "status": "fetched",
-   "chars": 6820
+   "chars": 8044
   },
   "gemini": {
    "status": "fetched",
-   "chars": 111414
+   "chars": 113499
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1794028
+   "chars": 1795209
   },
   "krea": {
    "status": "fetched",
-   "chars": 23281
+   "chars": 22796
   },
   "magnific": {
    "status": "fetched",
@@ -96,201 +96,212 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 17280
+   "chars": 17332
   }
  },
  "findings": [
   {
    "kind": "row",
-   "id": "r007",
-   "source": "hf_api",
+   "id": "r059",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Kling 3.0 10 modes 3–15s · Up to 1080p List price from ${N} / s",
-   "old": 0.071,
+   "needle": "Kling 3.0 | No Native Audio | Per second (Total duration = Output duration) | {X} Units (${N}) /s",
+   "old": 0.084,
    "new": null,
    "model": "kling-3-0",
-   "platform": "Higgsfield API",
-   "variant": "List price (lowest mode)"
+   "platform": "Kling API",
+   "variant": "Kling 3.0, no audio"
   },
   {
    "kind": "row",
-   "id": "r158",
-   "source": "magnific",
+   "id": "r060",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Kling 3.0 Pro 1080p {N} credits/5s",
-   "old": 450,
+   "needle": "Kling 3.0 | No Native Audio | Per second (Total duration = Output duration) | {X} Units (${X}) /s | {X} Units (${N}) /s",
+   "old": 0.112,
    "new": null,
    "model": "kling-3-0",
-   "platform": "Magnific",
-   "variant": "Kling 3.0 Pro"
+   "platform": "Kling API",
+   "variant": "Kling 3.0, no audio"
   },
   {
    "kind": "row",
-   "id": "r159",
-   "source": "magnific",
+   "id": "r061",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Kling 3.0 Pro 1080p {N} credits/5s",
-   "old": 450,
+   "needle": "Kling 3.0 | No Native Audio | Per second (Total duration = Output duration) | {X} Units (${X}) /s | {X} Units (${X}) /s | {X} Units (${N}) /s",
+   "old": 0.42,
    "new": null,
    "model": "kling-3-0",
-   "platform": "Magnific",
-   "variant": "Kling 3.0 Pro"
+   "platform": "Kling API",
+   "variant": "Kling 3.0, no audio"
   },
   {
    "kind": "row",
-   "id": "r160",
-   "source": "magnific",
+   "id": "r062",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Kling 3.0 Pro 1080p {N} credits/5s",
-   "old": 450,
+   "needle": "Kling 3.0 | With Native Audio | Per second (Total duration = Output duration) | {X} Units (${N}) /s",
+   "old": 0.126,
    "new": null,
    "model": "kling-3-0",
-   "platform": "Magnific",
-   "variant": "Kling 3.0 Pro"
+   "platform": "Kling API",
+   "variant": "Kling 3.0, audio"
   },
   {
-   "kind": "flow_plan",
-   "id": "gflow-plus",
-   "source": "google_ai_plans",
+   "kind": "row",
+   "id": "r063",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Google Flow Credits {N}/mo {X}/mo {X}/mo {X}/mo",
-   "old": 200,
+   "needle": "Kling 3.0 | With Native Audio | Per second (Total duration = Output duration) | {X} Units (${X}) /s | {X} Units (${N}) /s",
+   "old": 0.168,
    "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Plus"
+   "model": "kling-3-0",
+   "platform": "Kling API",
+   "variant": "Kling 3.0, audio"
   },
   {
-   "kind": "flow_plan",
-   "id": "gflow-pro",
-   "source": "google_ai_plans",
+   "kind": "row",
+   "id": "r064",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Google Flow Credits {X}/mo {N}/mo {X}/mo {X}/mo",
-   "old": 1000,
+   "needle": "Kling 3.0 Turbo | With Native Audio | Per second (Total duration = Output duration) | {X} Units (${N}) /s",
+   "old": 0.112,
    "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Pro"
+   "model": "kling-3-0",
+   "platform": "Kling API",
+   "variant": "Kling 3.0 Turbo, audio"
   },
   {
-   "kind": "flow_plan",
-   "id": "gflow-pro-annual",
-   "source": "google_ai_plans",
+   "kind": "row",
+   "id": "r065",
+   "source": "kling_api",
    "status": "missing",
-   "needle": "Google Flow Credits {X}/mo {N}/mo {X}/mo {X}/mo",
-   "old": 1000,
+   "needle": "Kling 3.0 Turbo | With Native Audio | Per second (Total duration = Output duration) | {X} Units (${X}) /s | {X} Unit (${N}) /s",
+   "old": 0.14,
    "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Pro (annual)"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-ultra-5x",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Google Flow Credits {X}/mo {X}/mo {N}/mo {X}/mo",
-   "old": 10000,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Ultra 5x"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-ultra-20x",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Google Flow Credits {X}/mo {X}/mo {X}/mo {N}/mo",
-   "old": 25000,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Ultra 20x"
+   "model": "kling-3-0",
+   "platform": "Kling API",
+   "variant": "Kling 3.0 Turbo, audio"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 69% OFF Get started WINTER SALE UP TO 69% OFF PLANS FREE GENERATIONS KLING 4.5 Get up t"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "o 69% OFF with Kling 4.5, Nano Banana 3, Happy Wan free gens & more Winter sale ends in... 01 Days 01 Days 16 Hours 16 Hours 33 Minutes 33 Minutes 10 Seconds 1"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "0 Seconds Up to 68% OFF Kling 4.5 generation price, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "erprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started SPECIAL UP TO 70% OFF PLANS FREE GENERATIONS KLING 4.5 Get up to 70"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "% OFF with Kling 4.5, Nano Banana 3, Happy Wan free gens & more Up to 70% OFF plans end in... 00 Days 00 Days 11 Hours 11 Hours 53 Minutes 53 Minutes 22 Seco"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "nds 23 Seconds 23 Seconds 22 Seconds Up to 68% OFF Kling 4.5 generation price, up to 70% OFF Happy Wan generation price until Dec"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "21 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   },
   {
    "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
+  },
+  {
+   "kind": "deal_candidate",
    "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "month 540 images Nano Banana 3 54 videos Seedance 2.0 Fast 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "mited GPT Image 2.6 2K 5 other unlimited models Availability Free generations Happy Wan 1080p 2 free gens Higgsfield Gen"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Cookie Notice Accept All Cookies Reject Advertising Cookies Cookie Preferences Sale Up to -70% Home Image Video Audio MCP Agentic Studios Community Contests Arena"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "Free 100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Learn More Pricing 70% OFF Get started SPECIAL GLOBAL SALE UP TO 70% OFF UNLIMITED, FREE GENERATIONS & MORE Up to 70% OFF plans with unlimited Nano Banana 3 & mor"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ons ~16 Seedance 2.5 videos $9 $5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "e Get with up to 70% OFF Up to 70% OFF plans end in... 01 Days 01 Days 18 Hours 18 Hours 13 Minutes 13 Minutes 48 Seco"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ns ~65 Seedance 2.5 videos $35 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Seconds All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "5 videos 40k 60k 80k 100k $105 $63 /month Get Max Save $504 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "month 540 images Nano Banana 3 54 videos Seedance 2.0 Fast 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 Seedre"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "mited GPT Image 2.6 2K 5 other unlimited models Availability Free generations Happy Wan 1080p 4 free gens Higgsfield Gen"
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   }
  ],
  "deal_scan": {
@@ -307,7 +318,7 @@
     "vendor": "Krea",
     "url": "https://www.krea.ai/pricing",
     "status": "fetched",
-    "snippets": 26
+    "snippets": 21
    },
    {
     "id": "magnific",
@@ -331,12 +342,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 12
+  "candidates": 17
  },
  "counts": {
-  "ok": 391,
+  "ok": 388,
   "changed": 0,
-  "missing": 9,
+  "missing": 7,
   "skipped": 14
  }
 }

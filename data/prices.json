@@ -838,7 +838,7 @@
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r007",
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -8561,7 +8561,7 @@
       "expect": 4.99
      }
     ],
-    "checked": "2026-12-13",
+    "checked": "2026-12-15",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro": {
@@ -8578,7 +8578,7 @@
       "expect": 19.99
      }
     ],
-    "checked": "2026-12-13",
+    "checked": "2026-12-15",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro-annual": {
@@ -8595,7 +8595,7 @@
       "expect": 199.99
      }
     ],
-    "checked": "2026-12-13",
+    "checked": "2026-12-15",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "usd_year": 199.99,
     "credits_note": "Google states Flow credits per month for Pro. The $199.99 yearly price is divided by 12."
@@ -8614,7 +8614,7 @@
       "expect": 99.99
      }
     ],
-    "checked": "2026-12-13",
+    "checked": "2026-12-15",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $100"
    },
@@ -8632,7 +8632,7 @@
       "expect": 199.99
      }
     ],
-    "checked": "2026-12-13",
+    "checked": "2026-12-15",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $200"
    }
