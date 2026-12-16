@@ -67,11 +67,11 @@ def test_unit():
           "duplicate headings did not get distinct ids", errors)
     check("Get the weekly price-drop email" not in block, "newsletter heading was listed in the contents", errors)
     check('href="#newsletter"' not in block, "contents links to the newsletter", errors)
-    # After the takeaways card, before the next section.
-    take_end = out.find("</ul>\n</div>")
+    # Before the key-takeaways card, and after the intro.
+    take_at = out.find('<div class="card" id="takeaways">')
     toc_at = out.find('<nav class="toc"')
-    refund = out.find('id="what-is-higgsfields-refund-policy"')
-    check(take_end != -1 and take_end < toc_at < refund, "contents list is not after the key takeaways", errors)
+    lead_at = out.find('<p class="lead">')
+    check(lead_at != -1 and lead_at < toc_at < take_at, "contents list is not before the key takeaways", errors)
     plain = guide_toc.apply("/guides/cheapest-ai-video-generator/", SAMPLE)
     check(plain == SAMPLE, "a short guide was modified", errors)
     again = guide_toc.apply("/guides/kling-ai-pricing/", out)
@@ -124,12 +124,11 @@ def test_built_pages():
         linked = [h[1:] for h in hrefs]
         check(linked == [sid for sid, _ in h2s], f"{path} contents does not match the section headings", errors)
         check('name="robots" content="noindex"' not in raw and "nosnippet" not in raw, f"{path} is not indexable", errors)
-        # The list sits after the opening takeaways card, or after the lead when there is no such card.
+        # Before the key-takeaways card, or after the lead when the page has no such card.
         take = re.search(r'<div\b[^>]*\bid="takeaways"', main)
         toc_at = main.find('<nav class="toc"')
-        if take and take.start() < main.find("<h2"):
-            take_end = guide_toc._block_end(main, take.start())
-            check(take_end is not None and take_end <= toc_at, f"{path} contents list is above the key takeaways", errors)
+        if take:
+            check(toc_at < take.start(), f"{path} contents list is not before the key takeaways", errors)
         else:
             lead = re.search(r'<p class="lead">.*?</p>', main, re.S)
             check(lead and lead.end() <= toc_at < main.find("<h2"), f"{path} contents list is not after the intro", errors)

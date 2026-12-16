@@ -119,12 +119,10 @@ def _unique(base, used):
 
 
 def _insert_at(html_text):
-    """After the opening key-takeaways card, or after the lead when that card is not up top."""
+    """Before the key-takeaways card, or after the lead when the page has no such card."""
     take = re.search(r'<div\b[^>]*\bid="takeaways"[^>]*>', html_text)
-    if take and len(re.findall(r"<h2\b", html_text[:take.start()])) == 0:
-        end = _block_end(html_text, take.start())
-        if end:
-            return end
+    if take:
+        return take.start()
     lead = re.search(r'<p class="lead">.*?</p>', html_text, re.S)
     if lead:
         end = lead.end()
