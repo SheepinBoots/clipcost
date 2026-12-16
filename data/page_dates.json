@@ -96,8 +96,8 @@
  },
  "/guides/ai-video-generator-apps/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "e384191135c13a6d7b2c3d64183b30a40d993530fcb956a3ce18a74eaf0f9f51"
+  "modified": "2026-12-16",
+  "hash": "fbccbdbea5e1a06f2ecc778ab501a38dd4ef2f4773a9c014f0104cb39f0a783a"
  },
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
@@ -106,8 +106,8 @@
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
-  "modified": "2026-12-10",
-  "hash": "a62ec41b39f07d7955539a68c768abf257d1b3e1e086ee0280642efec018fe01"
+  "modified": "2026-12-16",
+  "hash": "4950681c6146b9050b37358afab78cdaa90c2b8c1988b71fbfd27b8438cf2871"
  },
  "/guides/cheapest-ai-video-generator/": {
   "published": "2026-10-31",
@@ -116,33 +116,33 @@
  },
  "/guides/cheapest-kling-3-0/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "5d76968fb17a1436a865d37abb36fea912c4119d0bb1b4e4fcc18478fcfc9830"
+  "modified": "2026-12-16",
+  "hash": "8993ac01290a102df813956661cee67be2b8a62cb79518b8c39028f10b9c6098"
  },
  "/guides/cheapest-seedance-2-5/": {
   "published": "2026-11-12",
-  "modified": "2026-12-10",
-  "hash": "7be80286ece452e7fc70d54da0ca6578bee6ef75b3c863eacc2ebe24d5502903"
+  "modified": "2026-12-16",
+  "hash": "93cc383442d9f0351753e2d6c48e7d11c6e23b0eaad26580692c8375eee2ce4e"
  },
  "/guides/cheapest-wan-3-0/": {
   "published": "2026-10-31",
-  "modified": "2026-12-10",
-  "hash": "db2465c6d3b15d59ac549e6cde47b274ae2729ac02a3718ec5fbe69fc1e61934"
+  "modified": "2026-12-16",
+  "hash": "4b0d6af22a01a2a45a96c1e09669dcea758f2ae834e71bd3d4bfd22d474013b8"
  },
  "/guides/fal-ai-pricing/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "48d8f36f176031ca71a92bcf876bf8970b41016dbd333df0b85af0ffe89efe6a"
+  "modified": "2026-12-16",
+  "hash": "0aaf3f335accc91efee5df201616e44c92f5e4ab4837957c506557fe4f5debaa"
  },
  "/guides/free-ai-video-generator-no-sign-up/": {
   "published": "2026-11-20",
-  "modified": "2026-12-10",
-  "hash": "648c0595e01e9c869e8716e2320b2990a6b37ac202f8037eb490266577969486"
+  "modified": "2026-12-16",
+  "hash": "6d091210ae0d337e432925029e7ddf928382d7d07776e2fc73c0aa2753df1b84"
  },
  "/guides/free-ai-video-generators/": {
   "published": "2026-11-15",
-  "modified": "2026-12-10",
-  "hash": "ab37750faad2daa702e04f0e7bbb7aa549a95ccf50ecef1b2db24e7eee5755f2"
+  "modified": "2026-12-16",
+  "hash": "84a34388fb51ddc82ea76c9a266dae0b28e636718342995b0a850f0f8a2959ce"
  },
  "/guides/free-image-to-video-ai/": {
   "published": "2026-11-16",
@@ -151,8 +151,8 @@
  },
  "/guides/free-text-to-video-ai/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "a9a486e290d1d7db04feea97b468a01fda1d6f411cd8134de2e78273e403a68d"
+  "modified": "2026-12-16",
+  "hash": "47d975233f8db8a4e1339c6419dd858ff118bf8ac0095843f367a868bcb74476"
  },
  "/guides/google-flow-credits-calculator/": {
   "published": "2026-11-11",
@@ -161,13 +161,13 @@
  },
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
-  "modified": "2026-12-10",
-  "hash": "0cf521b343edb2e363778d80443112d277f2da38a92c4fe683d7d95dc91f9a53"
+  "modified": "2026-12-16",
+  "hash": "bb99f735b9372d039baecd5de02636f14815f8490d67704453763a0911dd7724"
  },
  "/guides/higgsfield-alternatives/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "c532b50996f7c428697c244dce68c842e3d82dbb1dd0d7ec6c1d19ab3841934c"
+  "modified": "2026-12-16",
+  "hash": "41b5b9fbc99b19bafe555a26a5de6f3a1c96ef4362e29058207cdf6d6a81973c"
  },
  "/guides/higgsfield-black-friday/": {
   "published": "2026-11-12",
@@ -176,8 +176,8 @@
  },
  "/guides/higgsfield-pricing/": {
   "published": "2026-11-13",
-  "modified": "2026-12-10",
-  "hash": "369d33612ca2f7da6dd7e8ee15425cffd32d132792efe3c176ed3bce1d3c8601"
+  "modified": "2026-12-16",
+  "hash": "ceb7a44654365cc94317b1602de24ad5271d34f0ab5d732b3f9743e128fad506"
  },
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
@@ -196,8 +196,8 @@
  },
  "/guides/is-higgsfield-worth-it/": {
   "published": "2026-10-31",
-  "modified": "2026-12-10",
-  "hash": "cdeef4ccdc46305b18811c00b5931e5b27eb581e5d0c0e4bec8b8441eae1299d"
+  "modified": "2026-12-16",
+  "hash": "9add660d66d565144ea41dd8e006af62dc0ec9788da94941e933aa13f95873b2"
  },
  "/guides/is-kling-ai-free/": {
   "published": "2026-11-24",
@@ -206,13 +206,13 @@
  },
  "/guides/kling-ai-pricing/": {
   "published": "2026-11-14",
-  "modified": "2026-12-10",
-  "hash": "82aa2917ad02ddcef2489a40ba72ce9fbc63fd13448063a78cc4d75046799bff"
+  "modified": "2026-12-16",
+  "hash": "4d1db3f379f4fef01e6533d1974763b8ff2712ed77194c812fa328f44247c8e3"
  },
  "/guides/runway-pricing/": {
   "published": "2026-11-15",
-  "modified": "2026-12-10",
-  "hash": "0223ac99f6f283afd4862273a1b36da3384700fb85bffeab609f5e0fa565c4da"
+  "modified": "2026-12-16",
+  "hash": "fe9436bec1cf73356940d78a1cb9b30fc4034d8b6cb923a423082f8c3cca1015"
  },
  "/guides/seedance-2-5-unlimited/": {
   "published": "2026-11-11",
@@ -221,8 +221,8 @@
  },
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
-  "modified": "2026-12-10",
-  "hash": "6dd7db41ac19d82ce3bcf5347da411e9aa5ff7fcfd1c15cee4933e04bce26a4d"
+  "modified": "2026-12-16",
+  "hash": "c6db93b848ea1eede86ab64c7b4dcec8338c131cc13bb57f0db98ac4c9c429e6"
  },
  "/guides/wan-3-0-unlimited/": {
   "published": "2026-11-12",
