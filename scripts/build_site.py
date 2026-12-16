@@ -4415,6 +4415,7 @@ data_body = f"""<h1>Price data</h1>
 <p class="lead">The prices on {BRAND} are a public JSON file. You can read it from a script or an AI agent. You do not need an account or a key.</p>
 <h2>The file</h2>
 <p>{json_link("/data/prices.json", "https://vidfare.com/data/prices.json")}</p>
+<p class="small">Free to cite. Please link to <a href="https://vidfare.com/">vidfare.com</a> as the source.</p>
 <p>CORS is already open, so a browser page on another site can fetch it. The daily price check reads the vendor pages and updates this file. <code>last_full_check</code> is the date of the last check that fetched every source. In the file published on {e(timefmt.day_label(TODAY))}, that date is {e(checked_on)}.</p>
 <h2>What is in the file</h2>
 <table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>{_field_table(list(db.keys()))}</tbody></table>
@@ -4448,7 +4449,7 @@ data_body = f"""<h1>Price data</h1>
 <h2>RSS</h2>
 <p>Price changes, weekly reports, and live deals are in <a href="{root("/feed.xml")}">/feed.xml</a>.</p>
 <h2>Using the data</h2>
-<p>Free to use. Please credit and link {BRAND} (vidfare.com). The code in the GitHub repository is MIT. The price data is free to use with that credit.</p>
+<p>The code in the GitHub repository is MIT.</p>
 <h2>Ask an assistant</h2>
 <p>The same files can be queried through the live read-only MCP server at <a href="{MCP_ENDPOINT}"><code>{MCP_ENDPOINT}</code></a>. How to connect ChatGPT, Claude, and Cursor is on <a href="{root("/mcp/")}">the MCP page</a>. It reads this file and {json_link("/deals.json", "deals.json")}. It does not replace either file, and it does not invent a price.</p>
 """
