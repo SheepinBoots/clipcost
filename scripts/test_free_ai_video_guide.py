@@ -85,7 +85,9 @@ def main():
     main_m = re.search(r"<main[\s\S]*?</main>", raw)
     main = main_m.group(0) if main_m else raw.split("<footer>", 1)[0]
     free_at = main.find('id="free-tier-table"')
-    best_at = main.find("Which free option is best for each use?")
+    # The contents list repeats this heading. The section itself is the h2.
+    best_m = re.search(r"<h2\b[^>]*>Which free option is best for each use\?</h2>", main)
+    best_at = best_m.start() if best_m else -1
     paid_at = main.find('id="prices"')
     if not (free_at >= 0 and best_at > free_at and paid_at > best_at):
         errors.append(

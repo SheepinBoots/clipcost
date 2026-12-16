@@ -12,6 +12,7 @@ import cost_pages
 import timefmt
 import schema_ld
 import page_dates
+import guide_toc
 import platform_pages
 from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlparse, urlsplit, urlunsplit, parse_qsl, urlencode, quote
@@ -1772,6 +1773,7 @@ def guide_page(path, title, desc, body, faqs):
     body = insert_guide_partner(path, body)
     if path.startswith("/guides/") and path != "/guides/":
         body = insert_guide_inline_signup(path, body)
+    body = guide_toc.apply(path, body)
     raw = json.dumps(faqs, ensure_ascii=False).lower()
     for bad in ("subscribe", "newsletter", "buttondown"):
         if bad in raw:

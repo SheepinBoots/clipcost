@@ -236,3 +236,8 @@ details.more > summary{cursor:pointer;font-weight:650}
 .plan-list .plan-total{font-weight:800;color:var(--acc);font-size:20px;line-height:1.2}
 .plan-list .plan-miss{color:var(--warn)}
 .plan-list a.plan-deal{display:inline-block;margin-top:4px}
+.toc{margin:6px 0 22px;max-width:760px}
+.toc p{margin:0 0 6px}
+.toc ol{margin:0;padding-left:1.25em}
+.toc li{margin:1px 0}
+h2[id]{scroll-margin-top:72px}

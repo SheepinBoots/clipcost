@@ -33,7 +33,7 @@ def money(v):
 
 
 def first_para_after(raw, heading):
-    m = re.search(re.escape(f"<h2>{heading}</h2>") + r"\s*<p>(.*?)</p>", raw, re.S)
+    m = re.search(r"<h2\b[^>]*>" + re.escape(heading) + r"</h2>\s*<p>(.*?)</p>", raw, re.S)
     if not m:
         return None
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
