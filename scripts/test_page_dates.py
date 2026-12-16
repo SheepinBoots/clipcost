@@ -91,6 +91,13 @@ def test_hash_ignores_volatile_dates():
     extended = extended.replace('data-deal-end="2026-11-27"', 'data-deal-end="2026-11-28"')
     assert_ok(page_dates.content_hash(SAMPLE) != page_dates.content_hash(extended),
               "hash ignored a deal end-date change", errors)
+    plain = "<main><h2>Refund policy</h2><p>$0.12 per second.</p></main>"
+    anchored = '<main><h2 id="refund-policy">Refund policy</h2><p>$0.12 per second.</p></main>'
+    retitled = '<main><h2 id="refund-policy">Refund rules</h2><p>$0.12 per second.</p></main>'
+    assert_ok(page_dates.content_hash(plain) == page_dates.content_hash(anchored),
+              "hash changed when only a heading id was added", errors)
+    assert_ok(page_dates.content_hash(plain) != page_dates.content_hash(retitled),
+              "hash ignored a heading text change", errors)
     return errors
 
 

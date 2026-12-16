@@ -73,7 +73,8 @@ def test_unit():
     lead_at = out.find('<p class="lead">')
     check(lead_at != -1 and lead_at < toc_at < take_at, "contents list is not before the key takeaways", errors)
     plain = guide_toc.apply("/guides/cheapest-ai-video-generator/", SAMPLE)
-    check(plain == SAMPLE, "a short guide was modified", errors)
+    check('class="toc"' not in plain, "a short guide got a contents list", errors)
+    check('id="key-takeaways"' in plain, "a short guide heading did not get an id", errors)
     again = guide_toc.apply("/guides/kling-ai-pricing/", out)
     check(again == out, "applying twice changed the page", errors)
     no_take = """<p class="lead">Intro.</p>

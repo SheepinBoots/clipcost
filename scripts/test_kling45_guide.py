@@ -98,7 +98,7 @@ def main():
         errors.append(f"draft break-even {be:.2f} missing")
     if f"If a clip usually takes {guide.min_takes(m['draft'], m['final'], m['r1080'])} or more tries" not in text:
         errors.append("minimum takes sentence missing")
-    drafts = raw.split("<h2>When does a 480p draft save money?</h2>", 1)[-1].split("</table>", 1)[0]
+    drafts = re.split(r"<h2\b[^>]*>When does a 480p draft save money\?</h2>", raw, maxsplit=1)[-1].split("</table>", 1)[0]
     verdicts = re.findall(r"<td>(draft first|go straight to 1080p|same)</td>", drafts)
     if verdicts[:1] != ["go straight to 1080p"] or any(v != "draft first" for v in verdicts[1:]):
         errors.append(f"draft table verdicts are wrong: {verdicts}")
