@@ -51,7 +51,7 @@ _MONTH = (
     r"september|october|november|december)"
 )
 _DATE_PHRASE = re.compile(
-    rf"\b(?:in|on)\s+{_MONTH}\s+\d{{4}}\b|\b{_MONTH}\s+\d{{4}}\b|\b\d{{4}}-\d{{2}}-\d{{2}}\b",
+    rf"\b(?:in|on)\s+{_MONTH}\s+\d{{4}}\b|\b{_MONTH}\s+\d{{4}}\b|\bon\s+\d{{4}}-\d{{2}}-\d{{2}}\b|\b\d{{4}}-\d{{2}}-\d{{2}}\b",
     re.I,
 )
 _NEWS_HEADING = "Get the weekly price-drop email"
@@ -148,39 +148,56 @@ def _toc_html(items):
     )
 
 
-def apply(path, html_text):
-    """Add heading ids and a contents list. Other pages are returned unchanged."""
-    if path not in TOC_GUIDES or 'class="toc"' in html_text:
-        return html_text
-    used = set(_ID.findall(html_text))
-    items = []
-    parts = []
-    cursor = 0
+def _section_headings(html_text):
+    """Main h2s, skipping the newsletter signup heading."""
+    found = []
     for m in _H2.finditer(html_text):
         if _in_news(html_text, m.start()):
             continue
         text = heading_text(m.group(2))
         if not text or text == _NEWS_HEADING:
             continue
-        attrs = m.group(1)
-        existing = _ID.search(attrs)
-        if existing:
-            sid = existing.group(1)
-            used.add(sid)
-            new_tag = m.group(0)
-        else:
-            sid = _unique(slug_from_heading(text), used)
-            new_tag = f"<h2 id=\"{sid}\"{attrs}>{m.group(2)}</h2>"
-        items.append((sid, text))
+        found.append(m)
+    return found
+
+
+def add_heading_ids(html_text):
+    """Stable ids on main h2s. An h2 that already has an id keeps it. No contents list."""
+    used = set(_ID.findall(html_text))
+    parts = []
+    cursor = 0
+    changed = False
+    for m in _section_headings(html_text):
+        if _ID.search(m.group(1)):
+            used.add(_ID.search(m.group(1)).group(1))
+            continue
+        sid = _unique(slug_from_heading(heading_text(m.group(2))), used)
         parts.append(html_text[cursor:m.start()])
-        parts.append(new_tag)
+        parts.append(f"<h2 id=\"{sid}\"{m.group(1)}>{m.group(2)}</h2>")
         cursor = m.end()
-    if not items:
+        changed = True
+    if not changed:
         return html_text
     parts.append(html_text[cursor:])
-    rewritten = "".join(parts)
-    at = _insert_at(rewritten)
+    return "".join(parts)
+
+
+def apply(path, html_text):
+    """Ids on every guide article. A contents list only on the long guides."""
+    if path.startswith("/guides/") and path != "/guides/":
+        html_text = add_heading_ids(html_text)
+    if path not in TOC_GUIDES or 'class="toc"' in html_text:
+        return html_text
+    items = []
+    for m in _section_headings(html_text):
+        sid = _ID.search(m.group(1))
+        if not sid:
+            continue
+        items.append((sid.group(1), heading_text(m.group(2))))
+    if not items:
+        return html_text
+    at = _insert_at(html_text)
     if at is None:
-        return rewritten
+        return html_text
     toc = _toc_html(items)
-    return rewritten[:at] + "\n" + toc + "\n" + rewritten[at:]
+    return html_text[:at] + "\n" + toc + "\n" + html_text[at:]

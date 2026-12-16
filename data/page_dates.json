@@ -101,8 +101,8 @@
  },
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
-  "modified": "2026-12-10",
-  "hash": "ba71938b465dfdaa0d029a0aec4d571f00e089ee6ca9fb43cc9a5fffaab0a268"
+  "modified": "2026-12-16",
+  "hash": "de3f1f35a651f7062f61bae18d642e79f68ac65aee23d717cb576de31fd56f90"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -111,8 +111,8 @@
  },
  "/guides/cheapest-ai-video-generator/": {
   "published": "2026-10-31",
-  "modified": "2026-12-10",
-  "hash": "effaef9bab75f30b8649cd45f7c82aeb7f8801df548e4bfb222ff8a89090536d"
+  "modified": "2026-12-16",
+  "hash": "3c0c83d4738cbfc5777b86423c7ba91a8f946499d94f1c543b1789d18b4be71d"
  },
  "/guides/cheapest-kling-3-0/": {
   "published": "2026-11-17",
@@ -146,8 +146,8 @@
  },
  "/guides/free-image-to-video-ai/": {
   "published": "2026-11-16",
-  "modified": "2026-12-08",
-  "hash": "1026e2db5ac6768ec26f14751376d06b292834b38ce676273e8ae150dd9964b8"
+  "modified": "2026-12-16",
+  "hash": "5d29d7d180d02a69b14dd6bd7cc9db13cb616b635ba5bf481482808c30b580a4"
  },
  "/guides/free-text-to-video-ai/": {
   "published": "2026-11-17",
@@ -156,8 +156,8 @@
  },
  "/guides/google-flow-credits-calculator/": {
   "published": "2026-11-11",
-  "modified": "2026-12-10",
-  "hash": "77127b7010c27c0d859e56e24c4123ea59383f6ec2927cdca99c4d07a15b275a"
+  "modified": "2026-12-16",
+  "hash": "0d6f0791996b418cb32c0234c7e31e0681d55a62219411fbf9ab3358e8252843"
  },
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
@@ -171,8 +171,8 @@
  },
  "/guides/higgsfield-black-friday/": {
   "published": "2026-11-12",
-  "modified": "2026-12-10",
-  "hash": "6e2bdc1d2397309b7599751c67bc3cb0c028026c7fbe2c45d8bd1a45f7e6b83d"
+  "modified": "2026-12-16",
+  "hash": "19d3786663527295d567d33637dee7becee734d7a5e44f2594084078ddf5b77f"
  },
  "/guides/higgsfield-pricing/": {
   "published": "2026-11-13",
@@ -181,18 +181,18 @@
  },
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "2313fa8e4afd40d3508022af57aeb7b728e72cc776c829d43b48be113ddf4a60"
+  "modified": "2026-12-16",
+  "hash": "cc4e39a9ebdfdc8c321bbcc06c47e72a74992ae1ad43952fbf14da38ac989b2b"
  },
  "/guides/higgsfield-vs-kling/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "2ddd1e39e3fc6c304e5edbe24df2cc530453a5e5c1f0b80919482e785d5f3f7c"
+  "modified": "2026-12-16",
+  "hash": "7a627a2a450c87fa75bf1f48ee3be9d67344f48acca31635df49ccf27739b0df"
  },
  "/guides/higgsfield-vs-runway/": {
   "published": "2026-11-17",
-  "modified": "2026-12-10",
-  "hash": "78b75795ab44e6846b9fa7fc0e78805c21171f51032ef446397d03d2aa87c96c"
+  "modified": "2026-12-16",
+  "hash": "44c95e192b07f2d460bbbee4f940fad209fb47249f6b74d2684dedcb6ed5e227"
  },
  "/guides/is-higgsfield-worth-it/": {
   "published": "2026-10-31",
@@ -201,8 +201,8 @@
  },
  "/guides/is-kling-ai-free/": {
   "published": "2026-11-24",
-  "modified": "2026-12-10",
-  "hash": "0e8192ce1b64790328ae4abcf86c75acfa325b00123dd8dc9ba422d387577b5f"
+  "modified": "2026-12-16",
+  "hash": "f1c6d5df4a7035ee75ac1db1dea661db69fc93990839883feac58d8fc070a3da"
  },
  "/guides/kling-ai-pricing/": {
   "published": "2026-11-14",
@@ -216,8 +216,8 @@
  },
  "/guides/seedance-2-5-unlimited/": {
   "published": "2026-11-11",
-  "modified": "2026-12-11",
-  "hash": "1d3262e79a13e5dcdf164f982eb8f32c619cfb1a6cef2389cc121aa0e1fea6ea"
+  "modified": "2026-12-16",
+  "hash": "fd23d6f7d441f66005d7793778e9a76919860df7fc26116e83c9cf25d47c48f0"
  },
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
@@ -226,8 +226,8 @@
  },
  "/guides/wan-3-0-unlimited/": {
   "published": "2026-11-12",
-  "modified": "2026-12-10",
-  "hash": "6324e78d678f690f0ebb4eaa3b2d983f5ea1c73a0bda90760bb94bdeb1ac7b96"
+  "modified": "2026-12-16",
+  "hash": "1bee95ea588dfa891274f71642efc5144f305472a5ced30e80d56e4bf68b2c23"
  },
  "/mcp/": {
   "published": "2026-11-05",
