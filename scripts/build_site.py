@@ -4399,7 +4399,7 @@ data_ld = {
     "name": f"{BRAND} AI video prices",
     "description": (
         f"Dollars per second for AI video models, copied from vendor pricing pages. "
-        f"Free to use if you credit and link {BRAND} (vidfare.com). Updated by the daily price check."
+        f"Free to cite as long as vidfare.com is credited as the source. Updated by the daily price check."
     ),
     "url": SITE_URL + "/data/",
     "isAccessibleForFree": True,
