@@ -351,7 +351,7 @@ def render(g):
     a4 = (
         "No. None of the pages we checked (fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, Magnific) lists an unlimited "
         "HappyWan window. The free options are small: fal gives 2 free HappyWan videos at 480p to signed-in users in launch "
-        "week (from December 7) and up to 250 at 720p to anyone on a fal plan by December 14, to use by January 31, in fal "
+        "week (from December 7) and up to 250 at 720p to anyone on a fal plan by December 21, to use by January 31, in fal "
         "Agent only. Higgsfield plans list Happy Wan 1080p free generations: 4 on annual plans and 2 on monthly plans, on "
         "higgsfield.ai only."
     )
@@ -371,7 +371,7 @@ def render(g):
 
     free_rows = [
         ("fal, signed in (free account)", "2 videos", "480p", "Launch week, from December 7", "fal Agent", FAL_HUB),
-        ("fal, on any fal plan by December 14", "Starter 5, Standard 15, Pro 100, Max 250", "720p", "Use by January 31", "fal Agent", FAL_HUB),
+        ("fal, on any fal plan by December 21", "Starter 5, Standard 15, Pro 100, Max 250", "720p", "Use by January 31", "fal Agent", FAL_HUB),
         ("Higgsfield annual plans (Starter, Plus, Ultra)", "4 free gens", "1080p", "Not stated", "higgsfield.ai only", HF_PLANS),
         ("Higgsfield monthly plans (Starter, Plus, Ultra)", "2 free gens", "1080p", "Not stated", "higgsfield.ai only", HF_PLANS),
     ]

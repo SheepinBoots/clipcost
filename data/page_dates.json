@@ -16,13 +16,13 @@
  },
  "/calculator/": {
   "published": "2026-10-20",
-  "modified": "2026-12-11",
-  "hash": "71abd6f91ea616675496b6c87f67293b637669fc01270255610b8646a6ee989e"
+  "modified": "2026-12-16",
+  "hash": "e9a340ba8b872bddd64e2b4ae0fc6a49e7bd729774c51b5e0a7a3b132b147869"
  },
  "/changes/": {
   "published": "2026-10-20",
-  "modified": "2026-12-10",
-  "hash": "825fff05ac97b369b979e31c8322fa2b2cca93ccd630a9961a77b8cb1bae6eb3"
+  "modified": "2026-12-16",
+  "hash": "1e6ecde136a882cc69e8153598f2484002c636b132e761f0553cd9e10f1568fe"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -81,13 +81,13 @@
  },
  "/deals/": {
   "published": "2026-10-20",
-  "modified": "2026-12-11",
-  "hash": "785fca5009b7ebd60f198186de0335d51a929c4ea82476e1bb3245fcb41eab9e"
+  "modified": "2026-12-16",
+  "hash": "2a545b7fc0c2715ae833187bd32bebe5c5270ba6a71b36e4a5f2784926a57ee4"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
-  "modified": "2026-12-10",
-  "hash": "cd8e0c445df098be2e79ce25238ea940e0a43d5aac1cdea631c65e8544f8ba9b"
+  "modified": "2026-12-16",
+  "hash": "3542af767988581b0f98243ff0bbf1706d5943e3190f07c613bb32a9374e93c0"
  },
  "/guides/": {
   "published": "2026-10-31",
