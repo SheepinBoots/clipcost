@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "watch": [
   {
    "id": "hf_plans",
@@ -3058,7 +3058,7 @@
    "id": "fal-happywan-free-videos",
    "vendor": "fal",
    "type": "unlimited_window",
-   "title": "Free HappyWan videos on fal: 2 at 480p for signed-in users, up to 250 at 720p on a fal plan by Dec 14",
+   "title": "Free HappyWan videos on fal: 2 at 480p for signed-in users, up to 250 at 720p on a fal plan by Dec 21",
    "models": [],
    "plans": [
     "Starter",
@@ -3083,12 +3083,12 @@
    "status": "live",
    "source_url": "https://fal.ai/happy-wan",
    "source_kind": "pricing_page",
-   "source_quote": "Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31.",
-   "verified_date": "2026-12-10",
+   "source_quote": "Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31.",
+   "verified_date": "2026-12-16",
    "link_url": "https://fal.ai/happy-wan",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on fal.ai/happy-wan, under \"Launch offer: Make HappyWan videos for free at launch\". The page says: \"Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 14 gets up to 250 more at 720p, to use by January 31.\" and \"Free videos work in fal Agent.\" Its table: signed out, none; signed in on a free fal account, 2 free videos at 480p in launch week, from December 7; on a paid plan, up to 250 at 720p for anyone on any fal plan by December 14, used by January 31. Free 720p videos by plan: Starter 5, Standard 15, Pro 100, Max 250. The page gives the dates with no clock time or time zone, so this record does not add one; end is the January 31 use-by date, and the December 14 plan deadline is in the title. Separate from the 50% launch discount (fal-happywan-launch-50). HappyWan is not in the VidFare catalog, so no catalog rows change and nothing is turned into a $/s."
+   "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on fal.ai/happy-wan, under \"Launch offer: Make HappyWan videos for free at launch\". Rechecked Dec 16, 2026, 11:47 AM ET (8:47 AM PT): the plan deadline on the page is December 21. The page says: \"Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31.\" and \"Free videos work in fal Agent.\" Its table: signed out, none; signed in on a free fal account, 2 free videos at 480p in launch week, from December 7; on a paid plan, up to 250 at 720p for anyone on any fal plan by December 21, used by January 31. Free 720p videos by plan: Starter 5, Standard 15, Pro 100, Max 250. The page gives the dates with no clock time or time zone, so this record does not add one; end is the January 31 use-by date, and the December 21 plan deadline is in the title. Separate from the 50% launch discount (fal-happywan-launch-50). HappyWan is not in the VidFare catalog, so no catalog rows change and nothing is turned into a $/s."
   },
   {
    "id": "runway-enterprise-2mo-dec",
