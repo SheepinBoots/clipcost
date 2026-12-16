@@ -121,9 +121,17 @@ def strip_chrome(html):
     return html
 
 
+def _strip_heading_ids(html):
+    """A heading id is an anchor, not page content, so it does not move dates."""
+    def fix(m):
+        return re.sub(r'\s+id="[^"]*"', "", m.group(0))
+    return re.sub(r"<h2\b[^>]*>", fix, html)
+
+
 def strip_volatile(html):
     """Remove check/update/lastmod stamps so a re-check alone does not change the hash."""
     html = strip_chrome(html)
+    html = _strip_heading_ids(html)
     html = _canonicalize_ld(html)
     html = re.sub(rf'"(dateModified|datePublished|temporalCoverage)":\s*"{ISO}"', r'"\1":""', html)
     html = re.sub(rf"Data last checked {ISO}", "Data last checked", html)
