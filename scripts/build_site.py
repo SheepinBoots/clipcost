@@ -4415,7 +4415,7 @@ data_body = f"""<h1>Price data</h1>
 <p class="lead">The prices on {BRAND} are a public JSON file. You can read it from a script or an AI agent. You do not need an account or a key.</p>
 <h2>The file</h2>
 <p>{json_link("/data/prices.json", "https://vidfare.com/data/prices.json")}</p>
-<p class="small">Free to cite. Please link to <a href="https://vidfare.com/">vidfare.com</a> as the source.</p>
+<p class="small">Free to cite as long as <a href="https://vidfare.com/">vidfare.com</a> is credited as the source.</p>
 <p>CORS is already open, so a browser page on another site can fetch it. The daily price check reads the vendor pages and updates this file. <code>last_full_check</code> is the date of the last check that fetched every source. In the file published on {e(timefmt.day_label(TODAY))}, that date is {e(checked_on)}.</p>
 <h2>What is in the file</h2>
 <table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>{_field_table(list(db.keys()))}</tbody></table>
