@@ -1,4 +1,4 @@
-"""Guide: Kling 4.5 vs Kling 4.0: what the upgrade costs.
+"""Guide: Kling 4.5 Preview vs Kling 4.0: what the upgrade costs.
 
 Imported by scripts/build_site.py. Compares the two models only where one seller
 lists both at the same resolution, so the gap is the model and not the seller.
@@ -15,9 +15,9 @@ import timefmt
 import typed_sales
 
 PATH = "/guides/kling-4-5-vs-kling-4-0/"
-LABEL = "Kling 4.5 vs Kling 4.0"
-PHRASE = "Kling 4.5 vs Kling 4.0: what the upgrade costs"
-QUESTION = "Does Kling 4.5 cost more than Kling 4.0?"
+LABEL = "Kling 4.5 Preview vs Kling 4.0"
+PHRASE = "Kling 4.5 Preview vs Kling 4.0: what the upgrade costs"
+QUESTION = "Does Kling 4.5 Preview cost more than Kling 4.0?"
 
 CHECKED = k45.CHECKED
 MAX_S = {"Kling 4.5": k45.MAX_S, "Kling 4.0": 30}
@@ -70,7 +70,7 @@ def _range_text():
 def blurb(g):
     ps, cheaper, _ = _counts()
     return (
-        f"At 1080p, Kling 4.5 costs {_range_text()} against Kling 4.0 on the same seller: cheaper on "
+        f"At 1080p, Kling 4.5 Preview costs {_range_text()} against Kling 4.0 on the same seller: cheaper on "
         f"{len(cheaper)} of {len(ps)} sellers that list both. In Higgsfield's web app it uses about {hf_ratio():.1f}× "
         f"the credits. Kling 4.5 clips run to {MAX_S['Kling 4.5']} s, Kling 4.0 to {MAX_S['Kling 4.0']} s."
     )
@@ -79,9 +79,9 @@ def blurb(g):
 def description(g):
     ps, cheaper, _ = _counts()
     options = [
-        f"Kling 4.5 vs 4.0 at 1080p: {_range_text()} on the same seller, cheaper on {len(cheaper)} of {len(ps)}; "
+        f"Kling 4.5 Preview vs 4.0 at 1080p: {_range_text()} on the same seller, cheaper on {len(cheaper)} of {len(ps)}; "
         f"{hf_ratio():.1f}× Higgsfield credits. Checked {checked_label()}.",
-        "Kling 4.5 vs Kling 4.0 price per second on the same sellers at 1080p, plus Higgsfield credits, clip length, "
+        "Kling 4.5 Preview vs Kling 4.0 price per second on the same sellers at 1080p, plus Higgsfield credits, clip length, "
         "draft mode and what 4.5 can't do yet.",
     ]
     for text in options:
@@ -161,7 +161,7 @@ def render(g):
         f"In Higgsfield's web app the gap is much wider: Kling 4.5 uses about {hf_ratio():.1f}× the credits of Kling 4.0 at 1080p. "
         f"Kling 4.5 makes clips up to {MAX_S['Kling 4.5']} seconds against {MAX_S['Kling 4.0']}, and adds a cheap 480p draft. "
         "Kling 4.0 keeps 720p, 4K, HDR, reference videos and video editing, none of which the Kling 4.5 pages we read list. "
-        "This page compares price and features only, not output quality."
+        f"{k45.PREVIEW_NOTE} This page compares price and features only, not output quality."
     )
 
     a1 = (
@@ -198,7 +198,7 @@ def render(g):
         (QUESTION, a1),
         ("Which is cheaper for testing ideas?", a_cheap),
         ("How long can each clip be?", a_length),
-        ("What can Kling 4.0 do that Kling 4.5 can't yet?", a_missing),
+        ("What can Kling 4.0 do that Kling 4.5 Preview can't yet?", a_missing),
         ("How do we calculate this?", (
             "Each rate is the dollars per second the seller's own page states, including the audio both models make with the video. "
             "A seller is compared only if it lists both models at 1080p, with no input video for Kling 4.0. "
@@ -211,9 +211,9 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Kling 4.5 seller pages checked {e(k45.CHECKED_AT)}; Kling 4.0 seller pages checked {e(k4.CHECKED_AT)}.</p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(k45.CHECKED_AT)}; Kling 4.0 seller pages checked {e(k4.CHECKED_AT)}.</p>
 {g["checked_line"]()}
-<p>Related: <a href="{root(k45.PATH)}">cheapest way to use Kling 4.5</a> · <a href="{root(k4.PATH)}">cheapest way to use Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a>.</p>
+<p>Related: <a href="{root(k45.PATH)}">cheapest way to use Kling 4.5 Preview</a> · <a href="{root(k4.PATH)}">cheapest way to use Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
@@ -236,7 +236,7 @@ def render(g):
 <p>{e(a_missing)} <span class="small">({src(k45.FAL_HUB, "fal Kling 4.5")}, {src(k4.KLING_API, "Kling API pricing")})</span></p>
 
 <h2>What this page does not cover</h2>
-<p>Output quality, and sellers that list only one of the two models at 1080p. Those are on the <a href="{root(k45.PATH)}">cheapest Kling 4.5</a> and <a href="{root(k4.PATH)}">cheapest Kling 4.0</a> pages. Kling 4.5 is a preview, and several of its rates are launch offers, so expect them to move.</p>
+<p>Output quality, and sellers that list only one of the two models at 1080p. Those are on the <a href="{root(k45.PATH)}">cheapest Kling 4.5 Preview</a> and <a href="{root(k4.PATH)}">cheapest Kling 4.0</a> pages. Kling 4.5 Preview is an early release, not the full Kling 4.5, and several of its rates are launch offers, so expect them to move. <span class="small">({src(k45.KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
 {g["how_block"](faqs[4][1])}
 """
 
