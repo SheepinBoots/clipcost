@@ -1,17 +1,17 @@
 {
- "run": "2026-12-17T15:59:52Z",
+ "run": "2026-12-17T19:47:28Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16780
+   "chars": 16239
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 24612
+   "chars": 20404
   },
   "hf_api_wan": {
    "status": "fetched",
-   "chars": 3931
+   "chars": 3919
   },
   "fal_wan3": {
    "status": "fetched",
@@ -51,7 +51,7 @@
   },
   "xai_imagine": {
    "status": "fetched",
-   "chars": 11542
+   "chars": 11547
   },
   "kling_api": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23172
+   "chars": 23173
   },
   "magnific": {
    "status": "fetched",
@@ -105,11 +105,32 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 69% OFF plans with Muse free usage for 7 days and 7-day unlimited models Winter sale ends in... 00 Days 00 Days 07 Hours 07 Hours 57 Minutes 57 M"
+   "snippet": "to 69% OFF plans with Muse free usage for 7 days and 7-day unlimited models Winter sale ends in... 00 Days 00 Days 04 Hours 04 Hours 09 Minutes 09 M"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "inutes 49 Seconds 50 Seconds 50 Seconds 49 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 69% OFF plans with Muse free usage for 7 days and 7-day unlimited models Winter sale ends in... 00 Days 00 Days 07 Hours 07 Hours 57 Minutes 57 M"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "inutes 48 Seconds 48 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
@@ -119,14 +140,7 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 69% OFF plans with Muse free usage for 7 days and 7-day unlimited models Winter sale ends in... 00 Days 00 Days 08 Hours 08 Hours 00 Minutes 00 M"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "inutes 20 Seconds 20 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+   "snippet": "erprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
   }
  ],
  "deal_scan": {
@@ -167,7 +181,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 4
+  "candidates": 6
  },
  "counts": {
   "ok": 395,
