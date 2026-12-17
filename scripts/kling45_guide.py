@@ -1,4 +1,4 @@
-"""Guide: The cheapest way to use Kling 4.5 (Preview).
+"""Guide: The cheapest way to use Kling 4.5 Preview.
 
 Imported by scripts/build_site.py. Built on the layout of the cheapest Kling 4.0 guide.
 Kling 4.5 Preview launched on December 14, 2026 and is not in the VidFare catalog, so every
@@ -15,9 +15,9 @@ import typed_sales
 import magi2_guide
 
 PATH = "/guides/cheapest-kling-4-5/"
-LABEL = "Cheapest Kling 4.5"
-PHRASE = "The cheapest way to use Kling 4.5"
-QUESTION = "What is the cheapest way to use Kling 4.5?"
+LABEL = "Cheapest Kling 4.5 Preview"
+PHRASE = "The cheapest way to use Kling 4.5 Preview"
+QUESTION = "What is the cheapest way to use Kling 4.5 Preview?"
 
 CHECKED = "2026-12-15"
 CHECKED_AT = "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)"
@@ -37,6 +37,11 @@ KREA_MODEL = "https://www.krea.ai/app/api/models/video/kling/kling-4-5-preview"
 ATLAS = "https://www.atlascloud.ai/models/kwaivgi/kling-v4.5-preview/text-to-video"
 WAVE = "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video"
 KLING_API = "https://kling.ai/document-api/pricing/base/video.md"
+KLING_RELEASE = "https://kling.ai/dev/model-release/kling-4-5-preview"
+# Kling's release note, read Dec 17, 2026: the model is named "Kling 4.5 Preview", it is
+# "a first look at Kling 4.5", and Kling is "continuing to refine the full version".
+PREVIEW_NOTE = ("Kling 4.5 Preview is not the full release of Kling 4.5. Kling calls it a first look and says "
+                "it is still refining the full version, with no date given.")
 PICSART = "https://picsart.com/ai-models/kling-4-5-preview/"
 
 RUNWARE_SALE = "runware-kling45-20"
@@ -196,9 +201,9 @@ def description(g):
     b, d = cheapest("r1080"), cheapest("draft")
     rm = g["rate_money"]
     options = [
-        f"Kling 4.5 from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
+        f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
         f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label()}.",
-        f"Kling 4.5 from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
+        f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
     ]
     for text in options:
         if len(text) <= 160:
@@ -368,8 +373,8 @@ def render(g):
     faqs = [
         (QUESTION, a1),
         ("When does a 480p draft save money?", a_draft),
-        ("Can you use Kling 4.5 for free?", a_free),
-        ("What does Kling 4.5 cost on Higgsfield?", a_hf),
+        ("Can you use Kling 4.5 Preview for free?", a_free),
+        ("What does Kling 4.5 Preview cost on Higgsfield?", a_hf),
         ("How do we calculate this?", (
             "Pay-as-you-go rates are the dollars per second each seller's own page states for Kling 4.5 Preview output, "
             "which includes its native audio; no seller lists a separate audio charge. "
@@ -398,7 +403,7 @@ def render(g):
          f"from your prompt and uses 30 seconds if none is given ({src(FAL_HUB, 'fal Kling 4.5')}). Set the duration yourself "
          f"so a test clip does not bill 30 seconds ({cost_money(b['r1080'] * 30)} at 1080p)."),
         ("Preview prices",
-         "Kling 4.5 is a preview, and several of these rates are launch offers"
+         f"{PREVIEW_NOTE} Several of these rates are launch offers"
          + (f": Kling's own API shows a list price of {rate_money(0.246)}/s at 1080p behind its {rate_money(0.197)}/s offer" if offer_on else "")
          + ". Expect them to move."),
         ("Sales and offers", " ".join(sales_end)),
@@ -424,14 +429,15 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Kling 4.5 seller pages checked {e(CHECKED_AT)}.</p>
+<p>{e(PREVIEW_NOTE)} <span class="small">({src(KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}.</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-0/")}">Cheapest Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
 
-<h2>Every Kling 4.5 price, cheapest first</h2>
+<h2>Every Kling 4.5 Preview price, cheapest first</h2>
 <p>Dollars per second of output, lowest 1080p rate first, with the cost of a full {MAX_S}-second clip. Every rate includes Kling 4.5's native audio; no seller lists a separate audio charge. Plan rates assume every paid credit is used.</p>
 {table}
 <p>Who each option suits: {e(join(low1080))} for the lowest rate with no subscription; Kling's own API if you want to buy direct and can prepay; a Higgsfield plan only if its per-second rate beats the API and you will spend its credits.</p>

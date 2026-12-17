@@ -70,7 +70,7 @@ def main():
             errors.append(f"free generations text missing: {free[:40]}")
 
     # The main table is ordered cheapest 1080p first.
-    table = raw.split("Every Kling 4.5 price, cheapest first", 1)[1].split("</table>", 1)[0]
+    table = raw.split("Every Kling 4.5 Preview price, cheapest first", 1)[1].split("</table>", 1)[0]
     firsts = [re.search(r'<td class="num">(\$[0-9.]+)', tr).group(1) for tr in table.split("<tr>")[2:]]
     if [float(x[1:]) for x in firsts] != sorted(float(x[1:]) for x in firsts):
         errors.append(f"table is not cheapest first: {firsts}")

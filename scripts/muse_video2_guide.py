@@ -418,7 +418,7 @@ def render(g):
 <p class="lead">{e(lead)}</p>
 <p class="small">Muse Video 2 seller pages checked {e(CHECKED_AT)}.</p>
 {g["checked_line"]()}
-<p>Related: <a href="{root("/guides/cheapest-kling-4-5/")}">Cheapest Kling 4.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/free-ai-video-generators/")}">free AI video generators</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
+<p>Related: <a href="{root("/guides/cheapest-kling-4-5/")}">Cheapest Kling 4.5 Preview</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/free-ai-video-generators/")}">free AI video generators</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
 <p>{e(a1)}</p>
