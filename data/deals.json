@@ -2857,6 +2857,37 @@
    "notes": "Checked Dec 9, 2026, 11:41 AM ET (8:41 AM PT) on https://fal.ai/flux-3-max (HTTP redirect to /flux-video, then HTTP 200). Visible page: \"FLUX 3 Max is 35% off until December 31.\" The pricing table lists 720p at $0.1105 per second, pay-per-use, no plan tier, list $0.17 per second at 720p, and says \"List $0.17, this rate ends December 31.\" Text to video and image to video cost the same. Billed per second of output video, with no minimums and no subscription. The page gives December 31 as a date only, with no clock time and no time zone, so this record does not add one. The visible table shows 720p only, so this is capped at 720p. FLUX 3 Max is not in the VidFare catalog, so the 35% is not turned into a $/s. Follows fal-flux3-40, which ended December 7 at $0.102 per second at 720p (list $0.17)."
   },
   {
+   "id": "fal-muse-video-2-50",
+   "vendor": "fal",
+   "type": "percent_off",
+   "title": "Meta Muse Video 2 50% off on fal until Jan 1",
+   "models": [],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 50,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2027-01-01",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://fal.ai/happy-wan",
+   "source_kind": "pricing_page",
+   "source_quote": "Meta Muse Video 2 is 50% off Until Jan 1",
+   "verified_date": "2026-12-17",
+   "link_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT): the site-wide banner on fal.ai/flux-video and fal.ai/happy-wan reads \"Meta Muse Video 2 is 50% off Until Jan 1\" and links to fal.ai/models/meta/muse-video-2/text-to-video. The banner gives Jan 1 as a date only, with no clock time or time zone, so this record does not add one. No code and no new-user limit is stated. The per-second price of the endpoint was not read, and Muse Video 2 is not in the VidFare catalog, so the 50% is not turned into a $/s and no rows change."
+  },
+  {
    "id": "fal-happywan-launch-50",
    "vendor": "fal",
    "type": "percent_off",
