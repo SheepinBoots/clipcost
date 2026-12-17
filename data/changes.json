@@ -3923,5 +3923,13 @@
   "deal": "hf-winter-gen-discounts-dec21",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield winter sale generation discounts (hf-winter-gen-discounts-dec21): the pricing page says \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21.\" Date only, no clock time or time zone. Separate from the plan sale, which ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT)."
+ },
+ {
+  "date": "2026-12-17",
+  "type": "notice",
+  "platform": "fal",
+  "deal": "fal-muse-video-2-50",
+  "source_url": "https://fal.ai/happy-wan",
+  "text": "fal: Meta Muse Video 2 is 50% off until Jan 1 (fal-muse-video-2-50), per the site banner on fal.ai. Date only, no clock time or time zone. Muse Video 2 is not in the VidFare catalog, so no rates change. Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT)."
  }
 ]
