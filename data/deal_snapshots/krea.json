@@ -1,39 +1,47 @@
 {
  "id": "krea",
  "url": "https://www.krea.ai/pricing",
- "saved": "2026-12-16",
+ "saved": "2026-12-17",
  "snippets": [
   {
-   "sha": "08856aa628234888",
-   "text": "w to Krea? Save up to 50% on your first plan Sign up free and we'll offer you a discount on your first plan. Sign up free Monthly Yearly 40% off Need help choosing a pl"
+   "sha": "e23d43b7cfee3337",
+   "text": "your chats. All Krea plugins API MCP Pricing Enterprise Pick your plan Monthly 25% off Yearly 70% off Need help choosing a plan? Model Licensing Looking for API? Free"
   },
   {
-   "sha": "4d010d378d668c37",
-   "text": "Free 100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+   "sha": "3f4c2be34649b533",
+   "text": "100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   },
   {
-   "sha": "ff6fbd1e430616b1",
-   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Basic 5"
+   "sha": "f0c945cb91a762c9",
+   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Basic 4"
   },
   {
-   "sha": "358b13233bae29a0",
-   "text": "ons ~16 Seedance 2.5 videos $9 $5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+   "sha": "f743b179396d5143",
+   "text": "0% off 5,000 units / month ~200 Nano Banana 2.1 generations ~16 Seedance 2.5 videos $9"
+  },
+  {
+   "sha": "7e2c65c967b75aa0",
+   "text": "$5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   },
   {
    "sha": "2916306af30e4055",
    "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Most po"
   },
   {
-   "sha": "7599560da92bddca",
-   "text": "ns ~65 Seedance 2.5 videos $35 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+   "sha": "f66b82e6f7c1129b",
+   "text": "pular Pro 50% off 20,000 units / month ~803 Nano Banana 2.1 generations ~65 Seedance 2.5 videos $"
   },
   {
-   "sha": "7caace6325106242",
-   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Max 60,"
+   "sha": "d80cc66ee84201cf",
+   "text": "42 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
   },
   {
-   "sha": "170bfccd90b6038e",
-   "text": "5 videos 40k 60k 80k 100k $105 $63 /month Get Max Save $504 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+   "sha": "90619f6ef80b5d29",
+   "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder Max 70%"
+  },
+  {
+   "sha": "5798230715482d09",
+   "text": "5 videos 40k 60k 80k 100k $140 $42 /month Get Max Save $756 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
   },
   {
    "sha": "519b695ad59627c0",
@@ -42,6 +50,10 @@
   {
    "sha": "5c1face2ceb5ab95",
    "text": "access to new features Commercial license Bulk discounts on compute unit packs Unlimited relaxed generations Expanded concurrency and queueing Promo placeholder See all"
+  },
+  {
+   "sha": "214c98fc16fc41f5",
+   "text": "features For Teams and Enterprises SOC 2 Business 52% off 80k units /month ~3,214 Nano Banana 2.1 generations ~262 Seedance 2.5 videos 20"
   },
   {
    "sha": "f6b6639343ddfe78",
@@ -64,6 +76,10 @@
    "text": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   },
   {
+   "sha": "edbcb30267627815",
+   "text": "features For Teams and Enterprises SOC 2 Business 52% off Secure and collaborative workspace for growing teams 80k units /month ~3,214 Na"
+  },
+  {
    "sha": "54652b8c522edb0e",
    "text": "upport with SLA Per-member spend limits Indemnification SOC 2 Image concurrency Unlimited Video concurrency Unlimited Images per LoRA 2000 Enterprise Enterprise-grade se"
   },
@@ -76,8 +92,12 @@
    "text": "to see your discount before checkout. Redeem Find the best plan for you Tell us what you make and ho"
   },
   {
-   "sha": "722afc38d05a36e7",
-   "text": "60k 80k 100k $70 $42 /month Get Max Save $336 compared to monthly Krea Bots NEW Unlimited LoRA training (2,000 images) Bulk discounts on compute unit packs Unlimited rel"
+   "sha": "8dedf869b33aa8eb",
+   "text": "match your workflow Add features Monthly Yearly Save up to 70% Recommended Max 70% off 40,000 units / month ~1,607 Nano Banana 2.1 generations ~131 Seedance 2.5 video"
+  },
+  {
+   "sha": "e943bc684112029d",
+   "text": "60k 80k 100k $94 $28 /month Get Max Save $504 compared to monthly Krea Bots NEW Unlimited LoRA training (2,000 images) Bulk discounts on compute unit packs Unlimited rel"
   },
   {
    "sha": "8ffff65c9538eebc",
