@@ -343,7 +343,10 @@
    "vendor": "Higgsfield",
    "type": "percent_off",
    "title": "Winter sale: up to 64% off Muse, 68% off Kling 4.5 and 70% off HappyWan generation prices until Dec 21",
-   "models": [],
+   "models": [
+    "muse-video-2",
+    "kling-4-5"
+   ],
    "plans": [],
    "conditions": {
     "new_users_only": false,
@@ -367,7 +370,7 @@
    "link_url": "https://higgsfield.ai/pricing",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT) on higgsfield.ai/pricing, signed out, in a US cloud browser. The banner under the winter sale countdown reads \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21.\" These are discounts on the credit price of a generation on higgsfield.ai, separate from the plan sale (hf-global-*), whose countdown ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). The page gives Dec 21 as a date only, with no clock time or time zone, so this record does not add one. The percent field holds the largest figure (70%, HappyWan); every figure is \"up to\" and measured against Higgsfield's own prices. The page does not list the discounted credit cost per second, and Muse, Kling 4.5 and HappyWan have no Higgsfield app rows in the VidFare catalog, so nothing is turned into a $/s and no rows change. Not verified on the signed-in generation screens."
+   "notes": "Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT) on higgsfield.ai/pricing, signed out, in a US cloud browser. The banner under the winter sale countdown reads \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21.\" These are discounts on the credit price of a generation on higgsfield.ai, separate from the plan sale (hf-global-*), whose countdown ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). The page gives Dec 21 as a date only, with no clock time or time zone, so this record does not add one. The percent field holds the largest figure (70%, HappyWan); every figure is \"up to\" and measured against Higgsfield's own prices. The page does not list the discounted credit cost per second, and The page does not state a discounted credit rate, so nothing is turned into a $/s. Muse Video 2 and Kling 4.5 Preview Higgsfield plan rows were added to the catalog on Dec 18, 2026 at their standard credit rates. Not verified on the signed-in generation screens."
   },
   {
    "id": "hf-draft-plus-annual",
@@ -2861,7 +2864,9 @@
    "vendor": "fal",
    "type": "percent_off",
    "title": "Meta Muse Video 2 50% off on fal until Jan 1",
-   "models": [],
+   "models": [
+    "muse-video-2"
+   ],
    "plans": [],
    "conditions": {
     "new_users_only": false,
@@ -2885,7 +2890,7 @@
    "link_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT): the site-wide banner on fal.ai/flux-video and fal.ai/happy-wan reads \"Meta Muse Video 2 is 50% off Until Jan 1\" and links to fal.ai/models/meta/muse-video-2/text-to-video. The banner gives Jan 1 as a date only, with no clock time or time zone, so this record does not add one. No code and no new-user limit is stated. The per-second price of the endpoint was not read, and Muse Video 2 is not in the VidFare catalog, so the 50% is not turned into a $/s and no rows change."
+   "notes": "Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT): the site-wide banner on fal.ai/flux-video and fal.ai/happy-wan reads \"Meta Muse Video 2 is 50% off Until Jan 1\" and links to fal.ai/models/meta/muse-video-2/text-to-video. The banner gives Jan 1 as a date only, with no clock time or time zone, so this record does not add one. No code and no new-user limit is stated. The per-second price of the endpoint was not read, and Muse Video 2 was not in the VidFare catalog when recorded, so the 50% is not turned into a $/s and no rates change."
   },
   {
    "id": "fal-happywan-launch-50",
@@ -3220,6 +3225,145 @@
    "math": "none",
    "show_on_rows": false,
    "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on krea.ai/pricing, signed out: \"New to Krea? Save up to 50% on your first plan. Sign up free and we'll offer you a discount on your first plan.\" The page does not say which plans, how big the discount is for each plan, or when the offer ends, so this record has no price or end date. It is separate from the standing 40% yearly discount (krea-yearly-40). Plan prices on the page were unchanged: Basic $5, Pro $21 and Max (60,000 units) $63 a month billed yearly. VidFare does not compute a Krea cost per second."
+  },
+  {
+   "id": "hf-seedance-26-unlimited-dec20",
+   "vendor": "Higgsfield",
+   "type": "unlimited_window",
+   "title": "Unlimited Seedance 2.6 and 2.6 Flash up to 1080p on Higgsfield Plus annual (14 days) and Ultra (7 or 21 days), buy until Dec 20",
+   "models": [
+    "seedance-2-6"
+   ],
+   "plans": [
+    "Plus",
+    "Ultra"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": "1080p",
+    "web_only": true,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-20",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing.md",
+   "source_kind": "pricing_page",
+   "source_quote": "Seedance 2.6 and 2.6 Flash (1080p, 14-day unlimited): Unlimited up to 1080p, up to 30s for 14 days on web. 1 generation at a time per active member. Buy until Dec 20.",
+   "verified_date": "2026-12-18",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT) on higgsfield.ai/pricing.md (US dollars). Plus annual: 14-day unlimited; Ultra monthly: 7-day unlimited; Ultra annual: 21-day unlimited; each \"up to 1080p, up to 30s\", web only, 1 generation at a time per active member, \"Buy until Dec 20\". Starter lists \"Seedance 2.6 and 2.6 Flash (No unlimited)\" and Plus monthly \"(On annual plan only)\". The page gives Dec 20 as a date only for this offer, so no clock time is added; the plan sale on the same page runs \"until Dec 20, 23:59 UTC\". Higgsfield's pricing page lists no credit rate for Seedance 2.6 yet, so nothing is turned into a $/s. Seedance 2.6 is not in the VidFare catalog, so no rows change. Higgsfield's X post also says Seedance 2.6 is \"at 50% off\" in \"select regions\"; the pricing page does not show that, so it is not recorded."
+  },
+  {
+   "id": "dreamina-seedance-26-launch-rate",
+   "vendor": "Dreamina",
+   "type": "percent_off",
+   "title": "Dreamina Seedance 2.6 launch rate: 29 credits/s (regularly 37), Flash 10 (regularly 14), from $0.053/s",
+   "models": [
+    "seedance-2-6"
+   ],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": "720p",
+    "web_only": true,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": null,
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "source_kind": "pricing_page",
+   "source_quote": "At 720p, Seedance 2.6 normally uses 37 credits per second and Flash uses 14. During the launch offer, eligible members use 29 and 10 credits per second, respectively.",
+   "verified_date": "2026-12-18",
+   "link_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT) on Dreamina's Seedance 2.6 page, signed out. Its table: \"29 credits/sec (regularly 37) · From $0.053/sec\" for Seedance 2.6 and \"10 credits/sec (regularly 14) · From $0.018/sec\" for Flash, at 720p. The from-prices match the cheapest credit on the same page, Ultra yearly at about $0.0018 a credit ($1,300 a year for 59,000 credits a month). The page says \"eligible members\" and gives no end date. Dreamina's launch post on X said \"Seedance 2.6 starts at $0.053/sec\" and \"Get up to 80 bonus HappyWan video generations\"; the bonus is not on the page, so it is not recorded. Not in the VidFare catalog; no rows change."
+  },
+  {
+   "id": "dreamina-seedance-26-unlimited",
+   "vendor": "Dreamina",
+   "type": "unlimited_window",
+   "title": "Up to 30 days of unlimited 720p Seedance 2.6 and 2.6 Flash on Dreamina Advanced, Ultra and Team annual plans",
+   "models": [
+    "seedance-2-6"
+   ],
+   "plans": [
+    "Advanced",
+    "Ultra",
+    "Team"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": "720p",
+    "web_only": true,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": null,
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "source_kind": "pricing_page",
+   "source_quote": "Eligible Advanced, Ultra, and Team annual plans include up to 30 days of unlimited 720p generation with Seedance 2.6 and Seedance 2.6 Flash.",
+   "verified_date": "2026-12-18",
+   "link_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT) on Dreamina's Seedance 2.6 page, signed out. The page says \"Check your account for exact eligibility and access dates\" and gives no end date. Dreamina's launch post on X said \"up to 14 days of unlimited generation\"; the page says up to 30 days, and this record follows the page. Signed out, the plan cards still list Seedance 2.5 unlimited days, not 2.6, and say \"Sign in to see the latest offers\", so the days per plan are not verified."
+  },
+  {
+   "id": "wavespeed-seedance-26-5",
+   "vendor": "WaveSpeed",
+   "type": "api_promo",
+   "title": "Seedance 2.6 and 2.6 Flash 5% off on WaveSpeed",
+   "models": [
+    "seedance-2-6"
+   ],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 5,
+   "bonus_credits": null,
+   "start": null,
+   "end": null,
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "source_kind": "pricing_page",
+   "source_quote": "720p $0.38 $0.361 · 1080p $0.95 $0.9025 · 4K $1.52 $1.444 (5% OFF)",
+   "verified_date": "2026-12-18",
+   "link_url": "https://wavespeed.ai/seedance-2-6-api",
+   "math": "percent_of_list",
+   "show_on_rows": true,
+   "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT). Every Seedance 2.6 and 2.6 Flash endpoint on WaveSpeed shows a \"5% OFF\" tag with the list price struck through: Seedance 2.6 text-to-video 720p $0.38 to $0.361/s, 1080p $0.95 to $0.9025/s, 4K $1.52 to $1.444/s; Flash 720p $0.16 to $0.152/s, 1080p $0.32 to $0.304/s. No end date is stated. Not in the VidFare catalog; no rows change. Applied to the WaveSpeed Seedance 2.6 catalog rows as 5% off their list price."
   }
  ],
  "history": [

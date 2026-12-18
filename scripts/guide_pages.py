@@ -225,6 +225,7 @@ def render(g):
             ("What is the cheapest way to use Kling 4.5 Preview?", "/guides/cheapest-kling-4-5/", g["kling45_blurb"]()),
             ("Does Kling 4.5 Preview cost more than Kling 4.0?", "/guides/kling-4-5-vs-kling-4-0/", g["kling45_vs_kling4_blurb"]()),
             ("What is the cheapest way to use Muse Video 2?", "/guides/cheapest-muse-video-2/", g["muse_video2_blurb"]()),
+            ("What is the cheapest way to use Seedance 2.6?", "/guides/cheapest-seedance-2-6/", g["seedance26_blurb"]()),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/", g["short_drama_blurb"]()),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/", g["music_video_blurb"]()),
             ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/", g["film_blurb"]()),

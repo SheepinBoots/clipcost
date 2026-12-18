@@ -8,7 +8,7 @@ import deals
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = "2026-10-20"
 OFFICIAL_HOSTS = (
-    "higgsfield.ai", "x.com", "krea.ai", "magnific.com", "runwayml.com", "fal.ai", "linkedin.com",
+    "higgsfield.ai", "x.com", "krea.ai", "dreamina.capcut.com", "wavespeed.ai", "magnific.com", "runwayml.com", "fal.ai", "linkedin.com",
 )
 
 
