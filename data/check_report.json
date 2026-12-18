@@ -1,5 +1,5 @@
 {
- "run": "2026-12-18T18:17:40Z",
+ "run": "2026-12-18T19:50:38Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 18433
+   "chars": 22635
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,7 +35,7 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16883
+   "chars": 16916
   },
   "rep_wan3": {
    "status": "fetched",
@@ -47,7 +47,7 @@
   },
   "runway": {
    "status": "fetched",
-   "chars": 34867
+   "chars": 35218
   },
   "xai_imagine": {
    "status": "fetched",
@@ -177,14 +177,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "23:59 UTC Limited offer ends in... 02 Days 05 Hours 39 Minutes 39 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
+   "snippet": "23:59 UTC Limited offer ends in... 02 Days 04 Hours 07 Minutes 06 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "23:59 UTC Limited offer ends in... 02 Days 07 Hours 58 Minutes 33 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
+   "snippet": "23:59 UTC Limited offer ends in... 02 Days 05 Hours 39 Minutes 39 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
   }
  ],
  "deal_scan": {
