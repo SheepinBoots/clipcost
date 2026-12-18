@@ -66,6 +66,7 @@ GUIDE_LINKS = [
     ("/guides/cheapest-kling-4-5/", "Cheapest Kling 4.5 Preview"),
     ("/guides/kling-4-5-vs-kling-4-0/", "Kling 4.5 Preview vs Kling 4.0"),
     ("/guides/cheapest-muse-video-2/", "Cheapest Muse Video 2"),
+    ("/guides/cheapest-seedance-2-6/", "Cheapest Seedance 2.6"),
     ("/guides/ai-short-drama-generator-cost/", "AI short drama cost"),
     ("/guides/ai-music-video-generator-cost/", "AI music video cost"),
     ("/guides/ai-movie-generator-cost/", "AI film cost"),
@@ -1722,6 +1723,7 @@ GUIDE_CRUMBS = {
     "/guides/cheapest-kling-4-5/": "Cheapest Kling 4.5 Preview",
     "/guides/kling-4-5-vs-kling-4-0/": "Kling 4.5 Preview vs Kling 4.0",
     "/guides/cheapest-muse-video-2/": "Cheapest Muse Video 2",
+    "/guides/cheapest-seedance-2-6/": "Cheapest Seedance 2.6",
     "/guides/ai-short-drama-generator-cost/": "AI short drama cost",
     "/guides/ai-music-video-generator-cost/": "AI music video cost",
     "/guides/ai-movie-generator-cost/": "AI film cost",
@@ -1799,6 +1801,7 @@ def guide_page(path, title, desc, body, faqs):
             ("What is the cheapest way to use Kling 4.5 Preview?", "/guides/cheapest-kling-4-5/"),
             ("Does Kling 4.5 Preview cost more than Kling 4.0?", "/guides/kling-4-5-vs-kling-4-0/"),
             ("What is the cheapest way to use Muse Video 2?", "/guides/cheapest-muse-video-2/"),
+            ("What is the cheapest way to use Seedance 2.6?", "/guides/cheapest-seedance-2-6/"),
             ("What does a 1-minute AI short drama episode cost?", "/guides/ai-short-drama-generator-cost/"),
             ("What does a 3-minute AI music video cost?", "/guides/ai-music-video-generator-cost/"),
             ("What does an AI short film or movie cost?", "/guides/ai-movie-generator-cost/"),
@@ -4087,6 +4090,7 @@ def write_llms():
         f"- [The cheapest way to use Kling 4.5 Preview]({SITE_URL}/guides/cheapest-kling-4-5/): {kling45_blurb()}",
         f"- [Kling 4.5 Preview vs Kling 4.0: what the upgrade costs]({SITE_URL}/guides/kling-4-5-vs-kling-4-0/): {kling45_vs_kling4_blurb()}",
         f"- [The cheapest way to use Muse Video 2]({SITE_URL}/guides/cheapest-muse-video-2/): {muse_video2_blurb()}",
+        f"- [The cheapest way to use Seedance 2.6]({SITE_URL}/guides/cheapest-seedance-2-6/): {seedance26_blurb()}",
         f"- [Best AI short drama generators: cost per episode compared]({SITE_URL}/guides/ai-short-drama-generator-cost/): {short_drama_blurb()}",
         f"- [AI music video generator cost: a 3-minute song, priced]({SITE_URL}/guides/ai-music-video-generator-cost/): {music_video_blurb()}",
         f"- [AI movie generator cost: short films and features priced]({SITE_URL}/guides/ai-movie-generator-cost/): {film_blurb()}",
@@ -4186,6 +4190,9 @@ def kling45_vs_kling4_blurb():
 import muse_video2_guide
 def muse_video2_blurb():
     return muse_video2_guide.blurb(globals())
+import seedance26_guide
+def seedance26_blurb():
+    return seedance26_guide.blurb(globals())
 import short_drama_guide
 def short_drama_blurb():
     return short_drama_guide.blurb(globals())
@@ -4264,6 +4271,7 @@ kling4_vs_kling3_guide.render(globals())
 kling45_guide.render(globals())
 kling45_vs_kling4_guide.render(globals())
 muse_video2_guide.render(globals())
+seedance26_guide.render(globals())
 short_drama_guide.render(globals())
 music_video_guide.render(globals())
 film_guide.render(globals())
