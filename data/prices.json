@@ -9174,7 +9174,7 @@
    ],
    "note": "List price. fal's banner says Muse Video 2 is 50% off until Jan 1 but shows no discounted rate (deal fal-muse-video-2-50), so it is not applied. Edits bill input video at $0.08/s.",
    "id": "r225",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9594,7 +9594,7 @@
    ],
    "note": "480p draft. Finalizing a draft to 1080p is billed again at $0.197 per second of the draft.",
    "id": "r235",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -9676,7 +9676,7 @@
    ],
    "note": "Draft Mode. Converting a 480p draft to 1080p costs $0.197 per second.",
    "id": "r237",
-   "checked": "2026-12-15",
+   "checked": "2026-12-18",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9717,7 +9717,7 @@
    ],
    "note": "",
    "id": "r238",
-   "checked": "2026-12-15",
+   "checked": "2026-12-18",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",

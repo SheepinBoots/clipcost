@@ -1,13 +1,13 @@
 {
- "run": "2026-12-18T15:59:15Z",
+ "run": "2026-12-18T18:17:40Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16115
+   "chars": 16735
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 22635
+   "chars": 18433
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,7 +35,7 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16827
+   "chars": 16883
   },
   "rep_wan3": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4626
+   "chars": 4619
   },
   "runway": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1801981
+   "chars": 1814957
   },
   "krea": {
    "status": "fetched",
@@ -96,7 +96,79 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 16685
+   "chars": 16648
+  },
+  "byteplus_video": {
+   "status": "manual",
+   "url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_seed26": {
+   "status": "fetched",
+   "chars": 3800
+  },
+  "wave_seed26": {
+   "status": "manual",
+   "url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "dreamina_seed26": {
+   "status": "manual",
+   "url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "meta_muse": {
+   "status": "manual",
+   "url": "https://dev.meta.ai/models/muse-video",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_muse2": {
+   "status": "fetched",
+   "chars": 3836
+  },
+  "krea_api": {
+   "status": "manual",
+   "url": "https://www.krea.ai/app/api/pricing",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "openrouter_muse2": {
+   "status": "manual",
+   "url": "https://openrouter.ai/meta/muse-video-2",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "runway_dev": {
+   "status": "manual",
+   "url": "https://dev.runway.com/pricing",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "wave_muse2": {
+   "status": "manual",
+   "url": "https://wavespeed.ai/models/meta/muse-video-2/text-to-video",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_blog_muse": {
+   "status": "manual",
+   "url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_api_kling45": {
+   "status": "manual",
+   "url": "https://open.higgsfield.ai/models/kling-video/v4.5-preview/text-to-video/playground",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_kling45": {
+   "status": "fetched",
+   "chars": 3470
+  },
+  "wave_kling45": {
+   "status": "manual",
+   "url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_blog_kling45": {
+   "status": "manual",
+   "url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
   }
  },
  "findings": [
@@ -105,98 +177,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started Limited offer WINTER SALE EXTENDED UP TO 70% OFF PREMIUM PLANS Lowe"
+   "snippet": "23:59 UTC Limited offer ends in... 02 Days 05 Hours 39 Minutes 39 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "23:59 UTC Limited offer ends in... 02 Days 07 Hours 58 Minutes 33 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ec 21 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ily usage New 7 days of free Muse Video 2 & Image 2 2× the standard daily limit Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ily usage New 7 days of free Muse Video 2 & Image 2 4× the standard daily limit Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "ily usage New 7 days of free Muse Video 2 & Image 2 6× the standard daily limit Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started WINTER SALE EXTENDED UP TO 70% OFF PREMIUM PLANS Lowest prices on p"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "lans until Dec 20, 23:59 UTC Winter sale ends in... 02 Days 23 Hours 51 Minutes 11 Seconds Up to 64% OFF Muse, up to 68%"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "erprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Fast Free daily usage New 7 days of free Muse Video 2× the standard daily limit Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "2.5 Free daily usage New 7 days of free Muse Video 4× the standard daily limit Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "2.5 Free daily usage New 7 days of free Muse Video 6× the standard daily limit Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Magnific",
-   "url": "https://www.magnific.com/pricing",
-   "snippet": "135 credits/image 1,777 images 4,444 images 11,111 images Muse Image 2 (1K/2K) 50% off 20 10 credits/image 24,000 images 60,000 images 150,000 images Flux.2 Pro 1K Re"
   }
  ],
  "deal_scan": {
@@ -237,12 +225,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 14
+  "candidates": 2
  },
  "counts": {
-  "ok": 395,
+  "ok": 405,
   "changed": 0,
   "missing": 0,
-  "skipped": 14
+  "skipped": 49
  }
 }
