@@ -381,7 +381,7 @@ def render(g):
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"A {MAX_S}-second clip cost is the rate times {MAX_S}. The draft table assumes every take is the full {MAX_S} seconds "
             "and that you finalize one draft per clip you keep. "
-            f"Kling 4.5 is not in the VidFare price catalog, so these figures were read from each seller's page on {checked_label()}. "
+            f"These figures were read from each seller's page on {checked_label()}; the list rates are also on the Kling 4.5 Preview model page and in the credit calculator. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]

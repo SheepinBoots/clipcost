@@ -130,6 +130,93 @@
    "url": "https://one.google.com/about/google-ai-plans/",
    "fetch": "render",
    "ready": "Google AI Ultra 20x"
+  },
+  "byteplus_video": {
+   "name": "BytePlus ModelArk pricing",
+   "url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_seed26": {
+   "name": "fal: Seedance 2.6",
+   "url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+   "fetch": "static"
+  },
+  "wave_seed26": {
+   "name": "WaveSpeed: Seedance 2.6",
+   "url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "dreamina_seed26": {
+   "name": "Dreamina: Seedance 2.6",
+   "url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "meta_muse": {
+   "name": "Meta Model API: Muse Video",
+   "url": "https://dev.meta.ai/models/muse-video",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_muse2": {
+   "name": "fal: Muse Video 2",
+   "url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
+   "fetch": "static"
+  },
+  "krea_api": {
+   "name": "Krea API pricing",
+   "url": "https://www.krea.ai/app/api/pricing",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "openrouter_muse2": {
+   "name": "OpenRouter: Muse Video 2",
+   "url": "https://openrouter.ai/meta/muse-video-2",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "runway_dev": {
+   "name": "Runway Dev API pricing",
+   "url": "https://dev.runway.com/pricing",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "wave_muse2": {
+   "name": "WaveSpeed: Muse Video 2",
+   "url": "https://wavespeed.ai/models/meta/muse-video-2/text-to-video",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_blog_muse": {
+   "name": "Higgsfield: Muse Video 2 post",
+   "url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_api_kling45": {
+   "name": "Higgsfield API: Kling 4.5 Preview",
+   "url": "https://open.higgsfield.ai/models/kling-video/v4.5-preview/text-to-video/playground",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "fal_kling45": {
+   "name": "fal: Kling 4.5 Preview",
+   "url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
+   "fetch": "static"
+  },
+  "wave_kling45": {
+   "name": "WaveSpeed: Kling 4.5 Preview",
+   "url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "hf_blog_kling45": {
+   "name": "Higgsfield: Kling 4.5 post",
+   "url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "fetch": "manual",
+   "note": "Renders client-side or is not a price list the daily check reads; check by hand."
   }
  },
  "models": {
@@ -168,6 +255,18 @@
   "grok-imagine": {
    "name": "Grok Imagine Video 1.5",
    "maker": "xAI"
+  },
+  "seedance-2-6": {
+   "name": "Seedance 2.6",
+   "maker": "ByteDance"
+  },
+  "muse-video-2": {
+   "name": "Muse Video 2",
+   "maker": "Meta"
+  },
+  "kling-4-5": {
+   "name": "Kling 4.5 Preview",
+   "maker": "Kuaishou"
   }
  },
  "plans": {
@@ -471,6 +570,42 @@
    ],
    "checked": "2026-12-17",
    "source_url": "https://www.magnific.com/pricing"
+  },
+  "dreamina-advanced-yearly": {
+   "platform": "Dreamina",
+   "plan": "Advanced (yearly, first year)",
+   "usd_month": 43.84,
+   "billing": "annual",
+   "credits_month": 17600,
+   "source": "dreamina_seed26",
+   "credits_note": "$526 for the first year (equivalent to $43.84/month), then renews at $1,825/year. 17,600 credits a month.",
+   "checks": [
+    {
+     "needle": "Equivalent to ${N}/month. Renews at $1,825/year",
+     "expect": 43.84
+    }
+   ],
+   "checked": "2026-12-18",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "note": "Yearly price shown signed out on Dreamina's Seedance 2.6 page on Dec 18, 2026, 11:05 AM ET (8:05 AM PT). It is a first-year price; the plan renews at the higher yearly price in credits_note. Card, debit card or PayPal price; other payment methods cost more."
+  },
+  "dreamina-ultra-yearly": {
+   "platform": "Dreamina",
+   "plan": "Ultra (yearly, first year)",
+   "usd_month": 108.34,
+   "billing": "annual",
+   "credits_month": 59000,
+   "source": "dreamina_seed26",
+   "credits_note": "$1,300 for the first year (equivalent to $108.34/month), then renews at $5,999/year. 59,000 credits a month.",
+   "checks": [
+    {
+     "needle": "Equivalent to ${N}/month. Renews at $5,999/year",
+     "expect": 108.34
+    }
+   ],
+   "checked": "2026-12-18",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "note": "Yearly price shown signed out on Dreamina's Seedance 2.6 page on Dec 18, 2026, 11:05 AM ET (8:05 AM PT). It is a first-year price; the plan renews at the higher yearly price in credits_note. Card, debit card or PayPal price; other payment methods cost more."
   }
  },
  "rows": [
@@ -8495,6 +8630,1706 @@
       "usd_per_second": "not stated"
      }
     ]
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Dreamina-Seedance-2.6 (no video input)",
+   "platform": "BytePlus ModelArk",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.253,
+   "status": "verified",
+   "promo_until": null,
+   "source": "byteplus_video",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Dreamina-Seedance-2.6 ... $1.264 per video ${N} per second",
+     "expect": 0.253
+    }
+   ],
+   "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $1.264 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
+   "id": "r213",
+   "checked": "2026-12-18",
+   "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Dreamina-Seedance-2.6 (no video input)",
+   "platform": "BytePlus ModelArk",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": null,
+   "usd_per_second": 0.622,
+   "status": "verified",
+   "promo_until": null,
+   "source": "byteplus_video",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Dreamina-Seedance-2.6 ... $3.110 per video ${N} per second",
+     "expect": 0.622
+    }
+   ],
+   "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $3.110 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
+   "id": "r214",
+   "checked": "2026-12-18",
+   "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Dreamina-Seedance-2.6 (no video input)",
+   "platform": "BytePlus ModelArk",
+   "kind": "api",
+   "resolution": "4K",
+   "audio": null,
+   "usd_per_second": 1.011,
+   "status": "verified",
+   "promo_until": null,
+   "source": "byteplus_video",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Dreamina-Seedance-2.6 ... $5.054 per video ${N} per second",
+     "expect": 1.011
+    }
+   ],
+   "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $5.054 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
+   "id": "r215",
+   "checked": "2026-12-18",
+   "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": true,
+   "usd_per_second": 0.38,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_seed26",
+   "math": null,
+   "checks": [
+    {
+     "needle": "720p ${N} $0.361",
+     "expect": 0.38
+    },
+    {
+     "needle": "Whether to generate native audio synchronized with the output video.",
+     "phrase": true
+    }
+   ],
+   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($0.361/s at 720p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "id": "r216",
+   "checked": "2026-12-18",
+   "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": true,
+   "usd_per_second": 0.95,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_seed26",
+   "math": null,
+   "checks": [
+    {
+     "needle": "1080p ${N} $0.9025",
+     "expect": 0.95
+    },
+    {
+     "needle": "Whether to generate native audio synchronized with the output video.",
+     "phrase": true
+    }
+   ],
+   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($0.9025/s at 1080p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "id": "r217",
+   "checked": "2026-12-18",
+   "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "4K",
+   "audio": true,
+   "usd_per_second": 1.52,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_seed26",
+   "math": null,
+   "checks": [
+    {
+     "needle": "4K ${N} $1.444",
+     "expect": 1.52
+    },
+    {
+     "needle": "Whether to generate native audio synchronized with the output video.",
+     "phrase": true
+    }
+   ],
+   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($1.444/s at 4K), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "id": "r218",
+   "checked": "2026-12-18",
+   "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video (token-billed)",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": true,
+   "usd_per_second": 0.48816,
+   "status": "estimate",
+   "promo_until": null,
+   "source": "fal_seed26",
+   "math": "720×1280×24÷1024 = 21,600 tokens/s × $0.0226 per 1,000 tokens = $0.4882/s (16:9)",
+   "checks": [
+    {
+     "needle": "${N} per 1,000 tokens for 720p",
+     "expect": 0.0226
+    },
+    {
+     "needle": "with native audio",
+     "phrase": true
+    }
+   ],
+   "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
+   "id": "r219",
+   "checked": "2026-12-18",
+   "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video (token-billed)",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": true,
+   "usd_per_second": 1.20528,
+   "status": "estimate",
+   "promo_until": null,
+   "source": "fal_seed26",
+   "math": "1080×1920×24÷1024 = 48,600 tokens/s × $0.0248 per 1,000 tokens = $1.2053/s (16:9)",
+   "checks": [
+    {
+     "needle": "${N} per 1,000 tokens for 1080p",
+     "expect": 0.0248
+    },
+    {
+     "needle": "with native audio",
+     "phrase": true
+    }
+   ],
+   "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
+   "id": "r220",
+   "checked": "2026-12-18",
+   "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Text to video (token-billed)",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "4K",
+   "audio": true,
+   "usd_per_second": 1.944,
+   "status": "estimate",
+   "promo_until": null,
+   "source": "fal_seed26",
+   "math": "2160×3840×24÷1024 = 194,400 tokens/s × $0.01 per 1,000 tokens = $1.9440/s (16:9)",
+   "checks": [
+    {
+     "needle": "${N} per 1,000 tokens for 4K",
+     "expect": 0.01
+    },
+    {
+     "needle": "with native audio",
+     "phrase": true
+    }
+   ],
+   "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
+   "id": "r221",
+   "checked": "2026-12-18",
+   "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Seedance 2.6",
+   "platform": "Dreamina",
+   "kind": "plan",
+   "plan": "dreamina-advanced-yearly",
+   "plan_name": "Advanced (yearly, first year)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 145,
+   "usd_per_clip": 0.3612,
+   "usd_per_second": 0.07224,
+   "status": "verified",
+   "promo_until": null,
+   "source": "dreamina_seed26",
+   "math": "$43.84/mo ÷ 17,600 credits = $0.00249/credit; 145 credits/clip (5s) → $0.361/clip → $0.0722/s",
+   "checks": [
+    {
+     "needle": "{N} credits/sec (regularly 37)",
+     "expect": 29
+    }
+   ],
+   "note": "Launch credit rate for eligible members: 29 credits per second at 720p (regularly 37), no end date stated (deal dreamina-seedance-26-launch-rate). At 37 credits the rate is 28% higher. Dreamina states 720p credit rates only.",
+   "id": "r222",
+   "checked": "2026-12-18",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "seedance-2-6",
+   "variant": "Seedance 2.6",
+   "platform": "Dreamina",
+   "kind": "plan",
+   "plan": "dreamina-ultra-yearly",
+   "plan_name": "Ultra (yearly, first year)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 145,
+   "usd_per_clip": 0.2663,
+   "usd_per_second": 0.05325,
+   "status": "verified",
+   "promo_until": null,
+   "source": "dreamina_seed26",
+   "math": "$108.34/mo ÷ 59,000 credits = $0.00184/credit; 145 credits/clip (5s) → $0.266/clip → $0.0533/s",
+   "checks": [
+    {
+     "needle": "{N} credits/sec (regularly 37)",
+     "expect": 29
+    }
+   ],
+   "note": "Launch credit rate for eligible members: 29 credits per second at 720p (regularly 37), no end date stated (deal dreamina-seedance-26-launch-rate). At 37 credits the rate is 28% higher. Dreamina states 720p credit rates only.",
+   "id": "r223",
+   "checked": "2026-12-18",
+   "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "muse-video-2.0",
+   "platform": "Meta Model API",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.08,
+   "status": "verified",
+   "promo_until": null,
+   "source": "meta_muse",
+   "math": null,
+   "checks": [
+    {
+     "needle": "muse-video-2.0 Input: $0.08/sec Output: ${N}/sec",
+     "expect": 0.08
+    }
+   ],
+   "note": "Meta's official API. 720p only, always with sound. Edits and continuations also bill input video at $0.08/s.",
+   "id": "r224",
+   "checked": "2026-12-17",
+   "source_url": "https://dev.meta.ai/models/muse-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Text, image or reference to video",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.08,
+   "status": "verified",
+   "promo_until": null,
+   "source": "fal_muse2",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Your request will cost ${N} per second of video generated",
+     "expect": 0.08
+    }
+   ],
+   "note": "List price. fal's banner says Muse Video 2 is 50% off until Jan 1 but shows no discounted rate (deal fal-muse-video-2-50), so it is not applied. Edits bill input video at $0.08/s.",
+   "id": "r225",
+   "checked": "2026-12-17",
+   "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Pay as you go",
+   "platform": "Krea API",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.08,
+   "status": "verified",
+   "promo_until": null,
+   "source": "krea_api",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Muse Video 2 Krea ${N} / s",
+     "expect": 0.08
+    }
+   ],
+   "note": "Audio included. Edits also charge $0.08 per second of input video.",
+   "id": "r226",
+   "checked": "2026-12-17",
+   "source_url": "https://www.krea.ai/app/api/pricing",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Served by Meta",
+   "platform": "OpenRouter",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.08,
+   "status": "verified",
+   "promo_until": null,
+   "source": "openrouter_muse2",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Video Output (720p) /sec ${N}",
+     "expect": 0.08
+    }
+   ],
+   "note": "Provider: Meta. Video input is $0.08/s.",
+   "id": "r227",
+   "checked": "2026-12-17",
+   "source_url": "https://openrouter.ai/meta/muse-video-2",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Runway API",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.08,
+   "status": "verified",
+   "promo_until": null,
+   "source": "runway_dev",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Muse Video 2 Meta ${N} per second",
+     "expect": 0.08
+    }
+   ],
+   "note": "8 credits per second at $0.01 a credit.",
+   "id": "r228",
+   "checked": "2026-12-17",
+   "source_url": "https://dev.runway.com/pricing",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Text, image or reference to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "720p",
+   "audio": null,
+   "usd_per_second": 0.09,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_muse2",
+   "math": null,
+   "checks": [
+    {
+     "needle": "10 s ${X} 20 s",
+     "expect": 0.09
+    }
+   ],
+   "note": "WaveSpeed lists 5 s $0.45, 10 s $0.90, 20 s $1.80, 30 s $2.70. Edits bill the source and the result.",
+   "id": "r229",
+   "checked": "2026-12-17",
+   "source_url": "https://wavespeed.ai/models/meta/muse-video-2/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-starter",
+   "plan_name": "Starter",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 13.75,
+   "usd_per_clip": 0.9676,
+   "usd_per_second": 0.19352,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_muse",
+   "math": "$19/mo ÷ 270 credits = $0.07037/credit; 13.75 credits/clip (5s) → $0.968/clip → $0.1935/s",
+   "checks": [
+    {
+     "needle": "Muse Video 2.0 costs {N} credits per second",
+     "expect": 2.75
+    }
+   ],
+   "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r230",
+   "checked": "2026-12-17",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-annual",
+   "plan_name": "Plus (annual)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 13.75,
+   "usd_per_clip": 0.3438,
+   "usd_per_second": 0.06875,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_muse",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 13.75 credits/clip (5s) → $0.344/clip → $0.0688/s",
+   "checks": [
+    {
+     "needle": "Muse Video 2.0 costs {N} credits per second",
+     "expect": 2.75
+    }
+   ],
+   "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r231",
+   "checked": "2026-12-17",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-monthly",
+   "plan_name": "Plus (monthly)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 13.75,
+   "usd_per_clip": 0.676,
+   "usd_per_second": 0.13521,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_muse",
+   "math": "$59/mo ÷ 1,200 credits = $0.04917/credit; 13.75 credits/clip (5s) → $0.676/clip → $0.1352/s",
+   "checks": [
+    {
+     "needle": "Muse Video 2.0 costs {N} credits per second",
+     "expect": 2.75
+    }
+   ],
+   "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r232",
+   "checked": "2026-12-17",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-annual",
+   "plan_name": "Ultra (annual)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 13.75,
+   "usd_per_clip": 0.2062,
+   "usd_per_second": 0.04125,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_muse",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 13.75 credits/clip (5s) → $0.206/clip → $0.0412/s",
+   "checks": [
+    {
+     "needle": "Muse Video 2.0 costs {N} credits per second",
+     "expect": 2.75
+    }
+   ],
+   "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r233",
+   "checked": "2026-12-17",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "muse-video-2",
+   "variant": "Muse Video 2",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-monthly",
+   "plan_name": "Ultra (monthly)",
+   "resolution": "720p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 13.75,
+   "usd_per_clip": 0.5912,
+   "usd_per_second": 0.11825,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_muse",
+   "math": "$129/mo ÷ 3,000 credits = $0.04300/credit; 13.75 credits/clip (5s) → $0.591/clip → $0.1182/s",
+   "checks": [
+    {
+     "needle": "Muse Video 2.0 costs {N} credits per second",
+     "expect": 2.75
+    }
+   ],
+   "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r234",
+   "checked": "2026-12-17",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "480p draft",
+   "platform": "Higgsfield API",
+   "kind": "api",
+   "resolution": "480p",
+   "audio": null,
+   "usd_per_second": 0.049,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_api",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Kling 4.5 Preview 3 modes 3–45s · Up to 1080p List price from ${N} / s",
+     "expect": 0.049
+    }
+   ],
+   "note": "480p draft. Finalizing a draft to 1080p is billed again at $0.197 per second of the draft.",
+   "id": "r235",
+   "checked": "2026-12-17",
+   "source_url": "https://open.higgsfield.ai/pricing",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Text or image to video",
+   "platform": "Higgsfield API",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": null,
+   "usd_per_second": 0.197,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_api_kling45",
+   "math": null,
+   "checks": [
+    {
+     "needle": "1080p: ${N}",
+     "expect": 0.197
+    }
+   ],
+   "note": "",
+   "id": "r236",
+   "checked": "2026-12-15",
+   "source_url": "https://open.higgsfield.ai/models/kling-video/v4.5-preview/text-to-video/playground",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "480p draft",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "480p",
+   "audio": null,
+   "usd_per_second": 0.049,
+   "status": "verified",
+   "promo_until": null,
+   "source": "fal_kling45",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Each second of output costs ${N} at 480p",
+     "expect": 0.049
+    }
+   ],
+   "note": "Draft Mode. Converting a 480p draft to 1080p costs $0.197 per second.",
+   "id": "r237",
+   "checked": "2026-12-15",
+   "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Text or image to video",
+   "platform": "fal",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": null,
+   "usd_per_second": 0.197,
+   "status": "verified",
+   "promo_until": null,
+   "source": "fal_kling45",
+   "math": null,
+   "checks": [
+    {
+     "needle": "at 480p (Draft Mode) and ${N} at 1080p",
+     "expect": 0.197
+    }
+   ],
+   "note": "",
+   "id": "r238",
+   "checked": "2026-12-15",
+   "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "480p draft",
+   "platform": "Krea API",
+   "kind": "api",
+   "resolution": "480p",
+   "audio": null,
+   "usd_per_second": 0.0392,
+   "status": "verified",
+   "promo_until": null,
+   "source": "krea_api",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Kling 4.5 Preview 480p ${N} / s",
+     "expect": 0.0392
+    }
+   ],
+   "note": "Finalizing a draft is billed at the 1080p rate for the draft's duration.",
+   "id": "r239",
+   "checked": "2026-12-15",
+   "source_url": "https://www.krea.ai/app/api/pricing",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Text or image to video",
+   "platform": "Krea API",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": null,
+   "usd_per_second": 0.1576,
+   "status": "verified",
+   "promo_until": null,
+   "source": "krea_api",
+   "math": null,
+   "checks": [
+    {
+     "needle": "Kling 4.5 Preview 1080p ${N} / s",
+     "expect": 0.1576
+    }
+   ],
+   "note": "",
+   "id": "r240",
+   "checked": "2026-12-15",
+   "source_url": "https://www.krea.ai/app/api/pricing",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Text to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "480p",
+   "audio": null,
+   "usd_per_second": 0.066,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_kling45",
+   "math": null,
+   "checks": [
+    {
+     "needle": "480p ${N}",
+     "expect": 0.066
+    }
+   ],
+   "note": "A 480p run cannot be finalized; submit a new 1080p generation.",
+   "id": "r241",
+   "checked": "2026-12-15",
+   "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Text to video",
+   "platform": "WaveSpeed",
+   "kind": "api",
+   "resolution": "1080p",
+   "audio": null,
+   "usd_per_second": 0.246,
+   "status": "verified",
+   "promo_until": null,
+   "source": "wave_kling45",
+   "math": null,
+   "checks": [
+    {
+     "needle": "1080p ${N}",
+     "expect": 0.246
+    }
+   ],
+   "note": "",
+   "id": "r242",
+   "checked": "2026-12-15",
+   "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview (480p draft)",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-starter",
+   "plan_name": "Starter",
+   "resolution": "480p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 10.0,
+   "usd_per_clip": 0.7037,
+   "usd_per_second": 0.14074,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$19/mo ÷ 270 credits = $0.07037/credit; 10 credits/clip (5s) → $0.704/clip → $0.1407/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second for a 480p draft",
+     "expect": 2.0
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r243",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-starter",
+   "plan_name": "Starter",
+   "resolution": "1080p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 38.75,
+   "usd_per_clip": 2.7269,
+   "usd_per_second": 0.54537,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$19/mo ÷ 270 credits = $0.07037/credit; 38.75 credits/clip (5s) → $2.727/clip → $0.5454/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second at 1080p",
+     "expect": 7.75
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r244",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview (480p draft)",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-annual",
+   "plan_name": "Plus (annual)",
+   "resolution": "480p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 10.0,
+   "usd_per_clip": 0.25,
+   "usd_per_second": 0.05,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 10 credits/clip (5s) → $0.250/clip → $0.0500/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second for a 480p draft",
+     "expect": 2.0
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r245",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-annual",
+   "plan_name": "Plus (annual)",
+   "resolution": "1080p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 38.75,
+   "usd_per_clip": 0.9688,
+   "usd_per_second": 0.19375,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 38.75 credits/clip (5s) → $0.969/clip → $0.1938/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second at 1080p",
+     "expect": 7.75
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r246",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview (480p draft)",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-monthly",
+   "plan_name": "Plus (monthly)",
+   "resolution": "480p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 10.0,
+   "usd_per_clip": 0.4917,
+   "usd_per_second": 0.09833,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$59/mo ÷ 1,200 credits = $0.04917/credit; 10 credits/clip (5s) → $0.492/clip → $0.0983/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second for a 480p draft",
+     "expect": 2.0
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r247",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-plus-monthly",
+   "plan_name": "Plus (monthly)",
+   "resolution": "1080p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 38.75,
+   "usd_per_clip": 1.9052,
+   "usd_per_second": 0.38104,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$59/mo ÷ 1,200 credits = $0.04917/credit; 38.75 credits/clip (5s) → $1.905/clip → $0.3810/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second at 1080p",
+     "expect": 7.75
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r248",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview (480p draft)",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-annual",
+   "plan_name": "Ultra (annual)",
+   "resolution": "480p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 10.0,
+   "usd_per_clip": 0.15,
+   "usd_per_second": 0.03,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 10 credits/clip (5s) → $0.150/clip → $0.0300/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second for a 480p draft",
+     "expect": 2.0
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r249",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-annual",
+   "plan_name": "Ultra (annual)",
+   "resolution": "1080p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 38.75,
+   "usd_per_clip": 0.5812,
+   "usd_per_second": 0.11625,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 38.75 credits/clip (5s) → $0.581/clip → $0.1162/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second at 1080p",
+     "expect": 7.75
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r250",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview (480p draft)",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-monthly",
+   "plan_name": "Ultra (monthly)",
+   "resolution": "480p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 10.0,
+   "usd_per_clip": 0.43,
+   "usd_per_second": 0.086,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$129/mo ÷ 3,000 credits = $0.04300/credit; 10 credits/clip (5s) → $0.430/clip → $0.0860/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second for a 480p draft",
+     "expect": 2.0
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r251",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   }
+  },
+  {
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview",
+   "platform": "Higgsfield",
+   "kind": "plan",
+   "plan": "hf-ultra-monthly",
+   "plan_name": "Ultra (monthly)",
+   "resolution": "1080p",
+   "audio": null,
+   "clip_seconds": 5,
+   "credits_per_clip": 38.75,
+   "usd_per_clip": 1.6662,
+   "usd_per_second": 0.33325,
+   "status": "verified",
+   "promo_until": null,
+   "source": "hf_blog_kling45",
+   "math": "$129/mo ÷ 3,000 credits = $0.04300/credit; 38.75 credits/clip (5s) → $1.666/clip → $0.3332/s",
+   "checks": [
+    {
+     "needle": "{N} credits per second at 1080p",
+     "expect": 7.75
+    }
+   ],
+   "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
+   "id": "r252",
+   "checked": "2026-12-15",
+   "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
+   "variation": {
+    "audio": "not stated",
+    "input": "not stated",
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": 5,
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
    }
   }
  ],

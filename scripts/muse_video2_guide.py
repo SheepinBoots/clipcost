@@ -364,7 +364,7 @@ def render(g):
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"Clip costs are the rate times {CLIP_S} or {MAX_S} seconds. An edit is priced as {CLIP_S} seconds of input plus "
             f"{CLIP_S} seconds of output, where the seller states an input charge. "
-            f"Muse Video 2 is not in the VidFare price catalog, so these figures were read from each seller's page on {CHECKED_AT}. "
+            f"These figures were read from each seller's page on {CHECKED_AT}; the same rates are on the Muse Video 2 model page and in the credit calculator. "
             "Promotions that state no discounted rate are named but not applied. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),

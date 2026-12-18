@@ -335,8 +335,8 @@ def render(g):
             "estimated. WaveSpeed's 5% off price is used while that offer is live. A Dreamina figure is the first-year plan "
             "price ÷ 12 ÷ monthly credits × credits per second at 720p, and it assumes every credit is used. Clip costs are "
             f"the rate times {CLIP_S} or {MAX_S} seconds. Video input (edits, extensions, video references) is billed extra "
-            f"and is not priced here. Seedance 2.6 is not in the VidFare price catalog, so these figures were read from each "
-            f"seller's page on {CHECKED_AT}. The full method is on the about page."
+            f"and is not priced here. These figures were read from each seller's page on {CHECKED_AT}; Seedance 2.6 (not Flash) "
+            "is also on its model page and in the credit calculator. The full method is on the about page."
         )),
     ]
 
