@@ -1,9 +1,9 @@
 {
- "run": "2026-12-19T19:09:58Z",
+ "run": "2026-12-19T20:21:59Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 17030
+   "chars": 17025
   },
   "hf_api": {
    "status": "fetched",
@@ -177,28 +177,28 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 04 Hours 47 Minu"
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 03 Hours 35 Minu"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "tes 50 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 04 Hours 47 Minu"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "tes 55 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tes 49 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
   }
  ],
  "deal_scan": {
