@@ -1,13 +1,13 @@
 {
- "run": "2026-12-18T19:50:38Z",
+ "run": "2026-12-19T15:58:54Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16735
+   "chars": 17025
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 22635
+   "chars": 20664
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,11 +35,11 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16916
+   "chars": 16964
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1621
+   "chars": 1619
   },
   "rep_seed25": {
    "status": "fetched",
@@ -59,15 +59,15 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 118926
+   "chars": 118916
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1814957
+   "chars": 1819087
   },
   "krea": {
    "status": "fetched",
-   "chars": 23173
+   "chars": 23617
   },
   "magnific": {
    "status": "fetched",
@@ -177,6 +177,76 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started Limited offer 14-DAY UNLIMITED ANIME STUDIO WITH UP TO 70% OFF PREM"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "tes 49 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "erprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio Not available on Starter Free daily"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "usage New 7 days of free Muse Video 2 & Image 2 2× the standard daily limit Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "th 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan 7-day Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Free"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan 14-day Unlimited offer 14 DAYS 14 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Fr"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited Anime Studio 1080p 7-day unlimited Nano Banana 3 2K All models"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "age Video Audio MCP Agentic Studios Community Contests Arena Learn More Pricing 70% OFF Get started Limited offer WINTER SALE EXTENDED UP TO 70% OFF PREMIUM PLANS Lowe"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "23:59 UTC Limited offer ends in... 02 Days 04 Hours 07 Minutes 06 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
   },
   {
@@ -184,7 +254,105 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "23:59 UTC Limited offer ends in... 02 Days 05 Hours 39 Minutes 39 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until D"
+   "snippet": "ec 21 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ily usage New 7 days of free Muse Video 2 & Image 2 2× the standard daily limit Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited Nano Banana 3 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Free Generations Kling 4.5"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "$5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Free Generations Kling 4.5"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "42 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Free Generations Kling 4.5 Pre"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "5 videos 40k 60k 80k 100k $140 $42 /month Get Max Save $756 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Free Generations Kling 4.5 Pre"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "ent NEW Krea Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Free Generations Kling 4.5"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "100 units / day $0 /month Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "$5 /month Get Basic Save $48 compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "42 $21 /month Get Pro Save $168 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "5 videos 40k 60k 80k 100k $140 $42 /month Get Max Save $756 compared to monthly Unlimited 7 days Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW Krea"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "Bots NEW All image models All video models All 3D & lipsync models Unlimited LoRA training (2,000 images) Image upscaling up to 22K Krea Nodes App Builder E"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Krea",
+   "url": "https://www.krea.ai/pricing",
+   "snippet": "th Start for Free No difference compared to monthly Unlimited Pro & Max Nano Banana 3 Kling Image 4.0 offer terms Krea 3 NEW Krea Agent NEW K"
   }
  ],
  "deal_scan": {
@@ -194,7 +362,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 19
+    "snippets": 23
    },
    {
     "id": "krea",
@@ -225,7 +393,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 26
  },
  "counts": {
   "ok": 405,
