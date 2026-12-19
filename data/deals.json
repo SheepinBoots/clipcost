@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "watch": [
   {
    "id": "hf_plans",
@@ -3261,6 +3261,40 @@
    "math": "none",
    "show_on_rows": false,
    "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT) on higgsfield.ai/pricing.md (US dollars). Plus annual: 14-day unlimited; Ultra monthly: 7-day unlimited; Ultra annual: 21-day unlimited; each \"up to 1080p, up to 30s\", web only, 1 generation at a time per active member, \"Buy until Dec 20\". Starter lists \"Seedance 2.6 and 2.6 Flash (No unlimited)\" and Plus monthly \"(On annual plan only)\". The page gives Dec 20 as a date only for this offer, so no clock time is added; the plan sale on the same page runs \"until Dec 20, 23:59 UTC\". Higgsfield's pricing page lists no credit rate for Seedance 2.6 yet, so nothing is turned into a $/s. Seedance 2.6 is not in the VidFare catalog, so no rows change. Higgsfield's X post also says Seedance 2.6 is \"at 50% off\" in \"select regions\"; the pricing page does not show that, so it is not recorded."
+  },
+  {
+   "id": "hf-anime-studio-unlimited-dec20",
+   "vendor": "Higgsfield",
+   "type": "unlimited_window",
+   "title": "Unlimited Anime Studio on Higgsfield Plus annual (7 days, 1080p), Ultra monthly (7 days, 480p) and Ultra annual (14 days, 1080p), buy until Dec 20",
+   "models": [],
+   "plans": [
+    "Plus",
+    "Ultra"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": "1080p",
+    "web_only": true,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-20",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing.md",
+   "source_kind": "pricing_page",
+   "source_quote": "Anime Studio (1080p, 14-day unlimited): Unlimited up to 1080p, up to 45s for 14 days on web. 1 generation at a time per active member. Buy until Dec 20.",
+   "verified_date": "2026-12-19",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 19, 2026, 11:30 AM ET (8:30 AM PT) on higgsfield.ai/pricing.md (\"Last updated: 2026-12-19\", US dollars) and in the daily check's snapshot of higgsfield.ai/pricing, whose banner reads \"14-DAY UNLIMITED ANIME STUDIO WITH UP TO 70% OFF PREMIUM PLANS\". Plus annual: \"Anime Studio (1080p, 7-day unlimited): Unlimited up to 1080p, up to 45s for 7 days on web.\" Ultra monthly: \"Anime Studio (480p, 7-day unlimited): Unlimited up to 480p, up to 45s for 7 days on web.\" Ultra annual: 14-day unlimited up to 1080p, up to 45s. Each says \"1 generation at a time per active member. Buy until Dec 20.\" Plus monthly lists it as \"On annual plan only\"; Free and Starter as \"No unlimited\". Web only, not on MCP/CLI, Canvas or Supercomputer. The page gives Dec 20 as a date only for this offer, so no clock time is added; the plan sale on the same page runs until Dec 20, 23:59 UTC. Anime Studio is a Higgsfield app, not a model in the VidFare catalog, so no rows change and nothing is turned into a $/s."
   },
   {
    "id": "dreamina-seedance-26-launch-rate",
