@@ -1,5 +1,5 @@
 {
- "run": "2026-12-20T19:59:22Z",
+ "run": "2026-12-21T00:52:12Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 20404
+   "chars": 20144
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -173,32 +173,144 @@
  },
  "findings": [
   {
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-global-plus-annual",
+   "ends_at": "2026-12-20T23:59:00Z",
+   "regular_checks": [
+    {
+     "needle": "Plus ${N}/month",
+     "expect": 45,
+     "status": "changed",
+     "found": 30.0
+    },
+    {
+     "needle": "Credit discount 0 270 {N} 3000",
+     "expect": 1200,
+     "status": "ok",
+     "found": 1200.0
+    }
+   ]
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-global-ultra-annual",
+   "ends_at": "2026-12-20T23:59:00Z",
+   "regular_checks": [
+    {
+     "needle": "Ultra BEST VALUE ${N}/month",
+     "expect": 90,
+     "status": "changed",
+     "found": 45.0
+    },
+    {
+     "needle": "Credit discount 0 270 1200 {N}",
+     "expect": 3000,
+     "status": "ok",
+     "found": 3000.0
+    }
+   ]
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-plus-annual",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-annual",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-6k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-9k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-plus-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-6k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-9k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-20"
+  },
+  {
+   "kind": "typed_sale",
+   "id": "runware-kling45-20",
+   "status": "typed_sale_ended",
+   "ends_at": "2026-12-21T00:00:00Z",
+   "used_in": [
+    "kling45_guide"
+   ],
+   "note": "guides now show the list figures; remove the entry once the pages are re-read"
+  },
+  {
+   "kind": "typed_sale",
+   "id": "hf-kling45-68",
+   "status": "typed_sale_ended",
+   "ends_at": "2026-12-21T00:00:00Z",
+   "used_in": [
+    "kling45_guide"
+   ],
+   "note": "guides now show the list figures; remove the entry once the pages are re-read"
+  },
+  {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 23 Hours 05 Minu"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "tes 30 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 00 Days 03 Hours 58 Minu"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "tes 41 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 00 Days 04 Hours 34 Minu"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tes 02 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
   }
  ],
  "deal_scan": {
