@@ -128,7 +128,7 @@ KLING_APP_NOTE = "Kling's own app plans: no Kling 4.0 credit cost per second pub
 # Empty: the Atlas Cloud Seedance 2.5 rates that were here are now catalog rows r073-r075 (re-read Dec 13, 2026),
 # so the page follows the daily check. Add an override only until the catalog row is fixed, then remove it.
 LIVE_SD25 = {}
-MAGNIFIC_QUOTE = ("Seedance 2.5 Draft 480p 800 credits/4s · Seedance 2.5 720p 1,760 credits/4s · Seedance 2.5 1080p 3,160 credits/4s "
+MAGNIFIC_QUOTE = ("Seedance 2.5 Draft 480p 800 credits/4s · Seedance 2.5 1080p 3,160 credits/4s "
                   "(re-read live; the plan's US-dollar price is from our Dec 12 check, because the page showed euros to our browser)")
 
 # Live re-checks for this page at CHECKED_AT (each matched the catalog or the Kling 4.0 guide).
