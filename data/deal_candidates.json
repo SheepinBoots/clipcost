@@ -43,12 +43,28 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "sha": "9703a74905521571",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 01 Hours 18 Minu",
+   "seen": "2026-12-21"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "dd012903b13a1e9b",
+   "snippet": "tes 00 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent",
+   "seen": "2026-12-21"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "sha": "01e56cdc8a295f1b",
    "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu",
    "seen": "2026-12-21"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "sha": "eebe11696ffe9aa7",
@@ -56,67 +72,19 @@
    "seen": "2026-12-21"
   },
   {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "4c2243af1f3bbc4b",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 23 Hours 05 Minu",
-   "seen": "2026-12-21"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "9b3d4636941b6db9",
-   "snippet": "tes 30 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent",
-   "seen": "2026-12-21"
-  },
-  {
    "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "a1f062d16f0cd87e",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW",
-   "seen": "2026-12-21"
-  },
-  {
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "d9b6965ff3a2f65a",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW",
-   "seen": "2026-12-21"
-  },
-  {
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "4d0b1b8e62904160",
-   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2",
+   "vendor": "Magnific",
+   "url": "https://www.magnific.com/pricing",
+   "sha": "dbf208369bd94330",
+   "snippet": "Recraft V4.1 Mid Relax mode 60 credits/image 4,000 images Muse Image 2 (1K/2K) 50% off 20 10 credits/image 24,000 images 60,000 images 150,000 images Grok Relax mode",
    "seen": "2026-12-21"
   },
   {
    "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "31ca0f3f5095dbaf",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW",
-   "seen": "2026-12-21"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "24ea407b820bbbc3",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW",
-   "seen": "2026-12-21"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "sha": "5a748c4734f06472",
-   "snippet": ".0 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2",
+   "vendor": "Magnific",
+   "url": "https://www.magnific.com/pricing",
+   "sha": "9de7cee44cf9090a",
+   "snippet": "135 credits/image 1,777 images 4,444 images 11,111 images Muse Image 2 (1K/2K) 50% off 20 10 credits/image 24,000 images 60,000 images 150,000 images Flux.2 Pro 1K Re",
    "seen": "2026-12-21"
   }
  ]

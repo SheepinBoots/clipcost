@@ -1,5 +1,5 @@
 {
- "run": "2026-12-21T15:59:27Z",
+ "run": "2026-12-21T22:39:53Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 20664
+   "chars": 18572
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,11 +35,11 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16964
+   "chars": 16944
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1621
+   "chars": 1619
   },
   "rep_seed25": {
    "status": "fetched",
@@ -47,7 +47,7 @@
   },
   "runway": {
    "status": "fetched",
-   "chars": 35218
+   "chars": 36334
   },
   "xai_imagine": {
    "status": "fetched",
@@ -67,11 +67,11 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23617
+   "chars": 23616
   },
   "magnific": {
    "status": "fetched",
-   "chars": 10108
+   "chars": 10096
   },
   "kling_app": {
    "status": "manual",
@@ -96,7 +96,7 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 16648
+   "chars": 16715
   },
   "byteplus_video": {
    "status": "manual",
@@ -158,7 +158,7 @@
   },
   "fal_kling45": {
    "status": "fetched",
-   "chars": 3470
+   "chars": 3389
   },
   "wave_kling45": {
    "status": "manual",
@@ -174,78 +174,99 @@
  "findings": [
   {
    "kind": "row",
-   "id": "r161",
+   "id": "r170",
    "source": "magnific",
    "status": "missing",
-   "needle": "Seedance 2.5 720p {N} credits/4s",
-   "old": 1760,
+   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
+   "old": 2080,
    "new": null,
-   "model": "seedance-2-5",
+   "model": "veo-3-1",
    "platform": "Magnific",
-   "variant": "Seedance 2.5"
+   "variant": "Veo 3.1 4K w/audio"
   },
   {
    "kind": "row",
-   "id": "r162",
+   "id": "r171",
    "source": "magnific",
    "status": "missing",
-   "needle": "Seedance 2.5 720p {N} credits/4s",
-   "old": 1760,
+   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
+   "old": 2080,
    "new": null,
-   "model": "seedance-2-5",
+   "model": "veo-3-1",
    "platform": "Magnific",
-   "variant": "Seedance 2.5"
+   "variant": "Veo 3.1 4K w/audio"
   },
   {
    "kind": "row",
-   "id": "r163",
+   "id": "r172",
    "source": "magnific",
    "status": "missing",
-   "needle": "Seedance 2.5 720p {N} credits/4s",
-   "old": 1760,
+   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
+   "old": 2080,
    "new": null,
-   "model": "seedance-2-5",
+   "model": "veo-3-1",
    "platform": "Magnific",
-   "variant": "Seedance 2.5"
+   "variant": "Veo 3.1 4K w/audio"
   },
   {
    "kind": "row",
-   "id": "r219",
-   "source": "fal_seed26",
-   "status": "changed",
-   "needle": "${N} per 1,000 tokens for 720p",
-   "old": 0.0226,
-   "new": 0.0234,
-   "model": "seedance-2-6",
-   "platform": "fal",
-   "variant": "Text to video (token-billed)",
-   "applied": true
+   "id": "r173",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
+   "old": 720,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": "Magnific",
+   "variant": "Gemini Omni 1.1"
   },
   {
    "kind": "row",
-   "id": "r220",
-   "source": "fal_seed26",
-   "status": "changed",
-   "needle": "${N} per 1,000 tokens for 1080p",
-   "old": 0.0248,
-   "new": 0.0256,
-   "model": "seedance-2-6",
-   "platform": "fal",
-   "variant": "Text to video (token-billed)",
-   "applied": true
+   "id": "r174",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
+   "old": 720,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": "Magnific",
+   "variant": "Gemini Omni 1.1"
   },
   {
    "kind": "row",
-   "id": "r221",
-   "source": "fal_seed26",
-   "status": "changed",
-   "needle": "${N} per 1,000 tokens for 4K",
-   "old": 0.01,
-   "new": 0.0104,
-   "model": "seedance-2-6",
+   "id": "r175",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
+   "old": 720,
+   "new": null,
+   "model": "gemini-omni-flash",
+   "platform": "Magnific",
+   "variant": "Gemini Omni 1.1"
+  },
+  {
+   "kind": "row",
+   "id": "r237",
+   "source": "fal_kling45",
+   "status": "missing",
+   "needle": "Each second of output costs ${N} at 480p",
+   "old": 0.049,
+   "new": null,
+   "model": "kling-4-5",
    "platform": "fal",
-   "variant": "Text to video (token-billed)",
-   "applied": true
+   "variant": "480p draft"
+  },
+  {
+   "kind": "row",
+   "id": "r238",
+   "source": "fal_kling45",
+   "status": "missing",
+   "needle": "at 480p (Draft Mode) and ${N} at 1080p",
+   "old": 0.197,
+   "new": null,
+   "model": "kling-4-5",
+   "platform": "fal",
+   "variant": "Text or image to video"
   },
   {
    "kind": "typed_sale",
@@ -338,70 +359,42 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu"
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 01 Hours 18 Minu"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "tes 00 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "tes 27 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 23 Hours 05 Minu"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tes 30 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
-  },
-  {
-   "kind": "deal_candidate",
    "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
+   "vendor": "Magnific",
+   "url": "https://www.magnific.com/pricing",
+   "snippet": "Recraft V4.1 Mid Relax mode 60 credits/image 4,000 images Muse Image 2 (1K/2K) 50% off 20 10 credits/image 24,000 images 60,000 images 150,000 images Grok Relax mode"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Runway",
-   "url": "https://runwayml.com/pricing",
-   "snippet": ".0 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
+   "vendor": "Magnific",
+   "url": "https://www.magnific.com/pricing",
+   "snippet": "135 credits/image 1,777 images 4,444 images 11,111 images Muse Image 2 (1K/2K) 50% off 20 10 credits/image 24,000 images 60,000 images 150,000 images Flux.2 Pro 1K Re"
   }
  ],
  "deal_scan": {
@@ -442,12 +435,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 10
+  "candidates": 6
  },
  "counts": {
-  "ok": 399,
-  "changed": 3,
-  "missing": 3,
-  "skipped": 49
+  "ok": 394,
+  "changed": 0,
+  "missing": 8,
+  "skipped": 52
  }
 }
