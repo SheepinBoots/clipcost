@@ -1,13 +1,13 @@
 {
- "run": "2026-12-21T00:52:12Z",
+ "run": "2026-12-21T15:59:27Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16118
+   "chars": 16681
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 20144
+   "chars": 20664
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4627
+   "chars": 4628
   },
   "runway": {
    "status": "fetched",
@@ -59,11 +59,11 @@
   },
   "gemini": {
    "status": "fetched",
-   "chars": 118916
+   "chars": 119006
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1819087
+   "chars": 1823790
   },
   "krea": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 10091
+   "chars": 10108
   },
   "kling_app": {
    "status": "manual",
@@ -173,96 +173,145 @@
  },
  "findings": [
   {
-   "kind": "plan",
-   "id": "hf-plus-annual",
-   "source": "hf_plans",
-   "status": "sale_end_unconfirmed",
-   "deal": "hf-global-plus-annual",
-   "ends_at": "2026-12-20T23:59:00Z",
-   "regular_checks": [
-    {
-     "needle": "Plus ${N}/month",
-     "expect": 45,
-     "status": "changed",
-     "found": 30.0
-    },
-    {
-     "needle": "Credit discount 0 270 {N} 3000",
-     "expect": 1200,
-     "status": "ok",
-     "found": 1200.0
-    }
+   "kind": "row",
+   "id": "r161",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Seedance 2.5 720p {N} credits/4s",
+   "old": 1760,
+   "new": null,
+   "model": "seedance-2-5",
+   "platform": "Magnific",
+   "variant": "Seedance 2.5"
+  },
+  {
+   "kind": "row",
+   "id": "r162",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Seedance 2.5 720p {N} credits/4s",
+   "old": 1760,
+   "new": null,
+   "model": "seedance-2-5",
+   "platform": "Magnific",
+   "variant": "Seedance 2.5"
+  },
+  {
+   "kind": "row",
+   "id": "r163",
+   "source": "magnific",
+   "status": "missing",
+   "needle": "Seedance 2.5 720p {N} credits/4s",
+   "old": 1760,
+   "new": null,
+   "model": "seedance-2-5",
+   "platform": "Magnific",
+   "variant": "Seedance 2.5"
+  },
+  {
+   "kind": "row",
+   "id": "r219",
+   "source": "fal_seed26",
+   "status": "changed",
+   "needle": "${N} per 1,000 tokens for 720p",
+   "old": 0.0226,
+   "new": 0.0234,
+   "model": "seedance-2-6",
+   "platform": "fal",
+   "variant": "Text to video (token-billed)",
+   "applied": true
+  },
+  {
+   "kind": "row",
+   "id": "r220",
+   "source": "fal_seed26",
+   "status": "changed",
+   "needle": "${N} per 1,000 tokens for 1080p",
+   "old": 0.0248,
+   "new": 0.0256,
+   "model": "seedance-2-6",
+   "platform": "fal",
+   "variant": "Text to video (token-billed)",
+   "applied": true
+  },
+  {
+   "kind": "row",
+   "id": "r221",
+   "source": "fal_seed26",
+   "status": "changed",
+   "needle": "${N} per 1,000 tokens for 4K",
+   "old": 0.01,
+   "new": 0.0104,
+   "model": "seedance-2-6",
+   "platform": "fal",
+   "variant": "Text to video (token-billed)",
+   "applied": true
+  },
+  {
+   "kind": "typed_sale",
+   "id": "wavespeed-kling4-10",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video",
+   "used_in": [
+    "kling4_guide",
+    "kling4_vs_kling3_guide",
+    "music_video_guide",
+    "short_drama_guide"
    ]
   },
   {
-   "kind": "plan",
-   "id": "hf-ultra-annual",
-   "source": "hf_plans",
-   "status": "sale_end_unconfirmed",
-   "deal": "hf-global-ultra-annual",
-   "ends_at": "2026-12-20T23:59:00Z",
-   "regular_checks": [
-    {
-     "needle": "Ultra BEST VALUE ${N}/month",
-     "expect": 90,
-     "status": "changed",
-     "found": 45.0
-    },
-    {
-     "needle": "Credit discount 0 270 1200 {N}",
-     "expect": 3000,
-     "status": "ok",
-     "found": 3000.0
-    }
+   "kind": "typed_sale",
+   "id": "freebeat-monthly-limited",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://freebeat.ai/pricing",
+   "used_in": [
+    "music_video_guide"
    ]
   },
   {
-   "kind": "deal",
-   "id": "hf-global-plus-annual",
-   "status": "deal_ended",
-   "end": "2026-12-20"
+   "kind": "typed_sale",
+   "id": "topview-ultra-annual",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://www.topview.ai/pricing",
+   "used_in": [
+    "short_drama_guide"
+   ]
   },
   {
-   "kind": "deal",
-   "id": "hf-global-ultra-annual",
-   "status": "deal_ended",
-   "end": "2026-12-20"
+   "kind": "typed_sale",
+   "id": "atlas-happywan-10",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://www.atlascloud.ai/pricing",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ]
   },
   {
-   "kind": "deal",
-   "id": "hf-global-ultra-6k-annual",
-   "status": "deal_ended",
-   "end": "2026-12-20"
+   "kind": "typed_sale",
+   "id": "atlas-happywan-prime-5",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://www.atlascloud.ai/pricing",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ]
   },
   {
-   "kind": "deal",
-   "id": "hf-global-ultra-9k-annual",
-   "status": "deal_ended",
-   "end": "2026-12-20"
-  },
-  {
-   "kind": "deal",
-   "id": "hf-global-plus-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-20"
-  },
-  {
-   "kind": "deal",
-   "id": "hf-global-ultra-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-20"
-  },
-  {
-   "kind": "deal",
-   "id": "hf-global-ultra-6k-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-20"
-  },
-  {
-   "kind": "deal",
-   "id": "hf-global-ultra-9k-monthly-first",
-   "status": "deal_ended",
-   "end": "2026-12-20"
+   "kind": "typed_sale",
+   "id": "wavespeed-happywan-5",
+   "status": "typed_sale_recheck_due",
+   "checked": "2026-12-13",
+   "url": "https://wavespeed.ai/models/alibaba/happywan/text-to-video",
+   "used_in": [
+    "happywan_guide",
+    "happywan_vs_wan3_guide"
+   ]
   },
   {
    "kind": "typed_sale",
@@ -289,28 +338,70 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 23 Hours 05 Minu"
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 07 Hours 58 Minu"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "tes 27 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 23 Hours 05 Minu"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "tes 30 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 00 Days 03 Hours 58 Minu"
+   "status": "unconfirmed",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.6 Topaz AI Upscale Unlimited HappyW"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": ".5 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tes 41 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "o 5 projects 1 Brand Kit 1 custom voice clone Top-up credits anytime Runway MCP Unlimited 4K video upscaling 100GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": "lones Runway MCP Studio-grade quality generations: HDR, ProRes, image sequences Unlimited 4K video upscaling 500GB storage Seedance 2.5 Topaz AI Upscale Unlimited HappyW"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Runway",
+   "url": "https://runwayml.com/pricing",
+   "snippet": ".0 Gen-4.5 Nano Banana Pro and more Compare models across plans Monthly Yearly -20% off Generations per year Standard $12 /month 7,500 credits/year Get Standard Pro $2"
   }
  ],
  "deal_scan": {
@@ -351,12 +442,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 4
+  "candidates": 10
  },
  "counts": {
-  "ok": 405,
-  "changed": 0,
-  "missing": 0,
+  "ok": 399,
+  "changed": 3,
+  "missing": 3,
   "skipped": 49
  }
 }

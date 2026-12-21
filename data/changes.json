@@ -3987,5 +3987,41 @@
   "deal": "hf-global-plus-annual",
   "source_url": "https://higgsfield.ai/pricing.md",
   "text": "Higgsfield extended its winter plan sale again, to about Dec 22, 2026, 6:59 PM ET (3:59 PM PT), estimated from the pricing page countdown. Prices are unchanged: Plus $30/mo annual or $47 first month; Ultra 3K $45 or $79; Ultra 6K $80 or $150; Ultra 9K $115 or $225. Unlimited Anime Studio now runs \"Buy until Dec 22\" (hf-anime-studio-unlimited-dec20). Unlimited Seedance 2.6 (hf-seedance-26-unlimited-dec20) ended Dec 20 and is no longer listed. Checked Dec 20, 2026, 7:52 PM ET (4:52 PM PT)."
+ },
+ {
+  "date": "2026-12-21",
+  "row": "r219",
+  "model": "seedance-2-6",
+  "platform": "fal",
+  "variant": "Text to video (token-billed)",
+  "resolution": "720p",
+  "old_usd_per_second": 0.48816,
+  "new_usd_per_second": 0.50544,
+  "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-21",
+  "row": "r220",
+  "model": "seedance-2-6",
+  "platform": "fal",
+  "variant": "Text to video (token-billed)",
+  "resolution": "1080p",
+  "old_usd_per_second": 1.20528,
+  "new_usd_per_second": 1.24416,
+  "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-21",
+  "row": "r221",
+  "model": "seedance-2-6",
+  "platform": "fal",
+  "variant": "Text to video (token-billed)",
+  "resolution": "4K",
+  "old_usd_per_second": 1.944,
+  "new_usd_per_second": 2.02176,
+  "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+  "type": "price"
  }
 ]
