@@ -9679,7 +9679,7 @@
    "math": null,
    "checks": [
     {
-     "needle": "Each second of output costs ${N} at 480p",
+     "needle": "Video generation costs ${N} per second of output at 480p",
      "expect": 0.066
     }
    ],
@@ -9720,7 +9720,7 @@
    "math": null,
    "checks": [
     {
-     "needle": "at 480p (Draft Mode) and ${N} at 1080p",
+     "needle": "at 480p (Draft Mode) and ${N} per second at 1080p",
      "expect": 0.246
     }
    ],
