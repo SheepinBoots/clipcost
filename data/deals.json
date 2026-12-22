@@ -342,7 +342,7 @@
    "id": "hf-winter-gen-discounts-dec21",
    "vendor": "Higgsfield",
    "type": "percent_off",
-   "title": "Winter sale: up to 64% off Muse, 68% off Kling 4.5 and 70% off HappyWan generation prices until Dec 21",
+   "title": "Winter sale: up to 64% off Muse, 68% off Kling 4.5 and 70% off HappyWan generation prices until Jan 3",
    "models": [
     "muse-video-2",
     "kling-4-5"
@@ -360,17 +360,17 @@
    "percent": 70,
    "bonus_credits": null,
    "start": null,
-   "end": "2026-12-21",
+   "end": "2027-01-03",
    "end_is_estimate": false,
-   "status": "ended",
+   "status": "live",
    "source_url": "https://higgsfield.ai/pricing",
    "source_kind": "pricing_page",
-   "source_quote": "Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21",
-   "verified_date": "2026-12-17",
+   "source_quote": "Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3",
+   "verified_date": "2026-12-22",
    "link_url": "https://higgsfield.ai/pricing",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT) on higgsfield.ai/pricing, signed out, in a US cloud browser. The banner under the winter sale countdown reads \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21.\" These are discounts on the credit price of a generation on higgsfield.ai, separate from the plan sale (hf-global-*), whose countdown ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). The page gives Dec 21 as a date only, with no clock time or time zone, so this record does not add one. The percent field holds the largest figure (70%, HappyWan); every figure is \"up to\" and measured against Higgsfield's own prices. The page does not list the discounted credit cost per second, and The page does not state a discounted credit rate, so nothing is turned into a $/s. Muse Video 2 and Kling 4.5 Preview Higgsfield plan rows were added to the catalog on Dec 18, 2026 at their standard credit rates. Not verified on the signed-in generation screens."
+   "notes": "Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT) on higgsfield.ai/pricing, signed out, in a US cloud browser. The banner under the winter sale countdown reads \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21.\" These are discounts on the credit price of a generation on higgsfield.ai, separate from the plan sale (hf-global-*), whose countdown ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). The page gives Dec 21 as a date only, with no clock time or time zone, so this record does not add one. The percent field holds the largest figure (70%, HappyWan); every figure is \"up to\" and measured against Higgsfield's own prices. The page does not list the discounted credit cost per second, and The page does not state a discounted credit rate, so nothing is turned into a $/s. Muse Video 2 and Kling 4.5 Preview Higgsfield plan rows were added to the catalog on Dec 18, 2026 at their standard credit rates. Not verified on the signed-in generation screens. Rechecked Dec 22, 2026, 10:58 AM ET (7:58 AM PT) from the daily snapshot of higgsfield.ai/pricing: the banner now reads \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3.\" Higgsfield moved the end from Dec 21 to Jan 3, 2027 (date only, no clock time stated)."
   },
   {
    "id": "hf-draft-plus-annual",
