@@ -1,13 +1,13 @@
 {
- "run": "2026-12-22T15:58:57Z",
+ "run": "2026-12-22T20:53:38Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16622
+   "chars": 16054
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 18846
+   "chars": 22788
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -15,27 +15,27 @@
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 3094
+   "chars": 3097
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 3491
+   "chars": 3494
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 3537
+   "chars": 3540
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10454
+   "chars": 10457
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 13241
+   "chars": 13244
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16895
+   "chars": 16898
   },
   "rep_wan3": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4628
+   "chars": 4626
   },
   "runway": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 10101
+   "chars": 10096
   },
   "kling_app": {
    "status": "manual",
@@ -80,15 +80,15 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 3630
+   "chars": 3633
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 3652
+   "chars": 3655
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 3427
+   "chars": 3430
   },
   "gflow_credits": {
    "status": "fetched",
@@ -96,7 +96,7 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 14858
+   "chars": 16715
   },
   "byteplus_video": {
    "status": "manual",
@@ -105,7 +105,7 @@
   },
   "fal_seed26": {
    "status": "fetched",
-   "chars": 3800
+   "chars": 3803
   },
   "wave_seed26": {
    "status": "manual",
@@ -124,7 +124,7 @@
   },
   "fal_muse2": {
    "status": "fetched",
-   "chars": 3866
+   "chars": 3869
   },
   "krea_api": {
    "status": "manual",
@@ -158,7 +158,7 @@
   },
   "fal_kling45": {
    "status": "fetched",
-   "chars": 3389
+   "chars": 3392
   },
   "wave_kling45": {
    "status": "manual",
@@ -174,83 +174,11 @@
  "findings": [
   {
    "kind": "row",
-   "id": "r170",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
-   "old": 2080,
-   "new": null,
-   "model": "veo-3-1",
-   "platform": "Magnific",
-   "variant": "Veo 3.1 4K w/audio"
-  },
-  {
-   "kind": "row",
-   "id": "r171",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
-   "old": 2080,
-   "new": null,
-   "model": "veo-3-1",
-   "platform": "Magnific",
-   "variant": "Veo 3.1 4K w/audio"
-  },
-  {
-   "kind": "row",
-   "id": "r172",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Google Veo 3.1 4K w/audio {N} credits/4s",
-   "old": 2080,
-   "new": null,
-   "model": "veo-3-1",
-   "platform": "Magnific",
-   "variant": "Veo 3.1 4K w/audio"
-  },
-  {
-   "kind": "row",
-   "id": "r173",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
-   "old": 720,
-   "new": null,
-   "model": "gemini-omni-flash",
-   "platform": "Magnific",
-   "variant": "Gemini Omni 1.1"
-  },
-  {
-   "kind": "row",
-   "id": "r174",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
-   "old": 720,
-   "new": null,
-   "model": "gemini-omni-flash",
-   "platform": "Magnific",
-   "variant": "Gemini Omni 1.1"
-  },
-  {
-   "kind": "row",
-   "id": "r175",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "Gemini Omni 1.1 1080p {N} credits/3s",
-   "old": 720,
-   "new": null,
-   "model": "gemini-omni-flash",
-   "platform": "Magnific",
-   "variant": "Gemini Omni 1.1"
-  },
-  {
-   "kind": "row",
    "id": "r237",
    "source": "fal_kling45",
    "status": "missing",
    "needle": "Each second of output costs ${N} at 480p",
-   "old": 0.049,
+   "old": 0.066,
    "new": null,
    "model": "kling-4-5",
    "platform": "fal",
@@ -262,149 +190,11 @@
    "source": "fal_kling45",
    "status": "missing",
    "needle": "at 480p (Draft Mode) and ${N} at 1080p",
-   "old": 0.197,
+   "old": 0.246,
    "new": null,
    "model": "kling-4-5",
    "platform": "fal",
    "variant": "Text or image to video"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-premium",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "stock content ${X} ${N} /month",
-   "old": 14.5,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Premium (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-premium",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "$20 $14 .50 /month Billed annually {N} credits per year",
-   "old": 240000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Premium (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-premium-plus",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "full AI access ${X} ${N} /month",
-   "old": 33.75,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Plus (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-premium-plus",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "$45 $33 .75 /month Billed annually {N} credits per year",
-   "old": 600000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Plus (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-pro",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "content production 1.5M credits 4M credits ${X} ${N} /month",
-   "old": 82.5,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Pro (annual)"
-  },
-  {
-   "kind": "plan",
-   "id": "mag-pro",
-   "source": "magnific",
-   "status": "missing",
-   "needle": "$110 $82 .50 /month Billed annually {N} credits per year",
-   "old": 1500000,
-   "new": null,
-   "model": null,
-   "platform": "Magnific",
-   "variant": "Pro (annual)"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-plus",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Features Google AI Plus ${N}/mo",
-   "old": 4.99,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Plus"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-pro",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Google AI Pro ${N}/mo Google AI Ultra 5x",
-   "old": 19.99,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Pro"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-pro-annual",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Monthly (${X}) Annual (${N})",
-   "old": 199.99,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Pro (annual)"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-ultra-5x",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Google AI Ultra 5x ${N}/mo",
-   "old": 99.99,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Ultra 5x"
-  },
-  {
-   "kind": "flow_plan",
-   "id": "gflow-ultra-20x",
-   "source": "google_ai_plans",
-   "status": "missing",
-   "needle": "Google AI Ultra 20x ${N}/mo",
-   "old": 199.99,
-   "new": null,
-   "model": null,
-   "platform": "Google Flow",
-   "variant": "Google AI Ultra 20x"
-  },
-  {
-   "kind": "deal",
-   "id": "hf-winter-gen-discounts-dec21",
-   "status": "deal_ended",
-   "end": "2026-12-21"
   },
   {
    "kind": "typed_sale",
@@ -484,6 +274,17 @@
   },
   {
    "kind": "typed_sale",
+   "id": "kling-api-kling45-offer",
+   "status": "typed_sale_ended",
+   "ends_at": "2026-12-22T00:00:00Z",
+   "used_in": [
+    "kling45_guide",
+    "kling45_vs_kling4_guide"
+   ],
+   "note": "guides now show the list figures; remove the entry once the pages are re-read"
+  },
+  {
+   "kind": "typed_sale",
    "id": "hf-kling45-68",
    "status": "typed_sale_ended",
    "ends_at": "2026-12-21T00:00:00Z",
@@ -497,91 +298,91 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "give us your opt-in consent. For non-essential cookies, you can opt-out of the sale, sharing, and targeted advertisement of your data. Click Cookie Preferences to"
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 03 Hours 04 Minutes 13 S"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 07 Hours 58 Minutes 45 S"
+   "snippet": "econds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "econds Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until J"
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "an 3 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio Not available on Starter Unlimited m"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "th 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan 7-day Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Unli"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "h 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan 14-day Unlimited offer 14 DAYS 14 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Un"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 01 Days 01 Hours 18 Minu"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "tes 00 Seconds Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21 All plans For individual creators & Ent"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "erprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio Not available on Starter Unlimited m"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
+   "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "th 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan 7-day Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Unli"
   },
   {
    "kind": "deal_candidate",
-   "status": "possible_end",
+   "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan 14-day Unlimited offer 14 DAYS 14 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Un"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "give us your opt-in consent. For non-essential cookies, you can opt-out of the sale, sharing, and targeted advertisement of your data. Click Cookie Preferences to"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "IUM PLANS Get new Anime Studio unlimited for up to 14 days with a plan Limited offer ends in... 07 Hours 58 Minutes 45 S"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "econds Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until J"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "an 3 All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio Not available on Starter Unlimited m"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "th 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan 7-day Unlimited offer 7 DAYS 7 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "h 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan 14-day Unlimited offer 14 DAYS 14 DAYS Unlimited Anime Studio 1080p, up to 45s, 1 in parallel Un"
   }
  ],
  "deal_scan": {
@@ -591,7 +392,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 23
+    "snippets": 22
    },
    {
     "id": "krea",
@@ -625,9 +426,9 @@
   "candidates": 13
  },
  "counts": {
-  "ok": 383,
+  "ok": 394,
   "changed": 0,
-  "missing": 19,
-  "skipped": 52
+  "missing": 2,
+  "skipped": 58
  }
 }
