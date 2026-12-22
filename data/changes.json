@@ -4038,5 +4038,13 @@
   "deal": "hf-winter-gen-discounts-dec21",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield extended its generation discounts (up to 64% off Muse, 68% off Kling 4.5 and 70% off HappyWan) from Dec 21 to Jan 3, 2027, per the pricing page banner. The Dec 22 'ended' entry was removed."
+ },
+ {
+  "date": "2026-12-22",
+  "type": "notice",
+  "platform": "Higgsfield",
+  "deal": "hf-seedance-26-flash-50-jan3",
+  "source_url": "https://higgsfield.ai/pricing",
+  "text": "New on Higgsfield's pricing page: up to 50% off the Seedance 2.6 Flash generation price until Jan 3, 2027."
  }
 ]
