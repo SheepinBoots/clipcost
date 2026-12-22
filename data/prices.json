@@ -9666,7 +9666,7 @@
    "kind": "api",
    "resolution": "480p",
    "audio": null,
-   "usd_per_second": 0.049,
+   "usd_per_second": 0.066,
    "status": "verified",
    "promo_until": null,
    "source": "fal_kling45",
@@ -9674,12 +9674,12 @@
    "checks": [
     {
      "needle": "Each second of output costs ${N} at 480p",
-     "expect": 0.049
+     "expect": 0.066
     }
    ],
-   "note": "Draft Mode. Converting a 480p draft to 1080p costs $0.197 per second.",
+   "note": "Draft Mode. fal's page (rechecked Dec 22, 2026) gives $0.066/s at 480p and $0.246/s at 1080p, and no longer states a separate draft-to-1080p price.",
    "id": "r237",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9707,7 +9707,7 @@
    "kind": "api",
    "resolution": "1080p",
    "audio": null,
-   "usd_per_second": 0.197,
+   "usd_per_second": 0.246,
    "status": "verified",
    "promo_until": null,
    "source": "fal_kling45",
@@ -9715,12 +9715,12 @@
    "checks": [
     {
      "needle": "at 480p (Draft Mode) and ${N} at 1080p",
-     "expect": 0.197
+     "expect": 0.246
     }
    ],
    "note": "",
    "id": "r238",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
