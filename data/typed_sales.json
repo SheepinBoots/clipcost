@@ -218,11 +218,12 @@
     "r1080": 0.246,
     "final": 0.246
    },
-   "ends_at": null,
-   "checked": "2026-12-15",
-   "checked_when": "Dec 15, 2026, 3:45 PM ET (12:45 PM PT)",
+   "ends_at": "2026-12-22T00:00:00Z",
+   "checked": "2026-12-22",
+   "checked_when": "Dec 22, 2026, 11:20 AM ET (8:20 AM PT)",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
-   "quote": "Kling 4.5 Preview | No Input Video | Per second (Total duration = Output duration) | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) | - | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s)"
+   "quote": "Kling 4.5 Preview | No Input Video | Per second (Total duration = Output duration) | 0.31 Units ($0.049) /s (Limited-Time Offer) (list price 0.42 Units ($0.066) /s) | - | 1.25 Units ($0.197) /s (Limited-Time Offer) (list price 1.57 Units ($0.246) /s)",
+   "note": "Ended: on Dec 22, 2026 the pricing page no longer shows a Limited-Time Offer and lists Kling 4.5 Preview at 0.42 Units ($0.066)/s for 480p and 1.57 Units ($0.246)/s for 1080p and draft to video. The page never stated an end; ends_at is set to the start of the day it was first seen gone, so the guides show the list figures."
   },
   {
    "id": "atlas-kling45-30",
