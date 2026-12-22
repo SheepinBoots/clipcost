@@ -8,6 +8,7 @@ can be finalized to 1080p later. A draft and its finalization are billed separat
 guide prices both and shows when drafting first saves money. Sale and offer prices are typed
 sales (data/typed_sales.json), so each row falls back to its list price once a stated end passes.
 """
+import datetime
 import math
 
 import timefmt
@@ -71,10 +72,10 @@ ROWS = [
      "variant": "Text or image to video", "status": "list price",
      "quote": "Kling 4.5 Preview 480p $0.0392 / s · Kling 4.5 Preview 1080p $0.1576 / s. "
               "Draft to 1080p: “Billed at the 1080p rate for the draft's duration.”"},
-    {"platform": "fal", "url": FAL, "draft": 0.049, "r1080": 0.197, "final": 0.197,
+    {"platform": "fal", "url": FAL, "draft": 0.066, "r1080": 0.246, "final": 0.246,
      "variant": "Text or image to video", "status": "list price",
-     "quote": "Each second of output costs $0.049 at 480p (Draft Mode) and $0.197 at 1080p. "
-              "Converting a 480p draft to 1080p with draft-to-video costs $0.197 per second."},
+     "quote": "Video generation costs $0.066 per second of output at 480p (Draft Mode) and $0.246 per second at 1080p. "
+              "Converting a 480p draft to 1080p costs $0.246 per second of output video."},
     {"platform": "Higgsfield API", "url": HF_API, "draft": 0.049, "r1080": 0.197, "final": 0.197,
      "variant": "Text or image to video", "status": "list price",
      "quote": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. … "
@@ -103,6 +104,9 @@ ROWS = [
 HF_CREDITS = {"draft": 2.0, "r1080": 7.75}
 HF_CREDIT_QUOTE = "Kling 4.5 Preview costs 2 credits per second for a 480p draft and 7.75 credits per second at 1080p."
 HF_PROMO_QUOTE = typed_sales.get(HF_PROMO)["quote"]
+# Higgsfield's banner states a date only; the typed sale's ends_at is the start of that day in UTC.
+_HF_PROMO_DAY = datetime.date.fromisoformat(typed_sales.get(HF_PROMO)["ends_at"][:10])
+HF_PROMO_END_TEXT = f"{_HF_PROMO_DAY:%B} {_HF_PROMO_DAY.day}, {_HF_PROMO_DAY.year}"
 HF_LAUNCH_QUOTE = "As part of the launch offer, eligible Higgsfield users can try Kling 4.5 Preview for free"
 
 # Free Kling 4.5 generations on Higgsfield plans (higgsfield.ai/pricing.md), web app only.
@@ -357,7 +361,7 @@ def render(g):
         )
     hf_api = next((r for r in ROWS if r["platform"] == "Higgsfield API"), None)
     promo_text = (f" Its pricing page also says “{HF_PROMO_QUOTE}”, without saying which rate that discount applies to, "
-                  "so these credit rates may change after December 21." if hf_promo_on else "")
+                  f"so these credit rates may change after {HF_PROMO_END_TEXT}." if hf_promo_on else "")
     a_hf = (
         f"Higgsfield's Kling 4.5 post lists {HF_CREDITS['draft']:g} credits per second for a 480p draft and "
         f"{HF_CREDITS['r1080']:g} credits per second at 1080p, so a {MAX_S}-second 1080p clip takes {HF_CREDITS['r1080'] * MAX_S:g} credits. "
@@ -392,7 +396,7 @@ def render(g):
         sales_end.append(f"Kling's own API: {official['status']} ({src(KLING_API, 'Kling API pricing')}).")
     sales_end.append(f"Atlas Cloud: {next(r for r in ROWS if r['platform'] == 'Atlas Cloud')['status']} ({src(ATLAS, 'Atlas Cloud')}).")
     if hf_promo_on:
-        sales_end.append(f"Higgsfield's Kling 4.5 discount runs until December 21, 2026 ({src(HF_PLANS, 'Higgsfield pricing')}).")
+        sales_end.append(f"Higgsfield's Kling 4.5 discount runs until {HF_PROMO_END_TEXT} ({src(HF_PLANS, 'Higgsfield pricing')}).")
 
     hidden = [
         ("Drafts are billed twice",
