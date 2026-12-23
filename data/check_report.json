@@ -1,9 +1,9 @@
 {
- "run": "2026-12-23T15:28:01Z",
+ "run": "2026-12-23T15:54:26Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16250
+   "chars": 16245
   },
   "hf_api": {
    "status": "fetched",
@@ -39,7 +39,7 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1619
+   "chars": 1621
   },
   "rep_seed25": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23616
+   "chars": 23617
   },
   "magnific": {
    "status": "fetched",
@@ -173,80 +173,6 @@
  },
  "findings": [
   {
-   "kind": "row",
-   "id": "r004",
-   "source": "hf_api",
-   "status": "missing",
-   "needle": "Wan 3.0 Prime 3 modes 2–30s · Up to 1080p List price from ${N} / s",
-   "old": 0.051,
-   "new": null,
-   "model": "wan-3-0-prime",
-   "platform": "Higgsfield API",
-   "variant": "List price (lowest mode)"
-  },
-  {
-   "kind": "row",
-   "id": "r005",
-   "source": "hf_api_wan",
-   "status": "changed",
-   "needle": "Wan 3.0 Text to Video ${N} –",
-   "old": 0.0375,
-   "new": 0.0263,
-   "model": "wan-3-0",
-   "platform": "Higgsfield API",
-   "variant": "Text to video",
-   "applied": true
-  },
-  {
-   "kind": "row",
-   "id": "r006",
-   "source": "hf_api_wan",
-   "status": "changed",
-   "needle": "Wan 3.0 Text to Video ${X} – ${N} / sec",
-   "old": 0.15,
-   "new": 0.105,
-   "model": "wan-3-0",
-   "platform": "Higgsfield API",
-   "variant": "Text to video",
-   "applied": true
-  },
-  {
-   "kind": "row",
-   "id": "r007",
-   "source": "hf_api",
-   "status": "missing",
-   "needle": "Kling 3.0 10 modes 3–15s · Up to 1080p List price from ${N} / s",
-   "old": 0.071,
-   "new": null,
-   "model": "kling-3-0",
-   "platform": "Higgsfield API",
-   "variant": "List price (lowest mode)"
-  },
-  {
-   "kind": "row",
-   "id": "r008",
-   "source": "hf_api",
-   "status": "missing",
-   "needle": "Seedance 2.5 6 modes 4–30s · Up to 4k List price from ${N} / s",
-   "old": 0.118,
-   "new": null,
-   "model": "seedance-2-5",
-   "platform": "Higgsfield API",
-   "variant": "List price (lowest mode)"
-  },
-  {
-   "kind": "row",
-   "id": "r235",
-   "source": "hf_api",
-   "status": "missing",
-   "needle": "Kling 4.5 Preview 3 modes 3–45s · Up to 1080p List price from ${N} / s",
-   "old": 0.049,
-   "new": null,
-   "model": "kling-4-5",
-   "platform": "Higgsfield API",
-   "variant": "480p draft"
-  },
-  {
    "kind": "typed_sale",
    "id": "wavespeed-kling4-10",
    "status": "typed_sale_recheck_due",
@@ -348,28 +274,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 3 2 : 0 3 : 0 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 3 2 : 2 9 : 1 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 69% on premium plans with our Christmas Sale. Get up to 69% off OFFER ENDS IN 4 7 : 4 9 : 4 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up t"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
   }
  ],
  "deal_scan": {
@@ -410,12 +322,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 4
+  "candidates": 2
  },
  "counts": {
-  "ok": 390,
-  "changed": 2,
-  "missing": 4,
+  "ok": 396,
+  "changed": 0,
+  "missing": 0,
   "skipped": 58
  }
 }

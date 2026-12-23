@@ -821,13 +821,13 @@
    "math": null,
    "checks": [
     {
-     "needle": "Wan 3.0 Prime 3 modes 2–30s · Up to 1080p List price from ${N} / s",
+     "needle": "Wan 3.0 Prime 3 modes 2–30s · Up to 1080p Regular price from ${N} / s",
      "expect": 0.051
     }
    ],
    "note": "Undiscounted list price; 'from' = cheapest mode.",
    "id": "r004",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -967,13 +967,13 @@
    "math": null,
    "checks": [
     {
-     "needle": "Kling 3.0 10 modes 3–15s · Up to 1080p List price from ${N} / s",
+     "needle": "Kling 3.0 10 modes 3–15s · Up to 1080p Regular price from ${N} / s",
      "expect": 0.071
     }
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r007",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -1005,13 +1005,13 @@
    "math": null,
    "checks": [
     {
-     "needle": "Seedance 2.5 6 modes 4–30s · Up to 4k List price from ${N} / s",
+     "needle": "Seedance 2.5 6 modes 4–30s · Up to 4k Regular price from ${N} / s",
      "expect": 0.118
     }
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r008",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -9597,13 +9597,13 @@
    "math": null,
    "checks": [
     {
-     "needle": "Kling 4.5 Preview 3 modes 3–45s · Up to 1080p List price from ${N} / s",
+     "needle": "Kling 4.5 Preview 3 modes 3–45s · Up to 1080p Regular price from ${N} / s",
      "expect": 0.049
     }
    ],
    "note": "480p draft. Finalizing a draft to 1080p is billed again at $0.197 per second of the draft.",
    "id": "r235",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
