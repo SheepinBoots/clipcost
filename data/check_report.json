@@ -1,13 +1,13 @@
 {
- "run": "2026-12-23T15:54:26Z",
+ "run": "2026-12-23T20:45:53Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16245
+   "chars": 15744
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26560
+   "chars": 28384
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23617
+   "chars": 23627
   },
   "magnific": {
    "status": "fetched",
@@ -274,6 +274,34 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 2 7 : 1 2 : 0 2 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 3 2 : 0 3 : 0 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
@@ -281,7 +309,21 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 3 2 : 2 9 : 1 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "Get Starter 270 credits / month 540 images Nano Banana 3 18 videos Seedance 2.5 Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ve $348 1,200 credits / month 2,400 images Nano Banana 3 80 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "$1,008 3,000 credits / month 6,000 images Nano Banana 3 200 videos Seedance 2.5 Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   }
  ],
  "deal_scan": {
@@ -322,7 +364,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 8
  },
  "counts": {
   "ok": 396,
