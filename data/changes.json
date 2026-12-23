@@ -4093,5 +4093,13 @@
   "deal": "hf-global-plus-annual",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield relabeled its plan sale as a Christmas Sale (up to 69% off premium plans). The pricing page countdown points to about Dec 24, 2026, 6:59 PM ET (3:59 PM PT). Prices are unchanged from Dec 22, with Ultra 9K annual at $119/mo."
+ },
+ {
+  "date": "2026-12-23",
+  "type": "deal_ended",
+  "deal": "hf-seedance-26-flash-50-jan3",
+  "vendor": "Higgsfield",
+  "source_url": "https://higgsfield.ai/pricing",
+  "text": "Higgsfield's up to 50% off Seedance 2.6 Flash generation price (stated until Jan 3) is no longer on the pricing page as of Dec 22, 2026, 4:08 PM PT."
  }
 ]

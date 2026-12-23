@@ -395,15 +395,15 @@
    "start": null,
    "end": "2027-01-03",
    "end_is_estimate": false,
-   "status": "live",
+   "status": "ended",
    "source_url": "https://higgsfield.ai/pricing",
    "source_kind": "pricing_page",
    "source_quote": "Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3",
-   "verified_date": "2026-12-22",
+   "verified_date": "2026-12-23",
    "link_url": "https://higgsfield.ai/pricing",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Seen Dec 22, 2026, 10:58 AM ET (7:58 AM PT) in the daily snapshot of higgsfield.ai/pricing (signed out). The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" This is a discount on the credit price of a Seedance 2.6 Flash generation on higgsfield.ai, separate from the plan sale (hf-global-*). The page gives Jan 3 as a date only, with no clock time or time zone, so this record does not add one. Every figure is \"up to\" and measured against Higgsfield's own prices. The page does not state the discounted credit cost, so nothing is turned into a $/s. Not verified on the signed-in generation screens."
+   "notes": "Seen Dec 22, 2026, 10:58 AM ET (7:58 AM PT) in the daily snapshot of higgsfield.ai/pricing (signed out). The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" This is a discount on the credit price of a Seedance 2.6 Flash generation on higgsfield.ai, separate from the plan sale (hf-global-*). The page gives Jan 3 as a date only, with no clock time or time zone, so this record does not add one. Every figure is \"up to\" and measured against Higgsfield's own prices. The page does not state the discounted credit cost, so nothing is turned into a $/s. Not verified on the signed-in generation screens. Rechecked in the refresh snapshot of higgsfield.ai/pricing at about Dec 22, 2026, 7:08 PM ET (4:08 PM PT): the banner under the new Christmas Sale countdown lists only \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\"; the Seedance 2.6 Flash line is gone, so this offer is marked ended early."
   },
   {
    "id": "hf-draft-plus-annual",
