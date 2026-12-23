@@ -20,6 +20,7 @@ import math
 
 import compare_pages as cp
 import cost_pages as cost
+import schema_ld
 
 PLATFORM_PAGES = [
     {
@@ -129,6 +130,53 @@ def vendor_link(vendor, root):
     """' · <a>Krea AI Video Prices by Model and Plan</a>' for a live deal card of a vendor with a page."""
     hits = [p for p in PLATFORM_PAGES if p["platform"] == vendor]
     return "".join(f' · <a class="small" href="{root(p["path"])}">{p["title"]}</a>' for p in hits)
+
+
+def plan_product_ld(g, page):
+    """Product node for a plan-only page: one Offer per plan line, at the monthly price the page shows.
+
+    Prices are per month, never per second: the vendor publishes no per-second price.
+    """
+    url = g["SITE_URL"] + page["path"]
+    offers = []
+    for pid in page["plan_ids"]:
+        p = g["plans"][pid]
+        price = mo(p["usd_month"])
+        offer = {
+            "@type": "Offer",
+            "name": f"{page['platform']} {p['plan']}",
+            "price": price,
+            "priceCurrency": "USD",
+            "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": price,
+                "priceCurrency": "USD",
+                "unitText": "month",
+            },
+            "seller": {"@type": "Organization", "name": page["platform"]},
+        }
+        if p.get("source_url"):
+            offer["url"] = p["source_url"]
+        offers.append(offer)
+    return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": url + "#product",
+        "name": f"{page['platform']} plans",
+        "description": page["description"],
+        "url": url,
+        "image": g["OG_IMAGE"],
+        "category": "AI video generation subscription",
+        "brand": {"@type": "Brand", "name": page["platform"]},
+        "offers": offers,
+    }
+
+
+def add_product_ld(g):
+    """Add the Product node to each plan-only page. build_site.py runs this after page_dates.apply()."""
+    for page in PLATFORM_PAGES:
+        if page.get("plan_only"):
+            schema_ld.inject_ld(g, page["path"], plan_product_ld(g, page))
 
 
 def render_plan_only_page(g, page):

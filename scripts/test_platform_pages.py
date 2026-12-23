@@ -150,6 +150,15 @@ for page in pp.PLATFORM_PAGES:
                 return any(walk(v) for v in o)
             return False
         check(not any(walk(d) for d in lds), f"{path}: no Offer $/s schema")
+        # One Product, with an Offer per plan line at the monthly price in the table.
+        products = [d for d in lds if d.get("@type") == "Product"]
+        check(len(products) == 1, f"{path}: {len(products)} Product nodes, want 1")
+        for product in products[:1]:
+            got = {o["name"]: o["price"] for o in product["offers"]}
+            want = {f"{plat} {db['plans'][pid]['plan']}": pp.mo(db["plans"][pid]["usd_month"]) for pid in page["plan_ids"]}
+            check(got == want, f"{path}: Product offers {got}, want {want}")
+            check(all(f"${price}" in tbt for price in got.values()), f"{path}: Product price not in the plan table")
+            check(all(o["priceSpecification"]["unitText"] == "month" for o in product["offers"]), f"{path}: Product unit")
         check((f"<loc>{SITE}{path}</loc>" in sitemap), f"{path}: sitemap")
         check((f"]({SITE}{path})" in llms), f"{path}: llms.txt")
         check(html.escape(page["description"], quote=True) in main and f"<h1>{html.escape(page['h1'])}</h1>" in main, f"{path}: visible h1/description")

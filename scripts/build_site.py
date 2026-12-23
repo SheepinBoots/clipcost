@@ -751,7 +751,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
 <link rel="stylesheet" href="{root("/style.css")}">{extra_head}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{root("/")}">Vid<span>Fare</span></a><nav>{nav}</nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p><b>Models:</b> {modlinks}</p>
+<footer><div class="wrap"><p><b>Models:</b> {modlinks} · <a href="{root("/models/")}">All models</a></p>
 <p><b>Guides:</b> {guidelinks}</p>
 <p>Prices are copied from each vendor's own pricing page, with the date we checked. Always confirm on the vendor's page before you buy. Some links are affiliate links (<a class="disc" href="{root("/about/#disclosure")}">disclosure</a>).</p>
 <p>© {today.year} {BRAND} · Data last checked {LAST} · {f'<a href="{root("/newsletter/")}">Newsletter</a> · ' if NEWSLETTER_ENABLED else ''}<a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
@@ -789,7 +789,7 @@ def write_report_pages(dest, as_of, reports_nav=None, public_log=False):
          "/reports/", ld_script(weekly_report.index_jsonld(SITE_URL + "/reports/")),
          dest=dest, reports_nav=reports_nav)
     prior = None
-    for report in result["reports"]:
+    for i, report in enumerate(result["reports"]):
         path = f"/reports/{report['id']}/"
         headline = weekly_report.report_h1(report)
         description = weekly_report.report_meta(report)
@@ -798,6 +798,7 @@ def write_report_pages(dest, as_of, reports_nav=None, public_log=False):
             SITEMAP_LASTMOD[path] = modified
         body = weekly_report.render_report_body(
             report, events, prior, link_fn=lambda url: outbound(url))
+        body += weekly_report.render_report_nav(result["reports"], i, href_fn=root)
         body += news_box(
             "Get the weekly report by email",
             f"{BRAND} Weekly sends this report every Friday: price changes, new models and deals that started or ended. Free, unsubscribe anytime.",
@@ -4469,7 +4470,7 @@ data_body = f"""<h1>Price data</h1>
 <h2>Using the data</h2>
 <p>The code in the GitHub repository is MIT.</p>
 <h2>Ask an assistant</h2>
-<p>The same files can be queried through the live read-only MCP server at <a href="{MCP_ENDPOINT}"><code>{MCP_ENDPOINT}</code></a>. How to connect ChatGPT, Claude, and Cursor is on <a href="{root("/mcp/")}">the MCP page</a>. It reads this file and {json_link("/deals.json", "deals.json")}. It does not replace either file, and it does not invent a price.</p>
+<p>The same files can be queried through the live read-only MCP server at <code>{MCP_ENDPOINT}</code>. How to connect ChatGPT, Claude, and Cursor is on <a href="{root("/mcp/")}">the MCP page</a>. It reads this file and {json_link("/deals.json", "deals.json")}. It does not replace either file, and it does not invent a price.</p>
 """
 page("/data/", page_title("Price data for developers"),
      f"How to read the public {BRAND} price file, share a calculator link, and credit the data.",
@@ -4623,6 +4624,9 @@ article_schema.add_article_ld(globals(), urls)
 # after the content hash and does not move page dates.
 for _path, _ld in MODEL_PRODUCT_LD.items():
     schema_ld.inject_ld(globals(), _path, _ld)
+# Product schema on platform pages that list plan prices only (Krea). It restates
+# the plan table, so it is added after the content hash too.
+platform_pages.add_product_ld(globals())
 # ItemList on the Black Friday deals page, added after the content hash like the
 # schema above.
 if BF_ITEM_LIST:

@@ -870,6 +870,27 @@ def render_report_body(report, events, prior_through=None, link_fn=None):
     return "".join(parts)
 
 
+def render_report_nav(reports, i, href_fn=None):
+    """Links from reports[i] to the reports before and after it. reports are oldest first.
+
+    Without these, a report's only internal link is the one on /reports/.
+    page_dates.strip_report_nav() leaves this line out of the content hash, so
+    a new report does not move the dates of the one before it.
+    """
+    links = []
+    for step, label in ((-1, "Previous report"), (1, "Next report")):
+        if not 0 <= i + step < len(reports):
+            continue
+        report = reports[i + step]
+        href = f"/reports/{report['id']}/"
+        if href_fn:
+            href = href_fn(href)
+        links.append(f'{label}: <a href="{_escape(href)}">week of {_escape(long_date(report["week_start"]))}</a>')
+    if not links:
+        return ""
+    return '<p class="small report-nav">' + " · ".join(links) + "</p>"
+
+
 def render_index_body(result, events, href_fn=None, public_log=False):
     parts = [
         f"<h1>{_escape(INDEX_H1)}</h1>",

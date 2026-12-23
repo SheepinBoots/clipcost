@@ -121,6 +121,15 @@ def strip_chrome(html):
     return html
 
 
+def strip_report_nav(html):
+    """Drop the previous/next links on weekly reports.
+
+    Publishing a new report adds a "Next report" link to the one before it.
+    That must not move the older report's dates.
+    """
+    return re.sub(r'<p class="small report-nav">.*?</p>', "", html, flags=re.S)
+
+
 def _strip_heading_ids(html):
     """A heading id is an anchor, not page content, so it does not move dates."""
     def fix(m):
@@ -131,6 +140,7 @@ def _strip_heading_ids(html):
 def strip_volatile(html):
     """Remove check/update/lastmod stamps so a re-check alone does not change the hash."""
     html = strip_chrome(html)
+    html = strip_report_nav(html)
     html = _strip_heading_ids(html)
     html = _canonicalize_ld(html)
     html = re.sub(rf'"(dateModified|datePublished|temporalCoverage)":\s*"{ISO}"', r'"\1":""', html)
