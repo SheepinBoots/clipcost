@@ -86,7 +86,7 @@ HF_FREE_LIMITS = [("Starter", "2×"), ("Plus", "4×"), ("Ultra", "6×")]
 HF_FREE_WHERE = "Unlimited access and free generations are not available in MCP/CLI, Canvas, or Supercomputer."
 # Prices on higgsfield.ai/pricing.md during the winter plan sale that are not catalog plans.
 HF_FIRST_MONTH = [("Plus", 47, 59, 1200), ("Ultra 3K", 79, 129, 3000)]  # first month, then, credits
-HF_BIG_ULTRA = [("Ultra 6K", 80, 6000), ("Ultra 9K", 115, 9000)]  # annual $/mo, credits
+HF_BIG_ULTRA = [("Ultra 6K", 80, 6000), ("Ultra 9K", 119, 9000)]  # annual $/mo, credits
 
 # Meta's Muse app (muse.ai): free with a usage limit; paid plans raise a weekly token allowance.
 MUSE_FREE_QUOTE = "Muse is available for free with a usage limit."
