@@ -312,7 +312,7 @@
    "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-plus-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $45/mo. The Seedance 2.5 Draft sale price before this sale was $35/mo.",
    "sale": {
     "deal_id": "hf-global-plus-annual",
-    "ends_at": "2026-12-22T23:59:00Z",
+    "ends_at": "2026-12-23T23:59:00Z",
     "regular": {
      "usd_month": 45,
      "checks": [
@@ -366,7 +366,7 @@
    "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-ultra-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $90/mo. The Seedance 2.5 Draft sale price before this sale was $59/mo.",
    "sale": {
     "deal_id": "hf-global-ultra-annual",
-    "ends_at": "2026-12-22T23:59:00Z",
+    "ends_at": "2026-12-23T23:59:00Z",
     "regular": {
      "usd_month": 90,
      "checks": [
