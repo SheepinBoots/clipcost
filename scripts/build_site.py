@@ -751,7 +751,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
 <link rel="stylesheet" href="{root("/style.css")}">{extra_head}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="{root("/")}">Vid<span>Fare</span></a><nav>{nav}</nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p><b>Models:</b> {modlinks}</p>
+<footer><div class="wrap"><p><b>Models:</b> {modlinks} · <a href="{root("/models/")}">All models</a></p>
 <p><b>Guides:</b> {guidelinks}</p>
 <p>Prices are copied from each vendor's own pricing page, with the date we checked. Always confirm on the vendor's page before you buy. Some links are affiliate links (<a class="disc" href="{root("/about/#disclosure")}">disclosure</a>).</p>
 <p>© {today.year} {BRAND} · Data last checked {LAST} · {f'<a href="{root("/newsletter/")}">Newsletter</a> · ' if NEWSLETTER_ENABLED else ''}<a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
