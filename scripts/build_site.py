@@ -4470,7 +4470,7 @@ data_body = f"""<h1>Price data</h1>
 <h2>Using the data</h2>
 <p>The code in the GitHub repository is MIT.</p>
 <h2>Ask an assistant</h2>
-<p>The same files can be queried through the live read-only MCP server at <a href="{MCP_ENDPOINT}"><code>{MCP_ENDPOINT}</code></a>. How to connect ChatGPT, Claude, and Cursor is on <a href="{root("/mcp/")}">the MCP page</a>. It reads this file and {json_link("/deals.json", "deals.json")}. It does not replace either file, and it does not invent a price.</p>
+<p>The same files can be queried through the live read-only MCP server at <code>{MCP_ENDPOINT}</code>. How to connect ChatGPT, Claude, and Cursor is on <a href="{root("/mcp/")}">the MCP page</a>. It reads this file and {json_link("/deals.json", "deals.json")}. It does not replace either file, and it does not invent a price.</p>
 """
 page("/data/", page_title("Price data for developers"),
      f"How to read the public {BRAND} price file, share a calculator link, and credit the data.",
