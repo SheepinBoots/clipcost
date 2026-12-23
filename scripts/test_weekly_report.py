@@ -367,6 +367,14 @@ def main():
     launch_desc = wr.report_description(edition)
     assert launch_desc == wr.report_jsonld(edition, "https://example.com")["description"]
 
+    three = [{"id": f"2026-w{n}", "week_start": day} for n, day in
+             ((44, "2026-10-26"), (45, "2026-11-02"), (46, "2026-11-09"))]
+    first, middle, last = (wr.render_report_nav(three, i) for i in range(3))
+    assert "Previous" not in first and 'Next report: <a href="/reports/2026-w45/">week of Nov 2, 2026</a>' in first
+    assert "/reports/2026-w44/" in middle and "/reports/2026-w46/" in middle
+    assert "/reports/2026-w45/" in last and "Next" not in last
+    assert wr.render_report_nav(three[:1], 0) == ""
+
     index = wr.render_index_body(launch, log)
     assert "AI video price change reports" in index
     assert wr.INDEX_LEAD in index

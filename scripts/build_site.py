@@ -789,7 +789,7 @@ def write_report_pages(dest, as_of, reports_nav=None, public_log=False):
          "/reports/", ld_script(weekly_report.index_jsonld(SITE_URL + "/reports/")),
          dest=dest, reports_nav=reports_nav)
     prior = None
-    for report in result["reports"]:
+    for i, report in enumerate(result["reports"]):
         path = f"/reports/{report['id']}/"
         headline = weekly_report.report_h1(report)
         description = weekly_report.report_meta(report)
@@ -798,6 +798,7 @@ def write_report_pages(dest, as_of, reports_nav=None, public_log=False):
             SITEMAP_LASTMOD[path] = modified
         body = weekly_report.render_report_body(
             report, events, prior, link_fn=lambda url: outbound(url))
+        body += weekly_report.render_report_nav(result["reports"], i, href_fn=root)
         body += news_box(
             "Get the weekly report by email",
             f"{BRAND} Weekly sends this report every Friday: price changes, new models and deals that started or ended. Free, unsubscribe anytime.",

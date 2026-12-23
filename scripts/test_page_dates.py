@@ -73,6 +73,9 @@ def test_hash_ignores_shared_chrome():
               "hash changed when only the footer changed", errors)
     assert_ok(page_dates.content_hash(page) != page_dates.content_hash(priced),
               "hash ignored a price change inside main", errors)
+    linked = page.replace("</main>", '<p class="small report-nav">Next report: <a href="/reports/2026-w45/">week of Nov 2, 2026</a></p></main>')
+    assert_ok(page_dates.content_hash(page) == page_dates.content_hash(linked),
+              "hash changed when only the previous/next report links changed", errors)
     return errors
 
 
