@@ -4133,5 +4133,21 @@
   "deal": "hf-api-christmas-30",
   "source_url": "https://open.higgsfield.ai/pricing",
   "text": "Higgsfield API Christmas sale: 30% off every API model, 55% off Happy Wan and 50% off Muse 2.0, until Jan 1, 2027, 00:00 UTC (Dec 31, 7:00 PM ET (4:00 PM PT)). The Wan 3.0 rows now show the sale range $0.0263 to $0.105/sec (regular $0.0375 to $0.15)."
+ },
+ {
+  "date": "2026-12-23",
+  "type": "notice",
+  "platform": "Krea",
+  "deal": "krea-christmas-yearly-2026",
+  "source_url": "https://www.krea.ai/christmas",
+  "text": "Krea Christmas Sale: up to 70% off yearly plans (Max 70%, Pro 50%, Business 52%; Basic not included). New Pro and Max subscriptions also get 7 days of unlimited images and free Kling 4.5 Preview and Seedance 2.6 videos (720p). The Christmas Sale runs through Dec 27, 2026, Pacific Time; Krea's page data puts the end at Dec 27, 2026, 9:00 PM PT."
+ },
+ {
+  "date": "2026-12-23",
+  "type": "notice",
+  "platform": "Krea",
+  "deal": "krea-christmas-new-sub-bonus-2026",
+  "source_url": "https://www.krea.ai/christmas",
+  "text": "Krea Christmas Sale bonus for new Pro and Max subscriptions: 7 days of unlimited images (Nano Banana 3 and Kling Image 4.0) plus free Kling 4.5 Preview and Seedance 2.6 videos at 720p, 5 of each with Pro and 10 of each with Max, through Dec 27, 2026, Pacific Time."
  }
 ]

@@ -3299,6 +3299,80 @@
    "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on krea.ai/pricing, signed out: \"New to Krea? Save up to 50% on your first plan. Sign up free and we'll offer you a discount on your first plan.\" The page does not say which plans, how big the discount is for each plan, or when the offer ends, so this record has no price or end date. It is separate from the standing 40% yearly discount (krea-yearly-40). Plan prices on the page were unchanged: Basic $5, Pro $21 and Max (60,000 units) $63 a month billed yearly. VidFare does not compute a Krea cost per second."
   },
   {
+   "id": "krea-christmas-yearly-2026",
+   "vendor": "Krea",
+   "type": "plan_sale",
+   "title": "Krea Christmas Sale: up to 70% off yearly plans (Max 70%, Pro 50%, Business 52%)",
+   "models": [],
+   "plans": [
+    "Pro",
+    "Max",
+    "Business"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 70,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-27",
+   "ends_at": "2026-12-28T05:00:00Z",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://www.krea.ai/christmas",
+   "source_kind": "pricing_page",
+   "source_quote": "Christmas Sale. Up to 70% off yearly plans. Max is 70% off, Pro 50% off and Business 52% off, billed yearly. Basic isn't part of the sale.",
+   "verified_date": "2026-12-23",
+   "link_url": "https://www.krea.ai/christmas",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 23, 2026, 11:40 AM ET (8:40 AM PT) on krea.ai/christmas and krea.ai/pricing, signed out, US dollars. Krea's official X account posted on Dec 18, 2026: \"enjoy 70% discount on yearly max plans for a limited time only.\" Yearly billing only: \"Yearly discounts apply when you start a yearly plan or switch from monthly to yearly. Basic is not included.\" The Christmas page cards show Pro $21 (struck $42), Max $28 (struck $94) and Business $24 (struck $50) per month, billed yearly. The billed yearly amounts in the page data are unchanged from before the sale: Pro $252/yr ($21/mo), Max 40,000 units $504/yr ($42/mo), Max 60,000 units $756/yr ($63/mo), and krea.ai/pricing shows Max (60,000 units) at $42/mo billed yearly. The $28 Max figure on the Christmas card does not match any billed Max yearly amount in the page data, so this record does not use it as a price. Krea measures these percentages against reference prices (for example Pro yearly $21 against $42), not against the monthly price, so they are not the same as the standing yearly discount in krea-yearly-40. End: the page says \"The Christmas Sale runs December 17 – 27 and the New Year's Sale runs December 28, 2026 – January 10, 2027, Pacific Time.\" The Christmas page countdown read \"04 Days 12 Hours 23 Minutes\" at about Dec 23, 2026, 11:37 AM ET (8:37 AM PT), and the page data has sale deadline 1798434000000, which is Dec 28, 2026, 12:00 AM ET (Dec 27, 2026, 9:00 PM PT). The krea.ai/pricing banner (\"70% OFF & UNLIMITED NANO BANANA 3\") showed a shorter countdown, \"12 HOURS 21 MINS 34 SECS LEFT\" at about 8:38 AM PT, pointing to about Dec 24, 2026, 12:00 AM ET (Dec 23, 2026, 9:00 PM PT); its page data has holidayPromo deadline 1798088400000, phase \"christmas\". This record uses the end stated on Krea's Christmas Sale page and should be rechecked after Dec 23, 2026, 9:00 PM PT and after Dec 27, 2026, 9:00 PM PT. VidFare does not compute a Krea cost per second; these are plan prices only."
+  },
+  {
+   "id": "krea-christmas-new-sub-bonus-2026",
+   "vendor": "Krea",
+   "type": "unlimited_window",
+   "title": "Krea Christmas Sale: 7 days of unlimited images, plus 5 or 10 free Kling 4.5 Preview and Seedance 2.6 videos, for new Pro and Max subscriptions",
+   "models": [
+    "kling-4-5",
+    "seedance-2-6"
+   ],
+   "plans": [
+    "Pro",
+    "Max"
+   ],
+   "conditions": {
+    "new_users_only": true,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": "720p",
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": null,
+   "bonus_credits": null,
+   "start": null,
+   "end": "2026-12-27",
+   "ends_at": "2026-12-28T05:00:00Z",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://www.krea.ai/christmas",
+   "source_kind": "pricing_page",
+   "source_quote": "Start a new Pro or Max plan during the sale and you get 7 days of unlimited images with Nano Banana 3 and Kling Image 4.0, at 1K and 2K. ... New subscribers get free Kling 4.5 Preview and Seedance 2.6 (720p) videos: 5 of each with Pro and 10 of each with Max, each up to 10 seconds long.",
+   "verified_date": "2026-12-23",
+   "link_url": "https://www.krea.ai/christmas",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 23, 2026, 11:40 AM ET (8:40 AM PT) on krea.ai/christmas, signed out. New Pro and Max subscriptions only: \"Unlimited images and free videos are for new Pro and Max subscriptions and start after payment.\" \"Unlimited images cover Nano Banana 3 and Kling Image 4.0 at 1K and 2K for 7 days.\" \"Free videos cover Kling 4.5 Preview and Seedance 2.6 at 720p, up to 10 seconds each.\" The unlimited part covers image models; the free videos are the video part. krea.ai/pricing shows \"Unlimited 7 days\" with 5 free Seedance 2.6 on Pro and 10 free on Max. End: the page says \"The Christmas Sale runs December 17 – 27 and the New Year's Sale runs December 28, 2026 – January 10, 2027, Pacific Time.\" The Christmas page countdown read \"04 Days 12 Hours 23 Minutes\" at about Dec 23, 2026, 11:37 AM ET (8:37 AM PT), and the page data has sale deadline 1798434000000, which is Dec 28, 2026, 12:00 AM ET (Dec 27, 2026, 9:00 PM PT). The krea.ai/pricing banner (\"70% OFF & UNLIMITED NANO BANANA 3\") showed a shorter countdown, \"12 HOURS 21 MINS 34 SECS LEFT\" at about 8:38 AM PT, pointing to about Dec 24, 2026, 12:00 AM ET (Dec 23, 2026, 9:00 PM PT); its page data has holidayPromo deadline 1798088400000, phase \"christmas\". This record uses the end stated on Krea's Christmas Sale page and should be rechecked after Dec 23, 2026, 9:00 PM PT and after Dec 27, 2026, 9:00 PM PT."
+  },
+  {
    "id": "hf-seedance-26-unlimited-dec20",
    "vendor": "Higgsfield",
    "type": "unlimited_window",
