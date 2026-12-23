@@ -4101,5 +4101,29 @@
   "vendor": "Higgsfield",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield's up to 50% off Seedance 2.6 Flash generation price (stated until Jan 3) is no longer on the pricing page as of Dec 22, 2026, 4:08 PM PT."
+ },
+ {
+  "date": "2026-12-23",
+  "row": "r005",
+  "model": "wan-3-0",
+  "platform": "Higgsfield API",
+  "variant": "Text to video",
+  "resolution": "480p",
+  "old_usd_per_second": 0.0375,
+  "new_usd_per_second": 0.0263,
+  "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-23",
+  "row": "r006",
+  "model": "wan-3-0",
+  "platform": "Higgsfield API",
+  "variant": "Text to video",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.15,
+  "new_usd_per_second": 0.105,
+  "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
+  "type": "price"
  }
 ]
