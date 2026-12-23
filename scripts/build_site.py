@@ -4624,6 +4624,9 @@ article_schema.add_article_ld(globals(), urls)
 # after the content hash and does not move page dates.
 for _path, _ld in MODEL_PRODUCT_LD.items():
     schema_ld.inject_ld(globals(), _path, _ld)
+# Product schema on platform pages that list plan prices only (Krea). It restates
+# the plan table, so it is added after the content hash too.
+platform_pages.add_product_ld(globals())
 # ItemList on the Black Friday deals page, added after the content hash like the
 # schema above.
 if BF_ITEM_LIST:
