@@ -4125,5 +4125,13 @@
   "new_usd_per_second": 0.105,
   "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
   "type": "price"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "notice",
+  "platform": "Higgsfield API",
+  "deal": "hf-api-christmas-30",
+  "source_url": "https://open.higgsfield.ai/pricing",
+  "text": "Higgsfield API Christmas sale: 30% off every API model, 55% off Happy Wan and 50% off Muse 2.0, until Jan 1, 2027, 00:00 UTC (Dec 31, 7:00 PM ET (4:00 PM PT)). The Wan 3.0 rows now show the sale range $0.0263 to $0.105/sec (regular $0.0375 to $0.15)."
  }
 ]

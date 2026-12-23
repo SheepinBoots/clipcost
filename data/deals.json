@@ -406,6 +406,45 @@
    "notes": "Seen Dec 22, 2026, 10:58 AM ET (7:58 AM PT) in the daily snapshot of higgsfield.ai/pricing (signed out). The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" This is a discount on the credit price of a Seedance 2.6 Flash generation on higgsfield.ai, separate from the plan sale (hf-global-*). The page gives Jan 3 as a date only, with no clock time or time zone, so this record does not add one. Every figure is \"up to\" and measured against Higgsfield's own prices. The page does not state the discounted credit cost, so nothing is turned into a $/s. Not verified on the signed-in generation screens. Rechecked in the refresh snapshot of higgsfield.ai/pricing at about Dec 22, 2026, 7:08 PM ET (4:08 PM PT): the banner under the new Christmas Sale countdown lists only \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\"; the Seedance 2.6 Flash line is gone, so this offer is marked ended early."
   },
   {
+   "id": "hf-api-christmas-30",
+   "vendor": "Higgsfield API",
+   "type": "api_promo",
+   "title": "Higgsfield API Christmas sale: 30% off every API model, 55% off Happy Wan, 50% off Muse 2.0",
+   "models": [
+    "seedance-2-6",
+    "seedance-2-5",
+    "wan-3-0",
+    "wan-3-0-prime"
+   ],
+   "plans": [],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 55,
+   "bonus_credits": null,
+   "price_before": null,
+   "price_after": null,
+   "start": null,
+   "end": "2026-12-31",
+   "ends_at": "2027-01-01T00:00:00Z",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://open.higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Save 30% on Seedance 2.6, 55% on Happy Wan, 50% on Muse 2.0, and 30% on every other API model.",
+   "verified_date": "2026-12-23",
+   "link_url": "https://open.higgsfield.ai/pricing",
+   "math": "none",
+   "show_on_rows": false,
+   "notes": "Checked Dec 23, 2026, 10:40 AM ET (7:40 AM PT) on open.higgsfield.ai/pricing. Banner: \"Your Christmas gift\", \"Up to 55% off all models\", \"Save 30% on Seedance 2.6, 55% on Happy Wan, 50% on Muse 2.0, and 30% on every other API model.\" End: \"Christmas sale ends January 1, 00:00 UTC\", which is Dec 31, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2027-01-01T00:00:00Z). First page of the price list, regular \"from\" price to sale \"from\" price: Seedance 2.6 $0.265 to $0.185/s (30% off); Seedance 2.5 $0.118 to $0.082 (30%); Seedance 2.0 $0.080 to $0.056 (30%); Wan 3.0 Prime $0.051 to $0.036 (30%); Wan 3.0 $0.038 to $0.026 (30%); Happy Wan $0.050 to $0.023 (55%); Happy Wan Prime $0.068 to $0.031 (55%). The Wan 3.0 model page now lists Wan 3.0 Text to Video at $0.0263 to $0.105/sec (sale) and Wan 3.0 Prime standard rates of $0.0510 / $0.1050 / $0.2100 per second at 480p / 720p / 1080p. The percent field holds the largest figure (55%, Happy Wan). Muse 2.0 is named in the banner but not in the price list."
+  },
+  {
    "id": "hf-draft-plus-annual",
    "vendor": "Higgsfield",
    "type": "plan_sale",
