@@ -128,6 +128,36 @@ def krea_plan_text(html):
             lines.append("Krea USD Free $0/month")
     return collapse(" ".join(lines)) if lines else ""
 
+
+def atlas_pricing_api_text():
+    """Read Atlas Cloud's public pricing API and restore the field order the needles use.
+
+    Since Dec 25, 2026, atlascloud.ai/pricing redirects to /pricing/models, and
+    that page's embedded catalog keeps only a rounded base price per model.
+    The public pricing API still lists the resolution rows and the older field
+    order, except that logo and description now sit between name and tags.
+    Rebuild name, tags, discount, billing fields, lowest_price_text and
+    price_rows so the existing needles read the same published numbers.
+    """
+    r = requests.get("https://api.atlascloud.ai/api/v1/pricing/models", headers={"User-Agent": UA}, timeout=40)
+    r.raise_for_status()
+    payload = r.json()
+    parts = []
+    for model in payload.get("data") or []:
+        if not isinstance(model, dict) or not model.get("name"):
+            continue
+        head = {}
+        for key in ("name", "tags", "discount", "billing_category", "billing_label", "lowest_price_text"):
+            if key in model:
+                head[key] = model[key]
+        chunk = json.dumps(head, separators=(",", ":"), ensure_ascii=False)[1:-1]
+        if chunk.startswith('"name":'):
+            chunk = chunk[len('"name":'):]
+        parts.append(chunk)
+        if model.get("price_rows"):
+            parts.append(json.dumps(model["price_rows"], separators=(",", ":"), ensure_ascii=False))
+    return collapse(" ".join(parts)) if parts else ""
+
 def fetch(src):
     if src["fetch"] == "static":
         r = requests.get(src["url"], headers={"User-Agent": UA}, timeout=40)
@@ -136,6 +166,10 @@ def fetch(src):
         # Visible text stays first so existing needles keep the same match.
         if src.get("next_flight"):
             extra = next_flight_text(r.text)
+            if extra:
+                text = text + " " + extra
+        if "atlascloud.ai/pricing" in (src.get("url") or ""):
+            extra = atlas_pricing_api_text()
             if extra:
                 text = text + " " + extra
         if src.get("billing_json"):

@@ -1,5 +1,5 @@
 {
- "run": "2026-12-25T15:59:18Z",
+ "run": "2026-12-25T16:09:33Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26618
+   "chars": 29032
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 865030
+   "chars": 1772842
   },
   "krea": {
    "status": "fetched",
@@ -173,78 +173,6 @@
  },
  "findings": [
   {
-   "kind": "row",
-   "id": "r073",
-   "source": "atlas",
-   "status": "missing",
-   "needle": "Seedance 2.5 Text-to-Video\",\"tags\":[\"video\",\"bytedance\",\"text\",\"text-to-video\",\"text to video\",\"seedance\",\"to\"],\"discount\":\"0.75\",\"billing_category\":\"video_token_postpaid\",\"billing_label\":\"Billed by video tokens\",\"lowest_price_text\":\"480p as low as ${N} /s (estimated)",
-   "old": 0.1309800375,
-   "new": null,
-   "model": "seedance-2-5",
-   "platform": "Atlas Cloud",
-   "variant": "Seedance 2.5 T2V"
-  },
-  {
-   "kind": "row",
-   "id": "r074",
-   "source": "atlas",
-   "status": "missing",
-   "needle": "\"row_id\":\"480p\",\"model_label\":\"480p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.1309800375\",\"official_price\":\"0.17464005\",\"discount_text\":\"-25%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"480p\"}},{\"row_id\":\"720p\",\"model_label\":\"720p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
-   "old": 0.2816775,
-   "new": null,
-   "model": "seedance-2-5",
-   "platform": "Atlas Cloud",
-   "variant": "Seedance 2.5 T2V"
-  },
-  {
-   "kind": "row",
-   "id": "r075",
-   "source": "atlas",
-   "status": "missing",
-   "needle": "\"row_id\":\"720p-sr\",\"model_label\":\"720p-sr\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"0.205638658875\",\"official_price\":\"0.2741848785\",\"discount_text\":\"-25%\",\"estimated\":true,\"requires_quote\":true,\"quote_defaults\":{\"duration\":5,\"resolution\":\"720p-sr\"}},{\"row_id\":\"1080p\",\"model_label\":\"1080p\",\"modalities\":[\"text\",\"video\"],\"billing_unit\":\"/s (estimated)\",\"our_price\":\"{N}\"",
-   "old": 0.6971518125,
-   "new": null,
-   "model": "seedance-2-5",
-   "platform": "Atlas Cloud",
-   "variant": "Seedance 2.5 T2V"
-  },
-  {
-   "kind": "row",
-   "id": "r076",
-   "source": "atlas",
-   "status": "missing",
-   "needle": "MiniMax H3 Fast Text-to-Video\",\"tags\":[\"video\",\"minimax\",\"text\",\"text-to-video\",\"text to video\",\"h3\",\"fast\",\"to\"],\"discount\":\"0.95\",\"billing_category\":\"output_duration\",\"billing_label\":\"Billed by output duration\",\"lowest_price_text\":\"480P as low as ${N} /s",
-   "old": 0.0437,
-   "new": null,
-   "model": "minimax-hailuo",
-   "platform": "Atlas Cloud",
-   "variant": "MiniMax H3 Fast T2V"
-  },
-  {
-   "kind": "row",
-   "id": "r077",
-   "source": "atlas",
-   "status": "missing",
-   "needle": "Gemini Omni 1.1 Flash Text-to-Video\",\"tags\":[\"video\",\"google\",\"text\",\"text-to-video\",\"text to video\",\"gemini\",\"omni\",\"flash\",\"to\"],\"discount\":\"0.9\",\"billing_category\":\"output_duration\",\"billing_label\":\"Billed by output duration\",\"lowest_price_text\":\"720P as low as ${N} /s",
-   "old": 0.099,
-   "new": null,
-   "model": "gemini-omni-flash",
-   "platform": "Atlas Cloud",
-   "variant": "Gemini Omni 1.1 Flash T2V"
-  },
-  {
-   "kind": "plan",
-   "id": "hf-plus-monthly",
-   "source": "hf_plans",
-   "status": "changed",
-   "needle": "${N} $30",
-   "old": 59,
-   "new": 850.0,
-   "model": null,
-   "platform": "Higgsfield",
-   "variant": "Plus (monthly)"
-  },
-  {
    "kind": "typed_sale",
    "id": "wavespeed-kling4-10",
    "status": "typed_sale_recheck_due",
@@ -346,14 +274,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 5 : 5 8 : 4 0 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 5 : 4 7 : 5 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 7 1 : 5 0 : 1 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 5 : 5 8 : 4 0 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   }
  ],
  "deal_scan": {
@@ -397,9 +325,9 @@
   "candidates": 2
  },
  "counts": {
-  "ok": 390,
-  "changed": 1,
-  "missing": 5,
+  "ok": 396,
+  "changed": 0,
+  "missing": 0,
   "skipped": 58
  }
 }
