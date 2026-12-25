@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-12-25",
-  "hash": "b394b3c3a2094122138ca09823a101400410b216ce6bc57b9b9c64e834d5d2d7"
+  "hash": "9a8f1a6eaf2ebf71d55545b0278a3c85e535346505db0c9da7a2ac2cf0973ef8"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,12 +17,12 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-12-25",
-  "hash": "4a30ef3bebd225b1b912e07a50ac1278832a5266d5b1a3e02d3db77bbc6a6770"
+  "hash": "7aea83d565f7c75eff93e0e9d7a4229ef235d86cf340f704df920947f887f3f5"
  },
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2026-12-25",
-  "hash": "132e5a3a88bdb4a96c96b62f968f26fe1b44006b821c9c94f484c28af46fecdf"
+  "hash": "15bcf4ba6d782dbc3179b63b31faa1ea29cc26c7dcc1042c51df29ed191403e4"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-25",
-  "hash": "c4f950a96178ccf2fc234b3715a8e54413df0a4ba0ac411d5eaeb9e0d0c21039"
+  "hash": "227e6a2c978aab0c2dab1feaffa36cf8a8299ea9be41e0f050bae323ab9e9f96"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-25",
-  "hash": "757f147d903b69cf93c843eac6b37f3d9da463f89bbc1d5863c82ff7f1ee5e03"
+  "hash": "be3b8e2a0d5ba095dc506cc1f17e11e8ba6d1dd7495034f9370b4b0dae170cbd"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -97,17 +97,17 @@
  "/guides/ai-movie-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-25",
-  "hash": "b4d711fc4f9a3ca49c206eafe57c7b535ea33f55cdc3dd795c9034d54c02f6e7"
+  "hash": "ad4914dae9eeaaed2a570ab890f6e38552b03b9e0f708ee3f7236742daf06ff4"
  },
  "/guides/ai-music-video-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-25",
-  "hash": "8a57f5e387401001ff92283216ab8a9e34c6be92a7ec0fea77e1a2e73ba0de3b"
+  "hash": "7c7c2f4e0dde07c8a522dbf6ef5486f7b30be301db8ab346b294f4aed2aaf630"
  },
  "/guides/ai-short-drama-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-25",
-  "hash": "99f90d99f4d9bea800f8cfcc2af45b0f6e168361b8433b6f5c0efc4db1380d39"
+  "hash": "859ff72fa87653ff2954a6db9c722d51b32d79a261550e9edd791e9ed8fad82d"
  },
  "/guides/ai-video-generator-apps/": {
   "published": "2026-11-17",
@@ -117,7 +117,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2026-12-25",
-  "hash": "a2f21bcebe928b1dee3f6dbfb461a6494b15752dca55bb2bf1184341c32377fc"
+  "hash": "68d89ac732e36c1b79ebd7703b89964a34a84bb8dcd53f7e857e1d4de5c2ef8c"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",

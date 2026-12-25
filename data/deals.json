@@ -339,6 +339,78 @@
    "ends_at": "2026-12-27T23:59:00Z"
   },
   {
+   "id": "hf-christmas-plan-annual",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "Christmas plan, annual billing, $850 to $300/mo",
+   "models": [],
+   "plans": [
+    "Christmas"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": true,
+    "first_months": null,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 65,
+   "bonus_credits": null,
+   "price_before": 850,
+   "price_after": 300,
+   "start": null,
+   "end": "2026-12-27",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "Christmas 20,000 CREDITS ... $850 $300 /mo, billed yearly Get Christmas plan 65% OFF",
+   "verified_date": "2026-12-25",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "plan_price",
+   "show_on_rows": false,
+   "notes": "Checked Dec 25, 2026, 11:33 AM ET (8:33 AM PT) on the rendered higgsfield.ai/pricing page and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true). The pricing page shows a Christmas plan card: 20,000 credits a month, \"$850\" struck through and \"$300\" \"/mo, billed yearly\", labeled \"Get Christmas plan 65% OFF\". The plans API lists plan_type christmas, annual: original_monthly_price 85000, final_monthly_price 30000, final_price 360000, discount percent_off 65, offer type christmas, state on_sale, ends_at 2026-12-28T00:00:00Z. The same API lists christmas monthly: final_price 38000, renew_price 85000, discount percent_off 55, duration once, offer ends_at 2026-12-28T00:00:00Z. The rendered page was on annual billing, so the monthly first-month price was read from the plans API, not from the monthly card. higgsfield.ai/pricing.md (\"Last updated: 2026-12-25\") does not list the Christmas plan. End: the plans API offer ends_at is Dec 28, 2026, 12:00 AM UTC (Dec 27, 2026, 7:00 PM ET (4:00 PM PT)). The banner countdown \"OFFER ENDS IN 55:27:29\" at about Dec 25, 2026, 11:32 AM ET (8:32 AM PT) points to about Dec 27, 2026, 6:59 PM ET (3:59 PM PT), the same end already recorded for the other Christmas plan-sale prices. This record uses the API offer end. The card also says \"Unlimited models for 7 days\". Prices exclude VAT and local taxes. The Christmas plan is not a VidFare catalog plan, so no rows change.",
+   "ends_at": "2026-12-28T00:00:00Z"
+  },
+  {
+   "id": "hf-christmas-plan-monthly-first",
+   "vendor": "Higgsfield",
+   "type": "plan_sale",
+   "title": "Christmas plan, monthly first month, $850 to $380",
+   "models": [],
+   "plans": [
+    "Christmas"
+   ],
+   "conditions": {
+    "new_users_only": false,
+    "annual_only": false,
+    "first_months": 1,
+    "max_resolution": null,
+    "web_only": false,
+    "code": null,
+    "standing": false
+   },
+   "percent": 55,
+   "bonus_credits": null,
+   "price_before": 850,
+   "price_after": 380,
+   "start": null,
+   "end": "2026-12-27",
+   "end_is_estimate": false,
+   "status": "live",
+   "source_url": "https://higgsfield.ai/pricing",
+   "source_kind": "pricing_page",
+   "source_quote": "plans API: Christmas monthly, original $850, first month $380, 55% off, then $850/mo",
+   "verified_date": "2026-12-25",
+   "link_url": "https://higgsfield.ai/pricing",
+   "math": "plan_price",
+   "show_on_rows": false,
+   "notes": "Checked Dec 25, 2026, 11:33 AM ET (8:33 AM PT) on the rendered higgsfield.ai/pricing page and the public plans API the page loads (fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true). The pricing page shows a Christmas plan card: 20,000 credits a month, \"$850\" struck through and \"$300\" \"/mo, billed yearly\", labeled \"Get Christmas plan 65% OFF\". The plans API lists plan_type christmas, annual: original_monthly_price 85000, final_monthly_price 30000, final_price 360000, discount percent_off 65, offer type christmas, state on_sale, ends_at 2026-12-28T00:00:00Z. The same API lists christmas monthly: final_price 38000, renew_price 85000, discount percent_off 55, duration once, offer ends_at 2026-12-28T00:00:00Z. The rendered page was on annual billing, so the monthly first-month price was read from the plans API, not from the monthly card. higgsfield.ai/pricing.md (\"Last updated: 2026-12-25\") does not list the Christmas plan. End: the plans API offer ends_at is Dec 28, 2026, 12:00 AM UTC (Dec 27, 2026, 7:00 PM ET (4:00 PM PT)). The banner countdown \"OFFER ENDS IN 55:27:29\" at about Dec 25, 2026, 11:32 AM ET (8:32 AM PT) points to about Dec 27, 2026, 6:59 PM ET (3:59 PM PT), the same end already recorded for the other Christmas plan-sale prices. This record uses the API offer end. The card also says \"Unlimited models for 7 days\". Prices exclude VAT and local taxes. The Christmas plan is not a VidFare catalog plan, so no rows change.",
+   "ends_at": "2026-12-28T00:00:00Z"
+  },
+  {
    "id": "hf-winter-gen-discounts-dec21",
    "vendor": "Higgsfield",
    "type": "percent_off",
