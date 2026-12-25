@@ -1,13 +1,13 @@
 {
- "run": "2026-12-24T20:42:51Z",
+ "run": "2026-12-25T00:07:35Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15744
+   "chars": 16611
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26878
+   "chars": 29032
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4628
+   "chars": 4626
   },
   "runway": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23627
+   "chars": 23632
   },
   "magnific": {
    "status": "fetched",
@@ -173,6 +173,18 @@
  },
  "findings": [
   {
+   "kind": "plan",
+   "id": "hf-plus-monthly",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "${N} $30",
+   "old": 59,
+   "new": 850.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (monthly)"
+  },
+  {
    "kind": "typed_sale",
    "id": "wavespeed-kling4-10",
    "status": "typed_sale_recheck_due",
@@ -274,6 +286,55 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "Video Audio MCP Agentic Studios New Community Contests Arena Learn More Pricing 70% OFF Get started THE CHRISTMAS SALE IS LIVE GET UP TO 70% OFF PREMIUM PLANS Save up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 7 1 : 5 0 : 1 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 2"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 /mo, billed yearly Get Christmas plan 65% OFF 20,000 credits / month 40,000 images Nano Banana 3 1,333 videos Seedance 2.5 4,"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "000 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Video Audio MCP Agentic Studios New Community Contests Arena Learn More Pricing 69% OFF Get started THE CHRISTMAS SALE IS LIVE GET UP TO 69% OFF PREMIUM PLANS Save up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 0 3 : 1 5 : 1 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
@@ -281,7 +342,14 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 69% on premium plans with our Christmas Sale. OFFER ENDS IN 0 7 : 2 8 : 2 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
   }
  ],
  "deal_scan": {
@@ -291,7 +359,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 20
+    "snippets": 22
    },
    {
     "id": "krea",
@@ -322,11 +390,11 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 10
  },
  "counts": {
-  "ok": 396,
-  "changed": 0,
+  "ok": 395,
+  "changed": 1,
   "missing": 0,
   "skipped": 58
  }
