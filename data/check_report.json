@@ -1,13 +1,13 @@
 {
- "run": "2026-12-25T19:25:04Z",
+ "run": "2026-12-25T20:38:15Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16611
+   "chars": 17174
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 31186
+   "chars": 29032
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,7 +35,7 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 16762
+   "chars": 16960
   },
   "rep_wan3": {
    "status": "fetched",
@@ -274,14 +274,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 2 : 3 2 : 3 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 1 : 1 9 : 1 1 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 5 : 4 7 : 5 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 2 : 3 2 : 3 7 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   }
  ],
  "deal_scan": {
