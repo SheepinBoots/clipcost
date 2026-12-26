@@ -4173,5 +4173,13 @@
   "deal": "hf-christmas-plan-annual",
   "source_url": "https://higgsfield.ai/pricing",
   "text": "Higgsfield's pricing page lists a Christmas plan: 20,000 credits a month, $300/mo billed yearly (list price $850/mo, 65% off). The plans API also lists the monthly plan at $380 for the first month, then $850/mo (55% off). The API offer ends Dec 27, 2026, 7:00 PM ET (4:00 PM PT)."
+ },
+ {
+  "date": "2026-12-26",
+  "type": "notice",
+  "platform": "fal",
+  "deal": "fal-max-growth-credits",
+  "source_url": "https://fal.ai/max-growth-credits",
+  "text": "fal lists growth credits: up to 50% back on extra H3 Max and Flux 3 Max usage in December 2026 and January 2027, compared with November. A fal banner says the offer runs until Jan 31. No opt-in needed."
  }
 ]

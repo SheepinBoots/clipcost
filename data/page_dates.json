@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2026-12-26",
-  "hash": "833c0e1528b4b897ad583c294eee64ba76c7de6e903571e5ba3cb26f794d10fd"
+  "hash": "7cc171fc546c7c877d236662b95ef875c2e52e1a7f07cddff3e801178f28a149"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -17,12 +17,12 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2026-12-26",
-  "hash": "d8d73aceaad7e288456dd263f8e476e864099fdcf111c6c3c5326f0c59700be1"
+  "hash": "66804d0f0b83e886cde33856a7849b5da774163778f2ac6cdc31612bbb8a3650"
  },
  "/changes/": {
   "published": "2026-10-20",
-  "modified": "2026-12-25",
-  "hash": "15bcf4ba6d782dbc3179b63b31faa1ea29cc26c7dcc1042c51df29ed191403e4"
+  "modified": "2026-12-26",
+  "hash": "ceeccbdf3371780537e380bd05a2b254278c699482b7cfe9acfcf33247a132b7"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -82,12 +82,12 @@
  "/deals/": {
   "published": "2026-10-20",
   "modified": "2026-12-26",
-  "hash": "c4d5887cce5080f08ebec46b091dc140fc2430bbe4146563ca256cf0025a2e6d"
+  "hash": "c610a7ac10bee1b3c7f0599d1fa819390aaf88be5015373838522e31224a84fe"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
   "modified": "2026-12-26",
-  "hash": "2de421f76d471d337b24eeb2a9b18f2b13e470bb3fb9b8cb1d797324a1e94d07"
+  "hash": "1e4fecd555b204d80b157d0ace711793fabfa2e9cb7a6a673cc52362538b0e87"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -117,7 +117,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2026-12-26",
-  "hash": "206939198fdada93ac40df61067cd60b63355823e92b77caf320c6f6e06a2c41"
+  "hash": "cb3abc67d86f0a6dee1de7c9002aa149bb65c3582f1e7a95abffa9fd951ef858"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
