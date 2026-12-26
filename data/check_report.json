@@ -1,13 +1,13 @@
 {
- "run": "2026-12-26T15:59:09Z",
+ "run": "2026-12-26T19:28:03Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16632
+   "chars": 17195
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 28772
+   "chars": 30977
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4620
+   "chars": 4627
   },
   "runway": {
    "status": "fetched",
@@ -67,7 +67,7 @@
   },
   "krea": {
    "status": "fetched",
-   "chars": 23632
+   "chars": 23631
   },
   "magnific": {
    "status": "fetched",
@@ -274,70 +274,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 2 8 : 2 9 : 2 1 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 3 1 : 5 8 : 2 4 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 1"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "arly access to advanced AI features Unlimited access and Free Generations are available on higgsfield.ai and via MCP in Claud"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": ", or Supercomputer. Prices exclude VAT and local taxes, calculated at checkout. Unlimited usage may be subject to dynamic speed adjustments during high-traffic periods."
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "655 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited Nano Banana 3 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 5 1 : 1 9 : 1 1 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 2"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "arly access to advanced AI features Unlimited models and Free Generations on plans are accessible only via higgsfield.ai and"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "s or Supercomputer. Prices exclude VAT and local taxes, calculated at checkout. Unlimited usage may be subject to dynamic speed adjustments during high-traffic periods."
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "630 of 1,200 credits Included in plan 1,200 credits / month Credit top-ups with discount 7-day unlimited Nano Banana 3 2K 7-day unlimited Seedream 5.0 Pro 2K All models"
   }
  ],
  "deal_scan": {
@@ -378,7 +322,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 10
+  "candidates": 2
  },
  "counts": {
   "ok": 396,
