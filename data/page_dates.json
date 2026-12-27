@@ -1,8 +1,8 @@
 {
  "/": {
   "published": "2026-10-20",
-  "modified": "2026-12-26",
-  "hash": "7cc171fc546c7c877d236662b95ef875c2e52e1a7f07cddff3e801178f28a149"
+  "modified": "2026-12-27",
+  "hash": "02b604acc6f375c29889482a8298766986ec6ef7452ad2a2aeaf0055ebc7f7e4"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -16,8 +16,8 @@
  },
  "/calculator/": {
   "published": "2026-10-20",
-  "modified": "2026-12-26",
-  "hash": "66804d0f0b83e886cde33856a7849b5da774163778f2ac6cdc31612bbb8a3650"
+  "modified": "2026-12-27",
+  "hash": "e37191cbafb9e927ea1a906838ee12ac732e9ac5157bc500d7c984bb1cac2e29"
  },
  "/changes/": {
   "published": "2026-10-20",
@@ -26,28 +26,28 @@
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "0682300d1734ce632c2afd1db59611d82773f8d766a9b9096304dee973be5735"
+  "modified": "2026-12-27",
+  "hash": "4ecb4107e7bd5ce40e4cdc29e0fdd7fb0f0229823b55dfe78adff7a7a6f88625"
  },
  "/compare/kling-3-0-vs-veo-3-1/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "eae4098a371cc3a55ea1da18e489c0858d9d26d6bb739710802739a05f56bfe2"
+  "modified": "2026-12-27",
+  "hash": "57cc20b167fc66570d95c050980f03fd7e5c53acd30d098a786f4e8d9154882b"
  },
  "/compare/seedance-2-5-vs-veo-3-1/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "6c00d25e61bd7335c502115a8d490ffc161a61d46f14f7790888b5f9fd16412e"
+  "modified": "2026-12-27",
+  "hash": "af0b38dfabc2d80d732b06f081779c7183b878b00ef7046c68337b97b6872e65"
  },
  "/compare/wan-3-0-vs-kling-3-0/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "bc4616a75c58c98d27d835618105ea3160efa04d76acd8327b1c0ea868b10277"
+  "modified": "2026-12-27",
+  "hash": "4915d9bd4eb68bf562aeed280c17312fc9a223a8bb2aab719b92e059d1d3f1aa"
  },
  "/compare/wan-3-0-vs-wan-3-0-prime/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "6e0eef48a483ec2f584b0da346ce536004ce93c950662cdb0d3f449df92628c0"
+  "modified": "2026-12-27",
+  "hash": "162c4c29525a7b61968db9c6eba405e6e06f189ec35952d44d4bdaa9a625dd33"
  },
  "/contact-us/": {
   "published": "2026-11-08",
@@ -61,23 +61,23 @@
  },
  "/cost/10-second/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "6f551c6e3dd9f862e6d0d57ca176f9723e17fb174276cae3a807caaf64dede9c"
+  "modified": "2026-12-27",
+  "hash": "630145e332413adf7411cf2a7f7d6cebea8008a13a0b1248aba9870a2122b09a"
  },
  "/cost/1080p/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "7fd43a3d4b835d8c465aca24240e92bca6db4663d39332601221d19a423be42a"
+  "modified": "2026-12-27",
+  "hash": "fa0162f282c3b1448b1dd1fd306daaf350c15c640c80a2b398155668ef135a68"
  },
  "/cost/30-second/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "666a847461c35086bde700a0ff8fd9046f3e281a47398708be239003101c504e"
+  "modified": "2026-12-27",
+  "hash": "4405494796321109fd94133605b459148e92991aa29852537074e91d49d37b21"
  },
  "/data/": {
   "published": "2026-11-05",
-  "modified": "2026-12-26",
-  "hash": "11d7d7db624d4cea8f1281a479169c5130cd9a3ebe06a6e39526e1b5a3efe107"
+  "modified": "2026-12-27",
+  "hash": "594f6f813df16e32454e9743a6117955eaac96905b3a5995c5a95508e5dc5d1e"
  },
  "/deals/": {
   "published": "2026-10-20",
@@ -86,8 +86,8 @@
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
-  "modified": "2026-12-26",
-  "hash": "1e4fecd555b204d80b157d0ace711793fabfa2e9cb7a6a673cc52362538b0e87"
+  "modified": "2026-12-27",
+  "hash": "014466ab03ae4592fbb655a583ce15fc9105ba7d95a44eddee28a08b4c475fbb"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -96,18 +96,18 @@
  },
  "/guides/ai-movie-generator-cost/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "987f46456b5f57da1980cb0dd4bcf961ed5746e3626fd8ba722945f3b00a61c0"
+  "modified": "2026-12-27",
+  "hash": "09b5a3b9418efd91217c0bb74e3f91f4654204d6a58c294f7d190e188eab7581"
  },
  "/guides/ai-music-video-generator-cost/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "2a24c13390e2786badf16002a631cf043645f319eb69ba166153f51ef4ea96d5"
+  "modified": "2026-12-27",
+  "hash": "5bd594b3ae53a5c26d6e32d68034eeafd265cb6793181930822e71caf41db63b"
  },
  "/guides/ai-short-drama-generator-cost/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "b4071fc2ddc010fd2103d531eae2f49745e65d3765d98220b1cdc40f557adb4b"
+  "modified": "2026-12-27",
+  "hash": "baff15174a2c77fc3b1a9e70c13fc6268c0d47f744b64170047f83710d4d4474"
  },
  "/guides/ai-video-generator-apps/": {
   "published": "2026-11-17",
@@ -116,8 +116,8 @@
  },
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
-  "modified": "2026-12-26",
-  "hash": "cb3abc67d86f0a6dee1de7c9002aa149bb65c3582f1e7a95abffa9fd951ef858"
+  "modified": "2026-12-27",
+  "hash": "dde9b12e419a5c4c0aa15dde7e01f51a00c12b8138598e1174110d46b734e205"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -126,13 +126,13 @@
  },
  "/guides/cheapest-ai-video-generator/": {
   "published": "2026-10-31",
-  "modified": "2026-12-26",
-  "hash": "93750e5e3b8e99add81998c895e235c2f20d89df811d255f56169b31ec669525"
+  "modified": "2026-12-27",
+  "hash": "95fd2a4498baf172dc4fcfd7421d80ba67c61f1b4409757b1d70875fe5e3c692"
  },
  "/guides/cheapest-happywan/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "c53abbe931ca782afb845869ab0e780c3793d1a0a215816b52e8c5ecbe4124d3"
+  "modified": "2026-12-27",
+  "hash": "1bdf6762a1b5651d4d2384dcd37a591bbbb7f6a79e67cc7c554d4a00b178dcfd"
  },
  "/guides/cheapest-kling-3-0/": {
   "published": "2026-11-17",
@@ -151,8 +151,8 @@
  },
  "/guides/cheapest-magi-2/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "ae046ee8e3f67434ce9dd17938fab7a945f43b851ff1879395ea64fb4c1ec274"
+  "modified": "2026-12-27",
+  "hash": "5460c2d6b8230f540d02c3d39dd0336ad805a1be61505a2699b7382a6d02bc48"
  },
  "/guides/cheapest-muse-video-2/": {
   "published": "2026-12-17",
@@ -161,8 +161,8 @@
  },
  "/guides/cheapest-seedance-2-5/": {
   "published": "2026-11-12",
-  "modified": "2026-12-26",
-  "hash": "a0f94e4364064f34904cd23c9319f4a40cfe80302d335664623f975f1ba0013f"
+  "modified": "2026-12-27",
+  "hash": "bf6d64d0746d3e997a93e170b7f0411034a1005c3286a22b1aec0a88d2e3d600"
  },
  "/guides/cheapest-seedance-2-6/": {
   "published": "2026-12-18",
@@ -171,13 +171,13 @@
  },
  "/guides/cheapest-wan-3-0/": {
   "published": "2026-10-31",
-  "modified": "2026-12-26",
-  "hash": "e57c2178c75830b72fd177f0bbb6a3e6f9d277fbce8cbd69c82b61bea5349da3"
+  "modified": "2026-12-27",
+  "hash": "9e62f66505576e262bd8e503144f7eb2ac229427e68ee28da3229f08e119c2cd"
  },
  "/guides/fal-ai-pricing/": {
   "published": "2026-11-17",
-  "modified": "2026-12-26",
-  "hash": "5ea15623c536f2fb57efacd11860a3bd8f57d9392c64648bb7c958f461fbbf03"
+  "modified": "2026-12-27",
+  "hash": "54f3c90449e8ed2acfb79af69b00542d06f2043691a2949f1844d1bd0b7fde41"
  },
  "/guides/free-ai-video-generator-no-sign-up/": {
   "published": "2026-11-20",
@@ -201,23 +201,23 @@
  },
  "/guides/google-flow-credits-calculator/": {
   "published": "2026-11-11",
-  "modified": "2026-12-26",
-  "hash": "4f586aaeb404d742f964edb2b2b5ef2cb15a8a541e1d7e18b5a10a0029514c93"
+  "modified": "2026-12-27",
+  "hash": "554c36bfc8da4a926c2091f3420b9810163fb5428e666976f4ea1abb690e2e86"
  },
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
-  "modified": "2026-12-26",
-  "hash": "8d7e442d4cbe35e977ebd07517673ad52d620d8935e58d5e6796aaf8233139e8"
+  "modified": "2026-12-27",
+  "hash": "d923f0e9cc8fee60efab598d4c212f4ca1b257c4cc28e555ac83f0e174d83cae"
  },
  "/guides/happywan-vs-wan-3-0/": {
   "published": "2026-12-16",
-  "modified": "2026-12-26",
-  "hash": "4dea2266ab55786d492051665bfa70d600687d655bc60433bba23f3e7ed15216"
+  "modified": "2026-12-27",
+  "hash": "3c174ee55d9fdaaea5aaac3ff2f4e7806928be6f118146ca2919253f33231fa5"
  },
  "/guides/higgsfield-alternatives/": {
   "published": "2026-11-17",
-  "modified": "2026-12-26",
-  "hash": "02ab0bc29d04473be92323e526a435d8f4392db7464946a56c2732fe5c046811"
+  "modified": "2026-12-27",
+  "hash": "40f715b65a358f66c28e50fe6f20430a8ed5bf3c5b79ec25f8d84dbc8c7a01f9"
  },
  "/guides/higgsfield-black-friday/": {
   "published": "2026-11-12",
@@ -226,8 +226,8 @@
  },
  "/guides/higgsfield-pricing/": {
   "published": "2026-11-13",
-  "modified": "2026-12-26",
-  "hash": "d68b07ba8b700682e4b9b2c1fc45e3efe7946ccdd4bb4d331cce3bec2d597f4b"
+  "modified": "2026-12-27",
+  "hash": "029247810886ac57e48b99873a185f9eddf89075b47bff183aa42b3a209e9d62"
  },
  "/guides/higgsfield-promo-code/": {
   "published": "2026-11-17",
@@ -236,18 +236,18 @@
  },
  "/guides/higgsfield-vs-kling/": {
   "published": "2026-11-17",
-  "modified": "2026-12-26",
-  "hash": "525d57b3bc5af1db4fd02a209ae4135f8e48811f989a585dc5b3c495abc9eea7"
+  "modified": "2026-12-27",
+  "hash": "b69b66351f846ae5fd4934be7d50794df99fb50f0bdc4b009c1bff7951bbda0b"
  },
  "/guides/higgsfield-vs-runway/": {
   "published": "2026-11-17",
-  "modified": "2026-12-26",
-  "hash": "ab5178b7a8c59df0c783a5336c649cb17b420d8ab9b1f8c29bcd4c688c2d662e"
+  "modified": "2026-12-27",
+  "hash": "6cba8c71c230b6bccacc6d0342ede2ead7c3a43550e646e3ba16567a22df48aa"
  },
  "/guides/is-higgsfield-worth-it/": {
   "published": "2026-10-31",
-  "modified": "2026-12-26",
-  "hash": "4924294585de323d8daed09e9858b6ee780de178353bd753fbb633fde745d2d0"
+  "modified": "2026-12-27",
+  "hash": "ea730c7b67c638d6e7f1998b198145ba57afb2f6ec58201af8186f460d6f83dc"
  },
  "/guides/is-kling-ai-free/": {
   "published": "2026-11-24",
@@ -271,8 +271,8 @@
  },
  "/guides/runway-pricing/": {
   "published": "2026-11-15",
-  "modified": "2026-12-26",
-  "hash": "f093042e31c410334493c291ac090290f836ac8c22f500aed5da0411bdd4cc2f"
+  "modified": "2026-12-27",
+  "hash": "3d980fb8601050d6a295e80bbe05c55e491be32e455d873d177f9cb53b833b19"
  },
  "/guides/seedance-2-5-unlimited/": {
   "published": "2026-11-11",
@@ -281,13 +281,13 @@
  },
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
-  "modified": "2026-12-26",
-  "hash": "23e86146d1cc85fdf5cc25c41c586f468f5a3684ad73f04658e3d2218b1cf8a6"
+  "modified": "2026-12-27",
+  "hash": "17cf17a257595b1ae85337a5e7974c0c46101a7f11ec3cb259a62c4e7e01b617"
  },
  "/guides/wan-3-0-unlimited/": {
   "published": "2026-11-12",
-  "modified": "2026-12-26",
-  "hash": "6a70176f781e9e588791b2f8b821b1cd257367ba8197984a26e2da851659f970"
+  "modified": "2026-12-27",
+  "hash": "0165629da8db741553cb8afba0902cd8aadced918b5df7c792558e2be359896f"
  },
  "/mcp/": {
   "published": "2026-11-05",
@@ -366,23 +366,23 @@
  },
  "/platforms/krea/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "7f4216453141fc6cac8dbaea2b03a9d2b04344c50eb83d5bb1aff27b1542113c"
+  "modified": "2026-12-27",
+  "hash": "1fffd75d5ca8f9616c9ad07ccfea8554a39fd3557c277318adbfee871bbc5983"
  },
  "/platforms/magnific/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "a68d619c005908711230c557c52bede083636abe8d69dd024a169a26cedcae93"
+  "modified": "2026-12-27",
+  "hash": "4be26ba4cd8c5306aec56771575ca32478e54ee86aec75f5eecb363dadb54796"
  },
  "/price-index/": {
   "published": "2026-11-20",
-  "modified": "2026-12-26",
-  "hash": "90eb98e36ff98733c30b2c81a9b132e2238b728bf2f3aa3f69c0ccd5f9474d31"
+  "modified": "2026-12-27",
+  "hash": "4be66326ecc72f080b021b688b2e97ad08c2bbec9d818766730678956b406b2b"
  },
  "/reports/": {
   "published": "2026-10-30",
-  "modified": "2026-12-26",
-  "hash": "d34925844f65262de88ea666505d837b6dce1759ee052b415e81091c73918f3e"
+  "modified": "2026-12-27",
+  "hash": "089ff3c357b5c305b3943db1c6793ba4d0839c6981db8763226266f5a46824c4"
  },
  "/reports/2026-w44/": {
   "published": "2026-10-30",
