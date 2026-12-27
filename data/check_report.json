@@ -1,13 +1,13 @@
 {
- "run": "2026-12-26T19:28:03Z",
+ "run": "2026-12-27T15:58:59Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 17195
+   "chars": 16629
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 30977
+   "chars": 30717
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -39,7 +39,7 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1613
+   "chars": 1611
   },
   "rep_seed25": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1772842
+   "chars": 1770966
   },
   "krea": {
    "status": "fetched",
@@ -274,6 +274,20 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 0 7 : 5 8 : 2 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 0"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 2 8 : 2 9 : 2 1 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
@@ -281,7 +295,7 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 3 1 : 5 8 : 2 4 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 1"
   }
  ],
  "deal_scan": {
@@ -322,7 +336,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 4
  },
  "counts": {
   "ok": 396,
