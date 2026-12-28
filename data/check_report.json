@@ -1,13 +1,13 @@
 {
- "run": "2026-12-27T19:52:06Z",
+ "run": "2026-12-28T00:06:48Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 17192
+   "chars": 16278
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26669
+   "chars": 26409
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -173,6 +173,158 @@
  },
  "findings": [
   {
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Plus ${N}/month",
+   "old": 30,
+   "new": 59.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-plus-monthly",
+   "source": "hf_plans",
+   "status": "missing",
+   "needle": "Plus Most popular For everyday AI creation ${N} $30",
+   "old": 59,
+   "new": null,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Plus (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "changed",
+   "needle": "Ultra BEST VALUE ${N}/month",
+   "old": 45,
+   "new": 129.0,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (annual)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-monthly",
+   "source": "hf_plans",
+   "status": "missing",
+   "needle": "${N} $45",
+   "old": 129,
+   "new": null,
+   "model": null,
+   "platform": "Higgsfield",
+   "variant": "Ultra (monthly)"
+  },
+  {
+   "kind": "plan",
+   "id": "hf-plus-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-global-plus-annual",
+   "ends_at": "2026-12-27T23:59:00Z",
+   "regular_checks": [
+    {
+     "needle": "Plus ${N}/month",
+     "expect": 45,
+     "status": "changed",
+     "found": 59.0
+    },
+    {
+     "needle": "Credit discount 0 270 {N} 3000",
+     "expect": 1200,
+     "status": "ok",
+     "found": 1200.0
+    }
+   ]
+  },
+  {
+   "kind": "plan",
+   "id": "hf-ultra-annual",
+   "source": "hf_plans",
+   "status": "sale_end_unconfirmed",
+   "deal": "hf-global-ultra-annual",
+   "ends_at": "2026-12-27T23:59:00Z",
+   "regular_checks": [
+    {
+     "needle": "Ultra BEST VALUE ${N}/month",
+     "expect": 90,
+     "status": "changed",
+     "found": 129.0
+    },
+    {
+     "needle": "Credit discount 0 270 1200 {N}",
+     "expect": 3000,
+     "status": "ok",
+     "found": 3000.0
+    }
+   ]
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-plus-annual",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-annual",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-6k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-9k-annual",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-plus-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-6k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-global-ultra-9k-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-christmas-plan-annual",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
+   "kind": "deal",
+   "id": "hf-christmas-plan-monthly-first",
+   "status": "deal_ended",
+   "end": "2026-12-27"
+  },
+  {
    "kind": "typed_sale",
    "id": "wavespeed-kling4-10",
    "status": "typed_sale_recheck_due",
@@ -274,6 +426,41 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "Video Audio MCP Agentic Studios New Community Contests Arena Learn More Pricing 30% OFF Get started GPT IMAGE 2.6, SEEDREAM 5.0 PRO & NANO BANANA 3 UNLIMITED SIGN UP A"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ND GET YOUR ADDITIONAL DISCOUNT Get GPT Image 2.6, Seedream 5.0 Pro & Nano Banana 3 Unlimited on Ultra plan for"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "7 days with Special 30% discount All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimit"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 30% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $59/month"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Video Audio MCP Agentic Studios New Community Contests Arena Learn More Pricing 70% OFF Get started THE CHRISTMAS SALE IS LIVE GET UP TO 70% OFF PREMIUM PLANS Save up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 0 4 : 0 5 : 2 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
@@ -281,7 +468,35 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "to 70% on premium plans with our Christmas Sale. OFFER ENDS IN 0 7 : 5 8 : 2 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Special offer expires in 0"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 /mo, billed yearly Get Christmas plan 65% OFF 20,000 credits / month 40,000 images Nano Banana 3 1,333 videos Seedance 2.5 4,"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "000 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unlimited GPT Image 2.6 2K 5 other unlimited models Availab"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
   }
  ],
  "deal_scan": {
@@ -291,7 +506,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 22
+    "snippets": 19
    },
    {
     "id": "krea",
@@ -322,12 +537,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 11
  },
  "counts": {
-  "ok": 396,
-  "changed": 0,
-  "missing": 0,
+  "ok": 392,
+  "changed": 2,
+  "missing": 2,
   "skipped": 58
  }
 }
