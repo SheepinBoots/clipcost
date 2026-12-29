@@ -4302,5 +4302,13 @@
   "new_usd_per_second": 0.12531,
   "source_url": "https://www.atlascloud.ai/pricing",
   "type": "price"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "notice",
+  "platform": "Higgsfield",
+  "deal": "hf-seedance-26-flash-50-jan3",
+  "source_url": "https://higgsfield.ai/pricing",
+  "text": "Higgsfield's up to 50% off Seedance 2.6 Flash generation price is listed again on higgsfield.ai/pricing on Dec 29, 2026. The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" It had been marked ended early on Dec 22, 2026, when that line left the banner. The page gives Jan 3 as a date only, with no clock time."
  }
 ]
