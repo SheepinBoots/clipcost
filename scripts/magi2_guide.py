@@ -82,6 +82,10 @@ API_ROWS = [
      "variant": "sand-ai/magi-2", "audio": "not stated",
      "status": "list price",
      "quote": "Pricing · Fixed API prices in USD. · Price: $0.10 per second"},
+    {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "usd": 0.0616, "kind": "api",
+     "variant": "Text or references", "audio": "audio included",
+     "status": "list price",
+     "quote": "MAGI-2 · Text · References 4–30 s Not offered Not offered $0.0616/s"},
 ]
 
 # Higgsfield web app: 2.5 credits per second (4 s = 10, 10 s = 25, 30 s = 75 credits).
@@ -192,7 +196,7 @@ def description(g):
     best = cheapest_payg()
     options = [
         f"MAGI-2 from {g['rate_money'](best['usd'])}/s (Sand.ai batch) or {g['rate_money'](cheapest_realtime()['usd'])}/s real time. "
-        f"12 sellers, credit plans and unlimited offers compared. Checked {checked_label()}.",
+        f"{len(API_ROWS)} sellers, credit plans and unlimited offers compared. Checked {checked_label()}.",
         f"MAGI-2 from {g['rate_money'](best['usd'])}/s on Sand.ai batch. APIs, credit plans and unlimited offers compared.",
     ]
     for text in options:
@@ -225,7 +229,7 @@ def render(g):
             f'<td class="num">{cost_money(r["usd"] * 10)}</td>'
             f"<td>{e(r['status'])}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">“{e(r["quote"])}” '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -267,7 +271,7 @@ def render(g):
     lead = (
         f"The lowest MAGI-2 price we found on {checked_label()} is {rate_money(best['usd'])}/s on Sand.ai's own Batch API, "
         "which runs jobs in the background with no promised finish time. "
-        f"For a clip you need now, the pay-as-you-go floor is {rate_money(rt['usd'])}/s on {len(same_rt)} sellers "
+        f"For a clip you need now, the pay-as-you-go floor is {rate_money(rt['usd'])}/s on {len(same_rt)} seller{'s' if len(same_rt) != 1 else ''} "
         f"({', '.join(same_rt)}), or {rate_money(youart['usd'])}/s on YouArt with a paid membership. "
         f"The lowest credit-plan rate is {plan_clause(best_plan)}"
         + (" (a sale price)" if best_plan.get("sale") else "")
@@ -335,7 +339,7 @@ def render(g):
         ("How do we calculate this?", (
             "Pay-as-you-go rates are the dollars per second each seller's own page states for MAGI-2 output. "
             "A credit-plan figure is plan price ÷ credits × credits per second, and it assumes every credit you pay for is used. "
-            f"MAGI-2 is not in the VidFare price catalog yet, so these figures were read from each seller's page on {checked_label()}. "
+            f"MAGI-2 is not in the VidFare price catalog yet, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -384,7 +388,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">MAGI-2 seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">MAGI-2 seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-happywan/")}">cheapest HappyWan</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -410,7 +414,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> Sand.ai 0.08 USD/s real time and 0.05 USD/s batch at 1080p; Higgsfield API USD 0.08 per second; Atlas Cloud, WaveSpeed and Runware $0.08 per second; Segmind $0.0846560847 per second; fal and Krea $0.10 per second; YouArt membership price $0.075 per second; Higgsfield web app 10 credits for 4 s, 25 for 10 s and 75 for 30 s; Creaa MAGI-2 1080P 20 credits/s, MAX $69/month for 15,000 credits, and MAGI-2 unlimited up to 15 s on Ultra at $289 or $469 a month.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> Sand.ai 0.08 USD/s real time and 0.05 USD/s batch at 1080p; Higgsfield API USD 0.08 per second; Atlas Cloud, WaveSpeed and Runware $0.08 per second; Segmind $0.0846560847 per second; fal and Krea $0.10 per second; YouArt membership price $0.075 per second; Higgsfield web app 10 credits for 4 s, 25 for 10 s and 75 for 30 s; Creaa MAGI-2 1080P 20 credits/s, MAX $69/month for 15,000 credits, and MAGI-2 unlimited up to 15 s on Ultra at $289 or $469 a month. loopling MAGI-2 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0616/s at 1080p.</p>
 <p><b>Unknown:</b> when the YouArt Unlimited event ends; YouArt's free-plan allowance for MAGI-2; refund rules for failed generations outside Atlas Cloud; whether WaveSpeed, Runware or Segmind give sign-up credits. Invented figures are not shown for those gaps.</p>
 <p><b>Checked, but MAGI-2 not ranked:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_listed)}</ul>

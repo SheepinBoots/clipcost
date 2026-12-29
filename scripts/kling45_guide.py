@@ -97,6 +97,9 @@ ROWS = [
      "variant": "Text to video; a 480p run cannot be finalized", "status": "list price",
      "quote": "480p $0.066 · 1080p $0.246 (1-second column). "
               "To move from a 480p preview to 1080p, submit a new generation at 1080p."},
+    {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "draft": 0.0295, "r1080": 0.1398, "final": None,
+     "variant": "Text or frames; the page does not list a draft-to-1080p finalization price", "status": "list price",
+     "quote": "Kling 4.5 · Text · Frames 3–45 s $0.0295/s Not offered $0.1398/s"},
 ]
 
 # Higgsfield web app, from Higgsfield's own Kling 4.5 post (the pricing page's credit table
@@ -206,7 +209,7 @@ def description(g):
     rm = g["rate_money"]
     options = [
         f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
-        f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label()}.",
+        f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label(b.get('checked') or CHECKED)}.",
         f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
     ]
     for text in options:
@@ -244,7 +247,7 @@ def render(g):
             + cell(r["r1080"]) + cell(r["draft"]) + cell(r["r1080"], MAX_S) + cell(r["draft"], MAX_S) +
             f"<td>{e(r['status'])}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])} '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -306,7 +309,7 @@ def render(g):
                          + (", as a limited-time offer with no end date. " if offer_on else ". "))
 
     lead = (
-        f"Kling 4.5 Preview came out on {LAUNCHED}. On {checked_label()} the lowest pay-as-you-go price we found is "
+        f"Kling 4.5 Preview came out on {LAUNCHED}. On {checked_label(b.get('checked') or CHECKED)} the lowest pay-as-you-go price we found is "
         f"{rate_money(b['r1080'])}/s at 1080p on {join(low1080)}, so a full {MAX_S}-second clip costs {cost_money(b['r1080'] * MAX_S)}. "
         f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. " + official_text
         + (f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r1080'])}/s at 1080p on {bp['plan']}"
@@ -385,7 +388,7 @@ def render(g):
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"A {MAX_S}-second clip cost is the rate times {MAX_S}. The draft table assumes every take is the full {MAX_S} seconds "
             "and that you finalize one draft per clip you keep. "
-            f"These figures were read from each seller's page on {checked_label()}; the list rates are also on the Kling 4.5 Preview model page and in the credit calculator. "
+            f"These figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026. The list rates are also on the Kling 4.5 Preview model page and in the credit calculator. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -434,7 +437,7 @@ def render(g):
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
 <p>{e(PREVIEW_NOTE)} <span class="small">({src(KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
-<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-0/")}">Cheapest Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -461,7 +464,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet. loopling Kling 4.5 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change on that page.</p>
 <p><b>Checked, but no Kling 4.5 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>

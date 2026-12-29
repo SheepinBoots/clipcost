@@ -97,6 +97,34 @@ ROWS = [
     {"platform": "fal", "url": FAL, "model": FULL, "res": res, "usd": fal_rate(res), "estimated": True,
      "audio": "native audio", "quote": FAL_TOKEN_QUOTE}
     for res in ("720p", "1080p", "4K")
+] + [
+    {"platform": "KreatorFlow", "checked": "2026-12-28", "url": "https://kreatorflow.ai/ai-video-api-pricing", "model": FULL, "res": res, "usd": usd,
+     "audio": "generated audio, same price",
+     "quote": "Seedance 2.6 $0.199/s $0.499/s $0.849/s"}
+    for res, usd in (("720p", 0.199), ("1080p", 0.499), ("4K", 0.849))
+] + [
+    {"platform": "KreatorFlow", "checked": "2026-12-28", "url": "https://kreatorflow.ai/seedance-api", "model": FLASH, "res": res, "usd": usd,
+     "audio": "generated audio, same price",
+     "quote": quote}
+    for res, usd, quote in (
+        ("720p", 0.0760, "Seedance 2.6 Flash, 720p $0.0760"),
+        ("1080p", 0.134, "Seedance 2.6 Flash, 1080p $0.134"),
+    )
+] + [
+    {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "model": FULL, "res": res, "usd": usd,
+     "audio": "audio included",
+     "quote": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered $0.1690/s $0.4790/s Not offered $0.7783/s"}
+    for res, usd in (("720p", 0.1690), ("1080p", 0.4790), ("4K", 0.7783))
+] + [
+    {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "model": FLASH, "res": res, "usd": usd,
+     "audio": "audio included",
+     "quote": "Seedance 2.6 Flash · Text · Frames · References · Edit · Extend 4–30 s $0.0384/s $0.0781/s $0.1571/s"}
+    for res, usd in (("720p", 0.0781), ("1080p", 0.1571))
+] + [
+    {"platform": "MuAPI", "checked": "2026-12-28", "url": "https://muapi.ai/playground/seedance-2.6-text-to-video", "model": FULL, "res": res, "usd": usd,
+     "audio": "native audio",
+     "quote": "$0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K of output video"}
+    for res, usd in (("720p", 0.38), ("1080p", 0.95), ("4K", 1.52))
 ]
 
 # Dreamina (web app) credits per second at 720p, from its Seedance 2.6 page.
@@ -194,11 +222,11 @@ def description(g):
     d = dreamina_rows(g)[0]
     options = [
         f"Seedance 2.6 from {rm(full['now'])}/s and Flash from {rm(flash['now'])}/s at 720p pay as you go; "
-        f"Dreamina credits from {rm(d['now'])}/s. Every seller and deal, checked {checked_label()}.",
+        f"Dreamina credits from {rm(d['now'])}/s. Every seller and deal, checked {timefmt.day_label(full.get('checked') or CHECKED)}.",
         f"Seedance 2.6 from {rm(full['now'])}/s and Flash from {rm(flash['now'])}/s at 720p, Dreamina credits from "
         f"{rm(d['now'])}/s: every seller and launch deal compared.",
         f"Seedance 2.6 and 2.6 Flash prices at 720p, 1080p and 4K from every seller, plus Dreamina and Higgsfield "
-        f"launch deals. Checked {checked_label()}.",
+        f"launch deals. Checked {timefmt.day_label(full.get('checked') or CHECKED)}.",
     ]
     for text in options:
         if 120 <= len(text) <= 160:
@@ -242,7 +270,7 @@ def render(g):
             f'<td class="num">{cost_money(r["now"] * CLIP_S)}</td><td class="num">{cost_money(r["now"] * MAX_S)}</td>'
             f"<td>{e(api_status(r))}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])}{e(math)} '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -283,7 +311,7 @@ def render(g):
     lead = (
         f"ByteDance's Seedance 2.6 and the cheaper Seedance 2.6 Flash are live; Dreamina announced their global launch on {LAUNCHED}. Both make "
         f"{MIN_S} to {MAX_S} second clips with sound; Seedance 2.6 goes up to 4K, Flash up to 1080p. "
-        f"On {checked_label()} the lowest pay-as-you-go price at 720p was {rate_money(full720['now'])}/s for Seedance 2.6 "
+        f"On {timefmt.day_label(full720.get('checked') or CHECKED)} the lowest pay-as-you-go price at 720p was {rate_money(full720['now'])}/s for Seedance 2.6 "
         f"({full720['platform']}) and {rate_money(flash720['now'])}/s for Flash ({flash720['platform']}). "
         f"Dreamina's {'launch ' if dre_full['launch'] else ''}credit rate goes lower if you use every credit: "
         f"{rate_money(dre_full['now'])}/s for Seedance 2.6 and {rate_money(dre_flash['now'])}/s for Flash on its "
@@ -335,7 +363,7 @@ def render(g):
             "estimated. WaveSpeed's 5% off price is used while that offer is live. A Dreamina figure is the first-year plan "
             "price ÷ 12 ÷ monthly credits × credits per second at 720p, and it assumes every credit is used. Clip costs are "
             f"the rate times {CLIP_S} or {MAX_S} seconds. Video input (edits, extensions, video references) is billed extra "
-            f"and is not priced here. These figures were read from each seller's page on {CHECKED_AT}; Seedance 2.6 (not Flash) "
+            f"and is not priced here. Earlier seller pages were read on {CHECKED_AT}; KreatorFlow, loopling and MuAPI were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Seedance 2.6 (not Flash) "
             "is also on its model page and in the credit calculator. The full method is on the about page."
         )),
     ]
@@ -380,7 +408,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/seedance-2-5-unlimited/")}">unlimited Seedance 2.5 plans</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -396,7 +424,7 @@ def render(g):
 
 <h2>4K prices (Seedance 2.6 only)</h2>
 {table("4K")}
-<p>Who each option suits: BytePlus for the lowest pay-as-you-go price straight from ByteDance; WaveSpeed or fal if you already use them for other models; a Dreamina yearly plan if you will spend its credits on Seedance; a Higgsfield plan if you want a short burst of unlimited clips up to 1080p.</p>
+<p>Who each option suits: {e(cheapest(g, FULL, "720p")["platform"])} for the lowest pay-as-you-go 720p price in this table; BytePlus if you want the rate straight from ByteDance; WaveSpeed or fal if you already use them for other models; a Dreamina yearly plan if you will spend its credits on Seedance; a Higgsfield plan if you want a short burst of unlimited clips up to 1080p.</p>
 
 <h2>{e(faqs[1][0])}</h2>
 <p>{e(a_res)}</p>
@@ -408,7 +436,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link. KreatorFlow, loopling and MuAPI were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 <p><b>Checked, but no Seedance 2.6 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>

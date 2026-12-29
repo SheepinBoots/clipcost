@@ -69,6 +69,9 @@ ROWS = [
     {"platform": "Segmind", "url": SEGMIND, "r720": 0.1661375661, "r1080": 0.2486772487, "r4k": None,
      "variant": "Reference to video, no reference videos", "status": "list price",
      "quote": "$0.1661375661 per second (720p) · $0.2486772487 per second (1080p)"},
+    {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "r720": 0.0905, "r1080": 0.1355, "r4k": None,
+     "variant": "Text, frames or references, no input video", "status": "list price",
+     "quote": "Kling 4.0 · Text · Frames · References 4–30 s Not offered $0.0905/s $0.1355/s"},
 ]
 
 # Kling 4.0 Flash: 720p only, no input video.
@@ -105,6 +108,16 @@ def checked_label(date=CHECKED):
 def cheapest(key="r720", rows=None):
     rows = [r for r in (rows or ROWS) if r.get(key) is not None]
     return min(rows, key=lambda r: (r[key], r["platform"]))
+
+
+def _next_720(best):
+    """Name the next pay-as-you-go seller after the cheapest 720p rate."""
+    rest = sorted((r for r in ROWS if r.get("r720") is not None and r["platform"] != best["platform"]),
+                  key=lambda r: (r["r720"], r["platform"]))
+    if not rest:
+        return ""
+    return f"{rest[0]['platform']} is next. "
+
 
 
 def official():
@@ -146,7 +159,7 @@ def description(g):
     b = cheapest()
     options = [
         f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go vs {g['rate_money'](official()['r720'])}/s official. "
-        f"{len(ROWS)} APIs, Higgsfield plans and Flash compared. Checked {checked_label()}.",
+        f"{len(ROWS)} APIs, Higgsfield plans and Flash compared. Checked {checked_label(b.get('checked') or CHECKED)}.",
         f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go. APIs, Higgsfield plans and Flash compared.",
     ]
     for text in options:
@@ -184,7 +197,7 @@ def render(g):
             + cell(r["r720"]) + cell(r["r1080"]) + cell(r["r4k"]) + cell(r["r720"], 30) + cell(r["r1080"], 30) +
             f"<td>{e(r['status'])}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])} '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -203,7 +216,7 @@ def render(g):
             + cell(r["r720"], plan=True) + cell(r["r1080"], plan=True) + cell(None) + cell(r["r720"], 30) + cell(r["r1080"], 30) +
             f"<td>{e(status)}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">{e(note)} '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -239,8 +252,8 @@ def render(g):
     hf = sorted(plans, key=lambda r: r["r720"])
 
     lead = (
-        f"The lowest pay-as-you-go Kling 4.0 price we found on {checked_label()} is about {rate_money(b720['r720'])}/s at 720p "
-        f"on the {' and '.join(low720)}, and about {rate_money(b1080['r1080'])}/s at 1080p on the {' and '.join(low1080)}. "
+        f"The lowest pay-as-you-go Kling 4.0 price we found on {checked_label(b720.get('checked') or CHECKED)} is about {rate_money(b720['r720'])}/s at 720p "
+        f"on {' and '.join(low720)}, and about {rate_money(b1080['r1080'])}/s at 1080p on {' and '.join(low1080)}. "
         f"That is about {save:.0%} under Kling's own API ({rate_money(off['r720'])}/s and {rate_money(off['r1080'])}/s). "
         f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r720'])}/s at 720p on {bp['plan']}"
         + (" (a sale price)" if bp["sale"] else "")
@@ -250,8 +263,8 @@ def render(g):
     )
 
     a1 = (
-        f"Pay as you go: {rate_money(b720['r720'])}/s at 720p on the {' and '.join(low720)} "
-        f"({cost_money(b720['r720'] * 30)} for a 30-second clip). " + ("WaveSpeed is next with a 10% sale, then Kie.ai. " if typed_sales.active("wavespeed-kling4-10") else "Kie.ai is next. ")
+        f"Pay as you go: {rate_money(b720['r720'])}/s at 720p on {' and '.join(low720)} "
+        f"({cost_money(b720['r720'] * 30)} for a 30-second clip). " + _next_720(b720)
         + f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p. "
         f"With a subscription: Higgsfield plans work out to "
         + "; ".join(f"{rate_money(r['r720'])}/s on {r['plan']}" for r in hf)
@@ -307,7 +320,7 @@ def render(g):
             "Pay-as-you-go rates are the dollars per second each seller's own page states for Kling 4.0 output with no input video. "
             "A credit-plan figure is plan price ÷ credits × credits per second, and it assumes every credit you pay for is used. "
             "A 30-second clip cost is the rate times 30. "
-            f"Kling 4.0 is not in the VidFare price catalog, so these figures were read from each seller's page on {checked_label()}. "
+            f"Kling 4.0 is not in the VidFare price catalog, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -339,7 +352,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/cheapest-kling-3-0/")}">Kling 3.0 cost per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -368,7 +381,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the page's wording under each row's source link.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the page's wording under each row's source link. loopling Kling 4.0 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0905/s at 720p and $0.1355/s at 1080p.</p>
 <p><b>Checked, but not ranked:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_ranked)}</ul>
 <p><b>Unknown:</b> {ws_unknown}Kling's own app credit cost for Kling 4.0. Invented figures are not shown for those gaps.</p>

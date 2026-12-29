@@ -138,8 +138,9 @@ def page_checks(errors):
                 "not stated" if edit is None else cost_money(edit)]
         if c[2:6] != want:
             errors.append(f"{r['platform']} cells are {c[2:6]}, want {want}")
-        if f"{guide.RES}, with sound" not in c[0]:
-            errors.append(f"{r['platform']} row does not say {guide.RES}, with sound")
+        want_sound = f"{guide.RES}, sound supported" if r["platform"] == "MartLLM" else f"{guide.RES}, with sound"
+        if want_sound not in c[0]:
+            errors.append(f"{r['platform']} row does not say {want_sound}")
 
     # Higgsfield links carry the affiliate tag and are marked sponsored.
     for a in re.findall(r'<a\b[^>]*href="[^"]*higgsfield\.ai[^"]*"[^>]*>', raw):
