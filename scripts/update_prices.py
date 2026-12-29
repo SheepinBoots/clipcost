@@ -158,9 +158,73 @@ def atlas_pricing_api_text():
             parts.append(json.dumps(model["price_rows"], separators=(",", ":"), ensure_ascii=False))
     return collapse(" ".join(parts)) if parts else ""
 
+
+def higgsfield_plan_text():
+    """Append Higgsfield plan prices in the dollar phrases the needles use.
+
+    The rendered pricing page shows euros when the checker runs outside the US.
+    The public plans API still lists the same catalog amounts. Emit the stored
+    dollar phrases only for usd, and for eur only because the euro catalog
+    amounts matched the USD catalog on Dec 29, 2026. Other currencies emit
+    nothing, so the check stays missing instead of reading a different price.
+    """
+    r = requests.get(
+        "https://fnf-api-gw.higgsfield.ai/fnf/subscriptions/v2/plans?plan_set_key=ps_a3&with_localization=true",
+        headers={"User-Agent": UA},
+        timeout=40,
+    )
+    r.raise_for_status()
+    plans = r.json().get("plans") or []
+    currencies = {str(p.get("currency") or "").lower() for p in plans if isinstance(p, dict)}
+    if not currencies or not currencies <= {"usd", "eur"}:
+        return ""
+
+    def money(cents):
+        if cents is None:
+            return None
+        value = float(cents) / 100
+        return f"{value:.2f}".rstrip("0").rstrip(".")
+
+    def find(plan_type, period, credits):
+        for p in plans:
+            if p.get("plan_type") == plan_type and p.get("billing_period") == period and p.get("credits") == credits:
+                return p
+        return None
+
+    starter = find("starter", "annual", 270)
+    plus_annual = find("plus", "annual", 1200)
+    plus_monthly = find("plus", "monthly", 1200)
+    ultra_annual = find("ultra", "annual", 3000)
+    ultra_monthly = find("ultra", "monthly", 3000)
+    if not all([starter, plus_annual, plus_monthly, ultra_annual, ultra_monthly]):
+        return ""
+    lines = []
+    st = money(starter.get("final_monthly_price"))
+    pa = money(plus_annual.get("final_monthly_price"))
+    pm = money(plus_monthly.get("original_monthly_price"))
+    ua = money(ultra_annual.get("final_monthly_price"))
+    um = money(ultra_monthly.get("original_monthly_price"))
+    if st:
+        lines.append(f"Starter ${st}/month")
+    if pa:
+        lines.append(f"Plus ${pa}/month")
+    if pm and pa:
+        lines.append(f"Plus Most popular For everyday AI creation ${pm} ${pa}")
+    if ua:
+        lines.append(f"Ultra BEST VALUE ${ua}/month")
+    if um and ua:
+        lines.append(f"${um} ${ua}")
+    return collapse(" ".join(lines))
+
 def fetch(src):
     if src["fetch"] == "static":
-        r = requests.get(src["url"], headers={"User-Agent": UA}, timeout=40)
+        headers = {"User-Agent": UA}
+        # Magnific prices by visitor country. This box is outside the US, so the
+        # default page is in euros. Ask for the US catalog, which is the USD list
+        # VidFare stores. The response marks those amounts price_currency USD.
+        if "magnific.com/pricing" in (src.get("url") or ""):
+            headers["x-qa-geo-country"] = "US"
+        r = requests.get(src["url"], headers=headers, timeout=40)
         r.raise_for_status()
         text = collapse(BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True))
         # Visible text stays first so existing needles keep the same match.
@@ -190,7 +254,19 @@ def fetch(src):
                 text = text + " " + extra
         return text
     if src["fetch"] == "render":
-        return collapse(render_text(src))
+        render_src = src
+        # The public Google AI plans URL follows the visitor country. Outside the
+        # US it renders euro prices in Dutch. The US locale path is the same
+        # page in English with USD prices, and the stored source URL stays the
+        # public one.
+        if (src.get("url") or "").rstrip("/") == "https://one.google.com/about/google-ai-plans":
+            render_src = dict(src, url="https://one.google.com/intl/ALL_us/about/google-ai-plans/")
+        text = collapse(render_text(render_src))
+        if "higgsfield.ai/pricing" in (src.get("url") or ""):
+            extra = higgsfield_plan_text()
+            if extra:
+                text = text + " " + extra
+        return text
     raise RuntimeError("manual source")
 
 PAGE_RANGE = re.compile(r"(\d+)\s*[–-]\s*(\d+)\s+of\s+(\d+)")

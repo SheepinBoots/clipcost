@@ -4290,5 +4290,17 @@
   "deal": "krea-christmas-yearly-2026",
   "source_url": "https://www.krea.ai/christmas",
   "text": "Krea's New Year's Sale is live on krea.ai/christmas: up to 70% off yearly plans (Max 70%, Pro 50%, Business 52%; Basic not included), plus 7 days of unlimited images and 5 or 10 free Kling 4.5 Preview and Seedance 2.6 videos for new Pro and Max subscriptions. The page says the New Year's Sale runs December 28, 2026 – January 10, 2027, Pacific Time, and its countdown ends at Jan 11, 2027, 3:00 AM ET (12:00 AM PT)."
+ },
+ {
+  "date": "2026-12-29",
+  "row": "r073",
+  "model": "seedance-2-5",
+  "platform": "Atlas Cloud",
+  "variant": "Seedance 2.5 T2V",
+  "resolution": "480p",
+  "old_usd_per_second": 0.131,
+  "new_usd_per_second": 0.12531,
+  "source_url": "https://www.atlascloud.ai/pricing",
+  "type": "price"
  }
 ]
