@@ -1,7 +1,7 @@
 {
  "id": "krea",
  "url": "https://www.krea.ai/pricing",
- "saved": "2026-12-27",
+ "saved": "2026-12-28",
  "snippets": [
   {
    "sha": "e23d43b7cfee3337",
@@ -104,20 +104,20 @@
    "text": "K 150K 200K 250K 300K 350K 400K 450K 500K Price $19.99 $24.95 Full price $24.95 20% off ~32 Seedance 2.5 videos ~400 Nano Banana 2.1 images Valid for 90 days Sign in r"
   },
   {
-   "sha": "d28a321265a78c45",
-   "text": "tion Generation counts. Settings are shown when relevant. Image concurrency 4 8 Unlimited Krea 3 ~277 images ~1,111 images ~2,222 images Krea 2 Large 277 images 1,111 im"
+   "sha": "c289378c3df73dfc",
+   "text": "on Generation counts. Settings are shown when relevant. Image concurrency 16 32 Unlimited Krea 3 ~277 images ~1,111 images ~2,222 images Krea 2 Large 277 images 1,111 im"
   },
   {
    "sha": "02c72af056d9569f",
    "text": "e Units Buy extra compute Discounts on extra compute Discounts on compute units Unlimited on selected models Rollovers on compute units High priority queues Unlimited Lo"
   },
   {
-   "sha": "5836e0c012f8b4bb",
-   "text": "on Generation counts. Settings are shown when relevant. Video concurrency 2 4 8 Unlimited Unlimited Seedance 2.5 5s, 720p, no video reference ~5 videos ~23 videos ~46 vi"
+   "sha": "8ff973dc7fa282f0",
+   "text": "Generation counts. Settings are shown when relevant. Video concurrency 8 16 32 Unlimited Unlimited Seedance 2.5 5s, 720p, no video reference ~5 videos ~23 videos ~46 vi"
   },
   {
-   "sha": "11df5995f2b2b26b",
-   "text": "on Generation counts. Settings are shown when relevant. Image concurrency 1 4 8 Unlimited Unlimited Unlimited Krea 3 ~5 images/day ~277 images ~1,111 images ~2,222 image"
+   "sha": "0f96d076ba60db00",
+   "text": "Generation counts. Settings are shown when relevant. Image concurrency 4 16 32 Unlimited Unlimited Unlimited Krea 3 ~5 images/day ~277 images ~1,111 images ~2,222 image"
   },
   {
    "sha": "1dee537c83ddefc7",
