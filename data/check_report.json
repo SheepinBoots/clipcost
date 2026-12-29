@@ -1,13 +1,13 @@
 {
- "run": "2026-12-29T16:27:09Z",
+ "run": "2026-12-29T21:51:31Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16487
+   "chars": 16555
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 28823
+   "chars": 26669
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -15,23 +15,23 @@
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 2985
+   "chars": 2477
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 3378
+   "chars": 2858
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 3358
+   "chars": 2894
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10352
+   "chars": 9830
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 13034
+   "chars": 12558
   },
   "fal_pricing": {
    "status": "fetched",
@@ -80,15 +80,15 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 3488
+   "chars": 2982
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 3503
+   "chars": 2985
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 3317
+   "chars": 2785
   },
   "gflow_credits": {
    "status": "fetched",
@@ -96,7 +96,7 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 16858
+   "chars": 16715
   },
   "byteplus_video": {
    "status": "manual",
@@ -105,7 +105,7 @@
   },
   "fal_seed26": {
    "status": "fetched",
-   "chars": 3673
+   "chars": 3192
   },
   "wave_seed26": {
    "status": "manual",
@@ -124,7 +124,7 @@
   },
   "fal_muse2": {
    "status": "fetched",
-   "chars": 3746
+   "chars": 3234
   },
   "krea_api": {
    "status": "manual",
@@ -158,7 +158,7 @@
   },
   "fal_kling45": {
    "status": "fetched",
-   "chars": 3323
+   "chars": 2809
   },
   "wave_kling45": {
    "status": "manual",
@@ -240,6 +240,48 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
+   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 0 6 : 2 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
    "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 7 : 3 0 : 4 0 Up to 50% OFF Seedance 2.6 Flash generation pric"
   },
   {
@@ -247,7 +289,35 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 7 : 3 3 : 0 7 Up to 50% OFF Seedance 2.6 Flash generation pric"
+   "snippet": "e until Jan 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter €19/month Billed annually Get Plan Plus €30/month"
   }
  ],
  "deal_scan": {
@@ -288,7 +358,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 12
  },
  "counts": {
   "ok": 396,
