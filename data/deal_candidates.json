@@ -20,8 +20,8 @@
    "id": "magnific",
    "vendor": "Magnific",
    "url": "https://www.magnific.com/pricing",
-   "status": "error",
-   "error": "HTTPSConnectionPool(host='www.magnific.com', port=443): Max retries exceeded with url: /pricing (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of pro"
+   "status": "fetched",
+   "snippets": 1
   },
   {
    "id": "runway_plans",
@@ -43,64 +43,16 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "sha": "2b4dd9e675a610f8",
-   "snippet": "o Audio MCP Agentic Studios New GPU Community Contests Arena Learn More Pricing 70% OFF Get started THE NEW YEAR SALE IS LIVE GET UP TO 70% OFF PREMIUM PLANS Save up t",
+   "sha": "4d466282e54a4169",
+   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 2 6 : 2 9 : 3 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up",
    "seen": "2026-12-30"
   },
   {
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "sha": "b71b2bb68cc0e4dd",
    "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 3 2 : 0 5 : 3 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "5f9787acedce693d",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "b8e0fe8155195548",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "7e4175987af6b764",
-   "snippet": "o Audio MCP Agentic Studios New GPU Community Contests Arena Learn More Pricing 69% OFF Get started THE NEW YEAR SALE IS LIVE GET UP TO 69% OFF PREMIUM PLANS Save up t",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "f0d3d03a8c8bed54",
-   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 0 6 : 2 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "50d25e28daa4a48d",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI",
-   "seen": "2026-12-30"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "73cde475f2b22fa7",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month",
    "seen": "2026-12-30"
   }
  ]

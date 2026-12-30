@@ -1,5 +1,5 @@
 {
- "run": "2026-12-30T15:52:18Z",
+ "run": "2026-12-30T21:28:23Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 30977
+   "chars": 28823
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -35,7 +35,7 @@
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 21370
+   "chars": 20965
   },
   "rep_wan3": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3173144
+   "chars": 3374834
   },
   "krea": {
    "status": "fetched",
@@ -176,19 +176,19 @@
   },
   "kf_seedance": {
    "status": "fetched",
-   "chars": 38489
+   "chars": 38539
   },
   "loop_pricing": {
    "status": "fetched",
-   "chars": 26863
+   "chars": 26829
   },
   "mu_seed26_t2v": {
    "status": "fetched",
-   "chars": 8244
+   "chars": 8230
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 21576
+   "chars": 21557
   },
   "genmagic_video": {
    "status": "fetched",
@@ -264,56 +264,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "o Audio MCP Agentic Studios New GPU Community Contests Arena Learn More Pricing 70% OFF Get started THE NEW YEAR SALE IS LIVE GET UP TO 70% OFF PREMIUM PLANS Save up t"
+   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 2 6 : 2 9 : 3 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
    "kind": "deal_candidate",
-   "status": "unconfirmed",
+   "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 3 2 : 0 5 : 3 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 70% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 70% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o Audio MCP Agentic Studios New GPU Community Contests Arena Learn More Pricing 69% OFF Get started THE NEW YEAR SALE IS LIVE GET UP TO 69% OFF PREMIUM PLANS Save up t"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 0 6 : 2 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $30/month"
   }
  ],
  "deal_scan": {
@@ -336,8 +294,8 @@
     "id": "magnific",
     "vendor": "Magnific",
     "url": "https://www.magnific.com/pricing",
-    "status": "error",
-    "error": "HTTPSConnectionPool(host='www.magnific.com', port=443): Max retries exceeded with url: /pricing (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of pro"
+    "status": "fetched",
+    "snippets": 1
    },
    {
     "id": "runway_plans",
@@ -354,7 +312,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 8
+  "candidates": 2
  },
  "counts": {
   "ok": 658,
