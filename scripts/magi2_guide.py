@@ -188,6 +188,12 @@ def cheapest_realtime():
 def blurb(g):
     best = cheapest_payg()
     plan = min(plan_rows(g), key=lambda r: r["usd"])
+    if plan["usd"] < best["usd"]:
+        return (
+            f"MAGI-2 costs from {g['rate_money'](plan['usd'])}/s on {plan['platform']} {plan['plan']} if every credit is used "
+            f"({plan['bill']}). Batch jobs start at {g['rate_money'](best['usd'])}/s; real-time APIs start at "
+            f"{g['rate_money'](cheapest_realtime()['usd'])}/s."
+        )
     return (
         f"The lowest MAGI-2 rate we found is {g['rate_money'](best['usd'])}/s on {best['platform']} (async batch); "
         f"real-time APIs start at {g['rate_money'](cheapest_realtime()['usd'])}/s. "
@@ -198,11 +204,19 @@ def blurb(g):
 
 def description(g):
     best = cheapest_payg()
-    options = [
-        f"MAGI-2 from {g['rate_money'](best['usd'])}/s (Sand.ai batch) or {g['rate_money'](cheapest_realtime()['usd'])}/s real time. "
-        f"{len(API_ROWS)} sellers, credit plans and unlimited offers compared. Checked {checked_label()}.",
-        f"MAGI-2 from {g['rate_money'](best['usd'])}/s on Sand.ai batch. APIs, credit plans and unlimited offers compared.",
-    ]
+    plan = min(plan_rows(g), key=lambda r: r["usd"])
+    if plan["usd"] < best["usd"]:
+        options = [
+            f"MAGI-2 from {g['rate_money'](plan['usd'])}/s on {plan['platform']} if every credit is used. "
+            f"Batch from {g['rate_money'](best['usd'])}/s. Checked {checked_label()}.",
+            f"MAGI-2 from {g['rate_money'](plan['usd'])}/s on a credit plan if every credit is used. APIs and unlimited offers compared.",
+        ]
+    else:
+        options = [
+            f"MAGI-2 from {g['rate_money'](best['usd'])}/s (Sand.ai batch) or {g['rate_money'](cheapest_realtime()['usd'])}/s real time. "
+            f"{len(API_ROWS)} sellers, credit plans and unlimited offers compared. Checked {checked_label()}.",
+            f"MAGI-2 from {g['rate_money'](best['usd'])}/s on Sand.ai batch. APIs, credit plans and unlimited offers compared.",
+        ]
     for text in options:
         if len(text) <= 160:
             return text
@@ -272,19 +286,26 @@ def render(g):
         return (f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used "
                 f"(the plan is {r['bill']}, and unused credits do not roll over)")
 
+    plan_wins = best_plan["usd"] < best["usd"]
     lead = (
-        f"The lowest MAGI-2 price we found on {checked_label()} is {rate_money(best['usd'])}/s on Sand.ai's own Batch API, "
+        (f"The cheapest MAGI-2 rate is {plan_clause(best_plan)}"
+         + (" (a sale price)" if best_plan.get("sale") else "")
+         + ". That rate needs the subscription. " if plan_wins else "")
+        + f"The lowest pay-as-you-go MAGI-2 price we found on {checked_label()} is {rate_money(best['usd'])}/s on Sand.ai's own Batch API, "
         "which runs jobs in the background with no promised finish time. "
         f"For a clip you need now, the pay-as-you-go floor is {rate_money(rt['usd'])}/s on {len(same_rt)} seller{'s' if len(same_rt) != 1 else ''} "
         f"({', '.join(same_rt)}), or {rate_money(youart['usd'])}/s on YouArt with a paid membership. "
-        f"The lowest credit-plan rate is {plan_clause(best_plan)}"
-        + (" (a sale price)" if best_plan.get("sale") else "")
-        + ". MAGI-2 only comes in 1080p, so every price here is for 1080p. "
+        + ("" if plan_wins else
+           f"The lowest credit-plan rate is {plan_clause(best_plan)}"
+           + (" (a sale price)" if best_plan.get("sale") else "")
+           + ". ")
+        + "MAGI-2 only comes in 1080p, so every price here is for 1080p. "
         "Affiliate links never change this price order."
     )
 
     a1 = (
-        f"Batch jobs: {rate_money(best['usd'])}/s on the Sand.ai Batch API ({cost_money(best['usd'] * 10)} for 10 seconds). "
+        (f"The cheapest rate is {plan_clause(best_plan)}. That rate needs the subscription. " if plan_wins else "")
+        + f"Batch jobs: {rate_money(best['usd'])}/s on the Sand.ai Batch API ({cost_money(best['usd'] * 10)} for 10 seconds). "
         f"Real time, pay as you go: {rate_money(rt['usd'])}/s on {', '.join(same_rt)} ({cost_money(rt['usd'] * 10)} for 10 seconds). "
         f"With a subscription: {rate_money(youart['usd'])}/s at YouArt's membership price, or {plan_clause(best_plan)}. "
         "Credit-plan figures assume every paid credit is used; unused credits and failed generations raise the real rate."

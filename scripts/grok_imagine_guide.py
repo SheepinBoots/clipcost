@@ -102,8 +102,11 @@ def blurb(g):
         return "Official Grok Imagine API rates, paid-plan limits, and catalog vendor prices compared."
     rate = g["rate_money"](best["usd_per_second"])
     return (
-        f"The lowest Grok Imagine rate in the catalog is {rate}/s on {best['platform']} "
-        f"({g['shown_resolution'](best)}, {best['variant']}). "
+        f"The lowest Grok Imagine rate in the catalog is {rate}/s on "
+        + (
+            " and ".join(sorted({r["platform"] for r in g["rows"] if r.get("model") == "grok-imagine" and r.get("usd_per_second") == best["usd_per_second"] and r.get("status") != "discontinued"}))
+        )
+        + f" ({g['shown_resolution'](best)}, {best['variant']}). "
         "Paid-plan video limits are a weekly usage pool, not a published credits-per-clip figure."
     )
 
@@ -252,8 +255,14 @@ def render(g):
 
     q1 = QUESTION
     a1 = (
-        f"The cheapest published rate in the catalog is {best_rate}/s on {best['platform']} "
-        f"({shown_resolution(best)}, {best['variant']}), checked {checked_pt(best.get('checked'))}. "
+        f"The cheapest published rate in the catalog is {best_rate}/s"
+        + (
+            " on "
+            + " and ".join(sorted({r["platform"] for r in rows if r["usd_per_second"] == best["usd_per_second"]}))
+            if len({r["platform"] for r in rows if r["usd_per_second"] == best["usd_per_second"]}) > 1
+            else f" on {best['platform']}"
+        )
+        + f" ({shown_resolution(best)}, {best['variant']}), checked {checked_pt(best.get('checked'))}. "
         "That is a pay-as-you-go API rate: one video costs that figure times the output length, plus any stated input charge. "
         "On paid Grok plans that include video generation, usage comes from a weekly pool shown as a percentage; "
         "the official pages do not say how many credits one video uses, so no plan dollars-per-second figure is shown."

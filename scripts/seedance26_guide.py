@@ -225,8 +225,12 @@ def blurb(g):
     rm = g["rate_money"]
     flash, full = cheapest(g, FLASH, "720p"), cheapest(g, FULL, "720p")
     d = dreamina_rows(g)[0]
-    text = (f"Seedance 2.6 costs from {rm(full['now'])}/s at 720p pay as you go ({full['platform']}), "
-            f"and Seedance 2.6 Flash from {rm(flash['now'])}/s. ")
+    if d["now"] < full["now"]:
+        text = (f"Seedance 2.6 costs from {rm(d['now'])}/s at 720p on Dreamina {d['plan']} if every credit is used. "
+                f"Pay as you go from {rm(full['now'])}/s ({full['platform']}), and Flash from {rm(flash['now'])}/s. ")
+    else:
+        text = (f"Seedance 2.6 costs from {rm(full['now'])}/s at 720p pay as you go ({full['platform']}), "
+                f"and Seedance 2.6 Flash from {rm(flash['now'])}/s. ")
     text += (f"Dreamina's {'launch ' if d['launch'] else ''}credit rate works out to {rm(d['now'])}/s on {d['plan']}, "
              "if every credit is used")
     text += ("; Higgsfield adds unlimited Seedance 2.6 windows to plans bought by Dec 20." if _deal(g, HF_UNLIMITED_DEAL) else ".")
@@ -238,8 +242,11 @@ def description(g):
     flash, full = cheapest(g, FLASH, "720p"), cheapest(g, FULL, "720p")
     d = dreamina_rows(g)[0]
     options = [
-        f"Seedance 2.6 from {rm(full['now'])}/s and Flash from {rm(flash['now'])}/s at 720p pay as you go; "
-        f"Dreamina credits from {rm(d['now'])}/s. Every seller and deal, checked {timefmt.day_label(full.get('checked') or CHECKED)}.",
+        (f"Seedance 2.6 from {rm(d['now'])}/s at 720p on Dreamina if every credit is used; pay as you go from {rm(full['now'])}/s. "
+         f"Checked {timefmt.day_label(full.get('checked') or CHECKED)}."
+         if d["now"] < full["now"] else
+         f"Seedance 2.6 from {rm(full['now'])}/s and Flash from {rm(flash['now'])}/s at 720p pay as you go; "
+         f"Dreamina credits from {rm(d['now'])}/s. Every seller and deal, checked {timefmt.day_label(full.get('checked') or CHECKED)}."),
         f"Seedance 2.6 from {rm(full['now'])}/s and Flash from {rm(flash['now'])}/s at 720p, Dreamina credits from "
         f"{rm(d['now'])}/s: every seller and launch deal compared.",
         f"Seedance 2.6 and 2.6 Flash prices at 720p, 1080p and 4K from every seller, plus Dreamina and Higgsfield "
@@ -328,7 +335,9 @@ def render(g):
     lead = (
         f"ByteDance's Seedance 2.6 and the cheaper Seedance 2.6 Flash are live; Dreamina announced their global launch on {LAUNCHED}. Both make "
         f"{MIN_S} to {MAX_S} second clips with sound; Seedance 2.6 goes up to 4K, Flash up to 1080p. "
-        f"On {timefmt.day_label(full720.get('checked') or CHECKED)} the lowest pay-as-you-go price at 720p was {rate_money(full720['now'])}/s for Seedance 2.6 "
+        + (f"The cheapest Seedance 2.6 rate at 720p is {rate_money(dre_full['now'])}/s on Dreamina {dre_full['plan']} "
+           f"if every credit is used. That rate needs the subscription. " if dre_full["now"] < full720["now"] else "")
+        + f"On {timefmt.day_label(full720.get('checked') or CHECKED)} the lowest pay-as-you-go price at 720p was {rate_money(full720['now'])}/s for Seedance 2.6 "
         f"({full720['platform']}) and {rate_money(flash720['now'])}/s for Flash ({flash720['platform']}). "
         f"Dreamina's {'launch ' if dre_full['launch'] else ''}credit rate goes lower if you use every credit: "
         f"{rate_money(dre_full['now'])}/s for Seedance 2.6 and {rate_money(dre_flash['now'])}/s for Flash on its "
@@ -337,7 +346,9 @@ def render(g):
     )
 
     a1 = (
-        f"For a few clips, pay as you go: Seedance 2.6 Flash at 720p is {rate_money(flash720['now'])}/s on {flash720['platform']} "
+        (f"The cheapest Seedance 2.6 rate at 720p is {rate_money(dre_full['now'])}/s on Dreamina {dre_full['plan']} "
+         f"if every credit is used. That rate needs the subscription. " if dre_full["now"] < full720["now"] else "")
+        + f"For a few clips, pay as you go: Seedance 2.6 Flash at 720p is {rate_money(flash720['now'])}/s on {flash720['platform']} "
         f"({cost_money(flash720['now'] * CLIP_S)} for {CLIP_S} seconds), and full Seedance 2.6 is {rate_money(full720['now'])}/s "
         f"({cost_money(full720['now'] * CLIP_S)} for {CLIP_S} seconds). "
         f"For steady use, a Dreamina yearly plan is cheaper per second if you spend its credits: "

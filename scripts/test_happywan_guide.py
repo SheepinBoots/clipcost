@@ -56,11 +56,14 @@ def main():
             if rate_money(usd) not in text:
                 errors.append(f"{r['platform']} {res} {rate_money(usd)} missing")
 
-    # The cheapest pay-as-you-go rate leads the page.
+    # The cheapest rate leads the page: a credit plan when it is lower, otherwise pay as you go.
     best = guide.cheapest_api()
     lead = re.search(r'<p class="lead">(.*?)</p>', raw, re.S)
-    if not lead or rate_money(best["usd"]) not in html.unescape(lead.group(1)):
-        errors.append(f"lead does not name the cheapest rate {rate_money(best['usd'])}")
+    lead_text = html.unescape(lead.group(1)) if lead else ""
+    if rate_money(best["usd"]) not in lead_text:
+        errors.append(f"lead does not name the cheapest pay-as-you-go rate {rate_money(best['usd'])}")
+    if "cheapest HappyWan rate" in lead_text and "if every credit is used" not in lead_text:
+        errors.append("lead names a plan pick without saying every credit must be used")
 
     # Higgsfield plan rates are plan price / credits x HappyWan credits per second.
     for pid, name in guide.HF_PLAN_IDS:
