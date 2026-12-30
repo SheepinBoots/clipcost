@@ -8,6 +8,7 @@ import variations as variations
 import weekly_report
 import analytics
 import compare_pages
+import contests_page
 import cost_pages
 import timefmt
 import schema_ld
@@ -735,7 +736,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
     body = prune_close_mid_signup(body)
     canon = SITE_URL + path
     show_reports = REPORTS_ENABLED if reports_nav is None else reports_nav
-    navs = [("/", "Prices"), ("/deals/", "Deals"), ("/calculator/", "Credit calculator"), ("/guides/", "Guides"), ("/changes/", "Price changes"), ("/data/", "Data")]
+    navs = [("/", "Prices"), ("/deals/", "Deals"), (contests_page.PATH, "Contests"), ("/calculator/", "Credit calculator"), ("/guides/", "Guides"), ("/changes/", "Price changes"), ("/data/", "Data")]
     if show_reports:
         navs.append(("/reports/", "Reports"))
     if NEWSLETTER_ENABLED:
@@ -766,7 +767,7 @@ def page(path, title, desc, body, active="", extra_head="", dest=None, reports_n
 <footer><div class="wrap"><p><b>Models:</b> {modlinks} · <a href="{root("/models/")}">All models</a></p>
 <p><b>Guides:</b> {guidelinks}</p>
 <p>Prices are copied from each vendor's own pricing page, with the date we checked. Always confirm on the vendor's page before you buy. Some links are affiliate links (<a class="disc" href="{root("/about/#disclosure")}">disclosure</a>).</p>
-<p>© {today.year} {BRAND} · Data last checked {LAST} · {f'<a href="{root("/newsletter/")}">Newsletter</a> · ' if NEWSLETTER_ENABLED else ''}<a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
+<p>© {today.year} {BRAND} · Data last checked {LAST} · {f'<a href="{root("/newsletter/")}">Newsletter</a> · ' if NEWSLETTER_ENABLED else ''}<a href="{root(contests_page.PATH)}">{contests_page.LABEL}</a> · <a href="{root("/data/")}">Price data</a> · <a href="{root("/price-index/")}">Price index</a> · <a href="{root("/advertise/")}">Advertise</a> · <a href="{root("/contact/")}">Contact</a> · <a href="https://twelve.tools">Twelve Tools</a></p></div></footer>
 {before_count}<script data-goatcounter="https://vidfare.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 {analytics.script_tag(path, root)}
@@ -2146,6 +2147,7 @@ home = f"""<h1>{e(AGENT_H1)}</h1>
 {home_takeaways()}
 {sponsor_slot("home")}
 {ending_strip()}
+<p><b>Entering an AI video contest?</b> <a href="{root(contests_page.PATH)}">See which contests are open now</a>, who can enter, and what the video costs to make.</p>
 <h2>Cheapest way to run each model, as of {timefmt.day_label(LAST)}</h2><div class="cards">{cards}</div>
 <p class="small">The lowest $/s for each model at any resolution, including temporary promos (labelled). Low-res tiers are usually the cheapest, so check the resolution.</p>
 {home_guides_html()}
@@ -3283,7 +3285,7 @@ archive_sorted = sorted(ARCHIVED, key=lambda d: d.get("end") or "", reverse=True
 archive_html = "".join(deal_card(d, archive=True) for d in archive_sorted) or "<p class='small'>No tracked deal has expired yet. Older holiday sales are on the Black Friday page, labeled 2025.</p>"
 deals_body = f"""<h1>AI video deals</h1>
 <p class="lead">Offers copied from vendor pricing pages and official accounts. Countdowns use your clock, so they stay right between daily builds. A deal with no end date is not given a guessed one. An offer that starts later is listed under Starting soon and is not a current price.</p>
-<p class="small"><a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a></p>
+<p class="small"><a href="{root("/guides/higgsfield-promo-code/")}">Higgsfield promo codes and current deals</a> · <a href="{root(contests_page.PATH)}">AI video contests open now</a></p>
 {sponsor_slot("deals", featured=True)}
 <div class="disclose"><b>Disclosure.</b> Higgsfield links on this page are affiliate links (parameter <code>fpr=rosana-6fd80f</code>) and use <code>rel="sponsored nofollow"</code>. If you sign up through them, {BRAND} may earn a commission, at no extra cost to you. Links to Krea, Magnific, Runway, fal, and other vendors are the official URLs, with no affiliate tag. Deals are listed only when the vendor's own page or official account is the source. Order is the end date, not who pays us. See the <a class="tap" href="{root("/about/#disclosure")}">full disclosure</a>.</div>
 {deals_takeaways()}
@@ -4085,6 +4087,10 @@ def write_llms():
         "",
         f"- [AI video deals]({SITE_URL}/deals/): live discounts, plan sales, promo codes, and unlimited windows, with end dates when the vendor gave one.",
         "",
+        "## Contests",
+        "",
+        contests_page.llms_line(globals()),
+        "",
         "## Guides",
         "",
         f"- [Guides]({SITE_URL}/guides/): comparisons built from the same price rows.",
@@ -4324,6 +4330,7 @@ kling_3_guide.render(globals())
 hf_promo_code_guide.render(globals())
 import price_index
 price_index.render(globals())
+contests_page.render(globals())
 try:
     CHECK_RUN = json.load(open(os.path.join(ROOT, "data", "check_report.json"))).get("run")
 except (OSError, ValueError):
@@ -4587,7 +4594,7 @@ mcp_body = f"""<h1>{e(AGENT_H1)}</h1>
 """
 page("/mcp/", MCP_TITLE, MCP_DESC, mcp_body, "", ld_script(mcp_ld))
 
-urls = ["/", "/deals/", "/deals/black-friday/", "/calculator/", "/data/", "/price-index/", "/mcp/"]
+urls = ["/", "/deals/", contests_page.PATH, "/deals/black-friday/", "/calculator/", "/data/", "/price-index/", "/mcp/"]
 urls += [path for path, _label in GUIDE_LINKS]
 urls.append("/guides/google-flow-credits-calculator/")
 if NEWSLETTER_ENABLED:

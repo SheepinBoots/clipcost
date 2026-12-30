@@ -11,6 +11,7 @@ sales (data/typed_sales.json), so each row falls back to its list price once a s
 import datetime
 import math
 
+import contests_page
 import timefmt
 import typed_sales
 import magi2_guide
@@ -460,6 +461,7 @@ def render(g):
 <p>{e(PREVIEW_NOTE)} <span class="small">({src(KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
 <p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
+{contests_page.for_model(g, "kling-4-5")}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-0/")}">Cheapest Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>
