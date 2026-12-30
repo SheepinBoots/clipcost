@@ -77,7 +77,7 @@ def blurb(g):
 def description(g):
     text = (
         "fal AI pricing versus Replicate, WaveSpeed, and Runware for the same "
-        "models, in dollars per second. Last checked Nov 24, 2026."
+        f"models, in dollars per second. Catalog prices checked {__import__('timefmt').day_label(g['LAST'])}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")

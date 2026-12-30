@@ -77,7 +77,7 @@ def description(g):
     text = (
         "AI video with no sign-up: what the 9 VidFare models require, "
         "Hugging Face’s no-account GPU quota, and a paid DeepAI route. "
-        "Checked Nov 20, 2026."
+        "Vendor pages read Nov 20, 2026."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")

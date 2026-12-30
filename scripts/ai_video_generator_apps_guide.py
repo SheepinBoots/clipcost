@@ -87,7 +87,7 @@ def blurb(g):
 def description(g):
     text = (
         "AI video generator apps: which tools have official iPhone and Android "
-        "apps, what they charge in-app, and the web price. Last checked Nov 17, 2026."
+        "apps, what they charge in-app, and the web price. App stores read Nov 17, 2026."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")
