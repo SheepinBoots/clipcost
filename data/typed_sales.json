@@ -266,6 +266,27 @@
    "source_url": "https://higgsfield.ai/pricing",
    "quote": "Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3",
    "note": "No hour stated; ends_at is the start of Jan 3 UTC so the page stops saying the discount is running once it may have ended. Extended from Dec 21 (banner rechecked Dec 22, 2026)."
+  },
+  {
+   "id": "loopling-muse-video-2-jan1",
+   "vendor": "loopling",
+   "what": "Muse Video 2, $ per second at 720p",
+   "used_in": [
+    "muse_video2_guide"
+   ],
+   "label": "price before the Jan 1 change",
+   "sale": {
+    "usd": 0.0616
+   },
+   "list": {
+    "usd": 0.08
+   },
+   "ends_at": "2027-01-01T00:00:00Z",
+   "checked": "2026-12-28",
+   "checked_when": "Dec 28, 2026, 10:15 PM ET (7:15 PM PT)",
+   "source_url": "https://loopling.ai/developers/pricing",
+   "quote": "Muse Video 2: this price holds for requests created before January 1, 2027, 00:00 UTC; requests created from then are $0.0800 a second.",
+   "note": "loopling states the change as January 1, 2027, 00:00 UTC, which is Dec 31, 2026, 7:00 PM ET (4:00 PM PT). The public model list agrees: muse-video-2 next_price from 2027-01-01T00:00:00.000Z is $0.08/s at 720p. Kling 4.5 on the same site listed $0.0295/s at 480p and $0.1398/s at 1080p on Dec 28, 2026, with no scheduled change."
   }
  ]
 }

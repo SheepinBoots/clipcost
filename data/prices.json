@@ -217,6 +217,31 @@
    "url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
    "fetch": "manual",
    "note": "Renders client-side or is not a price list the daily check reads; check by hand."
+  },
+  "kf_pricing": {
+   "name": "KreatorFlow API pricing",
+   "url": "https://kreatorflow.ai/ai-video-api-pricing",
+   "fetch": "static"
+  },
+  "kf_seedance": {
+   "name": "KreatorFlow Seedance API rate card",
+   "url": "https://kreatorflow.ai/seedance-api",
+   "fetch": "static"
+  },
+  "loop_pricing": {
+   "name": "loopling API pricing",
+   "url": "https://loopling.ai/developers/pricing",
+   "fetch": "static"
+  },
+  "mu_seed26_t2v": {
+   "name": "MuAPI Seedance 2.6 text to video",
+   "url": "https://muapi.ai/playground/seedance-2.6-text-to-video",
+   "fetch": "static"
+  },
+  "mart_muse2": {
+   "name": "MartLLM Muse Video 2",
+   "url": "https://martllm.com/models/meta-llama/muse-video-2",
+   "fetch": "static"
   }
  },
  "models": {
@@ -10318,6 +10343,1387 @@
     "input_changes_price": "not stated",
     "modifiers": "not stated"
    }
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Wan 3.0 Prime ${N}/s $0.190/s Not offered",
+     "expect": 0.09
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0-prime",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "720p",
+   "usd_per_second": 0.09,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. The pricing page lists 720p and 1080p only; it does not list a 480p rate.",
+   "id": "r253",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Wan 3.0 Prime $0.090/s ${N}/s Not offered",
+     "expect": 0.19
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0-prime",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "1080p",
+   "usd_per_second": 0.19,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. The pricing page lists 720p and 1080p only; it does not list a 480p rate.",
+   "id": "r254",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Wan 3.0 ${N}/s $0.128/s Not offered",
+     "expect": 0.0643
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "720p",
+   "usd_per_second": 0.0643,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. The pricing page lists 720p and 1080p only; it does not list a 480p rate.",
+   "id": "r255",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Wan 3.0 $0.0643/s ${N}/s Not offered",
+     "expect": 0.128
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "1080p",
+   "usd_per_second": 0.128,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. The pricing page lists 720p and 1080p only; it does not list a 480p rate.",
+   "id": "r256",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 at 480p: $0.065 per second with a $10,000 top-up (normal price ${N} per second)",
+     "expect": 0.0865
+    },
+    {
+     "needle": "Sound costs the same as a silent clip",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "480p",
+   "usd_per_second": 0.0865,
+   "source": "kf_seedance",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. List rate $0.0865/s; the $0.065/s figure is the volume price from a $10,000 top-up and is not the catalog rate. The rate-card page says Sound costs the same as a silent clip.",
+   "id": "r257",
+   "source_url": "https://kreatorflow.ai/seedance-api"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 ${N}/s $0.345/s $0.749/s",
+     "expect": 0.175
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "720p",
+   "usd_per_second": 0.175,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. Volume prices from a $10,000 top-up are lower and are not the catalog rate.",
+   "id": "r258",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 $0.175/s ${N}/s $0.749/s",
+     "expect": 0.345
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "1080p",
+   "usd_per_second": 0.345,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. Volume prices from a $10,000 top-up are lower and are not the catalog rate.",
+   "id": "r259",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 $0.175/s $0.345/s ${N}/s",
+     "expect": 0.749
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "4K",
+   "usd_per_second": 0.749,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate. Volume prices from a $10,000 top-up are lower and are not the catalog rate.",
+   "id": "r260",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 ${N}/s $0.499/s $0.849/s",
+     "expect": 0.199
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "720p",
+   "usd_per_second": 0.199,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate.",
+   "id": "r261",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 $0.199/s ${N}/s $0.849/s",
+     "expect": 0.499
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "1080p",
+   "usd_per_second": 0.499,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate.",
+   "id": "r262",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 $0.199/s $0.499/s ${N}/s",
+     "expect": 0.849
+    },
+    {
+     "needle": "List rates, without a video input",
+     "phrase": true
+    },
+    {
+     "needle": "with audio included",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text or image to video",
+   "platform": "KreatorFlow",
+   "resolution": "4K",
+   "usd_per_second": 0.849,
+   "source": "kf_pricing",
+   "note": "KreatorFlow list rate, before volume discounts. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Generated audio does not change the price. A job with video input also bills input seconds at a reduced rate.",
+   "id": "r263",
+   "source_url": "https://kreatorflow.ai/ai-video-api-pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s ${N}/s",
+     "expect": 0.0775
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "480p",
+   "usd_per_second": 0.0775,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. 480p is a draft that can be promoted to 1080p or 4K, each at its own rate.",
+   "id": "r264",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s ${N}/s",
+     "expect": 0.1745
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "720p",
+   "usd_per_second": 0.1745,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r265",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s $0.1745/s ${N}/s",
+     "expect": 0.415
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "1080p",
+   "usd_per_second": 0.415,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r266",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s $0.1745/s $0.4150/s Not offered ${N}/s",
+     "expect": 0.7035
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "4K",
+   "usd_per_second": 0.7035,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r267",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered ${N}/s",
+     "expect": 0.0535
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "720p",
+   "usd_per_second": 0.0535,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r268",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered $0.0535/s ${N}/s",
+     "expect": 0.0802
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "1080p",
+   "usd_per_second": 0.0802,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r269",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered $0.0535/s $0.0802/s Not offered ${N}/s",
+     "expect": 0.1605
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "4K",
+   "usd_per_second": 0.1605,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r270",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered ${N}/s",
+     "expect": 0.169
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v",
+     "v2v",
+     "extend"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "720p",
+   "usd_per_second": 0.169,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r271",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered $0.1690/s ${N}/s",
+     "expect": 0.479
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v",
+     "v2v",
+     "extend"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "1080p",
+   "usd_per_second": 0.479,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r272",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered $0.1690/s $0.4790/s Not offered ${N}/s",
+     "expect": 0.7783
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v",
+     "v2v",
+     "extend"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text, frames or references",
+   "platform": "loopling",
+   "resolution": "4K",
+   "usd_per_second": 0.7783,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "id": "r273",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Kling 4.5 · Text · Frames 3–45 s ${N}/s Not offered $0.1398/s",
+     "expect": 0.0295
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "kling-4-5",
+   "variant": "Text or frames",
+   "platform": "loopling",
+   "resolution": "480p",
+   "usd_per_second": 0.0295,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change. The Jan 1, 2027 change on loopling applies to Muse Video 2 only.",
+   "id": "r274",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Kling 4.5 · Text · Frames 3–45 s $0.0295/s Not offered ${N}/s",
+     "expect": 0.1398
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "kling-4-5",
+   "variant": "Text or frames",
+   "platform": "loopling",
+   "resolution": "1080p",
+   "usd_per_second": 0.1398,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change.",
+   "id": "r275",
+   "source_url": "https://loopling.ai/developers/pricing"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "Muse Video 2 · Text · First frame · References 4–30 s Not offered ${N}/s",
+     "expect": 0.0616
+    },
+    {
+     "needle": "audio included",
+     "phrase": true
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "muse-video-2",
+   "variant": "Text, first frame or references",
+   "platform": "loopling",
+   "resolution": "720p",
+   "usd_per_second": 0.0616,
+   "source": "loop_pricing",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. This $0.0616/s price holds for requests created before Dec 31, 2026, 7:00 PM ET (4:00 PM PT). Requests created from then are $0.0800/s. The site switches at that time (typed sale loopling-muse-video-2-jan1).",
+   "id": "r276",
+   "source_url": "https://loopling.ai/developers/pricing",
+   "typed_sale": "loopling-muse-video-2-jan1"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "${N}/s at 720p",
+     "expect": 0.38
+    },
+    {
+     "needle": "of output video",
+     "phrase": true
+    },
+    {
+     "needle": "native audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, no reference video",
+   "platform": "MuAPI",
+   "resolution": "720p",
+   "usd_per_second": 0.38,
+   "source": "mu_seed26_t2v",
+   "note": "Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The Seedance 2.6 page says from $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K without reference video. The text-to-video page states the same figures as the output rate: $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K. With reference or source video the rate is $0.23/s, $0.575/s and $0.92/s, charged on both the reference footage and the output. These rows are the no-reference output rates.",
+   "id": "r277",
+   "source_url": "https://muapi.ai/playground/seedance-2.6-text-to-video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "${N}/s at 1080p",
+     "expect": 0.95
+    },
+    {
+     "needle": "of output video",
+     "phrase": true
+    },
+    {
+     "needle": "native audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, no reference video",
+   "platform": "MuAPI",
+   "resolution": "1080p",
+   "usd_per_second": 0.95,
+   "source": "mu_seed26_t2v",
+   "note": "Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The Seedance 2.6 page says from $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K without reference video. The text-to-video page states the same figures as the output rate: $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K. With reference or source video the rate is $0.23/s, $0.575/s and $0.92/s, charged on both the reference footage and the output. These rows are the no-reference output rates.",
+   "id": "r278",
+   "source_url": "https://muapi.ai/playground/seedance-2.6-text-to-video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "${N}/s at 4K of output video",
+     "expect": 1.52
+    },
+    {
+     "needle": "of output video",
+     "phrase": true
+    },
+    {
+     "needle": "native audio",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": true,
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, no reference video",
+   "platform": "MuAPI",
+   "resolution": "4K",
+   "usd_per_second": 1.52,
+   "source": "mu_seed26_t2v",
+   "note": "Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The Seedance 2.6 page says from $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K without reference video. The text-to-video page states the same figures as the output rate: $0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K. With reference or source video the rate is $0.23/s, $0.575/s and $0.92/s, charged on both the reference footage and the output. These rows are the no-reference output rates.",
+   "id": "r279",
+   "source_url": "https://muapi.ai/playground/seedance-2.6-text-to-video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "from ${N} per second",
+     "expect": 0.0137
+    },
+    {
+     "needle": "MartLLM does not run this model",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v",
+     "i2v",
+     "ref2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "muse-video-2",
+   "variant": "Text, image or reference to video",
+   "platform": "MartLLM",
+   "resolution": "720p",
+   "usd_per_second": 0.0137,
+   "source": "mart_muse2",
+   "note": "Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The page headline is from $0.0137 per second. The page's Offer structured data lists 0.01365 USD per second; the visible from-price is $0.0137. MartLLM is a marketplace of third-party sellers, so the cheapest offer can change. 720p only; the page says sound is supported. Muse Video 2 always includes sound on other sellers; this page does not say the $0.0137 rate requires sound.",
+   "id": "r280",
+   "source_url": "https://martllm.com/models/meta-llama/muse-video-2"
   }
  ],
  "unverified": [

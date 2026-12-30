@@ -53,6 +53,7 @@ SELLERS = [
     ("fal", FAL_WAN3),
     ("Higgsfield API", HF_API_WAN3),
     ("Runway API", RUNWAY),
+    ("KreatorFlow", "https://kreatorflow.ai/wan-api"),
 ]
 # The fal offer end, from data/typed_sales.json (fal-happywan-50, same end as deal fal-happywan-launch-50), shown in ET (PT).
 FAL_OFFER_END = timefmt.et_pt(typed_sales.get("fal-happywan-50")["ends_at"])

@@ -14,6 +14,7 @@ import schema_ld
 import page_dates
 import guide_toc
 import platform_pages
+import typed_sales
 from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlparse, urlsplit, urlunsplit, parse_qsl, urlencode, quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -150,7 +151,18 @@ def current(r):
     if discontinued(r): return False
     if r.get("promo_until") and r["promo_until"] < TODAY: return False
     return True
-rows = [r for r in db["rows"] if current(r)]
+def apply_typed_sale(r):
+    """A catalog row tied to a typed sale shows the sale rate until ends_at, then the list rate."""
+    sid = r.get("typed_sale")
+    if not sid:
+        return r
+    figs = typed_sales.figures(sid)
+    if "usd" not in figs:
+        return r
+    out = dict(r)
+    out["usd_per_second"] = figs["usd"]
+    return out
+rows = [apply_typed_sale(r) for r in db["rows"] if current(r)]
 
 # Legacy model versions. A row marked "legacy_version" in data/prices.json is a price for an
 # older version of its model that a reseller still offers. It stays in the tables with a visible

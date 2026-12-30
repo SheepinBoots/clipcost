@@ -71,11 +71,20 @@ def main():
     s5_s = guide.PROJECTS["short5"].generations("usual") * 5
 
     # Pay-as-you-go cells, recomputed from the catalog and the typed lists.
-    hf_k4 = next(r for r in kling4_guide.ROWS if r["platform"] == "Higgsfield API")
+    # Seedance 2.5 and Kling 4.0 cheapest pay-as-you-go sellers moved on Dec 28, 2026.
+    seed_720 = min(
+        (r for r in db["rows"] if r.get("model") == "seedance-2-5" and r.get("resolution") == "720p"
+         and r.get("kind") == "api" and r.get("usd_per_second") is not None and r.get("status") != "discontinued"),
+        key=lambda r: (r["usd_per_second"], r["id"]),
+    )
+    k4_1080 = min(
+        (r for r in kling4_guide.ROWS if r.get("r1080") is not None),
+        key=lambda r: (r["r1080"], r["platform"]),
+    )
     expected = {
-        "Replicate Seedance 2.5 720p, feature": Decimal(str(row["r204"]["usd_per_second"])) * usual_s,
-        "Replicate Seedance 2.5 720p, 5-minute short": Decimal(str(row["r204"]["usd_per_second"])) * s5_s,
-        "Higgsfield API Kling 4.0 1080p, feature": Decimal(str(hf_k4["r1080"])) * usual_s,
+        f"{seed_720['platform']} Seedance 2.5 720p, feature": Decimal(str(seed_720["usd_per_second"])) * usual_s,
+        f"{seed_720['platform']} Seedance 2.5 720p, 5-minute short": Decimal(str(seed_720["usd_per_second"])) * s5_s,
+        f"{k4_1080['platform']} Kling 4.0 1080p, feature": Decimal(str(k4_1080["r1080"])) * usual_s,
         "fal Veo 3.1 sound on, feature": Decimal(str(row["r021"]["usd_per_second"])) * usual_s,
     }
     for label, money in expected.items():

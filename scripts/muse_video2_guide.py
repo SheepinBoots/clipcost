@@ -13,6 +13,7 @@ larger Ultra plans' sale prices) are shown only while the catalog's Higgsfield p
 """
 import magi2_guide
 import timefmt
+import typed_sales
 
 PATH = "/guides/cheapest-muse-video-2/"
 LABEL = "Cheapest Muse Video 2"
@@ -71,6 +72,14 @@ ROWS = [
      "variant": "Text, image or reference to video; edit; extend",
      "quote": "Pricing is based on the selected duration of the generated video. 5 s $0.45 · 10 s $0.90 · 20 s $1.80 · 30 s $2.70. "
               "Video edit: “The source and the edited clip are each billed for the same duration”"},
+    {"platform": "loopling", "url": "https://loopling.ai/developers/pricing", "checked": "2026-12-28",
+     "usd": typed_sales.figures("loopling-muse-video-2-jan1")["usd"], "input": None,
+     "variant": "Text, first frame or references",
+     "quote": "Muse Video 2 · Text · First frame · References 4–30 s Not offered $0.0616/s"},
+    {"platform": "MartLLM", "url": "https://martllm.com/models/meta-llama/muse-video-2", "checked": "2026-12-28",
+     "usd": 0.0137, "input": None,
+     "variant": "Marketplace; cheapest current offer, 720p",
+     "quote": "Muse Video 2 API costs $0.0137 / sec on MartLLM"},
 ]
 
 FAL_EDIT_QUOTE = "Your request will cost $0.08 per second of input video processed, plus $0.08 per second of video generated."
@@ -189,7 +198,7 @@ def description(g):
     b, rm = cheapest(), g["rate_money"]
     options = [
         f"Meta Muse Video 2 from {rm(b['usd'])}/s at {RES} with sound. {len(ROWS)} APIs, Higgsfield plans, "
-        f"free options and edit costs. Checked {checked_label()}.",
+        f"free options and edit costs. Checked {timefmt.day_label(b.get('checked') or CHECKED)}.",
         f"Meta Muse Video 2 from {rm(b['usd'])}/s at {RES} with sound: {len(ROWS)} APIs, Higgsfield plans, "
         "free options and what an edit costs.",
     ]
@@ -221,18 +230,25 @@ def render(g):
     def api_status(r):
         if r["platform"] == "fal" and fal_deal:
             return f"list price; a “{fal_deal['percent']}% off” banner shows no discounted rate"
+        if r["platform"] == "loopling":
+            if typed_sales.active("loopling-muse-video-2-jan1"):
+                return ("$0.0616/s until Dec 31, 2026, 7:00 PM ET (4:00 PM PT); "
+                        "then $0.080/s")
+            return "list price after the Dec 31, 2026, 7:00 PM ET (4:00 PM PT) change"
+        if r["platform"] == "MartLLM":
+            return "cheapest current marketplace offer; can change"
         return "list price"
 
     def api_tr(r):
         return (
             "<tr>"
-            f"<td>{plat_link(r['platform'], r['url'])}<div class=\"small\">{e(r['variant'])} · {e(each)}</div></td>"
+            f"<td>{plat_link(r['platform'], r['url'])}<div class=\"small\">{e(r['variant'])} · {e(RES + (', sound supported' if r['platform']=='MartLLM' else ', with sound'))}</div></td>"
             "<td>pay-as-you-go API</td>"
             f'<td class="num">{rate_money(r["usd"])}</td>'
             + money_td(r["usd"] * CLIP_S) + money_td(r["usd"] * MAX_S) + money_td(edit_cost(r)) +
             f"<td>{e(api_status(r))}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">Page lists: {e(r["quote"])} '
-            f'{src(r["url"], "pricing page")} · {e(CHECKED)}</div></details></td>'
+            f'{src(r["url"], "pricing page")} · {e(r.get("checked") or CHECKED)}</div></details></td>'
             "</tr>"
         )
 
@@ -271,7 +287,7 @@ def render(g):
 
     lead = (
         f"Meta released Muse Video 2 on {LAUNCHED}. It makes {MIN_S} to {MAX_S} second clips at {RES} with sound. "
-        f"On {checked_label()} the lowest pay-as-you-go price was {rate_money(b['usd'])}/s, on {join(low)}. "
+        f"On {timefmt.day_label(b.get('checked') or CHECKED)} the lowest pay-as-you-go price was {rate_money(b['usd'])}/s, on {join(low)}. "
         f"A {CLIP_S}-second clip costs {cost_money(b['usd'] * CLIP_S)} and a full {MAX_S}-second clip {cost_money(b['usd'] * MAX_S)}. "
         + (f"A Higgsfield credit plan goes lower if you use every credit: {_plan_rate(g, bp)}. Unused credits do not roll over. "
            if beating else
@@ -288,7 +304,8 @@ def render(g):
         f"Pay as you go: {rate_money(b['usd'])}/s on {join(low)} "
         f"({cost_money(b['usd'] * CLIP_S)} for {CLIP_S} seconds, {cost_money(b['usd'] * MAX_S)} for {MAX_S}). "
         + ("No pay-as-you-go seller we checked charges less than Meta's own API, and every rate includes sound. "
-           if meta_is_cheapest else "Every rate includes sound. ")
+           if meta_is_cheapest else
+           "MartLLM's page says sound is supported; the other rates here include sound. ")
         + (f"With a subscription, {len(beating)} Higgsfield plan{'s' if len(beating) > 1 else ''} beat{'' if len(beating) > 1 else 's'} that "
            "if every credit is used: " + "; ".join(_plan_rate(g, r) for r in beating) + ". Unused credits do not roll over. "
            if beating else
@@ -360,11 +377,11 @@ def render(g):
         ("What does Muse Video 2 cost on Higgsfield?", a_hf),
         ("How do we calculate this?", (
             f"Pay-as-you-go rates are the dollars per second each seller's own page states for Muse Video 2 output. "
-            f"Muse Video 2 renders {RES} only and always with sound, so there is one rate per seller and no separate audio charge. "
+            f"Muse Video 2 renders {RES} only. Most sellers include sound in that rate. MartLLM says sound is supported and does not say the from-price requires it. "
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"Clip costs are the rate times {CLIP_S} or {MAX_S} seconds. An edit is priced as {CLIP_S} seconds of input plus "
             f"{CLIP_S} seconds of output, where the seller states an input charge. "
-            f"These figures were read from each seller's page on {CHECKED_AT}; the same rates are on the Muse Video 2 model page and in the credit calculator. "
+            f"Earlier seller pages were read on {CHECKED_AT}; loopling and MartLLM were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The same rates are on the Muse Video 2 model page and in the credit calculator. "
             "Promotions that state no discounted rate are named but not applied. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
@@ -416,7 +433,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Muse Video 2 seller pages checked {e(CHECKED_AT)}.</p>
+<p class="small">Muse Video 2 seller pages checked {e(CHECKED_AT)}. loopling and MartLLM checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-5/")}">Cheapest Kling 4.5 Preview</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/free-ai-video-generators/")}">free AI video generators</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -441,7 +458,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rate comes from Higgsfield's own Muse post, because its pricing page does not list Muse credits yet.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rate comes from Higgsfield's own Muse post, because its pricing page does not list Muse credits yet. loopling and MartLLM were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): loopling $0.0616/s until Dec 31, 2026, 7:00 PM ET (4:00 PM PT), then $0.0800/s; MartLLM from $0.0137/s.</p>
 <p><b>Checked, but no Muse Video 2 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>
