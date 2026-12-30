@@ -66,8 +66,8 @@ def blurb(g):
 
 def description(g):
     text = (
-        "Higgsfield alternatives ranked by cost per second, including where "
-        f"Krea and Replicate are cheaper. Prices checked {checked_pt(g['LAST'])}."
+        "Higgsfield alternatives ranked by cost per second, including where Replicate "
+        f"is cheaper for Seedance 2.5. Prices checked {checked_pt(g['LAST'])}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")
