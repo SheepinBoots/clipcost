@@ -216,6 +216,48 @@ def higgsfield_plan_text():
         lines.append(f"${um} ${ua}")
     return collapse(" ".join(lines))
 
+def genmagic_video_text(raw):
+    """Turn GenMagic's public video model list into lines the price needles can match.
+
+    The API is JSON, so the visible-text pass leaves field names with underscores.
+    These lines restate each published per-second rate, including a separate
+    with-audio rate when that rate differs.
+    """
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return ""
+    lines = ["GenMagic video prices, USD per second"]
+    for model in data.get("data") or []:
+        if not isinstance(model, dict):
+            continue
+        pricing = model.get("pricing") or {}
+        video = pricing.get("video") or {}
+        mid = model.get("id") or ""
+        silent = video.get("usd_per_second") or {}
+        voiced = video.get("usd_per_second_with_audio") or {}
+        if not isinstance(silent, dict):
+            continue
+        split = isinstance(voiced, dict) and voiced and voiced != silent
+        for res, usd in silent.items():
+            if split:
+                lines.append(f"{mid} {res} without audio ${usd} per second")
+            elif video.get("audio_always") or video.get("audio_supported"):
+                lines.append(f"{mid} {res} with audio ${usd} per second")
+            else:
+                lines.append(f"{mid} {res} audio not stated ${usd} per second")
+        if split:
+            for res, usd in voiced.items():
+                lines.append(f"{mid} {res} with audio ${usd} per second")
+        caps = model.get("capabilities") or {}
+        if caps.get("text_to_video"):
+            lines.append(f"{mid} text_to_video")
+        durations = video.get("durations_seconds") or []
+        if durations:
+            lines.append(f"{mid} {durations[0]} to {durations[-1]} seconds")
+    return collapse(" ".join(lines))
+
+
 def fetch(src):
     if src["fetch"] == "static":
         headers = {"User-Agent": UA}
@@ -250,6 +292,10 @@ def fetch(src):
                 text = text + " " + extra
         if src.get("paginate"):
             extra = later_pages_text(src, text)
+            if extra:
+                text = text + " " + extra
+        if "genmagic.co/api/v1/models" in (src.get("url") or ""):
+            extra = genmagic_video_text(r.text)
             if extra:
                 text = text + " " + extra
         return text

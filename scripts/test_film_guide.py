@@ -81,11 +81,17 @@ def main():
         (r for r in kling4_guide.ROWS if r.get("r1080") is not None),
         key=lambda r: (r["r1080"], r["platform"]),
     )
+    veo_sound = min(
+        (r for r in db["rows"] if r.get("model") == "veo-3-1" and r.get("kind") == "api"
+         and r.get("usd_per_second") is not None and r.get("status") != "discontinued"
+         and r.get("audio") is not False and "fast" not in (r.get("variant") or "").lower()),
+        key=lambda r: (r["usd_per_second"], r["id"]),
+    )
     expected = {
         f"{seed_720['platform']} Seedance 2.5 720p, feature": Decimal(str(seed_720["usd_per_second"])) * usual_s,
         f"{seed_720['platform']} Seedance 2.5 720p, 5-minute short": Decimal(str(seed_720["usd_per_second"])) * s5_s,
         f"{k4_1080['platform']} Kling 4.0 1080p, feature": Decimal(str(k4_1080["r1080"])) * usual_s,
-        "fal Veo 3.1 sound on, feature": Decimal(str(row["r021"]["usd_per_second"])) * usual_s,
+        f"{veo_sound['platform']} Veo 3.1 sound on, feature": Decimal(str(veo_sound["usd_per_second"])) * usual_s,
     }
     for label, money in expected.items():
         if cost_money(money) not in text:

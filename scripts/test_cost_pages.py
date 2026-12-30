@@ -86,6 +86,14 @@ def stated_cap(r):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def model_cap(slug):
+    """One stated cap, else the config fallback. Disagreeing stated caps do not pick a winner."""
+    stated = sorted({stated_cap(r) for r in cur if r["model"] == slug and stated_cap(r) is not None})
+    if len(stated) == 1:
+        return stated[0]
+    return cost.CAPS.get(slug)
+
+
 cur = [r for r in db["rows"] if live(r)]
 models = db["models"]
 
@@ -151,7 +159,7 @@ for pg in cost.COST_PAGES:
         groups = [(tab, expect)]
         if pg.get("split_multi"):
             def cap_of(slug, best):
-                return stated_cap(best) or next((stated_cap(r) for r in cur if r["model"] == slug and stated_cap(r)), None) or cost.CAPS.get(slug)
+                return stated_cap(best) or model_cap(slug)
             multi = [x for x in expect if cap_of(x[2], x[3]) and cap_of(x[2], x[3]) < secs]
             single = [x for x in expect if x not in multi]
             mtab = page.find(f'<table id="cost-{res.lower()}-multi">')
@@ -184,7 +192,7 @@ for pg in cost.COST_PAGES:
               check((f"{n} clips" in cell) == (n > 1), f"{path}: {res} {mname} clip count")
               if cap and cap < secs:
                   check("†" in cell, f"{path}: {res} {mname} capped below {secs}s without a footnote mark")
-              if pg.get("split_multi") and not (stated_cap(best) or next((stated_cap(r) for r in cur if r["model"] == slug and stated_cap(r)), None) or cost.CAPS.get(slug)):
+              if pg.get("split_multi") and not (stated_cap(best) or model_cap(slug)):
                   check("‡" in cell and f"‡ Our price data does not state the longest single clip for {mname}." in body,
                         f"{path}: {res} {mname} has no known cap but no ‡ footnote")
               price = text(re.search(r'data-label="\$/s">(.*?)</td>', tr, re.S).group(1))
@@ -244,7 +252,7 @@ for pg in cost.COST_PAGES:
                     shown.append(best)
     # Footnotes for every shown model capped below the clip length.
     for slug in {r["model"] for r in shown}:
-        cap = next((stated_cap(r) for r in cur if r["model"] == slug and stated_cap(r)), None) or cost.CAPS.get(slug)
+        cap = model_cap(slug)
         if cap and cap < secs:
             check(f"† {models[slug]['name']} makes clips of up to {cap:g} seconds" in body, f"{path}: no cap footnote for {slug}")
     lead = re.search(r'<p class="lead">(.*?)</p>', page, re.S)

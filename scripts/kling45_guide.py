@@ -100,6 +100,9 @@ ROWS = [
     {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "draft": 0.0295, "r1080": 0.1398, "final": None,
      "variant": "Text or frames; the page does not list a draft-to-1080p finalization price", "status": "list price",
      "quote": "Kling 4.5 · Text · Frames 3–45 s $0.0295/s Not offered $0.1398/s"},
+    {"platform": "GenMagic", "checked": "2026-12-29", "url": "https://genmagic.co/api/v1/models?category=video", "draft": 0.0672, "r1080": 0.26865, "final": None,
+     "variant": "Kling 4.5 Preview; the list does not state a draft-to-1080p finalization price", "status": "list price",
+     "quote": "\"id\":\"kwaivgi/kling-v4.5-preview\" … \"usd_per_second\":{\"480p\":0.0672,\"1080p\":0.26865}"},
 ]
 
 # Higgsfield web app, from Higgsfield's own Kling 4.5 post (the pricing page's credit table
@@ -388,7 +391,7 @@ def render(g):
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"A {MAX_S}-second clip cost is the rate times {MAX_S}. The draft table assumes every take is the full {MAX_S} seconds "
             "and that you finalize one draft per clip you keep. "
-            f"These figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026. The list rates are also on the Kling 4.5 Preview model page and in the credit calculator. "
+            f"These figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026; GenMagic was read on Dec 29, 2026. The list rates are also on the Kling 4.5 Preview model page and in the credit calculator. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -437,7 +440,7 @@ def render(g):
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
 <p>{e(PREVIEW_NOTE)} <span class="small">({src(KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
-<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-0/")}">Cheapest Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -464,7 +467,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet. loopling Kling 4.5 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change on that page.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet. loopling Kling 4.5 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change on that page. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Kling 4.5 Preview, the same model name as this guide, $0.0672/s at 480p and $0.26865/s at 1080p, audio always included, clips from 3 to 45 seconds. The list does not state a price to finalize a 480p draft.</p>
 <p><b>Checked, but no Kling 4.5 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>

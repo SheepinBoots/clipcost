@@ -3551,11 +3551,11 @@
   },
   {
    "date": "2026-12-28",
-   "catalog": "1d2060f",
+   "catalog": "0151130",
    "tiers": {
     "any": {
      "models_priced": 12,
-     "median_usd_per_second": 0.026,
+     "median_usd_per_second": 0.035625,
      "cheapest_usd_per_second": 0.01125,
      "cheapest_model": "wan-3-0",
      "cheapest_platform": "Higgsfield",
@@ -3574,15 +3574,15 @@
     "720p": {
      "models_priced": 9,
      "median_usd_per_second": 0.04125,
-     "cheapest_usd_per_second": 0.0137,
-     "cheapest_model": "muse-video-2",
-     "cheapest_platform": "MartLLM",
+     "cheapest_usd_per_second": 0.0225,
+     "cheapest_model": "wan-3-0",
+     "cheapest_platform": "Higgsfield",
      "cheapest_resolution": "720p",
-     "cheapest_row_id": "r280"
+     "cheapest_row_id": "r101"
     },
     "1080p": {
      "models_priced": 9,
-     "median_usd_per_second": 0.0825,
+     "median_usd_per_second": 0.104,
      "cheapest_usd_per_second": 0.02625,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
@@ -3590,8 +3590,8 @@
      "cheapest_row_id": "r115"
     },
     "4k": {
-     "models_priced": 5,
-     "median_usd_per_second": 0.4,
+     "models_priced": 4,
+     "median_usd_per_second": 0.3045,
      "cheapest_usd_per_second": 0.09,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
@@ -3623,8 +3623,8 @@
      "cheapest_row_id": "r096"
     },
     "720p": {
-     "models_priced": 9,
-     "median_usd_per_second": 0.04125,
+     "models_priced": 10,
+     "median_usd_per_second": 0.043125,
      "cheapest_usd_per_second": 0.0137,
      "cheapest_model": "muse-video-2",
      "cheapest_platform": "MartLLM",
@@ -3632,8 +3632,8 @@
      "cheapest_row_id": "r280"
     },
     "1080p": {
-     "models_priced": 9,
-     "median_usd_per_second": 0.0825,
+     "models_priced": 10,
+     "median_usd_per_second": 0.08135,
      "cheapest_usd_per_second": 0.02625,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
@@ -3642,7 +3642,7 @@
     },
     "4k": {
      "models_priced": 5,
-     "median_usd_per_second": 0.4,
+     "median_usd_per_second": 0.375,
      "cheapest_usd_per_second": 0.09,
      "cheapest_model": "kling-3-0",
      "cheapest_platform": "Higgsfield",
@@ -10197,10 +10197,10 @@
    "date": "2026-12-28",
    "model": "seedance-2-5",
    "model_name": "Seedance 2.5",
-   "usd_per_second": 0.0775,
-   "platform": "loopling",
+   "usd_per_second": 0.1028,
+   "platform": "Replicate",
    "resolution": "480p",
-   "row_id": "r264",
+   "row_id": "r202",
    "status": "verified"
   },
   {
@@ -10247,11 +10247,11 @@
    "date": "2026-12-28",
    "model": "gemini-omni-flash",
    "model_name": "Gemini Omni Flash 1.2",
-   "usd_per_second": 0.0535,
-   "platform": "loopling",
+   "usd_per_second": 0.07,
+   "platform": "Google Gemini API",
    "resolution": "720p",
-   "row_id": "r268",
-   "status": "verified"
+   "row_id": "r199",
+   "status": "estimate"
   },
   {
    "date": "2026-12-28",
@@ -10267,20 +10267,20 @@
    "date": "2026-12-28",
    "model": "muse-video-2",
    "model_name": "Muse Video 2",
-   "usd_per_second": 0.0137,
-   "platform": "MartLLM",
+   "usd_per_second": 0.04125,
+   "platform": "Higgsfield",
    "resolution": "720p",
-   "row_id": "r280",
+   "row_id": "r233",
    "status": "verified"
   },
   {
    "date": "2026-12-28",
    "model": "kling-4-5",
    "model_name": "Kling 4.5 Preview",
-   "usd_per_second": 0.0295,
-   "platform": "loopling",
+   "usd_per_second": 0.03,
+   "platform": "Higgsfield",
    "resolution": "480p",
-   "row_id": "r274",
+   "row_id": "r249",
    "status": "verified"
   },
   {
@@ -10327,11 +10327,11 @@
    "date": "2026-12-29",
    "model": "veo-3-1",
    "model_name": "Veo 3.1",
-   "usd_per_second": 0.06,
-   "platform": "Higgsfield",
+   "usd_per_second": 0.045,
+   "platform": "GenMagic",
    "resolution": "720p",
-   "row_id": "r127",
-   "status": "estimate"
+   "row_id": "r302",
+   "status": "verified"
   },
   {
    "date": "2026-12-29",

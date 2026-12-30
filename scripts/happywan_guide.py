@@ -73,6 +73,10 @@ API_ROWS = [
      "rates": {"480p": 0.0385, "720p": 0.077, "1080p": 0.154}, "list": None,
      "audio": "audio included", "status": "list price", "checked": "2026-12-28",
      "quote": "HappyWan · Text · Frames · References · Edit 2–45 s $0.0385/s $0.0770/s $0.1540/s"},
+    {"platform": "GenMagic", "url": "https://genmagic.co/api/v1/models?category=video", "variant": "Text to video",
+     "rates": {"480p": 0.075, "720p": 0.15, "1080p": 0.3}, "list": None,
+     "audio": "audio included", "status": "list price", "checked": "2026-12-29",
+     "quote": "\"id\":\"alibaba/happywan\" … \"usd_per_second\":{\"480p\":0.075,\"720p\":0.15,\"1080p\":0.3}"},
 ]
 
 # HappyWan Prime, the faster edition. Output dollars per second; input video is extra where stated.
@@ -95,6 +99,11 @@ PRIME_ROWS = [
      "input": "sound included; page does not list a separate input-video rate",
      "checked": "2026-12-28",
      "quote": "API price a second at 480p / 720p / 1080p: HappyWan $0.0495 / $0.062 / $0.099, Prime $0.085 / $0.12 / $0.139."},
+    {"platform": "GenMagic", "url": "https://genmagic.co/api/v1/models?category=video", "variant": "Text to video",
+     "rates": {"480p": 0.102, "720p": 0.21, "1080p": 0.42},
+     "input": "audio included; the list also offers 4K at $0.765/s, which this guide does not rank",
+     "checked": "2026-12-29",
+     "quote": "\"id\":\"alibaba/happywan-prime\" … \"usd_per_second\":{\"480p\":0.102,\"720p\":0.21,\"1080p\":0.42,\"4K\":0.765}"},
 ]
 
 # Higgsfield web-app credits per 5-second clip (higgsfield.ai/pricing, Compare features table).
@@ -226,7 +235,7 @@ def description(g):
     best = cheapest_api()
     options = [
         f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). "
-        f"fal, Higgsfield, Atlas, WaveSpeed, Runway, KreatorFlow, loopling and Magnific compared. Checked {checked_label(best.get('checked') or CHECKED)}.",
+        f"fal, Higgsfield, Atlas, WaveSpeed, Runway, KreatorFlow, loopling, GenMagic and Magnific compared. Checked {checked_label(best.get('checked') or CHECKED)}.",
         f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). APIs, credit plans and free videos compared.",
     ]
     for text in options:
@@ -330,7 +339,7 @@ def render(g):
         f"on {best['platform']} at {best['res']}"
         + (f", a launch discount on a list price of {rate_money(best['list'][best['res']])}/s. " if best.get('list') else ". ")
         + f"Credit plans go lower only if you use every credit: at {best_plan['res']}, {plan_clause(best_plan)}. "
-        "fal, Higgsfield, Atlas, WaveSpeed and Runway still list about $0.05 / $0.10 / $0.20 per second; KreatorFlow and loopling list lower rates. "
+        "fal, Higgsfield, Atlas, WaveSpeed and Runway still list about $0.05 / $0.10 / $0.20 per second; KreatorFlow and loopling list lower rates. GenMagic lists $0.075 / $0.15 / $0.30. "
         "No seller we checked offers unlimited HappyWan, but fal and Higgsfield give a few free videos. "
         "Affiliate links never change this price order."
     )
@@ -340,7 +349,7 @@ def render(g):
         f"({best['status']}). On a credit plan: {plan_clause(best_plan)}, at {best_plan['res']}. "
         "Credit-plan figures assume every paid credit is used; unused credits, failed generations and input video "
         "all raise the real rate. HappyWan is also called Wan 4.0, and fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, "
-        "KreatorFlow, loopling and Magnific all sell it."
+        "KreatorFlow, loopling, GenMagic and Magnific all sell it."
     )
     a2_parts = []
     for res in RES_ORDER:
@@ -367,7 +376,7 @@ def render(g):
         "Plan credits also cover other models, so this counts the whole plan price against HappyWan."
     )
     a4 = (
-        "No. None of the pages we checked (fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, KreatorFlow, loopling, Magnific) lists an unlimited "
+        "No. None of the pages we checked (fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, KreatorFlow, loopling, GenMagic, Magnific) lists an unlimited "
         "HappyWan window. The free options are small: fal gives 2 free HappyWan videos at 480p to signed-in users in launch "
         "week (from December 7) and up to 250 at 720p to anyone on a fal plan by December 21, to use by January 31, in fal "
         "Agent only. Higgsfield plans list Happy Wan 1080p free generations: 4 on annual plans and 2 on monthly plans, on "
@@ -382,7 +391,7 @@ def render(g):
             "Pay-as-you-go rates are the dollars per second each seller's own page states for HappyWan output, "
             "or a credit count per second times the credit price the page states (Runway). A credit-plan figure is plan "
             "price ÷ credits × credits per clip ÷ seconds, and it assumes every credit you pay for is used. "
-            f"HappyWan is not in the VidFare price catalog yet, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; KreatorFlow and loopling were read on Dec 28, 2026. "
+            f"HappyWan is not in the VidFare price catalog yet, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; KreatorFlow and loopling were read on Dec 28, 2026; GenMagic was read on Dec 29, 2026. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -439,7 +448,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">HappyWan seller pages checked {e(CHECKED_AT)}. KreatorFlow and loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
+<p class="small">HappyWan seller pages checked {e(CHECKED_AT)}. KreatorFlow and loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/happywan-vs-wan-3-0/")}">HappyWan vs Wan 3.0</a> · <a href="{root("/guides/cheapest-wan-3-0/")}">cheapest Wan 3.0</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal AI pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -475,7 +484,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> fal $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p, with a 50% off offer until January 14, 2027 at 00:00 UTC; Higgsfield API $0.05 / $0.10 / $0.20 for HappyWan and $0.068 / $0.14 / $0.28 output for HappyWan Prime; Atlas Cloud $0.045 / $0.09 / $0.18 (10% launch discount on $0.05 / $0.10 / $0.20) and Prime $0.068 / $0.14 / $0.28 (re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT): now $0.0646 / $0.133 / $0.266, 5% off); WaveSpeed text to video $0.0475 / $0.095 / $0.19 (5% off $0.05 / $0.10 / $0.20); Runway 5 / 10 / 20 credits per second for happywan and 6.8 / 14 / 28 for happywan_prime at $0.01 per credit; Higgsfield web app Happy Wan 10 credits per 5 s at 720p and 20 at 1080p, Happy Wan Prime 15 and 32.5; Magnific HappyWan 720p 280 credits per 2 s and HappyWan Prime 1080p 880 credits per 2 s, with annual plans of $14.50 / $33.75 / $82.50 a month for 240K / 600K / 1.5M credits a year. KreatorFlow and loopling were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): KreatorFlow HappyWan $0.0495 / $0.062 / $0.099 and HappyWan Prime $0.085 / $0.12 / $0.139 at 480p / 720p / 1080p; loopling HappyWan $0.0385 / $0.077 / $0.154.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> fal $0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p, with a 50% off offer until January 14, 2027 at 00:00 UTC; Higgsfield API $0.05 / $0.10 / $0.20 for HappyWan and $0.068 / $0.14 / $0.28 output for HappyWan Prime; Atlas Cloud $0.045 / $0.09 / $0.18 (10% launch discount on $0.05 / $0.10 / $0.20) and Prime $0.068 / $0.14 / $0.28 (re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT): now $0.0646 / $0.133 / $0.266, 5% off); WaveSpeed text to video $0.0475 / $0.095 / $0.19 (5% off $0.05 / $0.10 / $0.20); Runway 5 / 10 / 20 credits per second for happywan and 6.8 / 14 / 28 for happywan_prime at $0.01 per credit; Higgsfield web app Happy Wan 10 credits per 5 s at 720p and 20 at 1080p, Happy Wan Prime 15 and 32.5; Magnific HappyWan 720p 280 credits per 2 s and HappyWan Prime 1080p 880 credits per 2 s, with annual plans of $14.50 / $33.75 / $82.50 a month for 240K / 600K / 1.5M credits a year. KreatorFlow and loopling were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): KreatorFlow HappyWan $0.0495 / $0.062 / $0.099 and HappyWan Prime $0.085 / $0.12 / $0.139 at 480p / 720p / 1080p; loopling HappyWan $0.0385 / $0.077 / $0.154. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): HappyWan $0.075 / $0.15 / $0.30 and HappyWan Prime $0.102 / $0.21 / $0.42 at 480p / 720p / 1080p, audio included. Prime also lists 4K at $0.765/s, which this guide does not rank.</p>
 <p><b>Unknown:</b> whether fal's listed rate already includes its 50% offer; end dates for the Atlas Cloud and WaveSpeed discounts; a refund rule for failed generations; Higgsfield and Magnific HappyWan at 480p, and Magnific standard HappyWan at 1080p. Invented figures are not shown for those gaps.</p>
 <p><b>Checked, but HappyWan not listed:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_listed)}</ul>
