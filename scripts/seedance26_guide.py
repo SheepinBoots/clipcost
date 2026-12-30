@@ -11,6 +11,7 @@ unlimited window, Higgsfield's unlimited window (buy until Dec 20) and WaveSpeed
 text drops off the page once the record says the deal may have ended. When Dreamina's launch rate
 ends, its rows fall back to the regular credit rate the same page states.
 """
+import contests_page
 import magi2_guide
 import timefmt
 
@@ -438,6 +439,7 @@ def render(g):
 <p class="lead">{e(lead)}</p>
 <p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
+{contests_page.for_model(g, "seedance-2-6")}
 <p>Related: <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/seedance-2-5-unlimited/")}">unlimited Seedance 2.5 plans</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>

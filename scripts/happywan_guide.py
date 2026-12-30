@@ -8,6 +8,7 @@ data/prices.json (the plans the daily check keeps current); only the HappyWan
 credit counts per clip are typed in here. Credit-plan dollars per second are plan
 price / credits x credits per second, and assume every paid credit is used.
 """
+import contests_page
 import deal_copy
 import plan_spend
 import timefmt
@@ -488,6 +489,7 @@ def render(g):
 <p class="lead">{e(lead)}</p>
 <p class="small">HappyWan seller pages checked {e(CHECKED_AT)}. KreatorFlow and loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
+{contests_page.for_model(g, "happywan")}
 <p>Related: <a href="{root("/guides/happywan-vs-wan-3-0/")}">HappyWan vs Wan 3.0</a> · <a href="{root("/guides/cheapest-wan-3-0/")}">cheapest Wan 3.0</a> · <a href="{root("/guides/cheapest-seedance-2-5/")}">cheapest Seedance 2.5</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal AI pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
 <h2>{e(QUESTION)}</h2>

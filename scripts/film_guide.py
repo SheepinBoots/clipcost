@@ -393,6 +393,7 @@ def render(g):
 <li><b>Compare one model in depth.</b> <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/cheapest-kling-4-0/")}">cheapest Kling 4.0</a> · <a href="{root("/guides/cheapest-happywan/")}">cheapest HappyWan</a> · <a href="{root("/guides/cheapest-magi-2/")}">cheapest MAGI-2</a>.</li>
 <li><b>Check Higgsfield's plans.</b> {src(HF_PRICING, "See Higgsfield plans")}. Its Starter plan lists “{e(HF_STARTER_QUOTE)}”, not Seedance 2.5.</li>
 <li><b>See current deals.</b> <a href="{root("/deals/")}">See current AI video deals</a>.</li>
+<li><b>Enter a contest.</b> <a href="{root("/ai-video-contests/")}">See the AI video contests and film festivals open now</a>.</li>
 </ul>
 </div>"""
 
