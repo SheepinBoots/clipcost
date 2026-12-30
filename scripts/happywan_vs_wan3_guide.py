@@ -54,6 +54,7 @@ SELLERS = [
     ("Higgsfield API", HF_API_WAN3),
     ("Runway API", RUNWAY),
     ("KreatorFlow", "https://kreatorflow.ai/wan-api"),
+    ("GenMagic", "https://genmagic.co/api/v1/models?category=video"),
 ]
 # The fal offer end, from data/typed_sales.json (fal-happywan-50, same end as deal fal-happywan-launch-50), shown in ET (PT).
 FAL_OFFER_END = timefmt.et_pt(typed_sales.get("fal-happywan-50")["ends_at"])
@@ -207,7 +208,7 @@ def render(g):
             f'<td class="num">{rate_money(p["wan3"])}</td>'
             f"<td>{e(gap_text(p['gap']))}</td>"
             f'<td><details class="src"><summary>source</summary><div class="math">HappyWan: “{e(hw_row["quote"])}” '
-            f'{src(hw_row["url"], "HappyWan page")} · {e(hw.CHECKED)}. Wan 3.0: {e(w["how"])} '
+            f'{src(hw_row["url"], "HappyWan page")} · {e(hw_row.get("checked") or hw.CHECKED)}. Wan 3.0: {e(w["how"])} '
             f'{src(w["url"], "Wan 3.0 page")} · {e(w["checked"])}</div></details></td>'
             "</tr>"
         )
@@ -262,10 +263,17 @@ def render(g):
         "This page compares price, length and access, not picture quality. Affiliate links never change these numbers."
     )
 
+    dearer_bits = []
+    for name in dearer:
+        bits = []
+        for p in sorted((p for p in std if p["platform"] == name and p["gap"] > 1e-9), key=lambda p: RES.index(p["res"])):
+            bits.append(f"{_pct(p['gap'])} more at {p['res']}")
+        dearer_bits.append(f"{name} ({', '.join(bits)})")
     a1 = (
         f"It depends on where you buy. On {' and '.join(same)} the per-second price is the same for both models, so "
-        f"trying HappyWan costs nothing extra. On {' and '.join(dearer)} and on Higgsfield web plans, HappyWan costs "
-        f"{_pct(hf['gap'])} more per second, so a 30-second 1080p clip is {money(c30['hw'])} on HappyWan vs "
+        f"trying HappyWan costs nothing extra. HappyWan costs more per second on {' and '.join(dearer_bits)}. "
+        f"On Higgsfield web plans the gap is {_pct(hf['gap'])}. "
+        f"A 30-second 1080p clip is {money(c30['hw'])} on HappyWan vs "
         f"{money(c30['wan3'])} on Wan 3.0 ({c30['wan3_where']}). Pay the extra if you need one continuous clip of "
         f"{MAX_SECONDS['Wan 3.0'] + 1} to {MAX_SECONDS['HappyWan']} seconds, or if HappyWan's results look better to you "
         "in a test. For clips of 30 seconds or less on Higgsfield, Wan 3.0 is the cheaper choice."
@@ -385,7 +393,7 @@ def render(g):
 <p>{e(a4)}</p>
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)}:</b> Higgsfield API Wan 3.0 $0.0375 / $0.075 / $0.15 per second and HappyWan $0.05 / $0.10 / $0.20; HappyWan clips 2 to 45 s and Wan 3.0 clips 2 to 30 s on the Higgsfield API; Higgsfield web app Happy Wan 10 / 20 credits per 5 s at 720p / 1080p, Happy Wan Prime 15 / 32.5, Wan 3.0 3.75 / 7.5 / 15 at 480p / 720p / 1080p, and Wan 3.0 Prime 6.25 / 13.75 / 27.5; Runway happywan and wan3 both 5 / 10 / 20 credits per second at $0.01 a credit; fal HappyWan $0.05 / $0.10 / $0.20 with a 50% off offer. fal and Runway Wan 3.0 rates are from the price catalog, last checked {e(timefmt.day_label(g["LAST"]))}.</p>
+<p><b>Confirmed {e(CHECKED_AT)}:</b> Higgsfield API Wan 3.0 $0.0375 / $0.075 / $0.15 per second and HappyWan $0.05 / $0.10 / $0.20; HappyWan clips 2 to 45 s and Wan 3.0 clips 2 to 30 s on the Higgsfield API; Higgsfield web app Happy Wan 10 / 20 credits per 5 s at 720p / 1080p, Happy Wan Prime 15 / 32.5, Wan 3.0 3.75 / 7.5 / 15 at 480p / 720p / 1080p, and Wan 3.0 Prime 6.25 / 13.75 / 27.5; Runway happywan and wan3 both 5 / 10 / 20 credits per second at $0.01 a credit; fal HappyWan $0.05 / $0.10 / $0.20 with a 50% off offer. fal and Runway Wan 3.0 rates are from the price catalog, last checked {e(timefmt.day_label(g["LAST"]))}. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): HappyWan $0.075 / $0.15 / $0.30 and Wan 3.0 $0.045 / $0.09 / $0.18 at 480p / 720p / 1080p.</p>
 <p><b>Unknown:</b> whether fal's listed HappyWan rate already includes its 50% offer; how the two models compare on quality (we do not score it); a refund rule for failed generations on either model.</p>
 {g["how_block"](faqs[4][1])}
 """

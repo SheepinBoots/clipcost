@@ -242,6 +242,11 @@
    "name": "MartLLM Muse Video 2",
    "url": "https://martllm.com/models/meta-llama/muse-video-2",
    "fetch": "static"
+  },
+  "genmagic_video": {
+   "name": "GenMagic video model list",
+   "url": "https://genmagic.co/api/v1/models?category=video",
+   "fetch": "static"
   }
  },
  "models": {
@@ -11943,6 +11948,2346 @@
    "note": "Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). The page headline is from $0.0137 per second. The page's Offer structured data lists 0.01365 USD per second; the visible from-price is $0.0137. MartLLM is a marketplace of third-party sellers, so the cheapest offer can change. 720p only; the page says sound is supported. Muse Video 2 always includes sound on other sellers; this page does not say the $0.0137 rate requires sound.",
    "id": "r280",
    "source_url": "https://martllm.com/models/meta-llama/muse-video-2"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0 480p with audio ${N} per second",
+     "expect": 0.045
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.045,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0. Source page https://genmagic.co/.",
+   "id": "r281",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0 720p with audio ${N} per second",
+     "expect": 0.09
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.09,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0. Source page https://genmagic.co/.",
+   "id": "r282",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0 1080p with audio ${N} per second",
+     "expect": 0.18
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.18,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0. Source page https://genmagic.co/.",
+   "id": "r283",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0-prime 480p with audio ${N} per second",
+     "expect": 0.0714
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0-prime",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.0714,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0-prime. Source page https://genmagic.co/.",
+   "id": "r284",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0-prime 720p with audio ${N} per second",
+     "expect": 0.147
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0-prime",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.147,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0-prime. Source page https://genmagic.co/.",
+   "id": "r285",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "alibaba/wan-3.0-prime 1080p with audio ${N} per second",
+     "expect": 0.294
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "alibaba/wan-3.0-prime 2 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "wan-3-0-prime",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.294,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id alibaba/wan-3.0-prime. Source page https://genmagic.co/.",
+   "id": "r286",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.5 480p with audio ${N} per second",
+     "expect": 0.10023
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.10023,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.5. Source page https://genmagic.co/.",
+   "id": "r287",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.5 720p with audio ${N} per second",
+     "expect": 0.2253
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.2253,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.5. Source page https://genmagic.co/.",
+   "id": "r288",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.5 1080p with audio ${N} per second",
+     "expect": 0.5544
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.5 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-5",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.5544,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.5. Source page https://genmagic.co/.",
+   "id": "r289",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 720p without audio ${N} per second",
+     "expect": 0.3
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, no audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.3,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r290",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 720p with audio ${N} per second",
+     "expect": 0.6
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.6,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r291",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 1080p without audio ${N} per second",
+     "expect": 0.3
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, no audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.3,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r292",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 1080p with audio ${N} per second",
+     "expect": 0.6
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.6,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r293",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 4K without audio ${N} per second",
+     "expect": 0.6
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, no audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.6,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r294",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1 4K with audio ${N} per second",
+     "expect": 0.9
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1, with audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.9,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1. Source page https://genmagic.co/.",
+   "id": "r295",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 720p without audio ${N} per second",
+     "expect": 0.12
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, no audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.12,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r296",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 720p with audio ${N} per second",
+     "expect": 0.15
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.15,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r297",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 1080p without audio ${N} per second",
+     "expect": 0.15
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, no audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.15,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r298",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 1080p with audio ${N} per second",
+     "expect": 0.18
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.18,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r299",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 4K without audio ${N} per second",
+     "expect": 0.375
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, no audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.375,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r300",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-fast 4K with audio ${N} per second",
+     "expect": 0.45
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-fast 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Fast, with audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.45,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-fast. Source page https://genmagic.co/.",
+   "id": "r301",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-lite 720p without audio ${N} per second",
+     "expect": 0.045
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Lite, no audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.045,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-lite. Source page https://genmagic.co/.",
+   "id": "r302",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-lite 720p with audio ${N} per second",
+     "expect": 0.075
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Lite, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.075,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-lite. Source page https://genmagic.co/.",
+   "id": "r303",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": false,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-lite 1080p without audio ${N} per second",
+     "expect": 0.075
+    },
+    {
+     "needle": "without audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "without",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Lite, no audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.075,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip without audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-lite. Source page https://genmagic.co/.",
+   "id": "r304",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/veo-3.1-lite 1080p with audio ${N} per second",
+     "expect": 0.12
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/veo-3.1-lite 4 to 8 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 8,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": true,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "veo-3-1",
+   "variant": "Veo 3.1 Lite, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.12,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. Audio changes the per-second price, so the other audio rate is a separate row. Model id google/veo-3.1-lite. Source page https://genmagic.co/.",
+   "id": "r305",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/gemini-omni-1.2-flash 720p with audio ${N} per second",
+     "expect": 0.10771
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash 3 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Gemini Omni 1.2 Flash, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.10771,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id google/gemini-omni-1.2-flash. Source page https://genmagic.co/.",
+   "id": "r306",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/gemini-omni-1.2-flash 1080p with audio ${N} per second",
+     "expect": 0.15983
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash 3 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Gemini Omni 1.2 Flash, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.15983,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id google/gemini-omni-1.2-flash. Source page https://genmagic.co/.",
+   "id": "r307",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "google/gemini-omni-1.2-flash 4K with audio ${N} per second",
+     "expect": 0.31622
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "google/gemini-omni-1.2-flash 3 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "gemini-omni-flash",
+   "variant": "Gemini Omni 1.2 Flash, with audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.31622,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id google/gemini-omni-1.2-flash. Source page https://genmagic.co/.",
+   "id": "r308",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "minimax/hailuo-2.3 1080p audio not stated ${N} per second",
+     "expect": 0.12255
+    },
+    {
+     "needle": "audio not stated",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-2.3 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-2.3 6 to 10 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 6,
+     "max_seconds": 10,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "minimax-hailuo",
+   "variant": "Hailuo 2.3",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.12255,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list does not say whether this rate includes audio. Model id minimax/hailuo-2.3. Source page https://genmagic.co/.",
+   "id": "r309",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "minimax/hailuo-3 2K with audio ${N} per second",
+     "expect": 0.195
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3 5 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 5,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "minimax-hailuo",
+   "variant": "MiniMax H3, with audio",
+   "platform": "GenMagic",
+   "resolution": "2K",
+   "usd_per_second": 0.195,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id minimax/hailuo-3. Source page https://genmagic.co/.",
+   "id": "r310",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "minimax/hailuo-3-max 480p audio not stated ${N} per second",
+     "expect": 0.075
+    },
+    {
+     "needle": "audio not stated",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3-max text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3-max 5 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 5,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "minimax-hailuo",
+   "variant": "MiniMax H3 Max",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.075,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list does not say whether this rate includes audio. Model id minimax/hailuo-3-max. Source page https://genmagic.co/.",
+   "id": "r311",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "minimax/hailuo-3-max 768p audio not stated ${N} per second",
+     "expect": 0.12
+    },
+    {
+     "needle": "audio not stated",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3-max text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "minimax/hailuo-3-max 5 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 5,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "minimax-hailuo",
+   "variant": "MiniMax H3 Max",
+   "platform": "GenMagic",
+   "resolution": "768p",
+   "usd_per_second": 0.12,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list does not say whether this rate includes audio. Model id minimax/hailuo-3-max. Source page https://genmagic.co/.",
+   "id": "r312",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": null,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "runway/gen-4.5 720p audio not stated ${N} per second",
+     "expect": 0.18
+    },
+    {
+     "needle": "audio not stated",
+     "phrase": true
+    },
+    {
+     "needle": "runway/gen-4.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "runway/gen-4.5 2 to 10 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "not stated",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 2,
+     "max_seconds": 10,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": "not stated",
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "runway-gen-4",
+   "variant": "Gen-4.5",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.18,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list does not say whether this rate includes audio. Model id runway/gen-4.5. Source page https://genmagic.co/.",
+   "id": "r313",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 480p with audio ${N} per second",
+     "expect": 0.12
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.12,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5. Source page https://genmagic.co/.",
+   "id": "r314",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 720p with audio ${N} per second",
+     "expect": 0.21
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.21,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5. Source page https://genmagic.co/.",
+   "id": "r315",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 1080p with audio ${N} per second",
+     "expect": 0.375
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.375,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5. Source page https://genmagic.co/.",
+   "id": "r316",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 480p with audio ${N} per second",
+     "expect": 0.03
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5 Lite, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.03,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5-lite. Source page https://genmagic.co/.",
+   "id": "r317",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 720p with audio ${N} per second",
+     "expect": 0.045
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5 Lite, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.045,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5-lite. Source page https://genmagic.co/.",
+   "id": "r318",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 1080p with audio ${N} per second",
+     "expect": 0.21
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "x-ai/grok-imagine-video-1.5-lite 1 to 15 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 1,
+     "max_seconds": 15,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "grok-imagine",
+   "variant": "Grok Imagine Video 1.5 Lite, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.21,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id x-ai/grok-imagine-video-1.5-lite. Source page https://genmagic.co/.",
+   "id": "r319",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.6 720p with audio ${N} per second",
+     "expect": 0.2463
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.2463,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.6. Source page https://genmagic.co/.",
+   "id": "r320",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.6 1080p with audio ${N} per second",
+     "expect": 0.60645
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.60645,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.6. Source page https://genmagic.co/.",
+   "id": "r321",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "bytedance/seedance-2.6 4K with audio ${N} per second",
+     "expect": 0.9855
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "bytedance/seedance-2.6 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "seedance-2-6",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "4K",
+   "usd_per_second": 0.9855,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id bytedance/seedance-2.6. Source page https://genmagic.co/.",
+   "id": "r322",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "meta/muse-video-2 720p with audio ${N} per second",
+     "expect": 0.045
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "meta/muse-video-2 text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "meta/muse-video-2 4 to 30 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 4,
+     "max_seconds": 30,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "muse-video-2",
+   "variant": "Text to video, with audio",
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "usd_per_second": 0.045,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id meta/muse-video-2. Source page https://genmagic.co/.",
+   "id": "r323",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
+     "expect": 0.0672
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "kwaivgi/kling-v4.5-preview text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "kwaivgi/kling-v4.5-preview 3 to 45 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview, with audio",
+   "platform": "GenMagic",
+   "resolution": "480p",
+   "usd_per_second": 0.0672,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id kwaivgi/kling-v4.5-preview. Source page https://genmagic.co/.",
+   "id": "r324",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
+  },
+  {
+   "kind": "api",
+   "audio": true,
+   "status": "verified",
+   "promo_until": null,
+   "math": null,
+   "checked": "2026-12-29",
+   "checks": [
+    {
+     "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
+     "expect": 0.26865
+    },
+    {
+     "needle": "with audio",
+     "phrase": true
+    },
+    {
+     "needle": "kwaivgi/kling-v4.5-preview text_to_video",
+     "phrase": true
+    },
+    {
+     "needle": "kwaivgi/kling-v4.5-preview 3 to 45 seconds",
+     "phrase": true
+    }
+   ],
+   "variation": {
+    "audio": "with",
+    "input": [
+     "t2v"
+    ],
+    "duration": {
+     "min_seconds": 3,
+     "max_seconds": 45,
+     "allowed_seconds": "not stated",
+     "priced_seconds": "not stated",
+     "rate_by_length": "not stated"
+    },
+    "audio_changes_price": false,
+    "length_changes_price": false,
+    "input_changes_price": "not stated",
+    "modifiers": "not stated"
+   },
+   "model": "kling-4-5",
+   "variant": "Kling 4.5 Preview, with audio",
+   "platform": "GenMagic",
+   "resolution": "1080p",
+   "usd_per_second": 0.26865,
+   "source": "genmagic_video",
+   "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id kwaivgi/kling-v4.5-preview. Source page https://genmagic.co/.",
+   "id": "r325",
+   "source_url": "https://genmagic.co/api/v1/models?category=video"
   }
  ],
  "unverified": [

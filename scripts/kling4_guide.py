@@ -72,6 +72,9 @@ ROWS = [
     {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "r720": 0.0905, "r1080": 0.1355, "r4k": None,
      "variant": "Text, frames or references, no input video", "status": "list price",
      "quote": "Kling 4.0 · Text · Frames · References 4–30 s Not offered $0.0905/s $0.1355/s"},
+    {"platform": "GenMagic", "checked": "2026-12-29", "url": "https://genmagic.co/api/v1/models?category=video", "r720": 0.225, "r1080": 0.345, "r4k": None,
+     "variant": "Text to video; audio always included; 4K not listed", "status": "list price",
+     "quote": "\"id\":\"kwaivgi/kling-v4.0\" … \"usd_per_second\":{\"720p\":0.225,\"1080p\":0.345}"},
 ]
 
 # Kling 4.0 Flash: 720p only, no input video.
@@ -320,7 +323,7 @@ def render(g):
             "Pay-as-you-go rates are the dollars per second each seller's own page states for Kling 4.0 output with no input video. "
             "A credit-plan figure is plan price ÷ credits × credits per second, and it assumes every credit you pay for is used. "
             "A 30-second clip cost is the rate times 30. "
-            f"Kling 4.0 is not in the VidFare price catalog, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026. "
+            f"Kling 4.0 is not in the VidFare price catalog, so these figures were read from each seller's page. Earlier sellers were read on {checked_label()}; loopling was read on Dec 28, 2026; GenMagic was read on Dec 29, 2026. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
     ]
@@ -352,7 +355,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
+<p class="small">Kling 4.0 seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/cheapest-kling-3-0/")}">Kling 3.0 cost per second</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -381,7 +384,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the page's wording under each row's source link. loopling Kling 4.0 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0905/s at 720p and $0.1355/s at 1080p.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in both tables, with the page's wording under each row's source link. loopling Kling 4.0 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0905/s at 720p and $0.1355/s at 1080p. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): $0.225/s at 720p and $0.345/s at 1080p, audio always included. The list does not offer Kling 4.0 at 4K.</p>
 <p><b>Checked, but not ranked:</b></p>
 <ul class="small">{"".join(f"<li>{x}</li>" for x in not_ranked)}</ul>
 <p><b>Unknown:</b> {ws_unknown}Kling's own app credit cost for Kling 4.0. Invented figures are not shown for those gaps.</p>

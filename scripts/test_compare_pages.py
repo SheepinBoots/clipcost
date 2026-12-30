@@ -150,8 +150,8 @@ _new = [{"model": "v", "platform": "fal", "resolution": "1080p"}]
 check(cp.res_gap_note(_new, _new, _spec, _m) == "Our data has current 1080p-only Veo 3.1 prices on fal, which does not sell Kling 3.0.",
       "res_gap_note: a current row")
 _kv = next(p for p in cp.PAIRS if p["path"] == "/compare/kling-3-0-vs-veo-3-1/")
-check("Our data has no current 1080p-only Veo 3.1 price; the Gemini API 1080p rows were discontinued Oct 22, 2026, "
-      "and fal lists one rate for 720p/1080p." in cp.note_text(_kv, db["rows"], cur, db["models"]),
+check("Our data has current 1080p-only Veo 3.1 prices on GenMagic, which does not sell Kling 3.0."
+      in cp.note_text(_kv, db["rows"], cur, db["models"]),
       "kling-veo note: approved 1080p wording not rendered from today's data")
 sitemap = open(os.path.join(DIST, "sitemap.xml"), encoding="utf-8").read()
 llms = open(os.path.join(DIST, "llms.txt"), encoding="utf-8").read()

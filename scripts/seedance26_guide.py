@@ -125,6 +125,23 @@ ROWS = [
      "audio": "native audio",
      "quote": "$0.38/s at 720p, $0.95/s at 1080p and $1.52/s at 4K of output video"}
     for res, usd in (("720p", 0.38), ("1080p", 0.95), ("4K", 1.52))
+] + [
+    {"platform": "GenMagic", "checked": "2026-12-29", "url": "https://genmagic.co/api/v1/models?category=video", "model": FULL, "res": res, "usd": usd,
+     "audio": "with audio, same price",
+     "quote": quote}
+    for res, usd, quote in (
+        ("720p", 0.2463, "\"id\":\"bytedance/seedance-2.6\" … \"usd_per_second\":{\"720p\":0.2463,\"1080p\":0.60645,\"4K\":0.9855}"),
+        ("1080p", 0.60645, "\"id\":\"bytedance/seedance-2.6\" … \"usd_per_second\":{\"720p\":0.2463,\"1080p\":0.60645,\"4K\":0.9855}"),
+        ("4K", 0.9855, "\"id\":\"bytedance/seedance-2.6\" … \"usd_per_second\":{\"720p\":0.2463,\"1080p\":0.60645,\"4K\":0.9855}"),
+    )
+] + [
+    {"platform": "GenMagic", "checked": "2026-12-29", "url": "https://genmagic.co/api/v1/models?category=video", "model": FLASH, "res": res, "usd": usd,
+     "audio": "with audio, same price",
+     "quote": quote}
+    for res, usd, quote in (
+        ("720p", 0.09897, "\"id\":\"bytedance/seedance-2.6-flash\" … \"usd_per_second\":{\"720p\":0.09897,\"1080p\":0.1989}"),
+        ("1080p", 0.1989, "\"id\":\"bytedance/seedance-2.6-flash\" … \"usd_per_second\":{\"720p\":0.09897,\"1080p\":0.1989}"),
+    )
 ]
 
 # Dreamina (web app) credits per second at 720p, from its Seedance 2.6 page.
@@ -363,7 +380,7 @@ def render(g):
             "estimated. WaveSpeed's 5% off price is used while that offer is live. A Dreamina figure is the first-year plan "
             "price ÷ 12 ÷ monthly credits × credits per second at 720p, and it assumes every credit is used. Clip costs are "
             f"the rate times {CLIP_S} or {MAX_S} seconds. Video input (edits, extensions, video references) is billed extra "
-            f"and is not priced here. Earlier seller pages were read on {CHECKED_AT}; KreatorFlow, loopling and MuAPI were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT). Seedance 2.6 (not Flash) "
+            f"and is not priced here. Earlier seller pages were read on {CHECKED_AT}; KreatorFlow, loopling and MuAPI were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT); GenMagic was read on Dec 29, 2026, 8:17 PM ET (5:17 PM PT). Seedance 2.6 (not Flash) "
             "is also on its model page and in the credit calculator. The full method is on the about page."
         )),
     ]
@@ -408,7 +425,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
+<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/seedance-2-5-unlimited/")}">unlimited Seedance 2.5 plans</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -436,7 +453,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link. KreatorFlow, loopling and MuAPI were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT).</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link. KreatorFlow, loopling and MuAPI were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Seedance 2.6 $0.2463 / $0.60645 / $0.9855 per second at 720p / 1080p / 4K, and Seedance 2.6 Flash $0.09897 / $0.1989 at 720p / 1080p. Audio does not change those rates.</p>
 <p><b>Checked, but no Seedance 2.6 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>
