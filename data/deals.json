@@ -467,15 +467,15 @@
    "start": null,
    "end": "2027-01-03",
    "end_is_estimate": false,
-   "status": "live",
+   "status": "ended",
    "source_url": "https://higgsfield.ai/pricing",
    "source_kind": "pricing_page",
    "source_quote": "Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3",
-   "verified_date": "2026-12-29",
+   "verified_date": "2026-12-30",
    "link_url": "https://higgsfield.ai/pricing",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Seen Dec 22, 2026, 10:58 AM ET (7:58 AM PT) in the daily snapshot of higgsfield.ai/pricing (signed out). The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" This is a discount on the credit price of a Seedance 2.6 Flash generation on higgsfield.ai, separate from the plan sale (hf-global-*). The page gives Jan 3 as a date only, with no clock time or time zone, so this record does not add one. Every figure is \"up to\" and measured against Higgsfield's own prices. The page does not state the discounted credit cost, so nothing is turned into a $/s. Not verified on the signed-in generation screens. Rechecked in the refresh snapshot of higgsfield.ai/pricing at about Dec 22, 2026, 7:08 PM ET (4:08 PM PT): the banner under the new Christmas Sale countdown lists only \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\"; the Seedance 2.6 Flash line is gone, so this offer is marked ended early. Rechecked Dec 29, 2026, 11:37 AM ET (8:37 AM PT) on the rendered higgsfield.ai/pricing page, signed out: the banner under the New Year Sale countdown again reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3\", ahead of \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\". The offer is back on the pricing page, so it is live again. The page still gives Jan 3 as a date only, with no clock time or time zone."
+   "notes": "Seen Dec 22, 2026, 10:58 AM ET (7:58 AM PT) in the daily snapshot of higgsfield.ai/pricing (signed out). The banner reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3.\" This is a discount on the credit price of a Seedance 2.6 Flash generation on higgsfield.ai, separate from the plan sale (hf-global-*). The page gives Jan 3 as a date only, with no clock time or time zone, so this record does not add one. Every figure is \"up to\" and measured against Higgsfield's own prices. The page does not state the discounted credit cost, so nothing is turned into a $/s. Not verified on the signed-in generation screens. Rechecked in the refresh snapshot of higgsfield.ai/pricing at about Dec 22, 2026, 7:08 PM ET (4:08 PM PT): the banner under the new Christmas Sale countdown lists only \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\"; the Seedance 2.6 Flash line is gone, so this offer is marked ended early. Rechecked Dec 29, 2026, 11:37 AM ET (8:37 AM PT) on the rendered higgsfield.ai/pricing page, signed out: the banner under the New Year Sale countdown again reads \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3\", ahead of \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\". The offer is back on the pricing page, so it is live again. The page still gives Jan 3 as a date only, with no clock time or time zone. Rechecked Dec 30, 2026, 11:38 AM ET (8:38 AM PT) on the rendered higgsfield.ai/pricing page, signed out, loaded three times: the banner under the New Year Sale countdown reads only \"Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3\". The Seedance 2.6 Flash line is gone again, so this offer is marked ended early. The other generation-price discounts on that banner are still listed until Jan 3."
   },
   {
    "id": "hf-api-christmas-30",
@@ -3269,7 +3269,7 @@
    "id": "fal-happywan-free-videos",
    "vendor": "fal",
    "type": "unlimited_window",
-   "title": "Free HappyWan videos on fal: 2 at 480p for signed-in users, up to 250 at 720p on a fal plan by Dec 21",
+   "title": "Free generations on fal plans: up to 250 if you are on a fal plan by Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT)",
    "models": [],
    "plans": [
     "Starter",
@@ -3281,7 +3281,7 @@
     "new_users_only": false,
     "annual_only": false,
     "first_months": null,
-    "max_resolution": "720p",
+    "max_resolution": null,
     "web_only": false,
     "code": null,
     "standing": false
@@ -3294,12 +3294,12 @@
    "status": "live",
    "source_url": "https://fal.ai/happy-wan",
    "source_kind": "pricing_page",
-   "source_quote": "Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31.",
-   "verified_date": "2026-12-16",
+   "source_quote": "Launch offer: everyone on a plan by Dec 31, 11:59pm PT gets its free generations once, current subscribers and upgrades included. Use them by Jan 31.",
+   "verified_date": "2026-12-30",
    "link_url": "https://fal.ai/happy-wan",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on fal.ai/happy-wan, under \"Launch offer: Make HappyWan videos for free at launch\". Rechecked Dec 16, 2026, 11:47 AM ET (8:47 AM PT): the plan deadline on the page is December 21. The page says: \"Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31.\" and \"Free videos work in fal Agent.\" Its table: signed out, none; signed in on a free fal account, 2 free videos at 480p in launch week, from December 7; on a paid plan, up to 250 at 720p for anyone on any fal plan by December 21, used by January 31. Free 720p videos by plan: Starter 5, Standard 15, Pro 100, Max 250. The page gives the dates with no clock time or time zone, so this record does not add one; end is the January 31 use-by date, and the December 21 plan deadline is in the title. Separate from the 50% launch discount (fal-happywan-launch-50). HappyWan is not in the VidFare catalog, so no catalog rows change and nothing is turned into a $/s."
+   "notes": "Checked Dec 10, 2026, 8:45 PM ET (5:45 PM PT) on fal.ai/happy-wan, under \"Launch offer: Make HappyWan videos for free at launch\". Rechecked Dec 16, 2026, 11:47 AM ET (8:47 AM PT): the plan deadline on the page is December 21. The page says: \"Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31.\" and \"Free videos work in fal Agent.\" Its table: signed out, none; signed in on a free fal account, 2 free videos at 480p in launch week, from December 7; on a paid plan, up to 250 at 720p for anyone on any fal plan by December 21, used by January 31. Free 720p videos by plan: Starter 5, Standard 15, Pro 100, Max 250. The page gives the dates with no clock time or time zone, so this record does not add one; end is the January 31 use-by date, and the December 21 plan deadline is in the title. Separate from the 50% launch discount (fal-happywan-launch-50). HappyWan is not in the VidFare catalog, so no catalog rows change and nothing is turned into a $/s. Rechecked Dec 30, 2026, 11:38 AM ET (8:38 AM PT) on fal.ai/happy-wan: the free-video offer changed. The page no longer says \"Sign in for 2 free HappyWan videos in launch week\" or that the plan deadline is December 21, and it no longer says the free videos are at 720p. It now says: \"Launch offer: everyone on a plan by Dec 31, 11:59pm PT gets its free generations once, current subscribers and upgrades included. Use them by Jan 31.\" That deadline is Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT). The table is headed \"Free generations on fal plans\" and lists Starter 5, Standard 15, Pro 100 and Max 250. Starter and Standard work on Meta Muse Video 2, HappyWan and Nano Banana 3; Pro and Max also work on Seedance 2.5, Flux 3 Max and H3 Max. The use-by date is still Jan 31, so the end stays 2027-01-31. No resolution cap is stated now."
   },
   {
    "id": "runway-enterprise-2mo-dec",
