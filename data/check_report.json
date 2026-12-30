@@ -1,13 +1,13 @@
 {
- "run": "2026-12-29T00:13:49Z",
+ "run": "2026-12-29T21:51:31Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16435
+   "chars": 16555
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 30977
+   "chars": 26669
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -15,23 +15,23 @@
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 2985
+   "chars": 2477
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 3378
+   "chars": 2858
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 3358
+   "chars": 2894
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 10352
+   "chars": 9830
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 13034
+   "chars": 12558
   },
   "fal_pricing": {
    "status": "fetched",
@@ -39,7 +39,7 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1613
+   "chars": 1605
   },
   "rep_seed25": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 1797881
+   "chars": 3152664
   },
   "krea": {
    "status": "fetched",
@@ -80,15 +80,15 @@
   },
   "fal_h3max": {
    "status": "fetched",
-   "chars": 3443
+   "chars": 2982
   },
   "fal_h3turbo": {
    "status": "fetched",
-   "chars": 3503
+   "chars": 2985
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 3317
+   "chars": 2785
   },
   "gflow_credits": {
    "status": "fetched",
@@ -105,7 +105,7 @@
   },
   "fal_seed26": {
    "status": "fetched",
-   "chars": 3628
+   "chars": 3192
   },
   "wave_seed26": {
    "status": "manual",
@@ -124,7 +124,7 @@
   },
   "fal_muse2": {
    "status": "fetched",
-   "chars": 3701
+   "chars": 3234
   },
   "krea_api": {
    "status": "manual",
@@ -158,7 +158,7 @@
   },
   "fal_kling45": {
    "status": "fetched",
-   "chars": 3278
+   "chars": 2809
   },
   "wave_kling45": {
    "status": "manual",
@@ -172,32 +172,6 @@
   }
  },
  "findings": [
-  {
-   "kind": "row",
-   "id": "r015",
-   "source": "fal_kling3",
-   "status": "missing",
-   "needle": "Text to Video (pro)",
-   "old": null,
-   "new": null,
-   "model": "kling-3-0",
-   "platform": "fal",
-   "variant": "Pro, audio off",
-   "phrase": true
-  },
-  {
-   "kind": "row",
-   "id": "r016",
-   "source": "fal_kling3",
-   "status": "missing",
-   "needle": "Text to Video (pro)",
-   "old": null,
-   "new": null,
-   "model": "kling-3-0",
-   "platform": "fal",
-   "variant": "Pro, audio on",
-   "phrase": true
-  },
   {
    "kind": "typed_sale",
    "id": "freebeat-monthly-limited",
@@ -266,14 +240,7 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "o Audio MCP Agentic Studios New GPU Community Contests Arena Learn More Pricing 69% OFF Get started THE NEW YEAR SALE IS LIVE GET UP TO 69% OFF PREMIUM PLANS Save up t"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 2 3 : 4 3 : 4 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 0 6 : 2 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
    "kind": "deal_candidate",
@@ -287,35 +254,21 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 69% Starter For first-time AI"
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ree gens Kling 4.5 2 free gens Soul 2.0 & Cinema 300 free gens Included in plan 50% OFF Higgsfield GPU Until Jan 1 Credit top-ups with discount Parallel generations 2"
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   },
   {
    "kind": "deal_candidate",
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "4.5 4 free gens Soul 2.0 & Cinema 5,000 free gens Included in plan 50% OFF Higgsfield GPU Until Jan 1 Credit top-ups with discount Unlimited paid parallel"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "4.5 4 free gens Soul 2.0 & Cinema 10,000 free gens Included in plan 50% OFF Higgsfield GPU Until Jan 1 Credit top-ups with discount Unlimited paid parallel"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "All Seedance models All models & features Early access to advanced AI features Unlimited access and Free Generations are available on higgsfield.ai and via MCP in Claud"
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   },
   {
    "kind": "deal_candidate",
@@ -329,98 +282,42 @@
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "Video Audio MCP Agentic Studios New Community Contests Arena Learn More Pricing 30% OFF Get started GPT IMAGE 2.6, SEEDREAM 5.0 PRO & NANO BANANA 3 UNLIMITED SIGN UP A"
+   "snippet": "o 69% on premium plans with our New Year Sale. OFFER ENDS IN 0 7 : 3 0 : 4 0 Up to 50% OFF Seedance 2.6 Flash generation pric"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ND GET YOUR ADDITIONAL DISCOUNT Get GPT Image 2.6, Seedream 5.0 Pro & Nano Banana 3 Unlimited on Ultra plan for"
+   "snippet": "e until Jan 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "7 days with Special 30% discount All plans For individual creators & Enterprises Individual Seedance 2.5 Unlimit"
+   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "free gens Soul 2.0 & Cinema 300 free gens Included in plan Credit top-ups with discount Parallel generations 2 videos & 4 images Seedance 2.0 Fast & 2.0 Mini access Ac"
+   "snippet": "/ month 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ree gens Soul 2.0 & Cinema 5,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
+   "snippet": "/ month 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "ee gens Soul 2.0 & Cinema 10,000 free gens Included in plan Credit top-ups with discount Unlimited paid parallel generations All Seedance models All models & features E"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "arly access to advanced AI features Unlimited access and Free Generations are available on higgsfield.ai and via MCP in Claud"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 30% OFF Free Free Limited use Starter $19/month Billed annually Get Plan Plus $59/month"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "on Generation counts. Settings are shown when relevant. Image concurrency 16 32 Unlimited Krea 3 ~277 images ~1,111 images ~2,222 images Krea 2 Large 277 images 1,111 im"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "Generation counts. Settings are shown when relevant. Video concurrency 8 16 32 Unlimited Unlimited Seedance 2.5 5s, 720p, no video reference ~5 videos ~23 videos ~46 vi"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "Generation counts. Settings are shown when relevant. Image concurrency 4 16 32 Unlimited Unlimited Unlimited Krea 3 ~5 images/day ~277 images ~1,111 images ~2,222 image"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "tion Generation counts. Settings are shown when relevant. Image concurrency 4 8 Unlimited Krea 3 ~277 images ~1,111 images ~2,222 images Krea 2 Large 277 images 1,111 im"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "on Generation counts. Settings are shown when relevant. Video concurrency 2 4 8 Unlimited Unlimited Seedance 2.5 5s, 720p, no video reference ~5 videos ~23 videos ~46 vi"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Krea",
-   "url": "https://www.krea.ai/pricing",
-   "snippet": "on Generation counts. Settings are shown when relevant. Image concurrency 1 4 8 Unlimited Unlimited Unlimited Krea 3 ~5 images/day ~277 images ~1,111 images ~2,222 image"
+   "snippet": "Premium quality Compare features See in details what plan suits you best Annual 69% OFF Free Free Limited use Starter €19/month Billed annually Get Plan Plus €30/month"
   }
  ],
  "deal_scan": {
@@ -461,12 +358,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 23
+  "candidates": 12
  },
  "counts": {
-  "ok": 394,
+  "ok": 396,
   "changed": 0,
-  "missing": 2,
+  "missing": 0,
   "skipped": 58
  }
 }
