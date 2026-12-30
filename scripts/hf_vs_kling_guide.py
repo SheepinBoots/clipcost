@@ -61,7 +61,7 @@ def blurb(g):
 def description(g):
     text = (
         "Higgsfield vs Kling: Kling 3.0 on Higgsfield versus the official API "
-        "and plans, with cost per second. Last checked Nov 17, 2026."
+        f"and plans, with cost per second. Prices checked {__import__('timefmt').day_label(g['LAST'])}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")

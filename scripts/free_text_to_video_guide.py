@@ -59,7 +59,7 @@ def blurb(g):
 def description(g):
     text = (
         "Free text to video AI: which free tiers turn a prompt into video, "
-        "with daily limits, resolution, audio, and watermarks. Last checked Nov 17, 2026."
+        "with daily limits, resolution, audio, and watermarks. Vendor pages read Nov 17, 2026."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")

@@ -62,7 +62,7 @@ def blurb(g):
 def description(g):
     text = (
         "Higgsfield vs Runway: plan and API rates, plus a short Krea vs Runway "
-        "note. Unlimited is not sold to new buyers. Last checked Nov 17, 2026."
+        f"note. Unlimited is not sold to new buyers. Prices checked {__import__('timefmt').day_label(g['LAST'])}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")

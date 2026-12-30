@@ -1,16 +1,16 @@
 """Guide: Higgsfield alternatives by cost.
 
 Imported by scripts/build_site.py. Catalog rows were last fully checked
-on 2026-11-17. OpenArt plan prices were read the same day. This page
-never names Sora.
+on 2026-11-17. OpenArt, Krea and Higgsfield plan pages were re-read on
+2026-12-29 (Pacific). This page never names Sora.
 """
 
 PATH = "/guides/higgsfield-alternatives/"
 LABEL = "Higgsfield alternatives"
 PHRASE = "Higgsfield alternatives by cost"
 QUESTION = "Which Higgsfield alternatives are cheaper per second?"
-CHECKED = "2026-11-17"
-CHECKED_WHEN = "Nov 17, 2026, 3:50–3:53 PM ET (12:50–12:53 PM PT)"
+CHECKED = "2026-12-29"  # Pacific date of the vendor-page read below
+CHECKED_WHEN = "Dec 30, 2026, 12:05 AM ET (Dec 29, 2026, 9:05 PM PT)"
 
 HF_PLANS = "https://higgsfield.ai/pricing"
 KREA_PLANS = "https://www.krea.ai/pricing"
@@ -67,7 +67,7 @@ def blurb(g):
 def description(g):
     text = (
         "Higgsfield alternatives ranked by cost per second, including where "
-        "Krea and Replicate are cheaper. Last checked Nov 17, 2026."
+        f"Krea and Replicate are cheaper. Prices checked {checked_pt(g['LAST'])}."
     )
     if len(text) > 160:
         raise SystemExit(f"{PATH} meta description is over 160 characters: {len(text)}")
@@ -195,29 +195,29 @@ def render(g):
         "in that set, is unknown. Official pages that do publish a countable free text-to-video "
         "allowance are covered in our free-tier guides: Google Flow (50 credits a day) and "
         "Krea Free (100 compute units a day, no card). Kling lists a $0 Basic plan but does "
-        "not publish credits per clip. OpenArt’s public pricing page, read Nov 17, 2026, did not "
+        "not publish credits per clip. OpenArt’s public pricing page, read Dec 30, 2026, did not "
         "publish a free-plan credit allotment, so that figure is unknown."
     )
     a_openart = (
-        "OpenArt’s public pricing page, read Nov 17, 2026, lists four individual plans per seat: "
+        "OpenArt’s public pricing page, read Dec 30, 2026, lists four plans with these list prices: "
         "Starter $14 a month for 4,000 credits, Plus $34 for 12,000, Pro $56 for 24,000, "
-        "and Wonder $240 for 106,000. The same page’s structured data lists annual billed "
-        "rates of $13, $27, $44, and $175 a month. The visible cards also show a first-year "
-        "annual promotional price ($11, $24, $36, and $144 a month). OpenArt says promotional "
-        "discounts apply only to the first billing period and that the plan then renews at "
-        "the then-current list price. Credits per clip for Wan, Kling, Veo, or Hailuo are "
-        "not on that public page, so an OpenArt dollars-per-second figure is unknown and is "
-        "not shown. Starter has no commercial-use right in the structured data; Plus and "
-        f"higher do. Higgsfield’s catalog Starter is ${g['plans']['hf-starter']['usd_month']:,} a month for "
+        "and Wonder $240 for 106,000. Billed annually, the cards show $13, $26, $36, and "
+        "$151 a month, and describe the saving as “on your first year.” When we read the page on "
+        "Nov 17, 2026, OpenArt said promotional discounts apply only to the first billing "
+        "period and that the plan then renews at the then-current list price. The page estimates "
+        "how many videos each plan makes, but credits per clip for Wan, Kling, Veo, or Hailuo are "
+        "not on it, so an OpenArt dollars-per-second figure is unknown and is "
+        "not shown. Commercial-use rights are listed on Plus and higher, and not on Starter."
+        f" Higgsfield’s catalog Starter is ${g['plans']['hf-starter']['usd_month']:,} a month for "
         f"{g['plans']['hf-starter']['credits_month']:,} credits, checked {checked_pt(g['plans']['hf-starter']['checked'])}."
     )
     a_unknown = (
         f"Confirmed from the catalog (last full check {g['LAST']}): the platform and "
         "same-model rows in the tables, including Higgsfield Ultra (annual) plan math at "
         f"${g['plans']['hf-ultra-annual']['usd_month']:,}/month for {g['plans']['hf-ultra-annual']['credits_month']:,} credits "
-        f"(checked {checked_pt(g['plans']['hf-ultra-annual']['checked'])}). Confirmed Nov 17, 2026 on OpenArt’s pricing page: the monthly "
-        "and annual list prices, first-year promotional annual card prices, credit allotments, "
-        "and the first-period promo rule. Unknown: OpenArt credits per clip, so no OpenArt "
+        f"(checked {checked_pt(g['plans']['hf-ultra-annual']['checked'])}). Confirmed Dec 30, 2026 on OpenArt’s pricing page: the monthly "
+        "list prices, first-year annual card prices, and credit allotments. The "
+        "first-period promo rule was last read Nov 17, 2026. Unknown: OpenArt credits per clip, so no OpenArt "
         "$/s; Higgsfield Free complimentary generations and the “selected” free models; "
         "how many official Kling app credits a clip uses; a Higgsfield plan rate for "
         "Seedance 2.5, Gemini Omni Flash, or Runway Gen-4; and a current official Google "
@@ -254,7 +254,7 @@ def render(g):
 <li><b>Lowest catalog rate is still Higgsfield.</b> Wan 3.0 at 480p on Ultra (annual) is {rate_money(r096['usd_per_second'])}/s, from a credit plan, if you use every paid credit. Audio is not stated. {e(r096['id'])}.</li>
 <li><b>Higgsfield is the cheapest catalog Veo 3.1 rate.</b> Ultra (annual) estimates {rate_money(r127['usd_per_second'])}/s for Veo 3.1 Fast at 720p, from Higgsfield’s published credit figure. Krea does not publish a per-second or per-model video price, so VidFare does not compute one. See <a href="{e(krea_plat)}">Krea AI video plan prices</a>.</li>
 <li><b>Replicate is cheaper for Seedance 2.5 at 480p.</b> {rate_money(r202['usd_per_second'])}/s with no video input, against Higgsfield API’s “from” {rate_money(r008['usd_per_second'])}/s, whose cheapest-mode resolution is not stated.</li>
-<li><b>OpenArt $/s is unknown.</b> Plan prices were verified Nov 17, 2026. Credits per clip are not on the public pricing page, so no per-second figure is shown.</li>
+<li><b>OpenArt $/s is unknown.</b> Plan prices were verified Dec 30, 2026. Credits per clip are not on the public pricing page, so no per-second figure is shown.</li>
 <li><b>Affiliate links never change this price order.</b></li>
 </ul>
 </div>"""
