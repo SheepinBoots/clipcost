@@ -224,7 +224,7 @@ def render(g):
         "seedance-2-5": by_slug.get("seedance-2-5") or pick_model("seedance-2-5", ROW_SEEDANCE),
         "veo-3-1": by_slug.get("veo-3-1") or pick_model("veo-3-1", ROW_VEO),
         "gemini-omni-flash": by_slug.get("gemini-omni-flash") or pick_model("gemini-omni-flash", ROW_OMNI),
-        "minimax-hailuo": hailuo_h3,
+        "minimax-hailuo": hailuo_plan,
         "runway-gen-4": by_slug.get("runway-gen-4") or pick_model("runway-gen-4", ROW_RUNWAY),
         "grok-imagine": by_slug.get("grok-imagine") or pick_model("grok-imagine", ROW_GROK),
     }
@@ -318,7 +318,7 @@ def render(g):
         "seedance-2-5": found[ROW_SEEDANCE],
         "veo-3-1": found[ROW_VEO],
         "gemini-omni-flash": found[ROW_OMNI],
-        "minimax-hailuo": found[ROW_HAILUO],
+        "minimax-hailuo": hailuo_plan,
         "runway-gen-4": found[ROW_RUNWAY],
         "grok-imagine": found[ROW_GROK],
     }

@@ -224,6 +224,14 @@ def cheapest_api():
 
 def blurb(g):
     best = cheapest_api()
+    plans = plan_rows(g)
+    plan = min(plans, key=lambda r: (r["usd"], RES_ORDER[r["res"]])) if plans else None
+    if plan and plan["usd"] < best["usd"]:
+        return (
+            f"HappyWan (Wan 4.0) costs from {g['rate_money'](plan['usd'])}/s on {plan['platform']} {plan['plan']} "
+            f"at {plan['res']} if every credit is used. Pay as you go from {g['rate_money'](best['usd'])}/s on {best['platform']}. "
+            "No seller offers unlimited HappyWan."
+        )
     return (
         f"The lowest pay-as-you-go HappyWan rate we found is {g['rate_money'](best['usd'])}/s on "
         f"{best['platform']} ({best['res']}{', launch discount' if best.get('list') else ''}). Credit plans can go lower if every credit is used. "
@@ -233,11 +241,20 @@ def blurb(g):
 
 def description(g):
     best = cheapest_api()
-    options = [
-        f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). "
-        f"fal, Higgsfield, Atlas, WaveSpeed, Runway, KreatorFlow, loopling, GenMagic and Magnific compared. Checked {checked_label(best.get('checked') or CHECKED)}.",
-        f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). APIs, credit plans and free videos compared.",
-    ]
+    plans = plan_rows(g)
+    plan = min(plans, key=lambda r: (r["usd"], RES_ORDER[r["res"]])) if plans else None
+    if plan and plan["usd"] < best["usd"]:
+        options = [
+            f"HappyWan (Wan 4.0) from {g['rate_money'](plan['usd'])}/s on {plan['platform']} {plan['plan']} if every credit is used. "
+            f"Pay as you go from {g['rate_money'](best['usd'])}/s. Checked {checked_label(plan.get('checked') or CHECKED)}.",
+            f"HappyWan (Wan 4.0) from {g['rate_money'](plan['usd'])}/s on a credit plan if every credit is used. APIs and free videos compared.",
+        ]
+    else:
+        options = [
+            f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). "
+            f"fal, Higgsfield, Atlas, WaveSpeed, Runway, KreatorFlow, loopling, GenMagic and Magnific compared. Checked {checked_label(best.get('checked') or CHECKED)}.",
+            f"HappyWan (Wan 4.0) from {g['rate_money'](best['usd'])}/s on {best['platform']} ({best['res']}). APIs, credit plans and free videos compared.",
+        ]
     for text in options:
         if len(text) <= 160:
             return text
@@ -334,22 +351,43 @@ def render(g):
         return (f"{rate_money(r['usd'])}/s on {r['platform']} {r['plan']} if every credit is used "
                 f"(the plan is {r['bill']}, and unused credits do not roll over)")
 
-    lead = (
-        f"The lowest pay-as-you-go HappyWan rate we found on {checked_label(best.get('checked') or CHECKED)} is {rate_money(best['usd'])}/s "
-        f"on {best['platform']} at {best['res']}"
+    plan_wins = best_plan["usd"] < best["usd"]
+    payg_bit = (
+        f"{rate_money(best['usd'])}/s on {best['platform']} at {best['res']}"
         + (f", a launch discount on a list price of {rate_money(best['list'][best['res']])}/s. " if best.get('list') else ". ")
-        + f"Credit plans go lower only if you use every credit: at {best_plan['res']}, {plan_clause(best_plan)}. "
-        "fal, Higgsfield, Atlas, WaveSpeed and Runway still list about $0.05 / $0.10 / $0.20 per second; KreatorFlow and loopling list lower rates. GenMagic lists $0.075 / $0.15 / $0.30. "
-        "No seller we checked offers unlimited HappyWan, but fal and Higgsfield give a few free videos. "
-        "Affiliate links never change this price order."
+    )
+    if plan_wins:
+        lead_open = (
+            f"The cheapest HappyWan rate we found is {plan_clause(best_plan)}, at {best_plan['res']}. "
+            f"The lowest pay-as-you-go rate is {payg_bit}"
+        )
+    else:
+        lead_open = (
+            f"The lowest pay-as-you-go HappyWan rate we found on {checked_label(best.get('checked') or CHECKED)} is {payg_bit}"
+            f"Credit plans go lower only if you use every credit: at {best_plan['res']}, {plan_clause(best_plan)}. "
+        )
+    lead = (
+        lead_open
+        + "fal, Higgsfield, Atlas, WaveSpeed and Runway still list about $0.05 / $0.10 / $0.20 per second; KreatorFlow and loopling list lower rates. GenMagic lists $0.075 / $0.15 / $0.30. "
+        + "No seller we checked offers unlimited HappyWan, but fal and Higgsfield give a few free videos. "
+        + "Affiliate links never change this price order."
     )
 
+    if plan_wins:
+        a1_open = (
+            f"The cheapest rate is {plan_clause(best_plan)}, at {best_plan['res']}. That rate needs the subscription. "
+            f"Pay as you go: {rate_money(best['usd'])}/s on {best['platform']} at {best['res']} ({best['status']}). "
+        )
+    else:
+        a1_open = (
+            f"Pay as you go: {rate_money(best['usd'])}/s on {best['platform']} at {best['res']} "
+            f"({best['status']}). On a credit plan: {plan_clause(best_plan)}, at {best_plan['res']}. "
+        )
     a1 = (
-        f"Pay as you go: {rate_money(best['usd'])}/s on {best['platform']} at {best['res']} "
-        f"({best['status']}). On a credit plan: {plan_clause(best_plan)}, at {best_plan['res']}. "
-        "Credit-plan figures assume every paid credit is used; unused credits, failed generations and input video "
-        "all raise the real rate. HappyWan is also called Wan 4.0, and fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, "
-        "KreatorFlow, loopling, GenMagic and Magnific all sell it."
+        a1_open
+        + "Credit-plan figures assume every paid credit is used; unused credits, failed generations and input video "
+        + "all raise the real rate. HappyWan is also called Wan 4.0, and fal, Higgsfield, Atlas Cloud, WaveSpeed, Runway, "
+        + "KreatorFlow, loopling, GenMagic and Magnific all sell it."
     )
     a2_parts = []
     for res in RES_ORDER:

@@ -92,7 +92,7 @@
  "/guides/": {
   "published": "2026-10-31",
   "modified": "2026-12-29",
-  "hash": "cc40031a113ef38b0b86dc4cc47039e54d264868bbc37b15d1926d8e7c54e0cf"
+  "hash": "b4e87d74867f1eddaf5309e05c402dd68f50a4d2270dc5973a7f20c86cf65ee3"
  },
  "/guides/ai-movie-generator-cost/": {
   "published": "2026-12-16",
@@ -122,7 +122,7 @@
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
   "modified": "2026-12-29",
-  "hash": "c4d736557ce48849ca5f5fa192b59b6fc3ead615b69d8da82064c72391f33ef9"
+  "hash": "3dcc75cfdcf24fc8eeca16c249aebe06c287fe24d190ee744a8d459cb545d2eb"
  },
  "/guides/cheapest-ai-video-generator/": {
   "published": "2026-10-31",
@@ -132,7 +132,7 @@
  "/guides/cheapest-happywan/": {
   "published": "2026-12-16",
   "modified": "2026-12-29",
-  "hash": "210b25643e5c3d2e0459273389111d273e317a7bdf268ce26aaef9830463f084"
+  "hash": "58a4e3d6af50a04d4167a6d0352326ebf8fe8cfb3d5bbece2c513766f2962a73"
  },
  "/guides/cheapest-kling-3-0/": {
   "published": "2026-11-17",
@@ -142,17 +142,17 @@
  "/guides/cheapest-kling-4-0/": {
   "published": "2026-12-16",
   "modified": "2026-12-29",
-  "hash": "9ac33ea613ac8ce7da7155c1300f4fca796056454215d6b7cc18b4fea4c2a07d"
+  "hash": "d3126e62edcc2ddfacff5be60579ff3b51fcea1a0525ad96538a33ad86cd7617"
  },
  "/guides/cheapest-kling-4-5/": {
   "published": "2026-12-16",
   "modified": "2026-12-29",
-  "hash": "b8421e59e14a1afaefeb5d6baab3b5f19ee64f29acbca2b337f81476ca8fcc8e"
+  "hash": "a64eabc70208df9c1f4627c2f6e2d8d86c935cfdab7a50512a7dd138374eeb37"
  },
  "/guides/cheapest-magi-2/": {
   "published": "2026-12-16",
   "modified": "2026-12-29",
-  "hash": "4039c2292783997eaebd79b34bdb3d3b0dc375416881a747986ef03360a6f7ad"
+  "hash": "3ab2960ab3104327dbcb45a3a8223ae035d90784a8b0974823d9fc657abc9732"
  },
  "/guides/cheapest-muse-video-2/": {
   "published": "2026-12-17",
@@ -167,7 +167,7 @@
  "/guides/cheapest-seedance-2-6/": {
   "published": "2026-12-18",
   "modified": "2026-12-29",
-  "hash": "a7f5bf1c7e89639024ac223d3beae0217481ffa2b811898adad6e93fe6d0314d"
+  "hash": "680c943b82bfadc52ebfbb031f16ea6bd2116097b75ad5f863bb2003ff67f730"
  },
  "/guides/cheapest-wan-3-0/": {
   "published": "2026-10-31",
@@ -207,7 +207,7 @@
  "/guides/grok-imagine-video-cost/": {
   "published": "2026-11-12",
   "modified": "2026-12-29",
-  "hash": "9fd09b4e622fa0e19489e5aa424b43aeb0925920cd8469ef635718726ddd79b4"
+  "hash": "a4cb82095c83fb7658fb2de1a8d1de60666dd68f0b97625ea51a49d2e03c27af"
  },
  "/guides/happywan-vs-wan-3-0/": {
   "published": "2026-12-16",
@@ -282,7 +282,7 @@
  "/guides/veo-3-1-pricing/": {
   "published": "2026-11-24",
   "modified": "2026-12-29",
-  "hash": "530f10012abcf80935af65ef7f745d25ffac0ad7f6a0571eae03a0607a543ed1"
+  "hash": "e3a3068bc9b22d4218f7c1cebbbea7320e83dbdd012e8e4124958861a7c829e3"
  },
  "/guides/wan-3-0-unlimited/": {
   "published": "2026-11-12",
@@ -377,7 +377,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-12-29",
-  "hash": "e7939046f9c91f316d1df1a9ce071c8079fe31fcdb221882c327fb077dc10689"
+  "hash": "1763100f261c37d42c1a07888162aaa0cd5d304214eec9e53181bb13c50692a4"
  },
  "/reports/": {
   "published": "2026-10-30",

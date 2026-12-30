@@ -66,6 +66,15 @@ def _is_fast(r):
     return "fast" in (r.get("variant") or "").lower()
 
 
+def _is_lite(r):
+    return "lite" in (r.get("variant") or "").lower()
+
+
+def _is_full(r):
+    """Standard Veo 3.1, not the Fast or Lite editions."""
+    return not _is_fast(r) and not _is_lite(r)
+
+
 def first_api(rows):
     return next(r for r in rows if r.get("kind") == "api")
 
@@ -75,11 +84,11 @@ def first_audio(rows):
 
 
 def first_full(rows):
-    return next(r for r in rows if not _is_fast(r))
+    return next(r for r in rows if _is_full(r))
 
 
 def first_full_api(rows):
-    return next(r for r in rows if r.get("kind") == "api" and not _is_fast(r))
+    return next(r for r in rows if r.get("kind") == "api" and _is_full(r))
 
 
 def first_4k(rows):
@@ -232,7 +241,7 @@ def render(g):
             for r in rows
             if r is not full_api
             and r.get("kind") == "api"
-            and not _is_fast(r)
+            and _is_full(r)
             and float(r["usd_per_second"]) == float(full_api["usd_per_second"])
         ),
         None,
@@ -465,7 +474,7 @@ def render(g):
 
     # Full Veo 3.1 with audio on APIs: first full API with audio, plus any same-price tie.
     full_audio_api = next(
-        (r for r in rows if r.get("kind") == "api" and not _is_fast(r) and r.get("audio") is True),
+        (r for r in rows if r.get("kind") == "api" and _is_full(r) and r.get("audio") is True),
         None,
     )
     fa_s = money(full_audio_api["usd_per_second"]) if full_audio_api else None

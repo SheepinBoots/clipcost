@@ -197,10 +197,14 @@ def best_plan(g):
 def blurb(g):
     b, d, bp = cheapest("r1080"), cheapest("draft"), best_plan(g)
     rm = g["rate_money"]
-    text = (f"Kling 4.5 Preview costs from {rm(b['r1080'])}/s at 1080p pay as you go on {b['platform']} "
-            f"({g['cost_money'](b['r1080'] * MAX_S)} for a full {MAX_S}-second clip) and {rm(d['draft'])}/s for a 480p draft. ")
     if bp["r1080"] < b["r1080"]:
-        text += f"Higgsfield {bp['plan']} works out to {rm(bp['r1080'])}/s at 1080p if every credit is used ({bp['bill']})."
+        text = (f"Kling 4.5 Preview costs from {rm(bp['r1080'])}/s at 1080p on Higgsfield {bp['plan']} "
+                f"if every credit is used ({bp['bill']}). Pay as you go from {rm(b['r1080'])}/s at 1080p on {b['platform']}. ")
+    else:
+        text = (f"Kling 4.5 Preview costs from {rm(b['r1080'])}/s at 1080p pay as you go on {b['platform']} "
+                f"({g['cost_money'](b['r1080'] * MAX_S)} for a full {MAX_S}-second clip) and {rm(d['draft'])}/s for a 480p draft. ")
+    if bp["r1080"] < b["r1080"]:
+        text += f"A 480p draft is {rm(d['draft'])}/s on {d['platform']}."
     else:
         text += (f"No Higgsfield plan beats that per second at 1080p; the lowest is {rm(bp['r1080'])}/s on {bp['plan']}, "
                  "if every credit is used.")
@@ -208,12 +212,19 @@ def blurb(g):
 
 
 def description(g):
-    b, d = cheapest("r1080"), cheapest("draft")
+    b, d, bp = cheapest("r1080"), cheapest("draft"), best_plan(g)
     rm = g["rate_money"]
-    options = [
+    plan_bit = (
+        f"Kling 4.5 Preview from {rm(bp['r1080'])}/s at 1080p on Higgsfield if every credit is used, "
+        f"or {rm(b['r1080'])}/s pay as you go. "
+        if bp["r1080"] < b["r1080"] else
         f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. "
-        f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label(b.get('checked') or CHECKED)}.",
-        f"Kling 4.5 Preview from {rm(b['r1080'])}/s at 1080p and {rm(d['draft'])}/s for a 480p draft. APIs, plans and draft math.",
+    )
+    options = [
+        plan_bit + f"{len(ROWS)} APIs, Higgsfield plans, free gens and draft math. Checked {checked_label(b.get('checked') or CHECKED)}.",
+        plan_bit + "APIs, plans and draft math.",
+        (f"Kling 4.5 Preview from {rm(bp['r1080'])}/s at 1080p on Higgsfield if every credit is used. Pay as you go from {rm(b['r1080'])}/s."
+         if bp["r1080"] < b["r1080"] else plan_bit + "APIs and plans compared."),
     ]
     for text in options:
         if len(text) <= 160:
@@ -312,19 +323,26 @@ def render(g):
                          + (", as a limited-time offer with no end date. " if offer_on else ". "))
 
     lead = (
-        f"Kling 4.5 Preview came out on {LAUNCHED}. On {checked_label(b.get('checked') or CHECKED)} the lowest pay-as-you-go price we found is "
-        f"{rate_money(b['r1080'])}/s at 1080p on {join(low1080)}, so a full {MAX_S}-second clip costs {cost_money(b['r1080'] * MAX_S)}. "
-        f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. " + official_text
-        + (f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r1080'])}/s at 1080p on {bp['plan']}"
-           + (" (a sale price)" if bp["sale"] else "") + f", but that plan is {bp['bill']} and unused credits do not roll over. "
+        f"Kling 4.5 Preview came out on {LAUNCHED}. "
+        + (f"The cheapest 1080p rate is {rate_money(bp['r1080'])}/s on Higgsfield {bp['plan']}"
+           + (" (a sale price)" if bp["sale"] else "")
+           + f" if every credit is used. That rate needs the subscription: the plan is {bp['bill']} and unused credits do not roll over. "
+           f"Pay as you go, the lowest 1080p price is {rate_money(b['r1080'])}/s on {join(low1080)}, "
+           f"so a full {MAX_S}-second clip costs {cost_money(b['r1080'] * MAX_S)}. "
            if plan_wins else
+           f"On {checked_label(b.get('checked') or CHECKED)} the lowest pay-as-you-go price we found is "
+           f"{rate_money(b['r1080'])}/s at 1080p on {join(low1080)}, so a full {MAX_S}-second clip costs {cost_money(b['r1080'] * MAX_S)}. ")
+        + f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. " + official_text
+        + ("" if plan_wins else
            f"No Higgsfield credit plan beats that at 1080p right now; the lowest is {rate_money(bp['r1080'])}/s on {bp['plan']}, "
            "if every credit is used. ")
         + "Affiliate links never change this price order."
     )
 
     a1 = (
-        f"Pay as you go: {rate_money(b['r1080'])}/s at 1080p on {join(low1080)} "
+        (f"The cheapest 1080p rate is {rate_money(bp['r1080'])}/s on Higgsfield {bp['plan']} if every credit is used "
+         f"({bp['bill']}). That rate needs the subscription. " if plan_wins else "")
+        + f"Pay as you go: {rate_money(b['r1080'])}/s at 1080p on {join(low1080)} "
         f"({cost_money(b['r1080'] * 10)} for 10 seconds, {cost_money(b['r1080'] * MAX_S)} for {MAX_S}). "
         f"A 480p draft is {rate_money(d['draft'])}/s on {join(lowdraft)}. "
         + (f"With a subscription, {len(beating)} Higgsfield plan{'s' if len(beating) > 1 else ''} beat{'' if len(beating) > 1 else 's'} that at 1080p "

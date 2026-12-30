@@ -151,6 +151,11 @@ def best_plan(g):
 
 def blurb(g):
     b, f, bp = cheapest(), cheapest(rows=FLASH_ROWS), best_plan(g)
+    if bp["r720"] < b["r720"]:
+        return (
+            f"Kling 4.0 costs from {g['rate_money'](bp['r720'])}/s at 720p on Higgsfield {bp['plan']} if every credit is used ({bp['bill']}). "
+            f"Pay as you go from {g['rate_money'](b['r720'])}/s on {b['platform']}. Kling 4.0 Flash starts at {g['rate_money'](f['r720'])}/s."
+        )
     return (
         f"The lowest pay-as-you-go Kling 4.0 rate we found is {g['rate_money'](b['r720'])}/s at 720p on {b['platform']}, "
         f"against {g['rate_money'](official()['r720'])}/s on Kling's own API. Higgsfield {bp['plan']} works out to "
@@ -160,11 +165,19 @@ def blurb(g):
 
 def description(g):
     b = cheapest()
-    options = [
-        f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go vs {g['rate_money'](official()['r720'])}/s official. "
-        f"{len(ROWS)} APIs, Higgsfield plans and Flash compared. Checked {checked_label(b.get('checked') or CHECKED)}.",
-        f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go. APIs, Higgsfield plans and Flash compared.",
-    ]
+    bp = best_plan(g)
+    if bp["r720"] < b["r720"]:
+        options = [
+            f"Kling 4.0 from {g['rate_money'](bp['r720'])}/s at 720p on Higgsfield if every credit is used. "
+            f"Pay as you go from {g['rate_money'](b['r720'])}/s. Checked {checked_label(b.get('checked') or CHECKED)}.",
+            f"Kling 4.0 from {g['rate_money'](bp['r720'])}/s at 720p on a Higgsfield plan if every credit is used. APIs and Flash compared.",
+        ]
+    else:
+        options = [
+            f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go vs {g['rate_money'](official()['r720'])}/s official. "
+            f"{len(ROWS)} APIs, Higgsfield plans and Flash compared. Checked {checked_label(b.get('checked') or CHECKED)}.",
+            f"Kling 4.0 from {g['rate_money'](b['r720'])}/s at 720p pay as you go. APIs, Higgsfield plans and Flash compared.",
+        ]
     for text in options:
         if len(text) <= 160:
             return text
@@ -254,19 +267,30 @@ def render(g):
     bp = best_plan(g)
     hf = sorted(plans, key=lambda r: r["r720"])
 
+    plan_wins = bp["r720"] < b720["r720"]
     lead = (
-        f"The lowest pay-as-you-go Kling 4.0 price we found on {checked_label(b720.get('checked') or CHECKED)} is about {rate_money(b720['r720'])}/s at 720p "
-        f"on {' and '.join(low720)}, and about {rate_money(b1080['r1080'])}/s at 1080p on {' and '.join(low1080)}. "
-        f"That is about {save:.0%} under Kling's own API ({rate_money(off['r720'])}/s and {rate_money(off['r1080'])}/s). "
-        f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r720'])}/s at 720p on {bp['plan']}"
-        + (" (a sale price)" if bp["sale"] else "")
-        + f", but that plan is {bp['bill']} and unused credits do not roll over"
-        + f". If 720p is enough, Kling 4.0 Flash starts at {rate_money(fl['r720'])}/s on {fl['platform']}. "
+        (
+            f"The cheapest Kling 4.0 rate is {rate_money(bp['r720'])}/s at 720p on Higgsfield {bp['plan']}"
+            + (" (a sale price)" if bp["sale"] else "")
+            + f" if every credit is used. That rate needs the subscription: the plan is {bp['bill']} and unused credits do not roll over. "
+            f"Pay as you go, the lowest price is about {rate_money(b720['r720'])}/s at 720p on {' and '.join(low720)}, "
+            f"and about {rate_money(b1080['r1080'])}/s at 1080p on {' and '.join(low1080)}. "
+            if plan_wins else
+            f"The lowest pay-as-you-go Kling 4.0 price we found on {checked_label(b720.get('checked') or CHECKED)} is about {rate_money(b720['r720'])}/s at 720p "
+            f"on {' and '.join(low720)}, and about {rate_money(b1080['r1080'])}/s at 1080p on {' and '.join(low1080)}. "
+            f"A Higgsfield credit plan goes lower if you use every credit: {rate_money(bp['r720'])}/s at 720p on {bp['plan']}"
+            + (" (a sale price)" if bp["sale"] else "")
+            + f", but that plan is {bp['bill']} and unused credits do not roll over. "
+        )
+        + f"That pay-as-you-go rate is about {save:.0%} under Kling's own API ({rate_money(off['r720'])}/s and {rate_money(off['r1080'])}/s). "
+        + f"If 720p is enough, Kling 4.0 Flash starts at {rate_money(fl['r720'])}/s on {fl['platform']}. "
         "Every rate here is for output with no input video. Affiliate links never change this price order."
     )
 
     a1 = (
-        f"Pay as you go: {rate_money(b720['r720'])}/s at 720p on {' and '.join(low720)} "
+        (f"The cheapest 720p rate is {rate_money(bp['r720'])}/s on Higgsfield {bp['plan']} if every credit is used "
+         f"({bp['bill']}). That rate needs the subscription. " if plan_wins else "")
+        + f"Pay as you go: {rate_money(b720['r720'])}/s at 720p on {' and '.join(low720)} "
         f"({cost_money(b720['r720'] * 30)} for a 30-second clip). " + _next_720(b720)
         + f"{', '.join(list_sellers)} charge Kling's list price of {rate_money(off['r720'])}/s at 720p. "
         f"With a subscription: Higgsfield plans work out to "
@@ -365,7 +389,7 @@ def render(g):
 <h2>Every Kling 4.0 price, cheapest first</h2>
 <p>Dollars per second of output with no input video, lowest 720p rate first, with the cost of a full 30-second clip. Plan rates assume every paid credit is used.</p>
 {table}
-<p>Who each option suits: the Higgsfield API or Krea for the lowest rate with no subscription;{ws_suits} Kling's own API if you want to buy direct and can prepay; a Higgsfield plan only if you will spend its credits.</p>
+<p>Who each option suits: {' and '.join(low720)} for the lowest rate with no subscription;{ws_suits} Kling's own API if you want to buy direct and can prepay; a Higgsfield plan if you will spend its credits and its per-second rate is lower.</p>
 
 <h2>Kling 4.0 Flash: the cheaper 720p version</h2>
 <p>Kling 4.0 Flash is a faster, lower-cost version that only makes 720p, up to 20 seconds.</p>
