@@ -317,7 +317,7 @@
      "expect": 270
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing"
   },
   "hf-plus-annual": {
@@ -337,7 +337,7 @@
      "expect": 1200
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-plus-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $45/mo. The Seedance 2.5 Draft sale price before this sale was $35/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $59/mo billed $708 yearly, the same as monthly billing, and the pricing page shows $59/month. No annual discount is shown, so the pre-sale regular annual price ($45/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $30/mo billed $360 yearly (list price $59/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes.",
    "sale_ended": {
@@ -360,7 +360,7 @@
      "expect": 59
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing"
   },
   "hf-ultra-annual": {
@@ -380,7 +380,7 @@
      "expect": 3000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-ultra-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $90/mo. The Seedance 2.5 Draft sale price before this sale was $59/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $129/mo billed $1,548 yearly, the same as monthly billing, and the pricing page shows $129/month. No annual discount is shown, so the pre-sale regular annual price ($90/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $45/mo billed $540 yearly (list price $129/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes.",
    "sale_ended": {
@@ -403,7 +403,7 @@
      "expect": 129
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing"
   },
   "krea-free": {
@@ -426,7 +426,7 @@
      "expect": 100
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.krea.ai/pricing"
   },
   "krea-basic-yearly": {
@@ -450,7 +450,7 @@
      "expect": 5000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.krea.ai/pricing",
    "seedance_videos": 16
   },
@@ -471,7 +471,7 @@
      "expect": 20000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.krea.ai/pricing"
   },
   "krea-pro-yearly": {
@@ -491,7 +491,7 @@
      "expect": 252
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.krea.ai/pricing",
    "seedance_videos": 65
   },
@@ -513,7 +513,7 @@
      "expect": 60000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.krea.ai/pricing"
   },
   "mag-premium": {
@@ -534,7 +534,7 @@
      "expect": 240000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing"
   },
   "mag-premium-plus": {
@@ -555,7 +555,7 @@
      "expect": 600000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing"
   },
   "mag-pro": {
@@ -576,7 +576,7 @@
      "expect": 1500000
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing"
   },
   "dreamina-advanced-yearly": {
@@ -661,7 +661,7 @@
    ],
    "note": "Standard self-serve rate on the model page: 480p $0.0510 per second. The same page states 720p $0.1050 and 1080p $0.2100. Total price = selected rate × output duration in seconds, for clips of 2–30s. The API pricing page lists Wan 3.0 Prime from $0.051/s. The page does not state a discount.",
    "id": "r001",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -727,7 +727,7 @@
    ],
    "note": "Standard self-serve rate on the model page: 720p $0.1050 per second. The same page states 480p $0.0510 and 1080p $0.2100. Total price = selected rate × output duration in seconds, for clips of 2–30s. The page does not state a discount.",
    "id": "r002",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -793,7 +793,7 @@
    ],
    "note": "Standard self-serve rate on the model page: 1080p $0.2100 per second. The same page states 480p $0.0510 and 720p $0.1050. Total price = selected rate × output duration in seconds, for clips of 2–30s. The page does not state a discount.",
    "id": "r003",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -835,7 +835,7 @@
    ],
    "note": "Undiscounted list price; 'from' = cheapest mode.",
    "id": "r004",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -885,7 +885,7 @@
    ],
    "note": "Low end of the model page range Wan 3.0 Text to Video $0.0375–$0.15/sec, 480p–1080p, 2–30s. The API pricing page lists Wan 3.0 from $0.038/s. The page does not state a discount. Dec 23, 2026: the model page's Wan 3.0 range is now $0.0263 to $0.105/sec, the Higgsfield API Christmas sale (30% off) price until Dec 31, 2026, 7:00 PM ET (4:00 PM PT); the regular range was $0.0375 to $0.15/sec. The daily check reads the regular price again once the sale ends.",
    "id": "r005",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -939,7 +939,7 @@
    ],
    "note": "High end of the model page range Wan 3.0 Text to Video $0.0375–$0.15/sec, 480p–1080p, 2–30s. The API pricing page lists Wan 3.0 from $0.038/s and does not restate a 1080p rate. The page does not state a discount. Dec 23, 2026: the model page's Wan 3.0 range is now $0.0263 to $0.105/sec, the Higgsfield API Christmas sale (30% off) price until Dec 31, 2026, 7:00 PM ET (4:00 PM PT); the regular range was $0.0375 to $0.15/sec. The daily check reads the regular price again once the sale ends.",
    "id": "r006",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -981,7 +981,7 @@
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r007",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -1019,7 +1019,7 @@
    ],
    "note": "'From' price; resolution of cheapest mode not stated on the list.",
    "id": "r008",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -1065,7 +1065,7 @@
    ],
    "note": "",
    "id": "r009",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1113,7 +1113,7 @@
    ],
    "note": "",
    "id": "r010",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1161,7 +1161,7 @@
    ],
    "note": "",
    "id": "r011",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1209,7 +1209,7 @@
    ],
    "note": "",
    "id": "r012",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1257,7 +1257,7 @@
    ],
    "note": "",
    "id": "r013",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1305,7 +1305,7 @@
    ],
    "note": "",
    "id": "r014",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/alibaba/wan-3.0-prime/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1353,7 +1353,7 @@
    ],
    "note": "",
    "id": "r015",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/text-to-video",
    "variation": {
     "audio": "without",
@@ -1405,7 +1405,7 @@
    ],
    "note": "",
    "id": "r016",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/text-to-video",
    "variation": {
     "audio": "with",
@@ -1466,7 +1466,7 @@
    ],
    "note": "fal says 'roughly': billed by tokens (16:9, 24fps).",
    "id": "r017",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
    "variation": {
     "audio": "with",
@@ -1522,7 +1522,7 @@
    ],
    "note": "fal says 'roughly': billed by tokens.",
    "id": "r018",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
    "variation": {
     "audio": "with",
@@ -1574,7 +1574,7 @@
    ],
    "note": "fal says 'roughly': billed by tokens.",
    "id": "r019",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1622,7 +1622,7 @@
    ],
    "note": "",
    "id": "r020",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/veo3.1",
    "variation": {
     "audio": "without",
@@ -1668,7 +1668,7 @@
    ],
    "note": "",
    "id": "r021",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/veo3.1",
    "variation": {
     "audio": "with",
@@ -1714,7 +1714,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated). 480p list rate (the model page's default tier during the promo is 768p).",
    "id": "r022",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1762,7 +1762,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated).",
    "id": "r023",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max-turbo/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1814,7 +1814,7 @@
    ],
    "note": "Grok Imagine Video 1.5. The older Grok Imagine Video (v1) is $0.05/s at 480p and is not this model.",
    "id": "r024",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video",
    "variation": {
     "audio": "with",
@@ -1862,7 +1862,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated).",
    "id": "r179",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1910,7 +1910,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated).",
    "id": "r180",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -1958,7 +1958,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated).",
    "id": "r184",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max-turbo/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -2006,7 +2006,7 @@
    ],
    "note": "Standard rate, in effect since November 16, 2026. The official model page still prints that historical schedule (no clock time is stated).",
    "id": "r185",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/minimax/h3-max-turbo/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -2058,7 +2058,7 @@
    ],
    "note": "Grok Imagine Video 1.5.",
    "id": "r189",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video",
    "variation": {
     "audio": "with",
@@ -2110,7 +2110,7 @@
    ],
    "note": "Grok Imagine Video 1.5.",
    "id": "r190",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video",
    "variation": {
     "audio": "with",
@@ -2162,7 +2162,7 @@
    ],
    "note": "",
    "id": "r025",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/alibaba/wan-3",
    "variation": {
     "audio": "not stated",
@@ -2215,7 +2215,7 @@
    ],
    "note": "",
    "id": "r026",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/alibaba/wan-3",
    "variation": {
     "audio": "not stated",
@@ -2268,7 +2268,7 @@
    ],
    "note": "",
    "id": "r027",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/alibaba/wan-3",
    "variation": {
     "audio": "not stated",
@@ -2313,7 +2313,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r028",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2355,7 +2355,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r029",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2397,7 +2397,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r030",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2439,7 +2439,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r031",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2481,7 +2481,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r032",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2523,7 +2523,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r033",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2565,7 +2565,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r034",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "without",
@@ -2607,7 +2607,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r035",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "with",
@@ -2649,7 +2649,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r036",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "without",
@@ -2691,7 +2691,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r037",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "with",
@@ -2733,7 +2733,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r038",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2787,7 +2787,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r039",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2850,7 +2850,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r040",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2913,7 +2913,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r041",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -2964,7 +2964,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r042",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "with",
@@ -3006,7 +3006,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r043",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "without",
@@ -3048,7 +3048,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r044",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "with",
@@ -3090,7 +3090,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r045",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "without",
@@ -3132,7 +3132,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r046",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3174,7 +3174,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r047",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3228,7 +3228,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r048",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3291,7 +3291,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r049",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3342,7 +3342,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r050",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3384,7 +3384,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r051",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3434,7 +3434,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r052",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3489,7 +3489,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r053",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3544,7 +3544,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r054",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3599,7 +3599,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r055",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3654,7 +3654,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r056",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3709,7 +3709,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r057",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3769,7 +3769,7 @@
    ],
    "note": "Runway credits are $0.01 each.",
    "id": "r058",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -3817,7 +3817,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r059",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "without",
@@ -3855,7 +3855,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r060",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "without",
@@ -3893,7 +3893,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r061",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "without",
@@ -3931,7 +3931,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r062",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "with",
@@ -3969,7 +3969,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r063",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "with",
@@ -4007,7 +4007,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r064",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "with",
@@ -4045,7 +4045,7 @@
    ],
    "note": "Official Kling resource-package rate.",
    "id": "r065",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://kling.ai/document-api/pricing/base/video.md",
    "variation": {
     "audio": "with",
@@ -4372,7 +4372,7 @@
    ],
    "note": "Token-billed; Google states an effective price of approximately $0.07 per second of 720p ($12.00 per 1M video tokens, 5,792 tokens per second).",
    "id": "r199",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
    "variation": {
     "audio": "not stated",
@@ -4418,7 +4418,7 @@
    ],
    "note": "Token-billed; Google states $0.104/s for 1080p with upsampling at 8,688 tokens/s. Gemini Omni 1.1 Flash has no stated 1080p per-second rate on this page.",
    "id": "r200",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
    "variation": {
     "audio": "not stated",
@@ -4464,7 +4464,7 @@
    ],
    "note": "Token-billed; Google states $0.209/s for 4K with upsampling at 17,376 tokens/s. Gemini Omni 1.1 Flash has no stated 4K per-second rate on this page.",
    "id": "r201",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
    "variation": {
     "audio": "not stated",
@@ -4506,7 +4506,7 @@
    ],
    "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r073",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4550,7 +4550,7 @@
    ],
    "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r074",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4594,7 +4594,7 @@
    ],
    "note": "Atlas labels these '(estimated)': billed on actual video tokens. Re-read Dec 13, 2026, 3:30 PM ET (12:30 PM PT) on atlascloud.ai/pricing and the Seedance 2.5 text-to-video page: Atlas's discount on Seedance 2.5 changed from -33% to -25% (480p $0.1309800375, 720p $0.2816775, 1080p $0.6971518125 per second, estimated).",
    "id": "r075",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4634,7 +4634,7 @@
    ],
    "note": "",
    "id": "r076",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4674,7 +4674,7 @@
    ],
    "note": "",
    "id": "r077",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.atlascloud.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4720,7 +4720,7 @@
    ],
    "note": "",
    "id": "r078",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4763,7 +4763,7 @@
    ],
    "note": "",
    "id": "r079",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4806,7 +4806,7 @@
    ],
    "note": "",
    "id": "r080",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4849,7 +4849,7 @@
    ],
    "note": "",
    "id": "r081",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4892,7 +4892,7 @@
    ],
    "note": "",
    "id": "r082",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4935,7 +4935,7 @@
    ],
    "note": "",
    "id": "r083",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4978,7 +4978,7 @@
    ],
    "note": "",
    "id": "r084",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5021,7 +5021,7 @@
    ],
    "note": "",
    "id": "r085",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5064,7 +5064,7 @@
    ],
    "note": "",
    "id": "r086",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5107,7 +5107,7 @@
    ],
    "note": "",
    "id": "r087",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5150,7 +5150,7 @@
    ],
    "note": "",
    "id": "r088",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5193,7 +5193,7 @@
    ],
    "note": "",
    "id": "r089",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5236,7 +5236,7 @@
    ],
    "note": "",
    "id": "r090",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5279,7 +5279,7 @@
    ],
    "note": "",
    "id": "r091",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5322,7 +5322,7 @@
    ],
    "note": "",
    "id": "r092",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5365,7 +5365,7 @@
    ],
    "note": "",
    "id": "r093",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5408,7 +5408,7 @@
    ],
    "note": "",
    "id": "r094",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5451,7 +5451,7 @@
    ],
    "note": "",
    "id": "r095",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5494,7 +5494,7 @@
    ],
    "note": "",
    "id": "r096",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5537,7 +5537,7 @@
    ],
    "note": "",
    "id": "r097",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5580,7 +5580,7 @@
    ],
    "note": "",
    "id": "r098",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5623,7 +5623,7 @@
    ],
    "note": "",
    "id": "r099",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5666,7 +5666,7 @@
    ],
    "note": "",
    "id": "r100",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5709,7 +5709,7 @@
    ],
    "note": "",
    "id": "r101",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5752,7 +5752,7 @@
    ],
    "note": "",
    "id": "r102",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5795,7 +5795,7 @@
    ],
    "note": "",
    "id": "r103",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5838,7 +5838,7 @@
    ],
    "note": "",
    "id": "r104",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5881,7 +5881,7 @@
    ],
    "note": "",
    "id": "r105",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5924,7 +5924,7 @@
    ],
    "note": "",
    "id": "r106",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5967,7 +5967,7 @@
    ],
    "note": "",
    "id": "r107",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6010,7 +6010,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r108",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6053,7 +6053,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r109",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6096,7 +6096,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r110",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6139,7 +6139,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r111",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6182,7 +6182,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r112",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6225,7 +6225,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r113",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6268,7 +6268,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r114",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6311,7 +6311,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r115",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6354,7 +6354,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r116",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6397,7 +6397,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r117",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6440,7 +6440,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r118",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6483,7 +6483,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r119",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6526,7 +6526,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r120",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6569,7 +6569,7 @@
    ],
    "note": "",
    "id": "r121",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6612,7 +6612,7 @@
    ],
    "note": "",
    "id": "r122",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6655,7 +6655,7 @@
    ],
    "note": "",
    "id": "r123",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6698,7 +6698,7 @@
    ],
    "note": "",
    "id": "r124",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6741,7 +6741,7 @@
    ],
    "note": "",
    "id": "r125",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6784,7 +6784,7 @@
    ],
    "note": "",
    "id": "r126",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6827,7 +6827,7 @@
    ],
    "note": "",
    "id": "r127",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6870,7 +6870,7 @@
    ],
    "note": "",
    "id": "r128",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6913,7 +6913,7 @@
    ],
    "note": "",
    "id": "r129",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6956,7 +6956,7 @@
    ],
    "note": "",
    "id": "r130",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6999,7 +6999,7 @@
    ],
    "note": "",
    "id": "r131",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -7042,7 +7042,7 @@
    ],
    "note": "",
    "id": "r132",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -7085,7 +7085,7 @@
    ],
    "note": "",
    "id": "r133",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -7128,7 +7128,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r158",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7171,7 +7171,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r159",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7214,7 +7214,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r160",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7389,7 +7389,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r164",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7432,7 +7432,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r165",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7475,7 +7475,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r166",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7518,7 +7518,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r167",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7561,7 +7561,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r168",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7604,7 +7604,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r169",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7914,7 +7914,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r176",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -7957,7 +7957,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r177",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -8000,7 +8000,7 @@
    ],
    "note": "Annual billing; credits granted per year, valid 1 year.",
    "id": "r178",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://www.magnific.com/pricing",
    "variation": {
     "audio": "not stated",
@@ -8046,7 +8046,7 @@
    ],
    "note": "fal states the 4K rate in the same sentence as the 720p/1080p rates.",
    "id": "r197",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/veo3.1",
    "variation": {
     "audio": "without",
@@ -8096,7 +8096,7 @@
    ],
    "note": "fal states the 4K rate in the same sentence as the 720p/1080p rates.",
    "id": "r198",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/fal-ai/veo3.1",
    "variation": {
     "audio": "with",
@@ -8142,7 +8142,7 @@
    ],
    "note": "Official billed-by-property rate: model variant is non_video_in (no video input). The vendor page lists $0.1028 per second of output video.",
    "id": "r202",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/bytedance/seedance-2.5",
    "variation": {
     "audio": "not stated",
@@ -8188,7 +8188,7 @@
    ],
    "note": "Official billed-by-property rate: model variant is video_in (with video input). The vendor page lists $0.4304 per second of output video.",
    "id": "r203",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/bytedance/seedance-2.5",
    "variation": {
     "audio": "not stated",
@@ -8234,7 +8234,7 @@
    ],
    "note": "Official billed-by-property rate: model variant is non_video_in (no video input). The vendor page lists $0.2312 per second of output video.",
    "id": "r204",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/bytedance/seedance-2.5",
    "variation": {
     "audio": "not stated",
@@ -8280,7 +8280,7 @@
    ],
    "note": "Official billed-by-property rate: model variant is video_in (with video input). The vendor page lists $0.9676 per second of output video.",
    "id": "r205",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://replicate.com/bytedance/seedance-2.5",
    "variation": {
     "audio": "not stated",
@@ -8322,7 +8322,7 @@
    ],
    "note": "Official grok-imagine-video-1.5 list price. Duration 1 to 15 seconds. Image input is $0.01 per image. Preset-voice audio input is free. Native 1080p.",
    "id": "r206",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8372,7 +8372,7 @@
    ],
    "note": "Official grok-imagine-video-1.5 list price. Duration 1 to 15 seconds. Image input is $0.01 per image. Preset-voice audio input is free. Native 1080p.",
    "id": "r207",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8422,7 +8422,7 @@
    ],
    "note": "Official grok-imagine-video-1.5 list price. Duration 1 to 15 seconds. Image input is $0.01 per image. Preset-voice audio input is free. Native 1080p.",
    "id": "r208",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8472,7 +8472,7 @@
    ],
    "note": "Official grok-imagine-video-1.5-lite list price. Duration 1 to 15 seconds. Image input is $0.01 per image.",
    "id": "r209",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8522,7 +8522,7 @@
    ],
    "note": "Official grok-imagine-video-1.5-lite list price. Duration 1 to 15 seconds. Image input is $0.01 per image.",
    "id": "r210",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8572,7 +8572,7 @@
    ],
    "note": "Official grok-imagine-video-1.5-lite list price. Duration 1 to 15 seconds. Image input is $0.01 per image. 1080p is upscaled from 720p.",
    "id": "r211",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.x.ai/developers/pricing",
    "variation": {
     "audio": "not stated",
@@ -8626,7 +8626,7 @@
    ],
    "note": "Runway credits are $0.01 each. Lite 1080p is 14 credits per second. An image-to-video start frame adds 1 credit.",
    "id": "r212",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://docs.dev.runwayml.com/guides/pricing/",
    "variation": {
     "audio": "not stated",
@@ -8928,7 +8928,7 @@
    ],
    "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
    "id": "r219",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -8972,7 +8972,7 @@
    ],
    "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
    "id": "r220",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -9016,7 +9016,7 @@
    ],
    "note": "fal bills by tokens: (height × width × seconds × 24) / 1024, priced per 1,000 tokens. Estimated at 16:9. Native audio.",
    "id": "r221",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -9191,7 +9191,7 @@
    ],
    "note": "List price. fal's banner says Muse Video 2 is 50% off until Jan 1 but shows no discounted rate (deal fal-muse-video-2-50), so it is not applied. Edits bill input video at $0.08/s.",
    "id": "r225",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9611,7 +9611,7 @@
    ],
    "note": "480p draft. Finalizing a draft to 1080p is billed again at $0.197 per second of the draft.",
    "id": "r235",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://open.higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -9693,7 +9693,7 @@
    ],
    "note": "Draft Mode. fal's page (rechecked Dec 22, 2026) gives $0.066/s at 480p and $0.246/s at 1080p, and no longer states a separate draft-to-1080p price.",
    "id": "r237",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9734,7 +9734,7 @@
    ],
    "note": "",
    "id": "r238",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "source_url": "https://fal.ai/models/kling/v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -10355,7 +10355,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Wan 3.0 Prime ${N}/s $0.190/s Not offered",
@@ -10404,7 +10404,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Wan 3.0 Prime $0.090/s ${N}/s Not offered",
@@ -10453,7 +10453,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Wan 3.0 ${N}/s $0.128/s Not offered",
@@ -10502,7 +10502,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Wan 3.0 $0.0643/s ${N}/s Not offered",
@@ -10551,7 +10551,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 at 480p: $0.065 per second with a $10,000 top-up (normal price ${N} per second)",
@@ -10597,7 +10597,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 ${N}/s $0.345/s $0.749/s",
@@ -10646,7 +10646,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 $0.175/s ${N}/s $0.749/s",
@@ -10695,7 +10695,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 $0.175/s $0.345/s ${N}/s",
@@ -10744,7 +10744,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 ${N}/s $0.499/s $0.849/s",
@@ -10793,7 +10793,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 $0.199/s ${N}/s $0.849/s",
@@ -10842,7 +10842,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 $0.199/s $0.499/s ${N}/s",
@@ -10891,7 +10891,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s ${N}/s",
@@ -10941,7 +10941,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s ${N}/s",
@@ -10991,7 +10991,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s $0.1745/s ${N}/s",
@@ -11041,7 +11041,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.5 · Text · Frames · References · Edit · Extend 4–30 s $0.0775/s $0.1745/s $0.4150/s Not offered ${N}/s",
@@ -11091,7 +11091,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered ${N}/s",
@@ -11141,7 +11141,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered $0.0535/s ${N}/s",
@@ -11191,7 +11191,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Gemini Omni 1.2 Flash · Text · Frames · References 3–15 s Not offered $0.0535/s $0.0802/s Not offered ${N}/s",
@@ -11241,7 +11241,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered ${N}/s",
@@ -11293,7 +11293,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered $0.1690/s ${N}/s",
@@ -11345,7 +11345,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Seedance 2.6 · Text · Frames · References · Edit · Extend 4–30 s Not offered $0.1690/s $0.4790/s Not offered ${N}/s",
@@ -11397,7 +11397,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Kling 4.5 · Text · Frames 3–45 s ${N}/s Not offered $0.1398/s",
@@ -11446,7 +11446,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Kling 4.5 · Text · Frames 3–45 s $0.0295/s Not offered ${N}/s",
@@ -11495,7 +11495,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Muse Video 2 · Text · First frame · References 4–30 s Not offered ${N}/s",
@@ -11546,7 +11546,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "${N}/s at 720p",
@@ -11594,7 +11594,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "${N}/s at 1080p",
@@ -11642,7 +11642,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "${N}/s at 4K of output video",
@@ -11690,7 +11690,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "from ${N} per second",
@@ -11736,7 +11736,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0 480p with audio ${N} per second",
@@ -11788,7 +11788,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0 720p with audio ${N} per second",
@@ -11840,7 +11840,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0 1080p with audio ${N} per second",
@@ -11892,7 +11892,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0-prime 480p with audio ${N} per second",
@@ -11944,7 +11944,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0-prime 720p with audio ${N} per second",
@@ -11996,7 +11996,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "alibaba/wan-3.0-prime 1080p with audio ${N} per second",
@@ -12048,7 +12048,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.5 480p with audio ${N} per second",
@@ -12100,7 +12100,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.5 720p with audio ${N} per second",
@@ -12152,7 +12152,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.5 1080p with audio ${N} per second",
@@ -12204,7 +12204,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 720p without audio ${N} per second",
@@ -12256,7 +12256,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 720p with audio ${N} per second",
@@ -12308,7 +12308,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 1080p without audio ${N} per second",
@@ -12360,7 +12360,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 1080p with audio ${N} per second",
@@ -12412,7 +12412,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 4K without audio ${N} per second",
@@ -12464,7 +12464,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1 4K with audio ${N} per second",
@@ -12516,7 +12516,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 720p without audio ${N} per second",
@@ -12568,7 +12568,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 720p with audio ${N} per second",
@@ -12620,7 +12620,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 1080p without audio ${N} per second",
@@ -12672,7 +12672,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 1080p with audio ${N} per second",
@@ -12724,7 +12724,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 4K without audio ${N} per second",
@@ -12776,7 +12776,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-fast 4K with audio ${N} per second",
@@ -12828,7 +12828,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-lite 720p without audio ${N} per second",
@@ -12880,7 +12880,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-lite 720p with audio ${N} per second",
@@ -12932,7 +12932,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-lite 1080p without audio ${N} per second",
@@ -12984,7 +12984,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/veo-3.1-lite 1080p with audio ${N} per second",
@@ -13036,7 +13036,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/gemini-omni-1.2-flash 720p with audio ${N} per second",
@@ -13088,7 +13088,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/gemini-omni-1.2-flash 1080p with audio ${N} per second",
@@ -13140,7 +13140,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "google/gemini-omni-1.2-flash 4K with audio ${N} per second",
@@ -13192,7 +13192,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "minimax/hailuo-2.3 1080p audio not stated ${N} per second",
@@ -13244,7 +13244,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "minimax/hailuo-3 2K with audio ${N} per second",
@@ -13296,7 +13296,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "minimax/hailuo-3-max 480p audio not stated ${N} per second",
@@ -13348,7 +13348,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "minimax/hailuo-3-max 768p audio not stated ${N} per second",
@@ -13400,7 +13400,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "runway/gen-4.5 720p audio not stated ${N} per second",
@@ -13452,7 +13452,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5 480p with audio ${N} per second",
@@ -13504,7 +13504,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5 720p with audio ${N} per second",
@@ -13556,7 +13556,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5 1080p with audio ${N} per second",
@@ -13608,7 +13608,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5-lite 480p with audio ${N} per second",
@@ -13660,7 +13660,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5-lite 720p with audio ${N} per second",
@@ -13712,7 +13712,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "x-ai/grok-imagine-video-1.5-lite 1080p with audio ${N} per second",
@@ -13764,7 +13764,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.6 720p with audio ${N} per second",
@@ -13816,7 +13816,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.6 1080p with audio ${N} per second",
@@ -13868,7 +13868,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "bytedance/seedance-2.6 4K with audio ${N} per second",
@@ -13920,7 +13920,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "meta/muse-video-2 720p with audio ${N} per second",
@@ -13972,7 +13972,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
@@ -14024,7 +14024,7 @@
    "status": "verified",
    "promo_until": null,
    "math": null,
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
@@ -14101,7 +14101,7 @@
    "reason": "official API page lists per-second rates, but input video changes the billed duration, so no single $/s is in the table"
   }
  ],
- "last_full_check": "2026-12-30",
+ "last_full_check": "2026-12-31",
  "variation_schema": {
   "audio": "with, without, or not stated. A separate price for each is a separate row.",
   "input": "not stated, or a list of t2v, i2v, ref2v, v2v, extend, lip-sync when the page names that mode for this price.",
@@ -14134,7 +14134,7 @@
       "expect": 4.99
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro": {
@@ -14151,7 +14151,7 @@
       "expect": 19.99
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://one.google.com/about/google-ai-plans/"
    },
    "gflow-pro-annual": {
@@ -14168,7 +14168,7 @@
       "expect": 199.99
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "usd_year": 199.99,
     "credits_note": "Google states Flow credits per month for Pro. The $199.99 yearly price is divided by 12."
@@ -14187,7 +14187,7 @@
       "expect": 99.99
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $100"
    },
@@ -14205,7 +14205,7 @@
       "expect": 199.99
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://one.google.com/about/google-ai-plans/",
     "help_name": "Google AI Ultra $200"
    }
@@ -14214,7 +14214,7 @@
    "credits_day": 50,
    "source": "gflow_credits",
    "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "With or without a subscription, you receive {N} Google Flow credits per day",
@@ -14233,7 +14233,7 @@
   "plan_credits_check": {
    "source": "gflow_credits",
    "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "checks": [
     {
      "needle": "Google AI Plus subscribers receive an extra {N} Google Flow credits each month",
@@ -14284,7 +14284,7 @@
       "phrase": true
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en"
    },
    {
@@ -14308,7 +14308,7 @@
       "expect": 0
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en"
    },
    {
@@ -14337,7 +14337,7 @@
       "expect": 10
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Google's table gives no resolution for Veo 3.1 Fast.",
@@ -14363,7 +14363,7 @@
       "expect": 100
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Google's table gives no resolution for Veo 3.1 Quality.",
@@ -14392,7 +14392,7 @@
       "expect": 2
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "credits_per_second": {
      "up_to_10s": 1,
@@ -14422,7 +14422,7 @@
       "expect": 6
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "credits_per_second": {
      "up_to_10s": 3,
@@ -14467,7 +14467,7 @@
       "expect": 15
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Does not include edits to uploaded and generated videos.",
@@ -14511,7 +14511,7 @@
       "expect": 7
      }
     ],
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
     "retiring_on": "2026-12-05",
     "note": "Does not include edits to uploaded and generated videos.",
@@ -14527,7 +14527,7 @@
     "quote": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "On December 5, 2026, Veo 3.1 Fast, Veo 3.1 Quality, and Omni Flash 1.1 will be retired. Until then, you can generate with these models at standard credit rates while transitioning your workflows to Omni Flash 1.2 or Veo 3.1 Lite.",
@@ -14545,7 +14545,7 @@
     "quote": "On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "On November 5, 2026, Veo Extend was retired. To extend a video, you must be a Google AI Plus, Pro, or Ultra subscriber and use Omni Flash 1.2.",
@@ -14560,7 +14560,7 @@
     "quote": "The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "The Google Flow/AI credit costs below are per generation, not per request. Some product features will create multiple generations per request. For example, in Google Flow, you can make a single request that may generate 2 videos.",
@@ -14575,7 +14575,7 @@
     "quote": "Google Flow credits for your Google AI Plus, Pro, or Ultra plan refresh at the start of your billing cycle. Unused monthly Google Flow credits do not roll over to the next month.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "Google Flow credits for your Google AI Plus, Pro, or Ultra plan refresh at the start of your billing cycle. Unused monthly Google Flow credits do not roll over to the next month.",
@@ -14588,7 +14588,7 @@
     "quote": "Your daily credit refresh is triggered by your first generation. For example, if you use your Google Flow credits for the first time on August 12, your next 50 Google Flow credits will become available on August 13. If you don’t use the full 50 Google Flow credits in a day, the unused Google Flow credits don’t roll over.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "Your daily credit refresh is triggered by your first generation. For example, if you use your Google Flow credits for the first time on August 12, your next 50 Google Flow credits will become available on August 13. If you don’t use the full 50 Google Flow credits in a day, the unused Google Flow credits don’t roll over.",
@@ -14601,7 +14601,7 @@
     "quote": "During peak hours, roughly 2 PM to 5 PM UTC, you may not be able to generate videos without a subscription.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "During peak hours, roughly 2 PM to 5 PM UTC, you may not be able to generate videos without a subscription.",
@@ -14614,7 +14614,7 @@
     "quote": "Limits are subject to change at any time. To find the latest costs, at the top right of your prompt box, click Settings.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "Limits are subject to change at any time. To find the latest costs, at the top right of your prompt box, click",
@@ -14627,7 +14627,7 @@
     "quote": "In supported regions (except Japan), Plus, Pro, and Ultra subscribers can purchase AI credits.",
     "source": "gflow_credits",
     "source_url": "https://support.google.com/flow/answer/16526234?hl=en",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "checks": [
      {
       "needle": "In supported regions (except Japan), Plus, Pro, and Ultra subscribers can purchase AI credits.",
