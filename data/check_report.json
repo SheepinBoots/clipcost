@@ -1,5 +1,5 @@
 {
- "run": "2026-12-31T15:51:41Z",
+ "run": "2026-12-31T21:26:25Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
@@ -7,7 +7,7 @@
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26409
+   "chars": 28823
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -39,7 +39,7 @@
   },
   "rep_wan3": {
    "status": "fetched",
-   "chars": 1613
+   "chars": 1621
   },
   "rep_seed25": {
    "status": "fetched",
@@ -51,7 +51,7 @@
   },
   "xai_imagine": {
    "status": "fetched",
-   "chars": 11555
+   "chars": 12476
   },
   "kling_api": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3179255
+   "chars": 3380167
   },
   "krea": {
    "status": "fetched",
@@ -180,7 +180,7 @@
   },
   "loop_pricing": {
    "status": "fetched",
-   "chars": 26524
+   "chars": 26529
   },
   "mu_seed26_t2v": {
    "status": "fetched",
@@ -188,7 +188,7 @@
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 21615
+   "chars": 21633
   },
   "genmagic_video": {
    "status": "fetched",
@@ -264,14 +264,14 @@
    "status": "unconfirmed",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 8 : 0 6 : 0 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 3 1 : 3 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   },
   {
    "kind": "deal_candidate",
    "status": "possible_end",
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 2 6 : 2 9 : 3 5 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
+   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 8 : 0 6 : 0 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   }
  ],
  "deal_scan": {
