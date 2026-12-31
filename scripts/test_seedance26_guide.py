@@ -73,7 +73,7 @@ def render_at(today, ended=()):
 
 def date_checks(errors):
     t = render_at("2026-12-18")["text"]
-    for needle in (guide.DREAMINA_CPS_QUOTE, "Buy until Dec 20", "5% off now", "launch credit rate"):
+    for needle in (guide.DREAMINA_CPS_QUOTE, "Buy until Dec 20", "10% off now", "launch credit rate"):
         if needle not in t:
             errors.append(f"2026-12-18: expected promotion text missing: {needle[:40]}")
     for today in ("2026-12-20", "2026-12-21"):
@@ -83,7 +83,7 @@ def date_checks(errors):
                 errors.append(f"{today}: Higgsfield's Seedance 2.6 unlimited window still shown ({gone})")
     # When Dreamina's launch rate record ends, its rows use the regular 37 and 14 credits per second.
     t = render_at("2026-12-18", ended={guide.DREAMINA_RATE_DEAL, guide.WAVE_DEAL})["text"]
-    if "launch credit rate" in t or "5% off now" in t:
+    if "launch credit rate" in t or "10% off now" in t:
         errors.append("ended launch rate or WaveSpeed discount still shown")
     want = rate_money(1300 / 12 / 59000 * 37)
     if want not in t:

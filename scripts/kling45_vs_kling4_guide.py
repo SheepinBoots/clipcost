@@ -116,7 +116,7 @@ def render(g):
             f'<td class="num">{cost_money(a * MAX_S["Kling 4.5"])}</td>'
             f'<td><details class="src"><summary>source</summary><div class="math">'
             f'Kling 4.0 page lists: {e(o["quote"])} {src(o["url"], "Kling 4.0 pricing")} ({e(k4.CHECKED)}). '
-            f'Kling 4.5 page lists: {e(r["quote"])} {src(r["url"], "Kling 4.5 pricing")} ({e(k45.CHECKED)}).</div></details></td>'
+            f'Kling 4.5 page lists: {e(r["quote"])} {src(r["url"], "Kling 4.5 pricing")} ({e(r.get("checked") or k45.CHECKED)}).</div></details></td>'
             "</tr>"
         )
     table = f'<div class="tblwrap fit"><table>{head}<tbody>{body_rows}</tbody></table></div>'
@@ -203,7 +203,7 @@ def render(g):
             "Each rate is the dollars per second the seller's own page states, including the audio both models make with the video. "
             "A seller is compared only if it lists both models at 1080p, with no input video for Kling 4.0. "
             "Higgsfield's web app is compared in credits per second, so the plan price cancels out. "
-            f"Kling 4.0 pages were read {timefmt.day_label(k4.CHECKED)} and Kling 4.5 pages {checked_label()}. "
+            f"Kling 4.0 pages were read {timefmt.day_label(k4.CHECKED)} and Kling 4.5 pages {checked_label()}, except Krea and WaveSpeed Kling 4.5, read Dec 30, 2026. "
             "The full method is on the about page."
         )),
     ]
@@ -211,7 +211,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Kling 4.5 Preview seller pages checked {e(k45.CHECKED_AT)}; Kling 4.0 seller pages checked {e(k4.CHECKED_AT)}.</p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(k45.CHECKED_AT)}, except Krea and WaveSpeed, checked Dec 30, 2026, 9:57 PM ET (6:57 PM PT); Kling 4.0 seller pages checked {e(k4.CHECKED_AT)}.</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root(k45.PATH)}">cheapest way to use Kling 4.5 Preview</a> · <a href="{root(k4.PATH)}">cheapest way to use Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a>.</p>
 
