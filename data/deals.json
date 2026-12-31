@@ -3588,7 +3588,7 @@
    "id": "wavespeed-seedance-26-5",
    "vendor": "WaveSpeed",
    "type": "api_promo",
-   "title": "Seedance 2.6 and 2.6 Flash 5% off on WaveSpeed",
+   "title": "Seedance 2.6 and 2.6 Flash 10% off on WaveSpeed",
    "models": [
     "seedance-2-6"
    ],
@@ -3602,7 +3602,7 @@
     "code": null,
     "standing": false
    },
-   "percent": 5,
+   "percent": 10,
    "bonus_credits": null,
    "start": null,
    "end": null,
@@ -3610,12 +3610,12 @@
    "status": "live",
    "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
    "source_kind": "pricing_page",
-   "source_quote": "720p $0.38 $0.361 · 1080p $0.95 $0.9025 · 4K $1.52 $1.444 (5% OFF)",
-   "verified_date": "2026-12-18",
+   "source_quote": "720p $0.38 $0.342 · 1080p $0.95 $0.855 · 4K $1.52 $1.368 (10% OFF)",
+   "verified_date": "2026-12-30",
    "link_url": "https://wavespeed.ai/seedance-2-6-api",
    "math": "percent_of_list",
    "show_on_rows": true,
-   "notes": "Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT). Every Seedance 2.6 and 2.6 Flash endpoint on WaveSpeed shows a \"5% OFF\" tag with the list price struck through: Seedance 2.6 text-to-video 720p $0.38 to $0.361/s, 1080p $0.95 to $0.9025/s, 4K $1.52 to $1.444/s; Flash 720p $0.16 to $0.152/s, 1080p $0.32 to $0.304/s. No end date is stated. Not in the VidFare catalog; no rows change. Applied to the WaveSpeed Seedance 2.6 catalog rows as 5% off their list price."
+   "notes": "Checked Dec 30, 2026, 9:00 PM ET (6:00 PM PT): WaveSpeed's Seedance 2.6 and 2.6 Flash text-to-video pages now show \"10% OFF\" with the list price struck through: Seedance 2.6 720p $0.38 to $0.342/s, 1080p $0.95 to $0.855/s, 4K $1.52 to $1.368/s; Flash 720p $0.16 to $0.144/s, 1080p $0.32 to $0.288/s. No end date is stated. Before this: Checked Dec 18, 2026, 11:05 AM ET (8:05 AM PT). Every Seedance 2.6 and 2.6 Flash endpoint on WaveSpeed shows a \"5% OFF\" tag with the list price struck through: Seedance 2.6 text-to-video 720p $0.38 to $0.361/s, 1080p $0.95 to $0.9025/s, 4K $1.52 to $1.444/s; Flash 720p $0.16 to $0.152/s, 1080p $0.32 to $0.304/s. No end date is stated. Not in the VidFare catalog; no rows change. Applied to the WaveSpeed Seedance 2.6 catalog rows as 5% off their list price."
   },
   {
    "id": "fal-max-growth-credits",

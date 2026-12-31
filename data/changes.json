@@ -4326,5 +4326,37 @@
   "deal": "fal-happywan-free-videos",
   "source_url": "https://fal.ai/happy-wan",
   "text": "fal changed its free-generations launch offer on fal.ai/happy-wan. The page now says everyone on a plan by Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT) gets its free generations once, current subscribers and upgrades included, to use by Jan 31. Starter gets 5, Standard 15, Pro 100 and Max 250. The earlier wording, 2 free HappyWan videos at 480p for signed-in users and up to 250 at 720p on a fal plan by December 21, is no longer on the page."
+ },
+ {
+  "date": "2026-12-30",
+  "row": "r239",
+  "model": "kling-4-5",
+  "platform": "Krea API",
+  "variant": "480p draft",
+  "resolution": "480p",
+  "old_usd_per_second": 0.0392,
+  "new_usd_per_second": 0.0528,
+  "source_url": "https://www.krea.ai/app/api/pricing",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-30",
+  "row": "r240",
+  "model": "kling-4-5",
+  "platform": "Krea API",
+  "variant": "Text or image to video",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.1576,
+  "new_usd_per_second": 0.1968,
+  "source_url": "https://www.krea.ai/app/api/pricing",
+  "type": "price"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "notice",
+  "platform": "WaveSpeed",
+  "model": "seedance-2-6",
+  "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
+  "text": "WaveSpeed's discount on Seedance 2.6 and 2.6 Flash is now 10% off, up from 5%: Seedance 2.6 is $0.342/s at 720p, $0.855/s at 1080p and $1.368/s at 4K, against list prices of $0.38, $0.95 and $1.52. No end date is stated."
  }
 ]

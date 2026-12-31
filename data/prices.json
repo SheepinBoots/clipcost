@@ -8669,7 +8669,7 @@
    ],
    "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $1.264 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
    "id": "r213",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
    "variation": {
     "audio": "not stated",
@@ -8710,7 +8710,7 @@
    ],
    "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $3.110 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
    "id": "r214",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
    "variation": {
     "audio": "not stated",
@@ -8751,7 +8751,7 @@
    ],
    "note": "ByteDance's official API. BytePlus's own example: 16:9, 5 seconds, input without video, $5.054 per video. Billed by tokens; video input adds input seconds. Audio is not priced separately.",
    "id": "r215",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://docs.byteplus.com/en/docs/ModelArk/1099320",
    "variation": {
     "audio": "not stated",
@@ -8786,7 +8786,7 @@
    "math": null,
    "checks": [
     {
-     "needle": "720p ${N} $0.361",
+     "needle": "720p ${N} $0.342",
      "expect": 0.38
     },
     {
@@ -8794,9 +8794,9 @@
      "phrase": true
     }
    ],
-   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($0.361/s at 720p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "note": "List price. WaveSpeed shows 10% off on every Seedance 2.6 endpoint ($0.342/s at 720p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
    "id": "r216",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -8830,7 +8830,7 @@
    "math": null,
    "checks": [
     {
-     "needle": "1080p ${N} $0.9025",
+     "needle": "1080p ${N} $0.855",
      "expect": 0.95
     },
     {
@@ -8838,9 +8838,9 @@
      "phrase": true
     }
    ],
-   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($0.9025/s at 1080p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "note": "List price. WaveSpeed shows 10% off on every Seedance 2.6 endpoint ($0.855/s at 1080p), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
    "id": "r217",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -8874,7 +8874,7 @@
    "math": null,
    "checks": [
     {
-     "needle": "4K ${N} $1.444",
+     "needle": "4K ${N} $1.368",
      "expect": 1.52
     },
     {
@@ -8882,9 +8882,9 @@
      "phrase": true
     }
    ],
-   "note": "List price. WaveSpeed shows 5% off on every Seedance 2.6 endpoint ($1.444/s at 4K), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
+   "note": "List price. WaveSpeed shows 10% off on every Seedance 2.6 endpoint ($1.368/s at 4K), no end date stated (deal wavespeed-seedance-26-5). Sound on by default; turning it off does not change the price.",
    "id": "r218",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video",
    "variation": {
     "audio": "with",
@@ -9061,7 +9061,7 @@
    ],
    "note": "Launch credit rate for eligible members: 29 credits per second at 720p (regularly 37), no end date stated (deal dreamina-seedance-26-launch-rate). At 37 credits the rate is 28% higher. Dreamina states 720p credit rates only.",
    "id": "r222",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
    "variation": {
     "audio": "not stated",
@@ -9108,7 +9108,7 @@
    ],
    "note": "Launch credit rate for eligible members: 29 credits per second at 720p (regularly 37), no end date stated (deal dreamina-seedance-26-launch-rate). At 37 credits the rate is 28% higher. Dreamina states 720p credit rates only.",
    "id": "r223",
-   "checked": "2026-12-18",
+   "checked": "2026-12-30",
    "source_url": "https://dreamina.capcut.com/seedance/seedance-2-6",
    "variation": {
     "audio": "not stated",
@@ -9232,7 +9232,7 @@
    ],
    "note": "Audio included. Edits also charge $0.08 per second of input video.",
    "id": "r226",
-   "checked": "2026-12-17",
+   "checked": "2026-12-30",
    "source_url": "https://www.krea.ai/app/api/pricing",
    "variation": {
     "audio": "not stated",
@@ -9652,7 +9652,7 @@
    ],
    "note": "",
    "id": "r236",
-   "checked": "2026-12-15",
+   "checked": "2026-12-30",
    "source_url": "https://open.higgsfield.ai/models/kling-video/v4.5-preview/text-to-video/playground",
    "variation": {
     "audio": "not stated",
@@ -9762,7 +9762,7 @@
    "kind": "api",
    "resolution": "480p",
    "audio": null,
-   "usd_per_second": 0.0392,
+   "usd_per_second": 0.0528,
    "status": "verified",
    "promo_until": null,
    "source": "krea_api",
@@ -9770,12 +9770,12 @@
    "checks": [
     {
      "needle": "Kling 4.5 Preview 480p ${N} / s",
-     "expect": 0.0392
+     "expect": 0.0528
     }
    ],
    "note": "Finalizing a draft is billed at the 1080p rate for the draft's duration.",
    "id": "r239",
-   "checked": "2026-12-15",
+   "checked": "2026-12-30",
    "source_url": "https://www.krea.ai/app/api/pricing",
    "variation": {
     "audio": "not stated",
@@ -9803,7 +9803,7 @@
    "kind": "api",
    "resolution": "1080p",
    "audio": null,
-   "usd_per_second": 0.1576,
+   "usd_per_second": 0.1968,
    "status": "verified",
    "promo_until": null,
    "source": "krea_api",
@@ -9811,12 +9811,12 @@
    "checks": [
     {
      "needle": "Kling 4.5 Preview 1080p ${N} / s",
-     "expect": 0.1576
+     "expect": 0.1968
     }
    ],
    "note": "",
    "id": "r240",
-   "checked": "2026-12-15",
+   "checked": "2026-12-30",
    "source_url": "https://www.krea.ai/app/api/pricing",
    "variation": {
     "audio": "not stated",
@@ -9855,9 +9855,9 @@
      "expect": 0.066
     }
    ],
-   "note": "A 480p run cannot be finalized; submit a new 1080p generation.",
+   "note": "A 480p run cannot be finalized; submit a new 1080p generation. WaveSpeed shows 5% off this model, no end date stated: 480p $0.0627/s, 1080p $0.2337/s (checked Dec 30, 2026). The rate here is the list price.",
    "id": "r241",
-   "checked": "2026-12-15",
+   "checked": "2026-12-30",
    "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
@@ -9896,9 +9896,9 @@
      "expect": 0.246
     }
    ],
-   "note": "",
+   "note": "WaveSpeed shows 5% off this model, no end date stated: 480p $0.0627/s, 1080p $0.2337/s (checked Dec 30, 2026). The rate here is the list price.",
    "id": "r242",
-   "checked": "2026-12-15",
+   "checked": "2026-12-30",
    "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
    "variation": {
     "audio": "not stated",
