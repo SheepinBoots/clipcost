@@ -49,6 +49,7 @@ PICSART = "https://picsart.com/ai-models/kling-4-5-preview/"
 RUNWARE_SALE = "runware-kling45-20"
 KLING_OFFER = "kling-api-kling45-offer"
 ATLAS_SALE = "atlas-kling45-30"
+WAVE_SALE = "wavespeed-kling45-5"
 HF_PROMO = "hf-kling45-68"
 
 
@@ -69,9 +70,9 @@ def _offer_status(sale_id, list_text):
 # draft = a 480p draft; r1080 = 1080p made directly; final = turning a draft into 1080p
 # (billed on the draft's duration). None = the page lists no price for it.
 ROWS = [
-    {"platform": "Krea API", "url": KREA, "draft": 0.0392, "r1080": 0.1576, "final": 0.1576,
+    {"platform": "Krea API", "checked": "2026-12-30", "url": KREA, "draft": 0.0528, "r1080": 0.1968, "final": 0.1968,
      "variant": "Text or image to video", "status": "list price",
-     "quote": "Kling 4.5 Preview 480p $0.0392 / s · Kling 4.5 Preview 1080p $0.1576 / s. "
+     "quote": "Kling 4.5 Preview 480p $0.0528 / s · Kling 4.5 Preview 1080p $0.1968 / s. "
               "Draft to 1080p: “Billed at the 1080p rate for the draft's duration.”"},
     {"platform": "fal", "url": FAL, "draft": 0.066, "r1080": 0.246, "final": 0.246,
      "variant": "Text or image to video", "status": "list price",
@@ -94,9 +95,10 @@ ROWS = [
      "variant": "Text to video; draft complete for finals",
      "status": _offer_status(ATLAS_SALE, "about $0.086 / $0.32"),
      "quote": typed_sales.get(ATLAS_SALE)["quote"]},
-    {"platform": "WaveSpeed", "url": WAVE, "draft": 0.066, "r1080": 0.246, "final": None,
-     "variant": "Text to video; a 480p run cannot be finalized", "status": "list price",
-     "quote": "480p $0.066 · 1080p $0.246 (1-second column). "
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE, **typed_sales.figures(WAVE_SALE), "final": None,
+     "variant": "Text to video; a 480p run cannot be finalized",
+     "status": _offer_status(WAVE_SALE, "$0.066 / $0.246"),
+     "quote": typed_sales.get(WAVE_SALE)["quote"] + ". "
               "To move from a 480p preview to 1080p, submit a new generation at 1080p."},
     {"platform": "loopling", "checked": "2026-12-28", "url": "https://loopling.ai/developers/pricing", "draft": 0.0295, "r1080": 0.1398, "final": None,
      "variant": "Text or frames; the page does not list a draft-to-1080p finalization price", "status": "list price",
@@ -459,7 +461,7 @@ def render(g):
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
 <p>{e(PREVIEW_NOTE)} <span class="small">({src(KLING_RELEASE, "Kling 4.5 Preview release note")})</span></p>
-<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
+<p class="small">Kling 4.5 Preview seller pages checked {e(CHECKED_AT)}. Krea and WaveSpeed checked Dec 30, 2026, 9:57 PM ET (6:57 PM PT). loopling checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 {contests_page.for_model(g, "kling-4-5")}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-0/")}">Cheapest Kling 4.0</a> · <a href="{root("/guides/kling-4-0-vs-kling-3-0/")}">Kling 4.0 vs Kling 3.0</a> · <a href="{root("/guides/kling-ai-pricing/")}">Kling AI pricing and credits</a> · <a href="{root("/guides/higgsfield-vs-kling/")}">Higgsfield vs Kling</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
@@ -487,7 +489,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet. loopling Kling 4.5 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change on that page. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Kling 4.5 Preview, the same model name as this guide, $0.0672/s at 480p and $0.26865/s at 1080p, audio always included, clips from 3 to 45 seconds. The list does not state a price to finalize a 480p draft.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rates come from Higgsfield's own Kling 4.5 post, because its pricing page does not list Kling 4.5 credits yet. Krea and WaveSpeed were read Dec 30, 2026, 9:57 PM ET (6:57 PM PT). loopling Kling 4.5 was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change on that page. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Kling 4.5 Preview, the same model name as this guide, $0.0672/s at 480p and $0.26865/s at 1080p, audio always included, clips from 3 to 45 seconds. The list does not state a price to finalize a 480p draft.</p>
 <p><b>Checked, but no Kling 4.5 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>

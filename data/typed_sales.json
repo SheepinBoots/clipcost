@@ -251,6 +251,29 @@
    "note": "List figures are the struck-through 'From' prices on https://www.atlascloud.ai/models/kling-4.5-preview ($0.086 text-to-video, $0.32 draft complete); the 1080p list price is taken as the draft-complete list price, since the sale is 30% off both ($0.22386 / 0.7 = $0.3198)."
   },
   {
+   "id": "wavespeed-kling45-5",
+   "vendor": "WaveSpeed",
+   "what": "Kling 4.5 Preview text to video, $ per second (480p, 1080p)",
+   "used_in": [
+    "kling45_guide",
+    "kling45_vs_kling4_guide"
+   ],
+   "label": "5% off",
+   "sale": {
+    "draft": 0.0627,
+    "r1080": 0.2337
+   },
+   "list": {
+    "draft": 0.066,
+    "r1080": 0.246
+   },
+   "ends_at": null,
+   "checked": "2026-12-30",
+   "checked_when": "Dec 30, 2026, 9:57 PM ET (6:57 PM PT)",
+   "source_url": "https://wavespeed.ai/models/kwaivgi/kling-v4.5-preview/text-to-video",
+   "quote": "480p $0.066 $0.0627 · 1080p $0.246 $0.2337 (per second, list price struck through) · 5% OFF"
+  },
+  {
    "id": "hf-kling45-68",
    "vendor": "Higgsfield",
    "what": "Kling 4.5 generation discount note (credit rates come from Higgsfield's Kling 4.5 post)",

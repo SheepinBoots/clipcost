@@ -7,7 +7,7 @@ named next to it, with the date it was read. Prices differ by resolution, so eac
 seller, one model and one resolution.
 
 Launch promotions are deal records in data/deals.json: Dreamina's launch credit rate and its
-unlimited window, Higgsfield's unlimited window (buy until Dec 20) and WaveSpeed's 5% off. Their
+unlimited window, Higgsfield's unlimited window (buy until Dec 20) and WaveSpeed's 10% off. Their
 text drops off the page once the record says the deal may have ended. When Dreamina's launch rate
 ends, its rows fall back to the regular credit rate the same page states.
 """
@@ -67,8 +67,8 @@ BYTEPLUS_QUOTE = {
     (FLASH, "1080p"): "Dreamina-Seedance-2.6-flash · 1080p · 16:9 · 5 s: $1.021 per video, $0.204 per second",
 }
 WAVE_QUOTE = {
-    FULL: "Resolution · Per second: 720p $0.38 $0.361 · 1080p $0.95 $0.9025 · 4K $1.52 $1.444 (5% OFF)",
-    FLASH: "Resolution · Per second: 720p $0.16 $0.152 · 1080p $0.32 $0.304 (5% OFF)",
+    FULL: "Resolution · Per second: 720p $0.38 $0.342 · 1080p $0.95 $0.855 · 4K $1.52 $1.368 (10% OFF)",
+    FLASH: "Resolution · Per second: 720p $0.16 $0.144 · 1080p $0.32 $0.288 (10% OFF)",
 }
 
 # Pay-as-you-go rows: dollars per second of output, text to video, no video input.
@@ -84,15 +84,15 @@ ROWS = [
      "audio": "official ByteDance API · audio not priced separately", "quote": BYTEPLUS_QUOTE[(FLASH, "720p")]},
     {"platform": "BytePlus ModelArk", "url": BYTEPLUS, "model": FLASH, "res": "1080p", "usd": 0.204,
      "audio": "official ByteDance API · audio not priced separately", "quote": BYTEPLUS_QUOTE[(FLASH, "1080p")]},
-    {"platform": "WaveSpeed", "url": WAVE, "model": FULL, "res": "720p", "usd": 0.38, "sale": 0.361,
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE, "model": FULL, "res": "720p", "usd": 0.38, "sale": 0.342,
      "audio": "sound on or off, same price", "quote": WAVE_QUOTE[FULL]},
-    {"platform": "WaveSpeed", "url": WAVE, "model": FULL, "res": "1080p", "usd": 0.95, "sale": 0.9025,
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE, "model": FULL, "res": "1080p", "usd": 0.95, "sale": 0.855,
      "audio": "sound on or off, same price", "quote": WAVE_QUOTE[FULL]},
-    {"platform": "WaveSpeed", "url": WAVE, "model": FULL, "res": "4K", "usd": 1.52, "sale": 1.444,
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE, "model": FULL, "res": "4K", "usd": 1.52, "sale": 1.368,
      "audio": "sound on or off, same price", "quote": WAVE_QUOTE[FULL]},
-    {"platform": "WaveSpeed", "url": WAVE_FLASH, "model": FLASH, "res": "720p", "usd": 0.16, "sale": 0.152,
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE_FLASH, "model": FLASH, "res": "720p", "usd": 0.16, "sale": 0.144,
      "audio": "sound on or off, same price", "quote": WAVE_QUOTE[FLASH]},
-    {"platform": "WaveSpeed", "url": WAVE_FLASH, "model": FLASH, "res": "1080p", "usd": 0.32, "sale": 0.304,
+    {"platform": "WaveSpeed", "checked": "2026-12-30", "url": WAVE_FLASH, "model": FLASH, "res": "1080p", "usd": 0.32, "sale": 0.288,
      "audio": "sound on or off, same price", "quote": WAVE_QUOTE[FLASH]},
 ] + [
     {"platform": "fal", "url": FAL, "model": FULL, "res": res, "usd": fal_rate(res), "estimated": True,
@@ -389,10 +389,10 @@ def render(g):
             "Pay-as-you-go rates are the dollars per second each seller's own page states for Seedance 2.6 or Seedance 2.6 "
             "Flash output from text or an image, with no video input. BytePlus's figures are its own 5-second, 16:9 examples. "
             "fal states a price per 1,000 output tokens, so its rate is computed with fal's token formula at 16:9 and marked "
-            "estimated. WaveSpeed's 5% off price is used while that offer is live. A Dreamina figure is the first-year plan "
+            "estimated. WaveSpeed's 10% off price is used while that offer is live. A Dreamina figure is the first-year plan "
             "price ÷ 12 ÷ monthly credits × credits per second at 720p, and it assumes every credit is used. Clip costs are "
             f"the rate times {CLIP_S} or {MAX_S} seconds. Video input (edits, extensions, video references) is billed extra "
-            f"and is not priced here. Earlier seller pages were read on {CHECKED_AT}; KreatorFlow, loopling and MuAPI were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT); GenMagic was read on Dec 29, 2026, 8:17 PM ET (5:17 PM PT). Seedance 2.6 (not Flash) "
+            f"and is not priced here. Earlier seller pages were read on {CHECKED_AT}; WaveSpeed was read on Dec 30, 2026, 9:57 PM ET (6:57 PM PT); KreatorFlow, loopling and MuAPI were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT); GenMagic was read on Dec 29, 2026, 8:17 PM ET (5:17 PM PT). Seedance 2.6 (not Flash) "
             "is also on its model page and in the credit calculator. The full method is on the about page."
         )),
     ]
@@ -437,7 +437,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
+<p class="small">Seedance 2.6 seller pages checked {e(CHECKED_AT)}. WaveSpeed checked Dec 30, 2026, 9:57 PM ET (6:57 PM PT). KreatorFlow, loopling and MuAPI checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 {contests_page.for_model(g, "seedance-2-6")}
 <p>Related: <a href="{root("/guides/cheapest-seedance-2-5/")}">Cheapest Seedance 2.5</a> · <a href="{root("/guides/seedance-2-5-unlimited/")}">unlimited Seedance 2.5 plans</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
@@ -466,7 +466,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link. KreatorFlow, loopling and MuAPI were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Seedance 2.6 $0.2463 / $0.60645 / $0.9855 per second at 720p / 1080p / 4K, and Seedance 2.6 Flash $0.09897 / $0.1989 at 720p / 1080p. Audio does not change those rates.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price tables, with the page's wording under each row's source link. WaveSpeed was read Dec 30, 2026, 9:57 PM ET (6:57 PM PT). KreatorFlow, loopling and MuAPI were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): Seedance 2.6 $0.2463 / $0.60645 / $0.9855 per second at 720p / 1080p / 4K, and Seedance 2.6 Flash $0.09897 / $0.1989 at 720p / 1080p. Audio does not change those rates.</p>
 <p><b>Checked, but no Seedance 2.6 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>
