@@ -311,6 +311,9 @@ def render(g):
         "runway-gen-4": "Runway Gen-4",
         "grok-imagine": "Grok Imagine",
     }
+    def model_name(slug):
+        return names.get(slug) or g["models"][slug]["name"]
+
     cost_row = {
         "wan-3-0": found[ROW_WAN],
         "wan-3-0-prime": found[ROW_PRIME],
@@ -482,7 +485,7 @@ def render(g):
     a_prices = (
         f"Every dollar-per-second figure in the table below comes from data/prices.json ({rows_checked}), "
         f"sorted cheapest first. The lowest rate we track is {rate_money(cheapest_all['usd_per_second'])}/s "
-        f"for {names[cheapest_all['model']]} on {cheapest_all['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_all), g['shown_tier'](cheapest_all))}, {g['shown_resolution'](cheapest_all)}, "
+        f"for {model_name(cheapest_all['model'])} on {cheapest_all['platform']} ({guide_tables.plan_tier_phrase(guide_tables.plan_label(cheapest_all), g['shown_tier'](cheapest_all))}, {g['shown_resolution'](cheapest_all)}, "
         f"{guide_tables.prose_audio_label(g, cheapest_all)}), {g['rate_label'](cheapest_all)}."
     )
     faqs = [
@@ -522,7 +525,7 @@ def render(g):
 <ul>
 <li><b>Top T2V Elo &amp; value.</b> <a href="{e(model_hrefs['wan-3-0'])}">Wan 3.0</a> leads AA-Video-T2V v2.1 at 1174 ±13 and costs {e(rate_money(wan['usd_per_second']))}/s on {e(wan['platform'])} ({e(guide_tables.plan_label(wan))}, {e(g['shown_resolution'](wan))}, {e(guide_tables.prose_audio_label(g, wan))}).</li>
 <li><b>Top I2V Elo.</b> <a href="{e(model_hrefs['seedance-2-5'])}">Seedance 2.5</a> leads AA-Video-I2V v2.1 at 1161 ±15, from {e(rate_money(seedance['usd_per_second']))}/s on {e(seedance['platform'])} ({e(g['shown_resolution'](seedance))}, {e(guide_tables.prose_audio_label(g, seedance))}).</li>
-<li><b>Cheapest catalog rate overall.</b> {e(rate_money(cheapest_all['usd_per_second']))}/s for {e(names[cheapest_all['model']])} on {e(cheapest_all['platform'])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g['shown_resolution'](cheapest_all))}, {e(guide_tables.prose_audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
+<li><b>Cheapest catalog rate overall.</b> {e(rate_money(cheapest_all['usd_per_second']))}/s for {e(model_name(cheapest_all['model']))} on {e(cheapest_all['platform'])} ({e(guide_tables.plan_label(cheapest_all))}, {e(g['shown_resolution'](cheapest_all))}, {e(guide_tables.prose_audio_label(g, cheapest_all))}), checked {e(__import__("timefmt").day_label(cheapest_all.get("checked")))}.</li>
 <li><b>Unranked on quality.</b> Runway Gen-4 and Wan 3.0 Prime were absent from the AA boards opened Nov 16, 2026, so quality stays unknown.</li>
 </ul>
 </div>
