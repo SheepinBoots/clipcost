@@ -450,6 +450,16 @@ def insert_guide_sponsor(path, body):
     if 'class="sponsor' in body or "class='sponsor" in body:
         return body
     take = _re.search(r'<div\b[^>]*\bid="takeaways"[^>]*>.*?</div>\s*', body, _re.S)
+    if path == "/guides/free-image-to-video-ai/" and take:
+        # This guide only: keep the sponsor box below the first answer section.
+        answer = _re.search(
+            r'<h2>Which tools let you animate a photo for free\?</h2>\s*<p>.*?</p>\s*',
+            body[take.end():],
+            _re.S,
+        )
+        if answer:
+            end = take.end() + answer.end()
+            return body[:end] + html + body[end:]
     if take:
         return body[:take.end()] + html + body[take.end():]
     lead = _re.search(r'<p class="lead">.*?</p>', body, _re.S)
