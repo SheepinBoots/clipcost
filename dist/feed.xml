@@ -7,6 +7,22 @@
     <description>Price changes, weekly reports, and live deals.</description>
     <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>AI video price changes, week of Dec 28, 2026</title>
+      <link>https://vidfare.com/reports/2026-w53/</link>
+      <guid isPermaLink="true">https://vidfare.com/reports/2026-w53/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>This report covers Dec 26, 2026 to Jan 1, 2027. Counted changes: 95 per-second price changes, 0 promos started, and 12 promos ended.</description>
+      <category>report</category>
+    </item>
+    <item>
+      <title>MiniMax H3 Lite and Highspeed 50% off on Replicate until Dec 31 ended 2026-12-31. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT), pay-per-use, no plan tier: https://replicate.com/minimax/h3-lite lists 480P at $0.025 and 768P at $0.04, each "per second of output video" (previously shown as $0.0125/s and $0.02/s); https://replicate.com/minimax/h3-highspeed lists 768P at "$0.06 per second of output video" (previously shown as $0.03/s). Neither page shows the 50% discount.</title>
+      <link>https://vidfare.com/changes/#change-fefb048a86c8755f</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-fefb048a86c8755f</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>MiniMax H3 Lite and Highspeed 50% off on Replicate until Dec 31 ended 2026-12-31. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT), pay-per-use, no plan tier: https://replicate.com/minimax/h3-lite lists 480P at $0.025 and 768P at $0.04, each "per second of output video" (previously shown as $0.0125/s and $0.02/s); https://replicate.com/minimax/h3-highspeed lists 768P at "$0.06 per second of output video" (previously shown as $0.03/s). Neither page shows the 50% discount.</description>
+      <category>price change</category>
+    </item>
+    <item>
       <title>Veo 3.1 on Higgsfield (Veo 3.1, 720p): $0.25 → $0.375/s</title>
       <link>https://vidfare.com/changes/#change-f833b5e906e7680d</link>
       <guid isPermaLink="true">https://vidfare.com/changes/#change-f833b5e906e7680d</guid>
@@ -151,6 +167,22 @@
       <category>price change</category>
     </item>
     <item>
+      <title>Wan 3.0 on Higgsfield API (Text to video, 480p): $0.0263 → $0.0375/s</title>
+      <link>https://vidfare.com/changes/#change-4e86a1db227128c2</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-4e86a1db227128c2</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield API (Text to video, 480p): $0.0263 → $0.0375/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>FLUX 3 Max 35% off until December 31 ended 2026-12-31. The ended rate was $0.1105 per second at 720p, pay-per-use, no plan tier, list $0.17 per second at 720p. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT): https://fal.ai/flux-3-max (redirects to https://fal.ai/flux-video) no longer shows the discount and says "FLUX 3 Max lists at $0.17 per second at 720p."</title>
+      <link>https://vidfare.com/changes/#change-4e040f3df49dbf92</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-4e040f3df49dbf92</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>FLUX 3 Max 35% off until December 31 ended 2026-12-31. The ended rate was $0.1105 per second at 720p, pay-per-use, no plan tier, list $0.17 per second at 720p. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT): https://fal.ai/flux-3-max (redirects to https://fal.ai/flux-video) no longer shows the discount and says "FLUX 3 Max lists at $0.17 per second at 720p."</description>
+      <category>price change</category>
+    </item>
+    <item>
       <title>Veo 3.1 on Higgsfield (Veo 3.1 Fast, 720p): $0.10 → $0.15/s</title>
       <link>https://vidfare.com/changes/#change-4d4c781255437e01</link>
       <guid isPermaLink="true">https://vidfare.com/changes/#change-4d4c781255437e01</guid>
@@ -244,6 +276,14 @@
       <guid isPermaLink="true">https://vidfare.com/changes/#change-0b3eaf7751b0e61d</guid>
       <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
       <description>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.15 → $0.225/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield API (Text to video, 1080p): $0.105 → $0.15/s</title>
+      <link>https://vidfare.com/changes/#change-0a0ea80c74f09618</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-0a0ea80c74f09618</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield API (Text to video, 1080p): $0.105 → $0.15/s</description>
       <category>price change</category>
     </item>
     <item>
@@ -727,14 +767,6 @@
       <category>price change</category>
     </item>
     <item>
-      <title>Meta Muse Video 2 50% off on fal until Jan 1</title>
-      <link>https://vidfare.com/deals/#fal-muse-video-2-50</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#fal-muse-video-2-50</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Meta Muse Video 2 is 50% off Until Jan 1 Ends 2027-01-01.</description>
-      <category>deal</category>
-    </item>
-    <item>
       <title>fal: Meta Muse Video 2 is 50% off until Jan 1 (fal-muse-video-2-50), per the site banner on fal.ai. Date only, no clock time or time zone. Muse Video 2 is not in the VidFare catalog, so no rates change. Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT).</title>
       <link>https://vidfare.com/changes/#change-e54fec760bef52f3</link>
       <guid isPermaLink="true">https://vidfare.com/changes/#change-e54fec760bef52f3</guid>
@@ -1055,14 +1087,6 @@
       <category>report</category>
     </item>
     <item>
-      <title>Enterprise: up to 2 months of usage free if you sign by Dec 31</title>
-      <link>https://vidfare.com/deals/#runway-enterprise-2mo-dec</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#runway-enterprise-2mo-dec</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Enterprises get up to 2 months of usage free. Sign by 12/31. Ends 2026-12-31.</description>
-      <category>deal</category>
-    </item>
-    <item>
       <title>Save up to 27% with annual</title>
       <link>https://vidfare.com/deals/#mag-annual-25</link>
       <guid isPermaLink="true">https://vidfare.com/deals/#mag-annual-25</guid>
@@ -1301,14 +1325,6 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
       <description>Kling 3.0 on Higgsfield (Kling 3.0, 720p): $0.045 → $0.0295/s</description>
       <category>price change</category>
-    </item>
-    <item>
-      <title>FLUX 3 Max 35% off until December 31</title>
-      <link>https://vidfare.com/deals/#fal-flux3-35</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#fal-flux3-35</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>FLUX 3 Max is 35% off until December 31 Ends 2026-12-31.</description>
-      <category>deal</category>
     </item>
     <item>
       <title>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.15 → $0.225/s</title>
@@ -3293,14 +3309,6 @@
       <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
       <description>Wan 3.0 on Replicate (alibaba/wan-3, 480p): $0.05 → $0.035/s</description>
       <category>price change</category>
-    </item>
-    <item>
-      <title>MiniMax H3 Lite and Highspeed 50% off on Replicate until Dec 31</title>
-      <link>https://vidfare.com/deals/#replicate-minimax-h3-lite-highspeed-50</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#replicate-minimax-h3-lite-highspeed-50</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Minimax H3 Lite and Highspeed are now 50% off until the end of the year. Exclusively on Replicate and @Cloudflare AI Gateway. Ends 2026-12-31.</description>
-      <category>deal</category>
     </item>
     <item>
       <title>Kling 3.0 unlimited for 7 days on Plus and Ultra ended 2026-10-30.</title>

@@ -3704,6 +3704,57 @@
   },
   {
    "date": "2026-12-31",
+   "catalog": "32a140c",
+   "tiers": {
+    "any": {
+     "models_priced": 12,
+     "median_usd_per_second": 0.04125,
+     "cheapest_usd_per_second": 0.0137,
+     "cheapest_model": "muse-video-2",
+     "cheapest_platform": "MartLLM",
+     "cheapest_resolution": "720p",
+     "cheapest_row_id": "r280"
+    },
+    "480p": {
+     "models_priced": 6,
+     "median_usd_per_second": 0.02725,
+     "cheapest_usd_per_second": 0.02,
+     "cheapest_model": "grok-imagine",
+     "cheapest_platform": "Runway API",
+     "cheapest_resolution": "480p",
+     "cheapest_row_id": "r055"
+    },
+    "720p": {
+     "models_priced": 10,
+     "median_usd_per_second": 0.049125,
+     "cheapest_usd_per_second": 0.0137,
+     "cheapest_model": "muse-video-2",
+     "cheapest_platform": "MartLLM",
+     "cheapest_resolution": "720p",
+     "cheapest_row_id": "r280"
+    },
+    "1080p": {
+     "models_priced": 10,
+     "median_usd_per_second": 0.1149,
+     "cheapest_usd_per_second": 0.0525,
+     "cheapest_model": "kling-3-0",
+     "cheapest_platform": "Higgsfield",
+     "cheapest_resolution": "1080p",
+     "cheapest_row_id": "r115"
+    },
+    "4k": {
+     "models_priced": 5,
+     "median_usd_per_second": 0.375,
+     "cheapest_usd_per_second": 0.1605,
+     "cheapest_model": "gemini-omni-flash",
+     "cheapest_platform": "loopling",
+     "cheapest_resolution": "4K",
+     "cheapest_row_id": "r270"
+    }
+   }
+  },
+  {
+   "date": "2027-01-01",
    "catalog": "current",
    "tiers": {
     "any": {
@@ -10737,6 +10788,126 @@
   },
   {
    "date": "2026-12-31",
+   "model": "kling-4-5",
+   "model_name": "Kling 4.5 Preview",
+   "usd_per_second": 0.0295,
+   "platform": "loopling",
+   "resolution": "480p",
+   "row_id": "r274",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "wan-3-0-prime",
+   "model_name": "Wan 3.0 Prime",
+   "usd_per_second": 0.0375,
+   "platform": "Higgsfield",
+   "resolution": "480p",
+   "row_id": "r081",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "wan-3-0",
+   "model_name": "Wan 3.0",
+   "usd_per_second": 0.0225,
+   "platform": "Higgsfield",
+   "resolution": "480p",
+   "row_id": "r096",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "kling-3-0",
+   "model_name": "Kling 3.0",
+   "usd_per_second": 0.045,
+   "platform": "Higgsfield",
+   "resolution": "720p",
+   "row_id": "r111",
+   "status": "estimate"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "seedance-2-5",
+   "model_name": "Seedance 2.5",
+   "usd_per_second": 0.0775,
+   "platform": "loopling",
+   "resolution": "480p",
+   "row_id": "r264",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "veo-3-1",
+   "model_name": "Veo 3.1",
+   "usd_per_second": 0.045,
+   "platform": "GenMagic",
+   "resolution": "720p",
+   "row_id": "r302",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "minimax-hailuo",
+   "model_name": "MiniMax Hailuo / H3",
+   "usd_per_second": 0.025,
+   "platform": "fal",
+   "resolution": "480p",
+   "row_id": "r023",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "grok-imagine",
+   "model_name": "Grok Imagine Video 1.5",
+   "usd_per_second": 0.02,
+   "platform": "Runway API",
+   "resolution": "480p",
+   "row_id": "r055",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "runway-gen-4",
+   "model_name": "Runway Gen-4.x",
+   "usd_per_second": 0.05,
+   "platform": "Runway API",
+   "resolution": "—",
+   "row_id": "r047",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "gemini-omni-flash",
+   "model_name": "Gemini Omni Flash 1.2",
+   "usd_per_second": 0.0535,
+   "platform": "loopling",
+   "resolution": "720p",
+   "row_id": "r268",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "seedance-2-6",
+   "model_name": "Seedance 2.6",
+   "usd_per_second": 0.05325,
+   "platform": "Dreamina",
+   "resolution": "720p",
+   "row_id": "r223",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
+   "model": "muse-video-2",
+   "model_name": "Muse Video 2",
+   "usd_per_second": 0.0137,
+   "platform": "MartLLM",
+   "resolution": "720p",
+   "row_id": "r280",
+   "status": "verified"
+  },
+  {
+   "date": "2027-01-01",
    "model": "kling-4-5",
    "model_name": "Kling 4.5 Preview",
    "usd_per_second": 0.0295,
