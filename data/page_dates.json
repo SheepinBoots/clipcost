@@ -17,7 +17,7 @@
  "/ai-video-contests/": {
   "published": "2026-12-30",
   "modified": "2026-12-31",
-  "hash": "4536d06d7e958b33532d1f7cbba86870a2dbf781b12418bb5b3da6ab45d9a934"
+  "hash": "fcdf6f6b31140b55e130cd49ba1d8ac46a32e1de021dd8d4b6b4f96ad467c53d"
  },
  "/calculator/": {
   "published": "2026-10-20",
@@ -102,17 +102,17 @@
  "/guides/ai-movie-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-31",
-  "hash": "d7cebdb8c1a2926ce95b20cd417ecafa310abd05ae39ebb6059fd8f377f9358d"
+  "hash": "71b24c9c5e70fd56e2257ac8d53c2a4cb3beab3a784d302b563fe6c47dfff8ae"
  },
  "/guides/ai-music-video-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-31",
-  "hash": "6e754cf6cd7356c4f294f087ade093aa35549957f47d98a7a1b45aeba323305d"
+  "hash": "5115e092718c09fd623d034af456071e789ca51ef6c6a29da3a7c7f593bfafcb"
  },
  "/guides/ai-short-drama-generator-cost/": {
   "published": "2026-12-16",
   "modified": "2026-12-31",
-  "hash": "580d571948f10659c27352d37cf2b26af9aa41ed126dbf0589bce508eaf42564"
+  "hash": "25201a55b988dcb6aa9afeded01c8ffe6d0ca78603f701ca3eb8809b26b11646"
  },
  "/guides/ai-video-generator-apps/": {
   "published": "2026-11-17",
@@ -382,7 +382,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2026-12-31",
-  "hash": "46db66eb80521f95dc6dfa0424f5107e30429e810e7b019ee9ddbd4ca5b81e1e"
+  "hash": "087fa6aab4b8bdfc8f93e9bb0b73d60efe6849ec9e963e5b8eeab7a28fb595bd"
  },
  "/reports/": {
   "published": "2026-10-30",
