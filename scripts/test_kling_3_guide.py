@@ -103,7 +103,7 @@ def main():
         "What to do next",
         "What is confirmed, and what is not?",
         "Unknown",
-        "Last checked 2026-",
+        "Last checked 20",
         " ET (",
         "/guides/kling-ai-pricing/",
         "/models/kling-3-0/",

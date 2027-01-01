@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "note": "Unconfirmed. These snippets are not published as deals.",
  "pages": [
   {
@@ -7,7 +7,7 @@
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "status": "fetched",
-   "snippets": 20
+   "snippets": 19
   },
   {
    "id": "krea",
@@ -21,7 +21,7 @@
    "vendor": "Magnific",
    "url": "https://www.magnific.com/pricing",
    "status": "fetched",
-   "snippets": 1
+   "snippets": 0
   },
   {
    "id": "runway_plans",
@@ -38,22 +38,5 @@
    "snippets": 0
   }
  ],
- "candidates": [
-  {
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "2325e5d98b19f400",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 3 1 : 3 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up",
-   "seen": "2026-12-31"
-  },
-  {
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "sha": "6cd8d0913bc74ebe",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 8 : 0 6 : 0 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up",
-   "seen": "2026-12-31"
-  }
- ]
+ "candidates": []
 }

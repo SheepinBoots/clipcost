@@ -107,7 +107,7 @@ def main():
         " PT",
         "Key takeaways",
         "What to do next",
-        "Last checked 2026-",
+        "Last checked 20",
         "Not re-confirmed",
         "December 5, 2026",
         free_no_signup_guide.HF_ZERO,

@@ -67,7 +67,7 @@ def main():
         "r127",
         "r111",
         "r209",
-        "Last checked 2026-",
+        "Last checked 20",
         ai_video_generator_apps_guide.LUMA_ANDROID,
         "Infinity AI Solutions",
         "We could not confirm that listing is official",

@@ -1,41 +1,41 @@
 {
- "run": "2026-12-31T21:26:25Z",
+ "run": "2027-01-01T15:57:16Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16555
+   "chars": 16421
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 28823
+   "chars": 28465
   },
   "hf_api_wan": {
    "status": "fetched",
-   "chars": 3961
+   "chars": 3919
   },
   "fal_wan3": {
    "status": "fetched",
-   "chars": 2477
+   "chars": 2375
   },
   "fal_wan3p": {
    "status": "fetched",
-   "chars": 2858
+   "chars": 2756
   },
   "fal_kling3": {
    "status": "fetched",
-   "chars": 2894
+   "chars": 2792
   },
   "fal_seed25": {
    "status": "fetched",
-   "chars": 9830
+   "chars": 9728
   },
   "fal_veo31": {
    "status": "fetched",
-   "chars": 12558
+   "chars": 12456
   },
   "fal_pricing": {
    "status": "fetched",
-   "chars": 20965
+   "chars": 21119
   },
   "rep_wan3": {
    "status": "fetched",
@@ -51,7 +51,7 @@
   },
   "xai_imagine": {
    "status": "fetched",
-   "chars": 12476
+   "chars": 12474
   },
   "kling_api": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3380167
+   "chars": 3382927
   },
   "krea": {
    "status": "fetched",
@@ -71,7 +71,7 @@
   },
   "magnific": {
    "status": "fetched",
-   "chars": 9670
+   "chars": 9658
   },
   "kling_app": {
    "status": "manual",
@@ -88,7 +88,7 @@
   },
   "fal_grok15": {
    "status": "fetched",
-   "chars": 2785
+   "chars": 2683
   },
   "gflow_credits": {
    "status": "fetched",
@@ -105,7 +105,7 @@
   },
   "fal_seed26": {
    "status": "fetched",
-   "chars": 3192
+   "chars": 3090
   },
   "wave_seed26": {
    "status": "manual",
@@ -124,7 +124,7 @@
   },
   "fal_muse2": {
    "status": "fetched",
-   "chars": 3234
+   "chars": 3132
   },
   "krea_api": {
    "status": "manual",
@@ -158,7 +158,7 @@
   },
   "fal_kling45": {
    "status": "fetched",
-   "chars": 2809
+   "chars": 2707
   },
   "wave_kling45": {
    "status": "manual",
@@ -172,15 +172,15 @@
   },
   "kf_pricing": {
    "status": "fetched",
-   "chars": 38774
+   "chars": 38693
   },
   "kf_seedance": {
    "status": "fetched",
-   "chars": 38646
+   "chars": 38635
   },
   "loop_pricing": {
    "status": "fetched",
-   "chars": 26529
+   "chars": 28528
   },
   "mu_seed26_t2v": {
    "status": "fetched",
@@ -188,7 +188,7 @@
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 21633
+   "chars": 20992
   },
   "genmagic_video": {
    "status": "fetched",
@@ -258,20 +258,6 @@
    "used_in": [
     "kling45_guide"
    ]
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "unconfirmed",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 2 : 3 1 : 3 3 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
-  },
-  {
-   "kind": "deal_candidate",
-   "status": "possible_end",
-   "vendor": "Higgsfield",
-   "url": "https://higgsfield.ai/pricing",
-   "snippet": "o 70% on premium plans with our New Year Sale. OFFER ENDS IN 0 8 : 0 6 : 0 9 Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up"
   }
  ],
  "deal_scan": {
@@ -281,7 +267,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 20
+    "snippets": 19
    },
    {
     "id": "krea",
@@ -295,7 +281,7 @@
     "vendor": "Magnific",
     "url": "https://www.magnific.com/pricing",
     "status": "fetched",
-    "snippets": 1
+    "snippets": 0
    },
    {
     "id": "runway_plans",
@@ -312,7 +298,7 @@
     "snippets": 0
    }
   ],
-  "candidates": 2
+  "candidates": 0
  },
  "counts": {
   "ok": 658,
