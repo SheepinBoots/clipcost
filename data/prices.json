@@ -323,23 +323,23 @@
   "hf-plus-annual": {
    "platform": "Higgsfield",
    "plan": "Plus (annual)",
-   "usd_month": 30,
+   "usd_month": 45,
    "billing": "annual",
    "credits_month": 1200,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Plus ${N}/month",
-     "expect": 30
+     "expect": 45
     },
     {
      "needle": "Credit discount 0 270 {N} 3000",
      "expect": 1200
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-plus-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $45/mo. The Seedance 2.5 Draft sale price before this sale was $35/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $59/mo billed $708 yearly, the same as monthly billing, and the pricing page shows $59/month. No annual discount is shown, so the pre-sale regular annual price ($45/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $30/mo billed $360 yearly (list price $59/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes.",
+   "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-plus-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $45/mo. The Seedance 2.5 Draft sale price before this sale was $35/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $59/mo billed $708 yearly, the same as monthly billing, and the pricing page shows $59/month. No annual discount is shown, so the pre-sale regular annual price ($45/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $30/mo billed $360 yearly (list price $59/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes. Dec 31, 2026, 7:05 PM ET (4:05 PM PT), after the New Year Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2027-01-01\") lists $45/mo billed $540 yearly (list price $59/mo), and monthly billing at $59/mo with no first-month discount.",
    "sale_ended": {
     "deal_id": "hf-global-plus-annual",
     "ends_at": "2026-12-27T23:59:00Z",
@@ -366,23 +366,23 @@
   "hf-ultra-annual": {
    "platform": "Higgsfield",
    "plan": "Ultra (annual)",
-   "usd_month": 45,
+   "usd_month": 90,
    "billing": "annual",
    "credits_month": 3000,
    "source": "hf_plans",
    "checks": [
     {
      "needle": "Ultra BEST VALUE ${N}/month",
-     "expect": 45
+     "expect": 90
     },
     {
      "needle": "Credit discount 0 270 1200 {N}",
      "expect": 3000
     }
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
-   "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-ultra-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $90/mo. The Seedance 2.5 Draft sale price before this sale was $59/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $129/mo billed $1,548 yearly, the same as monthly billing, and the pricing page shows $129/month. No annual discount is shown, so the pre-sale regular annual price ($90/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $45/mo billed $540 yearly (list price $129/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes.",
+   "note": "Special Global Sale price seen Dec 14, 2026, 12:30 AM ET (Dec 13, 9:30 PM PT) and rechecked Dec 15, 2026, 7:10 PM ET (4:10 PM PT) on higgsfield.ai/pricing.md, the plans API and the pricing page's sale record global_sale_2 (deal hf-global-ultra-annual). The sale's official end is Dec 17, 2026, 7:00 PM ET (4:00 PM PT) (ends_at 2026-12-18T00:00:00Z). Regular annual price before the sales: $90/mo. The Seedance 2.5 Draft sale price before this sale was $59/mo. Dec 27, 2026, 7:05 PM ET (4:05 PM PT), after the Christmas Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") lists this plan at $129/mo billed $1,548 yearly, the same as monthly billing, and the pricing page shows $129/month. No annual discount is shown, so the pre-sale regular annual price ($90/mo) no longer applies. Dec 28, 2026, 10:58 AM ET (7:58 AM PT): higgsfield.ai/pricing.md (\"Last updated: 2026-12-28\") again lists $45/mo billed $540 yearly (list price $129/mo), and the rendered pricing page showed \"Annual 30% OFF\" and a \"Special 30% discount\" banner. No end date is given, so this is the current price until the page changes. Dec 31, 2026, 7:05 PM ET (4:05 PM PT), after the New Year Sale ended: higgsfield.ai/pricing.md (\"Last updated: 2027-01-01\") lists $90/mo billed $1,080 yearly (list price $129/mo), and monthly billing at $129/mo with no first-month discount.",
    "sale_ended": {
     "deal_id": "hf-global-ultra-annual",
     "ends_at": "2026-12-27T23:59:00Z",
@@ -4749,12 +4749,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.1562,
-   "usd_per_second": 0.03125,
+   "usd_per_clip": 0.2344,
+   "usd_per_second": 0.04688,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 6.2 credits/clip (5s) → $0.156/clip → $0.0312/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 6.2 credits/clip (5s) → $0.234/clip → $0.0469/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4763,7 +4763,7 @@
    ],
    "note": "",
    "id": "r079",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4835,12 +4835,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 6.25,
-   "usd_per_clip": 0.0938,
-   "usd_per_second": 0.01875,
+   "usd_per_clip": 0.1875,
+   "usd_per_second": 0.0375,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 6.2 credits/clip (5s) → $0.094/clip → $0.0187/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 6.2 credits/clip (5s) → $0.188/clip → $0.0375/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 480p {N} credits/5s",
@@ -4849,7 +4849,7 @@
    ],
    "note": "",
    "id": "r081",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -4964,12 +4964,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.3438,
-   "usd_per_second": 0.06875,
+   "usd_per_clip": 0.5156,
+   "usd_per_second": 0.10312,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 13.8 credits/clip (5s) → $0.344/clip → $0.0688/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 13.8 credits/clip (5s) → $0.516/clip → $0.1031/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -4978,7 +4978,7 @@
    ],
    "note": "",
    "id": "r084",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5050,12 +5050,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.2062,
-   "usd_per_second": 0.04125,
+   "usd_per_clip": 0.4125,
+   "usd_per_second": 0.0825,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 13.8 credits/clip (5s) → $0.206/clip → $0.0412/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 13.8 credits/clip (5s) → $0.412/clip → $0.0825/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 720p {N} credits/5s",
@@ -5064,7 +5064,7 @@
    ],
    "note": "",
    "id": "r086",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5179,12 +5179,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 0.6875,
-   "usd_per_second": 0.1375,
+   "usd_per_clip": 1.0312,
+   "usd_per_second": 0.20625,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 27.5 credits/clip (5s) → $0.688/clip → $0.1375/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 27.5 credits/clip (5s) → $1.031/clip → $0.2062/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5193,7 +5193,7 @@
    ],
    "note": "",
    "id": "r089",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5265,12 +5265,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 27.5,
-   "usd_per_clip": 0.4125,
-   "usd_per_second": 0.0825,
+   "usd_per_clip": 0.825,
+   "usd_per_second": 0.165,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 27.5 credits/clip (5s) → $0.412/clip → $0.0825/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 27.5 credits/clip (5s) → $0.825/clip → $0.1650/s",
    "checks": [
     {
      "needle": "Wan 3.0 Prime 1080p {N} credits/5s",
@@ -5279,7 +5279,7 @@
    ],
    "note": "",
    "id": "r091",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5394,12 +5394,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.0938,
-   "usd_per_second": 0.01875,
+   "usd_per_clip": 0.1406,
+   "usd_per_second": 0.02813,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 3.8 credits/clip (5s) → $0.094/clip → $0.0187/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 3.8 credits/clip (5s) → $0.141/clip → $0.0281/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5408,7 +5408,7 @@
    ],
    "note": "",
    "id": "r094",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5480,12 +5480,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 3.75,
-   "usd_per_clip": 0.0562,
-   "usd_per_second": 0.01125,
+   "usd_per_clip": 0.1125,
+   "usd_per_second": 0.0225,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 3.8 credits/clip (5s) → $0.056/clip → $0.0112/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 3.8 credits/clip (5s) → $0.112/clip → $0.0225/s",
    "checks": [
     {
      "needle": "Wan 3.0 480p {N} credits/5s",
@@ -5494,7 +5494,7 @@
    ],
    "note": "",
    "id": "r096",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5609,12 +5609,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.1875,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.2812,
+   "usd_per_second": 0.05625,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 7.5 credits/clip (5s) → $0.188/clip → $0.0375/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5623,7 +5623,7 @@
    ],
    "note": "",
    "id": "r099",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5695,12 +5695,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.1125,
-   "usd_per_second": 0.0225,
+   "usd_per_clip": 0.225,
+   "usd_per_second": 0.045,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 7.5 credits/clip (5s) → $0.112/clip → $0.0225/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
    "checks": [
     {
      "needle": "Wan 3.0 720p {N} credits/5s",
@@ -5709,7 +5709,7 @@
    ],
    "note": "",
    "id": "r101",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5824,12 +5824,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.375,
-   "usd_per_second": 0.075,
+   "usd_per_clip": 0.5625,
+   "usd_per_second": 0.1125,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 15.0 credits/clip (5s) → $0.375/clip → $0.0750/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 15.0 credits/clip (5s) → $0.562/clip → $0.1125/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5838,7 +5838,7 @@
    ],
    "note": "",
    "id": "r104",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -5910,12 +5910,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 15,
-   "usd_per_clip": 0.225,
-   "usd_per_second": 0.045,
+   "usd_per_clip": 0.45,
+   "usd_per_second": 0.09,
    "status": "verified",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 15.0 credits/clip (5s) → $0.225/clip → $0.0450/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 15.0 credits/clip (5s) → $0.450/clip → $0.0900/s",
    "checks": [
     {
      "needle": "Wan 3.0 1080p {N} credits/5s",
@@ -5924,7 +5924,7 @@
    ],
    "note": "",
    "id": "r106",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6039,12 +6039,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.1875,
-   "usd_per_second": 0.0375,
+   "usd_per_clip": 0.2812,
+   "usd_per_second": 0.05625,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~7.5 credits/clip (5s) → $0.188/clip → $0.0375/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~7.5 credits/clip (5s) → $0.281/clip → $0.0563/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -6053,7 +6053,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r109",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6125,12 +6125,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 7.5,
-   "usd_per_clip": 0.1125,
-   "usd_per_second": 0.0225,
+   "usd_per_clip": 0.225,
+   "usd_per_second": 0.045,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~7.5 credits/clip (5s) → $0.112/clip → $0.0225/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~7.5 credits/clip (5s) → $0.225/clip → $0.0450/s",
    "checks": [
     {
      "needle": "Kling 3.0 720p ~{N} credits/5s",
@@ -6139,7 +6139,7 @@
    ],
    "note": "Higgsfield labels it ~7 credits/5s; its yearly counts (Plus 1,920 clips for 14,400 credits) imply 7.5 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r111",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6211,12 +6211,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.2188,
-   "usd_per_second": 0.04375,
+   "usd_per_clip": 0.3281,
+   "usd_per_second": 0.06563,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~8.8 credits/clip (5s) → $0.219/clip → $0.0437/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~8.8 credits/clip (5s) → $0.328/clip → $0.0656/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6225,7 +6225,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r113",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6297,12 +6297,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 8.75,
-   "usd_per_clip": 0.1313,
-   "usd_per_second": 0.02625,
+   "usd_per_clip": 0.2625,
+   "usd_per_second": 0.0525,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~8.8 credits/clip (5s) → $0.131/clip → $0.0263/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~8.8 credits/clip (5s) → $0.263/clip → $0.0525/s",
    "checks": [
     {
      "needle": "Kling 3.0 1080p ~{N} credits/5s",
@@ -6311,7 +6311,7 @@
    ],
    "note": "Higgsfield labels it ~8 credits/5s; its yearly counts (Plus 1,645 clips for 14,400 credits) imply 8.75 credits, used here. Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r115",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6383,12 +6383,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 0.75,
-   "usd_per_second": 0.15,
+   "usd_per_clip": 1.125,
+   "usd_per_second": 0.225,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~30.0 credits/clip (5s) → $0.750/clip → $0.1500/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~30.0 credits/clip (5s) → $1.125/clip → $0.2250/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6397,7 +6397,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r117",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6469,12 +6469,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 30,
-   "usd_per_clip": 0.45,
-   "usd_per_second": 0.09,
+   "usd_per_clip": 0.9,
+   "usd_per_second": 0.18,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~30.0 credits/clip (5s) → $0.450/clip → $0.0900/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~30.0 credits/clip (5s) → $0.900/clip → $0.1800/s",
    "checks": [
     {
      "needle": "Kling 3.0 4K ~{N} credits/5s",
@@ -6483,7 +6483,7 @@
    ],
    "note": "Plus/Ultra also include 7-day unlimited Kling 3.0 (per pricing page); unused credits do not roll over per plan terms.",
    "id": "r119",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6555,12 +6555,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 1.0,
-   "usd_per_second": 0.25,
+   "usd_per_clip": 1.5,
+   "usd_per_second": 0.375,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~40.0 credits/clip (4s) → $1.000/clip → $0.2500/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~40.0 credits/clip (4s) → $1.500/clip → $0.3750/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6569,7 +6569,7 @@
    ],
    "note": "",
    "id": "r121",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6641,12 +6641,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 40,
-   "usd_per_clip": 0.6,
-   "usd_per_second": 0.15,
+   "usd_per_clip": 1.2,
+   "usd_per_second": 0.3,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~40.0 credits/clip (4s) → $0.600/clip → $0.1500/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~40.0 credits/clip (4s) → $1.200/clip → $0.3000/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 720p ~{N} credits/4s",
@@ -6655,7 +6655,7 @@
    ],
    "note": "",
    "id": "r123",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6727,12 +6727,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.4,
-   "usd_per_second": 0.1,
+   "usd_per_clip": 0.6,
+   "usd_per_second": 0.15,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~16.0 credits/clip (4s) → $0.400/clip → $0.1000/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~16.0 credits/clip (4s) → $0.600/clip → $0.1500/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6741,7 +6741,7 @@
    ],
    "note": "",
    "id": "r125",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6813,12 +6813,12 @@
    "audio": null,
    "clip_seconds": 4,
    "credits_per_clip": 16,
-   "usd_per_clip": 0.24,
-   "usd_per_second": 0.06,
+   "usd_per_clip": 0.48,
+   "usd_per_second": 0.12,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~16.0 credits/clip (4s) → $0.240/clip → $0.0600/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~16.0 credits/clip (4s) → $0.480/clip → $0.1200/s",
    "checks": [
     {
      "needle": "Google Veo 3.1 Fast 720p ~{N} credits/4s",
@@ -6827,7 +6827,7 @@
    ],
    "note": "",
    "id": "r127",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -6942,12 +6942,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.15,
-   "usd_per_second": 0.025,
+   "usd_per_clip": 0.225,
+   "usd_per_second": 0.0375,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; ~6.0 credits/clip (6s) → $0.150/clip → $0.0250/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; ~6.0 credits/clip (6s) → $0.225/clip → $0.0375/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
@@ -6956,7 +6956,7 @@
    ],
    "note": "",
    "id": "r130",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -7028,12 +7028,12 @@
    "audio": null,
    "clip_seconds": 6,
    "credits_per_clip": 6,
-   "usd_per_clip": 0.09,
-   "usd_per_second": 0.015,
+   "usd_per_clip": 0.18,
+   "usd_per_second": 0.03,
    "status": "estimate",
    "promo_until": null,
    "source": "hf_plans",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; ~6.0 credits/clip (6s) → $0.090/clip → $0.0150/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; ~6.0 credits/clip (6s) → $0.180/clip → $0.0300/s",
    "checks": [
     {
      "needle": "Minimax Hailuo 2.3 768p ~{N} credits/6s",
@@ -7042,7 +7042,7 @@
    ],
    "note": "",
    "id": "r132",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/pricing",
    "variation": {
     "audio": "not stated",
@@ -9430,12 +9430,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.3438,
-   "usd_per_second": 0.06875,
+   "usd_per_clip": 0.5156,
+   "usd_per_second": 0.10312,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_muse",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 13.8 credits/clip (5s) → $0.344/clip → $0.0688/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 13.8 credits/clip (5s) → $0.516/clip → $0.1031/s",
    "checks": [
     {
      "needle": "Muse Video 2.0 costs {N} credits per second",
@@ -9444,7 +9444,7 @@
    ],
    "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r231",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
    "variation": {
     "audio": "not stated",
@@ -9516,12 +9516,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 13.75,
-   "usd_per_clip": 0.2062,
-   "usd_per_second": 0.04125,
+   "usd_per_clip": 0.4125,
+   "usd_per_second": 0.0825,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_muse",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 13.8 credits/clip (5s) → $0.206/clip → $0.0412/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 13.8 credits/clip (5s) → $0.412/clip → $0.0825/s",
    "checks": [
     {
      "needle": "Muse Video 2.0 costs {N} credits per second",
@@ -9530,7 +9530,7 @@
    ],
    "note": "Higgsfield's Muse post: 2.75 credits per second, 13.75 for a 5-second clip, before promotions. Its pricing page says up to 64% off Muse generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r233",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-access-meta-muse",
    "variation": {
     "audio": "not stated",
@@ -10016,12 +10016,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 10.0,
-   "usd_per_clip": 0.25,
-   "usd_per_second": 0.05,
+   "usd_per_clip": 0.375,
+   "usd_per_second": 0.075,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_kling45",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 10.0 credits/clip (5s) → $0.250/clip → $0.0500/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 10.0 credits/clip (5s) → $0.375/clip → $0.0750/s",
    "checks": [
     {
      "needle": "{N} credits per second for a 480p draft",
@@ -10030,7 +10030,7 @@
    ],
    "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r245",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
    "variation": {
     "audio": "not stated",
@@ -10059,12 +10059,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 38.75,
-   "usd_per_clip": 0.9688,
-   "usd_per_second": 0.19375,
+   "usd_per_clip": 1.4531,
+   "usd_per_second": 0.29063,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_kling45",
-   "math": "$30/mo ÷ 1,200 credits = $0.02500/credit; 38.8 credits/clip (5s) → $0.969/clip → $0.1938/s",
+   "math": "$45/mo ÷ 1,200 credits = $0.03750/credit; 38.8 credits/clip (5s) → $1.453/clip → $0.2906/s",
    "checks": [
     {
      "needle": "{N} credits per second at 1080p",
@@ -10073,7 +10073,7 @@
    ],
    "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r246",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
    "variation": {
     "audio": "not stated",
@@ -10188,12 +10188,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 10.0,
-   "usd_per_clip": 0.15,
-   "usd_per_second": 0.03,
+   "usd_per_clip": 0.3,
+   "usd_per_second": 0.06,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_kling45",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 10.0 credits/clip (5s) → $0.150/clip → $0.0300/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 10.0 credits/clip (5s) → $0.300/clip → $0.0600/s",
    "checks": [
     {
      "needle": "{N} credits per second for a 480p draft",
@@ -10202,7 +10202,7 @@
    ],
    "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r249",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
    "variation": {
     "audio": "not stated",
@@ -10231,12 +10231,12 @@
    "audio": null,
    "clip_seconds": 5,
    "credits_per_clip": 38.75,
-   "usd_per_clip": 0.5812,
-   "usd_per_second": 0.11625,
+   "usd_per_clip": 1.1625,
+   "usd_per_second": 0.2325,
    "status": "verified",
    "promo_until": null,
    "source": "hf_blog_kling45",
-   "math": "$45/mo ÷ 3,000 credits = $0.01500/credit; 38.8 credits/clip (5s) → $0.581/clip → $0.1162/s",
+   "math": "$90/mo ÷ 3,000 credits = $0.03000/credit; 38.8 credits/clip (5s) → $1.162/clip → $0.2325/s",
    "checks": [
     {
      "needle": "{N} credits per second at 1080p",
@@ -10245,7 +10245,7 @@
    ],
    "note": "Higgsfield's Kling 4.5 post: 2 credits per second for a 480p draft and 7.75 at 1080p. Its pricing page says up to 68% off Kling 4.5 generations until Dec 21 (deal hf-winter-gen-discounts-dec21) without a rate, so that is not applied.",
    "id": "r250",
-   "checked": "2026-12-28",
+   "checked": "2027-01-01",
    "source_url": "https://higgsfield.ai/blog/best-ways-to-use-kling-4-5",
    "variation": {
     "audio": "not stated",
