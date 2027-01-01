@@ -4827,5 +4827,29 @@
   "vendor": "Replicate",
   "source_url": "https://replicate.com/minimax/h3-lite",
   "text": "MiniMax H3 Lite and Highspeed 50% off on Replicate until Dec 31 ended 2026-12-31. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT), pay-per-use, no plan tier: https://replicate.com/minimax/h3-lite lists 480P at $0.025 and 768P at $0.04, each \"per second of output video\" (previously shown as $0.0125/s and $0.02/s); https://replicate.com/minimax/h3-highspeed lists 768P at \"$0.06 per second of output video\" (previously shown as $0.03/s). Neither page shows the 50% discount."
+ },
+ {
+  "date": "2027-01-01",
+  "type": "notice",
+  "platform": "fal",
+  "deal": "fal-happywan-free-videos",
+  "source_url": "https://fal.ai/happy-wan",
+  "text": "fal changed its free-generations offer on fal.ai/happy-wan. The page now says everyone on a plan by Jan 8, 2027, 2:59 AM ET (Jan 7, 2027, 11:59 PM PT) gets its free generations once, and that free generations from December are not added again. Use them by Jan 31. Starter gets 5, Standard 15, Pro 100 and Max 250. The earlier deadline was Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT)."
+ },
+ {
+  "date": "2027-01-01",
+  "type": "notice",
+  "platform": "Kling",
+  "deal": "kling-45-new-year-1080p",
+  "source_url": "https://x.com/Kling_ai/status/2139013781112193156",
+  "text": "Kling AI's official X account posted a New Year offer: new users can get Kling 4.5 Preview 1080p at $0.043/sec on Kling AI web and app. Promotion Period (UTC-8): Jan 1, 7:00 – Jan 28, 24:00, which is Jan 1, 2027, 10:00 AM ET (7:00 AM PT) through Jan 29, 2027, 3:00 AM ET (12:00 AM PT)."
+ },
+ {
+  "date": "2027-01-01",
+  "type": "notice",
+  "platform": "Higgsfield API",
+  "deal": "hf-api-magi-50-jan8",
+  "source_url": "https://open.higgsfield.ai/models/sand/magi-2.5/text-to-video",
+  "text": "Higgsfield API lists MAGI-2.5 and MAGI-2 at $0.04 per second at 1080p, 50% off until January 8, after which 1080p is $0.08 per second. The pages give January 8 as a date only, with no clock time or time zone."
  }
 ]
