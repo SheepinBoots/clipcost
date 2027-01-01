@@ -3026,15 +3026,15 @@
    "start": null,
    "end": "2027-01-01",
    "end_is_estimate": false,
-   "status": "live",
+   "status": "ended",
    "source_url": "https://fal.ai/happy-wan",
    "source_kind": "pricing_page",
    "source_quote": "Meta Muse Video 2 is 50% off Until Jan 1",
-   "verified_date": "2026-12-17",
+   "verified_date": "2027-01-01",
    "link_url": "https://fal.ai/models/meta/muse-video-2/text-to-video",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT): the site-wide banner on fal.ai/flux-video and fal.ai/happy-wan reads \"Meta Muse Video 2 is 50% off Until Jan 1\" and links to fal.ai/models/meta/muse-video-2/text-to-video. The banner gives Jan 1 as a date only, with no clock time or time zone, so this record does not add one. No code and no new-user limit is stated. The per-second price of the endpoint was not read, and Muse Video 2 was not in the VidFare catalog when recorded, so the 50% is not turned into a $/s and no rates change."
+   "notes": "Checked Dec 17, 2026, 12:12 PM ET (9:12 AM PT): the site-wide banner on fal.ai/flux-video and fal.ai/happy-wan reads \"Meta Muse Video 2 is 50% off Until Jan 1\" and links to fal.ai/models/meta/muse-video-2/text-to-video. The banner gives Jan 1 as a date only, with no clock time or time zone, so this record does not add one. No code and no new-user limit is stated. The per-second price of the endpoint was not read, and Muse Video 2 was not in the VidFare catalog when recorded, so the 50% is not turned into a $/s and no rates change. Rechecked Jan 1, 2027, 3:05 AM ET (12:05 AM PT): the fal Muse Video 2 model page lists $0.08 per second with no discount or sale text. This deal has ended."
   },
   {
    "id": "fal-happywan-launch-50",
