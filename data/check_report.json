@@ -1,13 +1,13 @@
 {
- "run": "2027-01-01T20:58:15Z",
+ "run": "2027-01-01T21:43:43Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 15858
+   "chars": 16426
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 26334
+   "chars": 21812
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3179080
+   "chars": 3381264
   },
   "krea": {
    "status": "fetched",
@@ -188,7 +188,7 @@
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 20965
+   "chars": 7666
   },
   "genmagic_video": {
    "status": "fetched",
@@ -198,29 +198,28 @@
  "findings": [
   {
    "kind": "row",
-   "id": "r324",
-   "source": "genmagic_video",
-   "status": "changed",
-   "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
-   "old": 0.0672,
-   "new": 0.08955,
-   "model": "kling-4-5",
-   "platform": "GenMagic",
-   "variant": "Kling 4.5 Preview, with audio",
-   "applied": true
+   "id": "r280",
+   "source": "mart_muse2",
+   "status": "missing",
+   "needle": "from ${N} per second",
+   "old": 0.0137,
+   "new": null,
+   "model": "muse-video-2",
+   "platform": "MartLLM",
+   "variant": "Text, image or reference to video"
   },
   {
    "kind": "row",
-   "id": "r325",
-   "source": "genmagic_video",
-   "status": "changed",
-   "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
-   "old": 0.26865,
-   "new": 0.33585,
-   "model": "kling-4-5",
-   "platform": "GenMagic",
-   "variant": "Kling 4.5 Preview, with audio",
-   "applied": true
+   "id": "r280",
+   "source": "mart_muse2",
+   "status": "missing",
+   "needle": "MartLLM does not run this model",
+   "old": null,
+   "new": null,
+   "model": "muse-video-2",
+   "platform": "MartLLM",
+   "variant": "Text, image or reference to video",
+   "phrase": true
   },
   {
    "kind": "typed_sale",
@@ -328,8 +327,8 @@
  },
  "counts": {
   "ok": 656,
-  "changed": 2,
-  "missing": 0,
+  "changed": 0,
+  "missing": 2,
   "skipped": 58
  }
 }
