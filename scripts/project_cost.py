@@ -134,7 +134,9 @@ def _line(r):
     if m == "runway-gen-4":
         return "Runway Gen-4 Turbo" if "turbo" in v else "Runway Gen-4.5"
     if m == "gemini-omni-flash":
-        return "Gemini Omni 1.2 Flash" if "1.2" in v else "Gemini Omni 1.1 Flash"
+        # Sellers that still offer the retired 1.1 model say so in the variant.
+        # loopling, Google, and GenMagic sell Gemini Omni 1.2 Flash.
+        return "Gemini Omni 1.1 Flash" if "1.1" in v else "Gemini Omni 1.2 Flash"
     if m == "seedance-2-5":
         return "Seedance 2.5"
     if m == "wan-3-0":
@@ -244,7 +246,8 @@ def typed_offers(g):
             if row.get(key) is not None:
                 add(line="Kling 4.0", seller=row["platform"], kind="payg", res=res, rate=Decimal(str(row[key])),
                     url=row["url"], quote=row["quote"], checked=k4.CHECKED, variant=row.get("variant", ""),
-                    note=row.get("status", ""))
+                    note=row.get("status", ""),
+                    audio=True if row["platform"] == "loopling" else None)
     for row in k4.FLASH_ROWS:
         allowed = [3, 10, 20] if row["platform"] == "Higgsfield API" else None
         add(line="Kling 4.0 Flash", seller=row["platform"], kind="payg", res="720p", rate=Decimal(str(row["r720"])),
@@ -267,7 +270,8 @@ def typed_offers(g):
                 add(line=line, seller=row["platform"], kind="payg", res=res, rate=Decimal(str(rate)), url=row["url"],
                     quote=row["quote"], checked=hw.CHECKED, variant=row.get("variant", ""),
                     note=(row.get("status", "") or row.get("input", ""))
-                    + (f"; sound: {snd}" if snd and snd != "not stated" else ""))
+                    + (f"; sound: {snd}" if snd and snd != "not stated" else ""),
+                    audio=True if row["platform"] == "loopling" else None)
     for line, credits_5s in (("HappyWan (Wan 4.0)", hw.HF_CREDITS_5S), ("HappyWan Prime", hw.HF_PRIME_CREDITS_5S)):
         for res, c in credits_5s.items():
             add(line=line, seller="Higgsfield", kind="plan", family="Higgsfield", res=res,
@@ -289,7 +293,8 @@ def typed_offers(g):
         add(line="MAGI-2", seller=row["platform"], kind="payg", res="1080p", rate=Decimal(str(row["usd"])),
             url=row["url"], quote=row["quote"], checked=m2.CHECKED, variant=row.get("variant", ""),
             note=why + (f"; sound: {row['audio']}" if row.get("audio") and row["audio"] != "not stated" else ""),
-            rank=not (member or batch or enterprise), audio=None)
+            rank=not (member or batch or enterprise),
+            audio=True if row.get("audio") in ("audio included", "included", "same price on or off") else None)
     add(line="MAGI-2", seller="Higgsfield", kind="plan", family="Higgsfield", res="1080p",
         cps=Decimal(str(m2.HF_CREDITS_PER_S)), plan_ids=[pid for pid, _ in m2.HF_PLAN_IDS], url=m2.HF_PLANS,
         quote="MAGI-2: 2.5 credits per second (4 s = 10, 10 s = 25, 30 s = 75 credits)", checked=m2.CHECKED)

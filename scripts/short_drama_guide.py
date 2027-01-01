@@ -638,6 +638,10 @@ def render(g):
 <p>{e(a_tools)}</p>
 {tools_table}
 
+<h2>Finished episode service</h2>
+<p>loopling also sells a finished episode service. That is done-for-you production: the script, the shots, the voices, the music and the edit, not raw clip generation. It is not in the per-clip rankings, the cheapest-route math, or the model tables above.</p>
+<p>loopling’s pricing page says a finished film costs $0.30 a second at 720p and $0.45 a second at 1080p. A 60-second film is $18 at 720p or $27 at 1080p. The same page lists a 90-second short drama episode at $27 at 720p or $40.50 at 1080p. Voices, music and the edit are included. Checked Dec 31, 2026, 8:20 PM ET (5:20 PM PT). <a href="https://loopling.ai/pricing" rel="nofollow noopener" target="_blank">loopling film pricing</a>. The page says prices as of December 29, 2026.</p>
+
 <h2>{e(faqs[7][0])}</h2>
 <p>{e(a_unlim)}</p>
 
