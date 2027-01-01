@@ -310,6 +310,9 @@ def render(g):
         "minimax-hailuo": "MiniMax Hailuo / H3",
         "runway-gen-4": "Runway Gen-4",
         "grok-imagine": "Grok Imagine",
+        "seedance-2-6": "Seedance 2.6",
+        "muse-video-2": "Muse Video 2",
+        "kling-4-5": "Kling 4.5 Preview",
     }
     cost_row = {
         "wan-3-0": found[ROW_WAN],

@@ -10887,7 +10887,7 @@
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -10931,13 +10931,13 @@
    "resolution": "480p",
    "usd_per_second": 0.0775,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. 480p is a draft that can be promoted to 1080p or 4K, each at its own rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. 480p is a draft that can be promoted to 1080p or 4K, each at its own rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r264",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -10981,13 +10981,13 @@
    "resolution": "720p",
    "usd_per_second": 0.1745,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r265",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11031,13 +11031,13 @@
    "resolution": "1080p",
    "usd_per_second": 0.415,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r266",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11081,13 +11081,13 @@
    "resolution": "4K",
    "usd_per_second": 0.7035,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r267",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11131,13 +11131,13 @@
    "resolution": "720p",
    "usd_per_second": 0.0535,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r268",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11181,13 +11181,13 @@
    "resolution": "1080p",
    "usd_per_second": 0.0802,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r269",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11231,13 +11231,13 @@
    "resolution": "4K",
    "usd_per_second": 0.1605,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r270",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11283,13 +11283,13 @@
    "resolution": "720p",
    "usd_per_second": 0.169,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r271",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11335,13 +11335,13 @@
    "resolution": "1080p",
    "usd_per_second": 0.479,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r272",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11387,13 +11387,13 @@
    "resolution": "4K",
    "usd_per_second": 0.7783,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r273",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11436,13 +11436,13 @@
    "resolution": "480p",
    "usd_per_second": 0.0295,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change. The Jan 1, 2027 change on loopling applies to Muse Video 2 only.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change. The Jan 1, 2027 change on loopling applies to Muse Video 2 only. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r274",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11485,13 +11485,13 @@
    "resolution": "1080p",
    "usd_per_second": 0.1398,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change.",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Read Dec 28, 2026: the pricing page and the Kling 4.5 model page list $0.0295/s at 480p and $0.1398/s at 1080p, with no scheduled change. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r275",
    "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",
-   "audio": null,
+   "audio": true,
    "status": "verified",
    "promo_until": null,
    "math": null,
@@ -11535,10 +11535,9 @@
    "resolution": "720p",
    "usd_per_second": 0.0616,
    "source": "loop_pricing",
-   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. This $0.0616/s price holds for requests created before Dec 31, 2026, 7:00 PM ET (4:00 PM PT). Requests created from then are $0.0800/s. The site switches at that time (typed sale loopling-muse-video-2-jan1).",
+   "note": "loopling standard rate, audio included, no input video. Read Dec 28, 2026, 10:15 PM ET (7:15 PM PT) on the pricing page and the public model list at https://loopling.ai/v1/models. Volume rates for larger top-ups are not the catalog rate. Re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT) on https://loopling.ai/developers/pricing and https://loopling.ai/v1/models. loopling: “Sound included. A clip with sound costs the same a second.”",
    "id": "r276",
-   "source_url": "https://loopling.ai/developers/pricing",
-   "typed_sale": "loopling-muse-video-2-jan1"
+   "source_url": "https://loopling.ai/developers/pricing"
   },
   {
    "kind": "api",

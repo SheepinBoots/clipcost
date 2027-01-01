@@ -13,7 +13,6 @@ larger Ultra plans' sale prices) are shown only while the catalog's Higgsfield p
 """
 import magi2_guide
 import timefmt
-import typed_sales
 
 PATH = "/guides/cheapest-muse-video-2/"
 LABEL = "Cheapest Muse Video 2"
@@ -72,8 +71,8 @@ ROWS = [
      "variant": "Text, image or reference to video; edit; extend",
      "quote": "Pricing is based on the selected duration of the generated video. 5 s $0.45 · 10 s $0.90 · 20 s $1.80 · 30 s $2.70. "
               "Video edit: “The source and the edited clip are each billed for the same duration”"},
-    {"platform": "loopling", "url": "https://loopling.ai/developers/pricing", "checked": "2026-12-28",
-     "usd": typed_sales.figures("loopling-muse-video-2-jan1")["usd"], "input": None,
+    {"platform": "loopling", "url": "https://loopling.ai/developers/pricing", "checked": "2026-12-31",
+     "usd": 0.0616, "input": None,
      "variant": "Text, first frame or references",
      "quote": "Muse Video 2 · Text · First frame · References 4–30 s Not offered $0.0616/s"},
     {"platform": "MartLLM", "url": "https://martllm.com/models/meta-llama/muse-video-2", "checked": "2026-12-28",
@@ -235,10 +234,7 @@ def render(g):
         if r["platform"] == "fal" and fal_deal:
             return f"list price; a “{fal_deal['percent']}% off” banner shows no discounted rate"
         if r["platform"] == "loopling":
-            if typed_sales.active("loopling-muse-video-2-jan1"):
-                return ("$0.0616/s until Dec 31, 2026, 7:00 PM ET (4:00 PM PT); "
-                        "then $0.080/s")
-            return "list price after the Dec 31, 2026, 7:00 PM ET (4:00 PM PT) change"
+            return "list price"
         if r["platform"] == "MartLLM":
             return "cheapest current marketplace offer; can change"
         return "list price"
@@ -385,7 +381,7 @@ def render(g):
             "A credit-plan figure is plan price × credits per second ÷ plan credits, and it assumes every credit you pay for is used. "
             f"Clip costs are the rate times {CLIP_S} or {MAX_S} seconds. An edit is priced as {CLIP_S} seconds of input plus "
             f"{CLIP_S} seconds of output, where the seller states an input charge. "
-            f"Earlier seller pages were read on {CHECKED_AT}; loopling and MartLLM were read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT); GenMagic was read on Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The same rates are on the Muse Video 2 model page and in the credit calculator. "
+            f"Earlier seller pages were read on {CHECKED_AT}; MartLLM was read on Dec 28, 2026, 10:15 PM ET (7:15 PM PT); loopling was re-read on Dec 31, 2026, 8:13 PM ET (5:13 PM PT); GenMagic was read on Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The same rates are on the Muse Video 2 model page and in the credit calculator. "
             "Promotions that state no discounted rate are named but not applied. "
             "Higgsfield plan prices come from the catalog's plan data. The full method is on the about page."
         )),
@@ -437,7 +433,7 @@ def render(g):
     body = f"""<p class="small"><a href="{root("/guides/")}">Guides</a> › {e(LABEL)}</p>
 <h1>{e(PHRASE)}</h1>
 <p class="lead">{e(lead)}</p>
-<p class="small">Muse Video 2 seller pages checked {e(CHECKED_AT)}. loopling and MartLLM checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
+<p class="small">Muse Video 2 seller pages checked {e(CHECKED_AT)}. MartLLM checked Dec 28, 2026, 10:15 PM ET (7:15 PM PT). loopling checked Dec 31, 2026, 8:13 PM ET (5:13 PM PT). GenMagic checked Dec 29, 2026, 8:17 PM ET (5:17 PM PT).</p>
 {g["checked_line"]()}
 <p>Related: <a href="{root("/guides/cheapest-kling-4-5/")}">Cheapest Kling 4.5 Preview</a> · <a href="{root("/guides/fal-ai-pricing/")}">fal pricing</a> · <a href="{root("/guides/higgsfield-pricing/")}">Higgsfield pricing</a> · <a href="{root("/guides/free-ai-video-generators/")}">free AI video generators</a> · <a href="{root("/deals/")}">all live deals</a>.</p>
 
@@ -462,7 +458,7 @@ def render(g):
 {hidden_html}
 
 <h2>What is confirmed, and what is not</h2>
-<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rate comes from Higgsfield's own Muse post, because its pricing page does not list Muse credits yet. loopling and MartLLM were read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): loopling $0.0616/s until Dec 31, 2026, 7:00 PM ET (4:00 PM PT), then $0.0800/s; MartLLM from $0.0137/s. GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): $0.045/s at 720p, audio always included. The model list does not state an input-video charge, so an edit is not priced there.</p>
+<p><b>Confirmed {e(CHECKED_AT)} on each seller's own page:</b> the rates in the price table, with the page's wording under each row's source link. Higgsfield's credit rate comes from Higgsfield's own Muse post, because its pricing page does not list Muse credits yet. MartLLM was read Dec 28, 2026, 10:15 PM ET (7:15 PM PT): from $0.0137/s. loopling was re-read Dec 31, 2026, 8:13 PM ET (5:13 PM PT): Muse Video 2 $0.0616/s at 720p, and the public model list has no next price. loopling: “Sound included. A clip with sound costs the same a second.” GenMagic was read Dec 29, 2026, 8:17 PM ET (5:17 PM PT): $0.045/s at 720p, audio always included. The model list does not state an input-video charge, so an edit is not priced there.</p>
 <p><b>Checked, but no Muse Video 2 price shown:</b></p>
 <ul class="small">{not_listed}</ul>
 <p><b>Unknown:</b> {e(unknown_text)}</p>

@@ -5,78 +5,310 @@
     <title>VidFare</title>
     <link>https://vidfare.com/</link>
     <description>Price changes, weekly reports, and live deals.</description>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>Up to 50% off Seedance 2.6 Flash generation price on Higgsfield until Jan 3</title>
-      <link>https://vidfare.com/deals/#hf-seedance-26-flash-50-jan3</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-seedance-26-flash-50-jan3</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3 Ends 2027-01-03.</description>
+      <title>Veo 3.1 on Higgsfield (Veo 3.1, 720p): $0.25 → $0.375/s</title>
+      <link>https://vidfare.com/changes/#change-f833b5e906e7680d</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-f833b5e906e7680d</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Veo 3.1 on Higgsfield (Veo 3.1, 720p): $0.25 → $0.375/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 1080p): $0.04375 → $0.06563/s</title>
+      <link>https://vidfare.com/changes/#change-d5034341cc445baf</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-d5034341cc445baf</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 1080p): $0.04375 → $0.06563/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 480p): $0.01125 → $0.0225/s</title>
+      <link>https://vidfare.com/changes/#change-c48701bab91e4a98</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-c48701bab91e4a98</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 480p): $0.01125 → $0.0225/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 720p): $0.0225 → $0.045/s</title>
+      <link>https://vidfare.com/changes/#change-b87c0482e10a9f2c</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-b87c0482e10a9f2c</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 720p): $0.0225 → $0.045/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 720p): $0.0375 → $0.05625/s</title>
+      <link>https://vidfare.com/changes/#change-b09928d723e2a441</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-b09928d723e2a441</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 720p): $0.0375 → $0.05625/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 720p): $0.06875 → $0.10312/s</title>
+      <link>https://vidfare.com/changes/#change-a97f231a87386b56</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-a97f231a87386b56</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 720p): $0.06875 → $0.10312/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 720p): $0.04125 → $0.0825/s</title>
+      <link>https://vidfare.com/changes/#change-a7b2de8da5e324bf</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-a7b2de8da5e324bf</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 720p): $0.04125 → $0.0825/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 480p): $0.03125 → $0.04688/s</title>
+      <link>https://vidfare.com/changes/#change-a3ba447fc09d0e94</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-a3ba447fc09d0e94</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 480p): $0.03125 → $0.04688/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 1080p): $0.1375 → $0.20625/s</title>
+      <link>https://vidfare.com/changes/#change-8f669beae42c12ea</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-8f669beae42c12ea</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 1080p): $0.1375 → $0.20625/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Veo 3.1 on Higgsfield (Veo 3.1, 720p): $0.15 → $0.30/s</title>
+      <link>https://vidfare.com/changes/#change-84e994f04847f921</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-84e994f04847f921</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Veo 3.1 on Higgsfield (Veo 3.1, 720p): $0.15 → $0.30/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 480p): $0.01875 → $0.02813/s</title>
+      <link>https://vidfare.com/changes/#change-81ab5b0f890fb148</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-81ab5b0f890fb148</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 480p): $0.01875 → $0.02813/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.09 → $0.18/s</title>
+      <link>https://vidfare.com/changes/#change-76ee967c28336e8b</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-76ee967c28336e8b</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.09 → $0.18/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 1080p): $0.075 → $0.1125/s</title>
+      <link>https://vidfare.com/changes/#change-75cf6e286aedb2c4</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-75cf6e286aedb2c4</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 1080p): $0.075 → $0.1125/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Muse Video 2 on Higgsfield (Muse Video 2, 720p): $0.04125 → $0.0825/s</title>
+      <link>https://vidfare.com/changes/#change-6eb9116ffa779df6</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-6eb9116ffa779df6</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Muse Video 2 on Higgsfield (Muse Video 2, 720p): $0.04125 → $0.0825/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview (480p draft), 480p): $0.03 → $0.06/s</title>
+      <link>https://vidfare.com/changes/#change-6e4de3d5f62a32b2</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-6e4de3d5f62a32b2</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview (480p draft), 480p): $0.03 → $0.06/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Higgsfield's New Year Sale ended Dec 31, 2026, around 6:59 PM ET (3:59 PM PT). Annual billing is now Plus $45/mo ($540/yr) and Ultra 3K $90/mo ($1,080/yr), down from the list prices of $59 and $129 but up from the sale's $30 and $45. Monthly Plus and Ultra 3K no longer have a first-month discount; Ultra 6K and 9K list first months of $220 and $310.</title>
+      <link>https://vidfare.com/changes/#change-5f89eeaa3b759fd7</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-5f89eeaa3b759fd7</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Higgsfield's New Year Sale ended Dec 31, 2026, around 6:59 PM ET (3:59 PM PT). Annual billing is now Plus $45/mo ($540/yr) and Ultra 3K $90/mo ($1,080/yr), down from the list prices of $59 and $129 but up from the sale's $30 and $45. Monthly Plus and Ultra 3K no longer have a first-month discount; Ultra 6K and 9K list first months of $220 and $310.</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Muse Video 2 on Higgsfield (Muse Video 2, 720p): $0.06875 → $0.10312/s</title>
+      <link>https://vidfare.com/changes/#change-54d39911703eb811</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-54d39911703eb811</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Muse Video 2 on Higgsfield (Muse Video 2, 720p): $0.06875 → $0.10312/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Veo 3.1 on Higgsfield (Veo 3.1 Fast, 720p): $0.06 → $0.12/s</title>
+      <link>https://vidfare.com/changes/#change-5325c9d2b07ca17a</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-5325c9d2b07ca17a</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Veo 3.1 on Higgsfield (Veo 3.1 Fast, 720p): $0.06 → $0.12/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Veo 3.1 on Higgsfield (Veo 3.1 Fast, 720p): $0.10 → $0.15/s</title>
+      <link>https://vidfare.com/changes/#change-4d4c781255437e01</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-4d4c781255437e01</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Veo 3.1 on Higgsfield (Veo 3.1 Fast, 720p): $0.10 → $0.15/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 720p): $0.0225 → $0.045/s</title>
+      <link>https://vidfare.com/changes/#change-4958a7a40f591460</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-4958a7a40f591460</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 720p): $0.0225 → $0.045/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>MiniMax Hailuo / H3 on Higgsfield (Hailuo 2.3, 768p): $0.015 → $0.03/s</title>
+      <link>https://vidfare.com/changes/#change-47b680bf0796c9a4</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-47b680bf0796c9a4</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>MiniMax Hailuo / H3 on Higgsfield (Hailuo 2.3, 768p): $0.015 → $0.03/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 480p): $0.01875 → $0.0375/s</title>
+      <link>https://vidfare.com/changes/#change-3f034f96efb70fd6</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-3f034f96efb70fd6</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 480p): $0.01875 → $0.0375/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview, 1080p): $0.19375 → $0.29063/s</title>
+      <link>https://vidfare.com/changes/#change-38fe65fbc601ac2a</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-38fe65fbc601ac2a</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview, 1080p): $0.19375 → $0.29063/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 1080p): $0.02625 → $0.0525/s</title>
+      <link>https://vidfare.com/changes/#change-31bad2e678b17f7f</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-31bad2e678b17f7f</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 1080p): $0.02625 → $0.0525/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>MiniMax Hailuo / H3 on Higgsfield (Hailuo 2.3, 768p): $0.025 → $0.0375/s</title>
+      <link>https://vidfare.com/changes/#change-2e4d6811e7e1603b</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-2e4d6811e7e1603b</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>MiniMax Hailuo / H3 on Higgsfield (Hailuo 2.3, 768p): $0.025 → $0.0375/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview (480p draft), 480p): $0.05 → $0.075/s</title>
+      <link>https://vidfare.com/changes/#change-2dcc189bcb140a16</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-2dcc189bcb140a16</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview (480p draft), 480p): $0.05 → $0.075/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 720p): $0.0375 → $0.05625/s</title>
+      <link>https://vidfare.com/changes/#change-2d9d3e2a9a02d6ef</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-2d9d3e2a9a02d6ef</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 720p): $0.0375 → $0.05625/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 on Higgsfield (Wan 3.0, 1080p): $0.045 → $0.09/s</title>
+      <link>https://vidfare.com/changes/#change-13744992217b4781</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-13744992217b4781</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 on Higgsfield (Wan 3.0, 1080p): $0.045 → $0.09/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 1080p): $0.0825 → $0.165/s</title>
+      <link>https://vidfare.com/changes/#change-1059bb2b48697cb6</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-1059bb2b48697cb6</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Wan 3.0 Prime on Higgsfield (Wan 3.0 Prime, 1080p): $0.0825 → $0.165/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.15 → $0.225/s</title>
+      <link>https://vidfare.com/changes/#change-0b3eaf7751b0e61d</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-0b3eaf7751b0e61d</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 3.0 on Higgsfield (Kling 3.0, 4K): $0.15 → $0.225/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview, 1080p): $0.11625 → $0.2325/s</title>
+      <link>https://vidfare.com/changes/#change-00f79358b6add876</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-00f79358b6add876</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Higgsfield (Kling 4.5 Preview, 1080p): $0.11625 → $0.2325/s</description>
+      <category>price change</category>
+    </item>
+    <item>
+      <title>Seedance 2.6 and 2.6 Flash 10% off on WaveSpeed</title>
+      <link>https://vidfare.com/deals/#wavespeed-seedance-26-5</link>
+      <guid isPermaLink="true">https://vidfare.com/deals/#wavespeed-seedance-26-5</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>720p $0.38 $0.342 · 1080p $0.95 $0.855 · 4K $1.52 $1.368 (10% OFF) No end date given.</description>
       <category>deal</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 3K monthly first month, $129 to $79</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-monthly-first</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-monthly-first</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra | 3,000 | $79 first month, then $129/mo Ends 2026-12-30 (estimated).</description>
+      <title>Free generations on fal plans: up to 250 if you are on a fal plan by Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT)</title>
+      <link>https://vidfare.com/deals/#fal-happywan-free-videos</link>
+      <guid isPermaLink="true">https://vidfare.com/deals/#fal-happywan-free-videos</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Launch offer: everyone on a plan by Dec 31, 11:59pm PT gets its free generations once, current subscribers and upgrades included. Use them by Jan 31. Ends 2027-01-31.</description>
       <category>deal</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 3K annual billing, $129 to $45/mo</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-annual</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-annual</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra 3K $129 $45 /mo, billed yearly. −65%. Save 8 months. 3,000 credits / month. Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
+      <title>Kling 4.5 Preview on Krea API (480p draft, 480p): $0.0392 → $0.0528/s</title>
+      <link>https://vidfare.com/changes/#change-b981dea263fa7be8</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-b981dea263fa7be8</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Krea API (480p draft, 480p): $0.0392 → $0.0528/s</description>
+      <category>price change</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 9K monthly first month, $375 to $225</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-9k-monthly-first</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-9k-monthly-first</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra | 9,000 | $225 first month, then $375/mo Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
+      <title>Kling 4.5 Preview on Krea API (Text or image to video, 1080p): $0.1576 → $0.1968/s</title>
+      <link>https://vidfare.com/changes/#change-b0e9fce9039814b5</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-b0e9fce9039814b5</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Kling 4.5 Preview on Krea API (Text or image to video, 1080p): $0.1576 → $0.1968/s</description>
+      <category>price change</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 9K annual billing, $387 to $115/mo</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-9k-annual</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-9k-annual</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra | 9,000 | $225 first month, then $375/mo | $115/mo, billed $1,380 yearly (list price $387/mo) Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
+      <title>WaveSpeed's discount on Seedance 2.6 and 2.6 Flash is now 10% off, up from 5%: Seedance 2.6 is $0.342/s at 720p, $0.855/s at 1080p and $1.368/s at 4K, against list prices of $0.38, $0.95 and $1.52. No end date is stated.</title>
+      <link>https://vidfare.com/changes/#change-9212ce4aba5601f8</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-9212ce4aba5601f8</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>WaveSpeed's discount on Seedance 2.6 and 2.6 Flash is now 10% off, up from 5%: Seedance 2.6 is $0.342/s at 720p, $0.855/s at 1080p and $1.368/s at 4K, against list prices of $0.38, $0.95 and $1.52. No end date is stated.</description>
+      <category>price change</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 6K monthly first month, $250 to $150</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-6k-monthly-first</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-6k-monthly-first</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra | 6,000 | $150 first month, then $250/mo Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
+      <title>fal changed its free-generations launch offer on fal.ai/happy-wan. The page now says everyone on a plan by Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT) gets its free generations once, current subscribers and upgrades included, to use by Jan 31. Starter gets 5, Standard 15, Pro 100 and Max 250. The earlier wording, 2 free HappyWan videos at 480p for signed-in users and up to 250 at 720p on a fal plan by December 21, is no longer on the page.</title>
+      <link>https://vidfare.com/changes/#change-45f51e8de5ed570e</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-45f51e8de5ed570e</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>fal changed its free-generations launch offer on fal.ai/happy-wan. The page now says everyone on a plan by Jan 1, 2027, 2:59 AM ET (Dec 31, 2026, 11:59 PM PT) gets its free generations once, current subscribers and upgrades included, to use by Jan 31. Starter gets 5, Standard 15, Pro 100 and Max 250. The earlier wording, 2 free HappyWan videos at 480p for signed-in users and up to 250 at 720p on a fal plan by December 21, is no longer on the page.</description>
+      <category>price change</category>
     </item>
     <item>
-      <title>Special Global Sale: Ultra 6K annual billing, $258 to $80/mo</title>
-      <link>https://vidfare.com/deals/#hf-global-ultra-6k-annual</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-ultra-6k-annual</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Ultra | 6,000 | $80/mo, billed $960 yearly (list price $258/mo) Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
-    </item>
-    <item>
-      <title>Special Global Sale: Plus monthly first month, $59 to $47</title>
-      <link>https://vidfare.com/deals/#hf-global-plus-monthly-first</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-plus-monthly-first</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Plus | 1,200 | $47 first month, then $59/mo Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
-    </item>
-    <item>
-      <title>Special Global Sale: Plus annual billing, $59 to $30/mo</title>
-      <link>https://vidfare.com/deals/#hf-global-plus-annual</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-global-plus-annual</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Plus $59 $30 /mo, billed yearly. −50%. Save 6 months. 1,200 credits / month. Ends 2026-12-30 (estimated).</description>
-      <category>deal</category>
+      <title>Higgsfield's up to 50% off Seedance 2.6 Flash generation price is no longer listed on higgsfield.ai/pricing on Dec 30, 2026. The banner under the New Year Sale countdown lists only up to 64% off Muse, up to 68% off Kling 4.5 and up to 70% off Happy Wan generation prices until Jan 3. The Seedance 2.6 Flash line is gone, so the offer is marked ended early.</title>
+      <link>https://vidfare.com/changes/#change-1b6b2130500d8f1d</link>
+      <guid isPermaLink="true">https://vidfare.com/changes/#change-1b6b2130500d8f1d</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Higgsfield's up to 50% off Seedance 2.6 Flash generation price is no longer listed on higgsfield.ai/pricing on Dec 30, 2026. The banner under the New Year Sale countdown lists only up to 64% off Muse, up to 68% off Kling 4.5 and up to 70% off Happy Wan generation prices until Jan 3. The Seedance 2.6 Flash line is gone, so the offer is marked ended early.</description>
+      <category>price change</category>
     </item>
     <item>
       <title>Seedance 2.5 on Atlas Cloud (Seedance 2.5 T2V, 480p): $0.131 → $0.12531/s</title>
@@ -271,14 +503,6 @@
       <category>price change</category>
     </item>
     <item>
-      <title>Higgsfield API Christmas sale: 30% off every API model, 55% off Happy Wan, 50% off Muse 2.0</title>
-      <link>https://vidfare.com/deals/#hf-api-christmas-30</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#hf-api-christmas-30</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Save 30% on Seedance 2.6, 55% on Happy Wan, 50% on Muse 2.0, and 30% on every other API model. Ends 2026-12-31.</description>
-      <category>deal</category>
-    </item>
-    <item>
       <title>Higgsfield relabeled its plan sale as a Christmas Sale (up to 69% off premium plans). The pricing page countdown points to about Dec 24, 2026, 6:59 PM ET (3:59 PM PT). Prices are unchanged from Dec 22, with Ultra 9K annual at $119/mo.</title>
       <link>https://vidfare.com/changes/#change-f5ad6fd4a8a0a7b2</link>
       <guid isPermaLink="true">https://vidfare.com/changes/#change-f5ad6fd4a8a0a7b2</guid>
@@ -447,14 +671,6 @@
       <category>report</category>
     </item>
     <item>
-      <title>Seedance 2.6 and 2.6 Flash 5% off on WaveSpeed</title>
-      <link>https://vidfare.com/deals/#wavespeed-seedance-26-5</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#wavespeed-seedance-26-5</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>720p $0.38 $0.361 · 1080p $0.95 $0.9025 · 4K $1.52 $1.444 (5% OFF) No end date given.</description>
-      <category>deal</category>
-    </item>
-    <item>
       <title>Up to 30 days of unlimited 720p Seedance 2.6 and 2.6 Flash on Dreamina Advanced, Ultra and Team annual plans</title>
       <link>https://vidfare.com/deals/#dreamina-seedance-26-unlimited</link>
       <guid isPermaLink="true">https://vidfare.com/deals/#dreamina-seedance-26-unlimited</guid>
@@ -533,14 +749,6 @@
       <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
       <description>Higgsfield winter sale generation discounts (hf-winter-gen-discounts-dec21): the pricing page says "Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Dec 21." Date only, no clock time or time zone. Separate from the plan sale, which ends Dec 17, 2026, 7:00 PM ET (4:00 PM PT). Checked Dec 17, 2026, 12:11 PM ET (9:11 AM PT).</description>
       <category>price change</category>
-    </item>
-    <item>
-      <title>Free HappyWan videos on fal: 2 at 480p for signed-in users, up to 250 at 720p on a fal plan by Dec 21</title>
-      <link>https://vidfare.com/deals/#fal-happywan-free-videos</link>
-      <guid isPermaLink="true">https://vidfare.com/deals/#fal-happywan-free-videos</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Sign in for 2 free HappyWan videos in launch week. Everyone on a fal plan by December 21 gets up to 250 more at 720p, to use by January 31. Ends 2027-01-31.</description>
-      <category>deal</category>
     </item>
     <item>
       <title>fal free HappyWan videos (fal-happywan-free-videos): fal's page now says everyone on a fal plan by December 21 gets up to 250 more at 720p (Starter 5, Standard 15, Pro 100, Max 250), to use by January 31. The plan deadline was December 14. The 2 free 480p videos in launch week, from December 7, are unchanged. Dates only, no clock time or time zone on the page. Checked Dec 16, 2026, 11:47 AM ET (8:47 AM PT).</title>
