@@ -4811,5 +4811,21 @@
   "source_url": "https://open.higgsfield.ai/models/alibaba/wan-3.0-prime/text-to-video",
   "type": "price",
   "reason": "sale_ended"
+ },
+ {
+  "date": "2027-01-01",
+  "type": "deal_ended",
+  "deal": "fal-flux3-35",
+  "vendor": "fal",
+  "source_url": "https://fal.ai/flux-3-max",
+  "text": "FLUX 3 Max 35% off until December 31 ended 2026-12-31. The ended rate was $0.1105 per second at 720p, pay-per-use, no plan tier, list $0.17 per second at 720p. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT): https://fal.ai/flux-3-max (redirects to https://fal.ai/flux-video) no longer shows the discount and says \"FLUX 3 Max lists at $0.17 per second at 720p.\""
+ },
+ {
+  "date": "2027-01-01",
+  "type": "deal_ended",
+  "deal": "replicate-minimax-h3-lite-highspeed-50",
+  "vendor": "Replicate",
+  "source_url": "https://replicate.com/minimax/h3-lite",
+  "text": "MiniMax H3 Lite and Highspeed 50% off on Replicate until Dec 31 ended 2026-12-31. Checked Jan 1, 2027, 3:05 AM ET (12:05 AM PT), pay-per-use, no plan tier: https://replicate.com/minimax/h3-lite lists 480P at $0.025 and 768P at $0.04, each \"per second of output video\" (previously shown as $0.0125/s and $0.02/s); https://replicate.com/minimax/h3-highspeed lists 768P at \"$0.06 per second of output video\" (previously shown as $0.03/s). Neither page shows the 50% discount."
  }
 ]

@@ -2812,15 +2812,15 @@
    "start": "2026-11-03",
    "end": "2026-12-31",
    "end_is_estimate": false,
-   "status": "live",
+   "status": "ended",
    "source_url": "https://x.com/replicate/status/2117693912106050026",
    "source_kind": "x_post",
    "source_quote": "Minimax H3 Lite and Highspeed are now 50% off until the end of the year. Exclusively on Replicate and @Cloudflare AI Gateway.",
-   "verified_date": "2026-11-24",
+   "verified_date": "2027-01-01",
    "link_url": "https://replicate.com/minimax/h3-highspeed",
    "math": "none",
    "show_on_rows": false,
-   "notes": "The post says until the end of the year, recorded here as 2026-12-31. Checked 2026-11-04. Both model pages show a banner, \"Minimax H3 Lite and Highspeed are 50% until end of year,\" and list H3 Lite at $0.0125/s for 480p and $0.02/s for 768p, and H3 Highspeed at $0.03/s. The billing block does not say whether those figures are the discounted rate or the list rate, so this is not turned into a $/s and is not applied to catalog rows. No code, not limited to new users, API only. H3 Lite and H3 Highspeed are grouped with MiniMax Hailuo / H3, the same model slug as the other H3 deals. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): replicate.com/minimax/h3-lite billing data says \"50% off list price through December 31, 2026\" and lists 480p at $0.0125/s.",
+   "notes": "The post says until the end of the year, recorded here as 2026-12-31. Checked 2026-11-04. Both model pages show a banner, \"Minimax H3 Lite and Highspeed are 50% until end of year,\" and list H3 Lite at $0.0125/s for 480p and $0.02/s for 768p, and H3 Highspeed at $0.03/s. The billing block does not say whether those figures are the discounted rate or the list rate, so this is not turned into a $/s and is not applied to catalog rows. No code, not limited to new users, API only. H3 Lite and H3 Highspeed are grouped with MiniMax Hailuo / H3, the same model slug as the other H3 deals. Re-confirmed Nov 24, 2026, 3:30 PM ET (12:30 PM PT): replicate.com/minimax/h3-lite billing data says \"50% off list price through December 31, 2026\" and lists 480p at $0.0125/s. Rechecked Jan 1, 2027, 3:05 AM ET (12:05 AM PT): neither Replicate model page, for H3 Lite or for H3 Highspeed, shows the 50% discount. H3 Lite is listed at $0.025 \"per second of output video\" for 480P and $0.04 \"per second of output video\" for 768P; H3 Highspeed is listed at \"$0.06 per second of output video\" for 768P. Each is twice the rate shown on November 24, 2026, so the offer ended December 31 as stated. This deal was not applied to catalog rows, so no catalog rows change.",
    "sources": [
     {
      "url": "https://replicate.com/minimax/h3-highspeed",
@@ -2993,15 +2993,15 @@
    "start": null,
    "end": "2026-12-31",
    "end_is_estimate": false,
-   "status": "live",
+   "status": "ended",
    "source_url": "https://fal.ai/flux-3-max",
    "source_kind": "pricing_page",
    "source_quote": "FLUX 3 Max is 35% off until December 31",
-   "verified_date": "2026-12-09",
+   "verified_date": "2027-01-01",
    "link_url": "https://fal.ai/flux-3-max",
    "math": "none",
    "show_on_rows": false,
-   "notes": "Checked Dec 9, 2026, 11:41 AM ET (8:41 AM PT) on https://fal.ai/flux-3-max (HTTP redirect to /flux-video, then HTTP 200). Visible page: \"FLUX 3 Max is 35% off until December 31.\" The pricing table lists 720p at $0.1105 per second, pay-per-use, no plan tier, list $0.17 per second at 720p, and says \"List $0.17, this rate ends December 31.\" Text to video and image to video cost the same. Billed per second of output video, with no minimums and no subscription. The page gives December 31 as a date only, with no clock time and no time zone, so this record does not add one. The visible table shows 720p only, so this is capped at 720p. FLUX 3 Max is not in the VidFare catalog, so the 35% is not turned into a $/s. Follows fal-flux3-40, which ended December 7 at $0.102 per second at 720p (list $0.17)."
+   "notes": "Checked Dec 9, 2026, 11:41 AM ET (8:41 AM PT) on https://fal.ai/flux-3-max (HTTP redirect to /flux-video, then HTTP 200). Visible page: \"FLUX 3 Max is 35% off until December 31.\" The pricing table lists 720p at $0.1105 per second, pay-per-use, no plan tier, list $0.17 per second at 720p, and says \"List $0.17, this rate ends December 31.\" Text to video and image to video cost the same. Billed per second of output video, with no minimums and no subscription. The page gives December 31 as a date only, with no clock time and no time zone, so this record does not add one. The visible table shows 720p only, so this is capped at 720p. FLUX 3 Max is not in the VidFare catalog, so the 35% is not turned into a $/s. Follows fal-flux3-40, which ended December 7 at $0.102 per second at 720p (list $0.17). Rechecked Jan 1, 2027, 3:05 AM ET (12:05 AM PT) on fal's FLUX 3 Max page: the 35% discount is no longer shown. The pricing table lists 720p at \"$0.17 / second\", and the page says \"FLUX 3 Max lists at $0.17 per second at 720p.\" So the offer ended December 31 as stated. A separate banner reads \"Get up to 50% back in credits on extra H3 Max and Flux 3 Max usage. Until Jan 31.\"; that is a credit-back offer, not a continuation of this 35% discount. FLUX 3 Max is not in the VidFare catalog, so no catalog rows change."
   },
   {
    "id": "fal-muse-video-2-50",

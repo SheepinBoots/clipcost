@@ -26,8 +26,8 @@
  },
  "/changes/": {
   "published": "2026-10-20",
-  "modified": "2026-12-31",
-  "hash": "069d8e67c88301a5bd4367ee5737021351287e88b2882ec4423f5daa08be5cda"
+  "modified": "2027-01-01",
+  "hash": "45c7084c113d9034ecbb082b6def544cf8685ce59e988263eccc5d55c1cc6e7f"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -86,8 +86,8 @@
  },
  "/deals/": {
   "published": "2026-10-20",
-  "modified": "2026-12-31",
-  "hash": "9e17b367d9e40830a5a5f0fefc71f78e7c9dcf7eb3c9b331ac592560b6067641"
+  "modified": "2027-01-01",
+  "hash": "65df8565ae1834a3155a544a409dee8d66381de8454dfb520a8924f5a3e40354"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
@@ -386,8 +386,8 @@
  },
  "/reports/": {
   "published": "2026-10-30",
-  "modified": "2026-12-31",
-  "hash": "7f65382f4f5585eb512333913425c548a3e0ef529069dff616b406638ead34ee"
+  "modified": "2027-01-01",
+  "hash": "94a31221e107ee77a77e98b1523b4e5473c118ef1556fc293d39955376763da3"
  },
  "/reports/2026-w44/": {
   "published": "2026-10-30",
