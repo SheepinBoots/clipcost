@@ -4851,5 +4851,29 @@
   "deal": "hf-api-magi-50-jan8",
   "source_url": "https://open.higgsfield.ai/models/sand/magi-2.5/text-to-video",
   "text": "Higgsfield API lists MAGI-2.5 and MAGI-2 at $0.04 per second at 1080p, 50% off until January 8, after which 1080p is $0.08 per second. The pages give January 8 as a date only, with no clock time or time zone."
+ },
+ {
+  "date": "2027-01-01",
+  "row": "r324",
+  "model": "kling-4-5",
+  "platform": "GenMagic",
+  "variant": "Kling 4.5 Preview, with audio",
+  "resolution": "480p",
+  "old_usd_per_second": 0.0672,
+  "new_usd_per_second": 0.08955,
+  "source_url": "https://genmagic.co/api/v1/models?category=video",
+  "type": "price"
+ },
+ {
+  "date": "2027-01-01",
+  "row": "r325",
+  "model": "kling-4-5",
+  "platform": "GenMagic",
+  "variant": "Kling 4.5 Preview, with audio",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.26865,
+  "new_usd_per_second": 0.33585,
+  "source_url": "https://genmagic.co/api/v1/models?category=video",
+  "type": "price"
  }
 ]

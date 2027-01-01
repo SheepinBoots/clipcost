@@ -13975,7 +13975,7 @@
    "checks": [
     {
      "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
-     "expect": 0.0672
+     "expect": 0.08955
     },
     {
      "needle": "with audio",
@@ -14011,7 +14011,7 @@
    "variant": "Kling 4.5 Preview, with audio",
    "platform": "GenMagic",
    "resolution": "480p",
-   "usd_per_second": 0.0672,
+   "usd_per_second": 0.08955,
    "source": "genmagic_video",
    "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id kwaivgi/kling-v4.5-preview. Source page https://genmagic.co/.",
    "id": "r324",
@@ -14027,7 +14027,7 @@
    "checks": [
     {
      "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
-     "expect": 0.26865
+     "expect": 0.33585
     },
     {
      "needle": "with audio",
@@ -14063,7 +14063,7 @@
    "variant": "Kling 4.5 Preview, with audio",
    "platform": "GenMagic",
    "resolution": "1080p",
-   "usd_per_second": 0.26865,
+   "usd_per_second": 0.33585,
    "source": "genmagic_video",
    "note": "GenMagic list rate from the public video model list, operated by O-mega Enterprise, Inc. Read Dec 29, 2026, 8:17 PM ET (5:17 PM PT). The list prices this clip with audio. The with-audio rate matches the base rate, or the model always returns audio. Model id kwaivgi/kling-v4.5-preview. Source page https://genmagic.co/.",
    "id": "r325",

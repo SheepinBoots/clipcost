@@ -1,13 +1,13 @@
 {
- "run": "2027-01-01T15:57:16Z",
+ "run": "2027-01-01T20:58:15Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16421
+   "chars": 15858
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 28465
+   "chars": 26334
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -43,7 +43,7 @@
   },
   "rep_seed25": {
    "status": "fetched",
-   "chars": 4628
+   "chars": 4620
   },
   "runway": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3382927
+   "chars": 3179080
   },
   "krea": {
    "status": "fetched",
@@ -180,7 +180,7 @@
   },
   "loop_pricing": {
    "status": "fetched",
-   "chars": 28528
+   "chars": 29555
   },
   "mu_seed26_t2v": {
    "status": "fetched",
@@ -188,14 +188,40 @@
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 20992
+   "chars": 20965
   },
   "genmagic_video": {
    "status": "fetched",
-   "chars": 57986
+   "chars": 57990
   }
  },
  "findings": [
+  {
+   "kind": "row",
+   "id": "r324",
+   "source": "genmagic_video",
+   "status": "changed",
+   "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
+   "old": 0.0672,
+   "new": 0.08955,
+   "model": "kling-4-5",
+   "platform": "GenMagic",
+   "variant": "Kling 4.5 Preview, with audio",
+   "applied": true
+  },
+  {
+   "kind": "row",
+   "id": "r325",
+   "source": "genmagic_video",
+   "status": "changed",
+   "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
+   "old": 0.26865,
+   "new": 0.33585,
+   "model": "kling-4-5",
+   "platform": "GenMagic",
+   "variant": "Kling 4.5 Preview, with audio",
+   "applied": true
+  },
   {
    "kind": "typed_sale",
    "id": "freebeat-monthly-limited",
@@ -301,8 +327,8 @@
   "candidates": 0
  },
  "counts": {
-  "ok": 658,
-  "changed": 0,
+  "ok": 656,
+  "changed": 2,
   "missing": 0,
   "skipped": 58
  }
