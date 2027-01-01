@@ -31,7 +31,7 @@ BONUS_BLOG = "https://higgsfield.ai/blog/higgsfield-7-day-unlimited-bonus"
 CHEAP_API = {
     ("wan-3-0", "480p"): "r005",
     ("wan-3-0", "720p"): "r255",
-    ("wan-3-0", "1080p"): "r006",
+    ("wan-3-0", "1080p"): "r256",
     ("wan-3-0-prime", "480p"): "r001",
     ("wan-3-0-prime", "720p"): "r253",
     ("wan-3-0-prime", "1080p"): "r254",
@@ -203,7 +203,7 @@ def render(g):
             "How would a break-even against the API work?",
             "Break-even seconds are the amount you pay for the window, divided by the cheapest Wan 3.0 API dollars per second at the same resolution in the price catalog. "
             "Higgsfield's week was a bonus on an existing Pro-or-higher plan, not a separately priced unlimited plan, and it has ended, so this page does not invent a checkout figure or a $0/s rate for it. "
-            f"The cheapest Wan 3.0 API rates in the catalog, as of the last full check, are {rate('r005')}/s at 480p on {plat('r005')}, {rate('r255')}/s at 720p on {plat('r255')}, and {rate('r006')}/s at 1080p on {plat('r006')}.",
+            f"The cheapest Wan 3.0 API rates in the catalog, as of the last full check, are {rate('r005')}/s at 480p on {plat('r005')}, {rate('r255')}/s at 720p on {plat('r255')}, and {rate('r256')}/s at 1080p on {plat('r256')}.",
         ),
         (
             "Does Alibaba sell unlimited Wan 3.0?",

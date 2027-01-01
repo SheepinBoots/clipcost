@@ -74,7 +74,7 @@ def main():
             errors.append("ended offer title missing")
 
     rows = {r["id"]: r for r in db["rows"]}
-    for rid, needle_model in (("r005", "Higgsfield API"), ("r255", "KreatorFlow"), ("r006", "Higgsfield API"),
+    for rid, needle_model in (("r005", "Higgsfield API"), ("r255", "KreatorFlow"), ("r256", "KreatorFlow"),
                               ("r001", "Higgsfield API"), ("r081", "Ultra"), ("r096", "Ultra")):
         r = rows[rid]
         money = rate_money(r["usd_per_second"])
