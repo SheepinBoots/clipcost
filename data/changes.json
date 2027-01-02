@@ -4899,5 +4899,13 @@
   "new_usd_per_second": 0.27675,
   "source_url": "https://genmagic.co/api/v1/models?category=video",
   "type": "price"
+ },
+ {
+  "date": "2027-01-02",
+  "type": "notice",
+  "platform": "Higgsfield",
+  "deal": "hf-seedance-26-flash-50-jan3",
+  "source_url": "https://higgsfield.ai/pricing",
+  "text": "Higgsfield's pricing banner again lists \"Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3\", checked Jan 2, 2027, 11:35 AM ET (8:35 AM PT) on three loads of higgsfield.ai/pricing, signed out. The line was missing on Dec 30 and Jan 1, so the offer had been marked ended early. It is live again, until Jan 3 (date only, no clock time or time zone stated)."
  }
 ]

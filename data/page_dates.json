@@ -2,7 +2,7 @@
  "/": {
   "published": "2026-10-20",
   "modified": "2027-01-02",
-  "hash": "83b69c5550ea06826b701fd6be4e7e77a9babfa8dea77dbbeab15f59b00a7a23"
+  "hash": "7a223692371010c668a72501990f415acc22901ad31dccbc37cce42a5c2a70aa"
  },
  "/about/": {
   "published": "2026-10-20",
@@ -22,12 +22,12 @@
  "/calculator/": {
   "published": "2026-10-20",
   "modified": "2027-01-02",
-  "hash": "27b7940d1a11e0ef7a5c73e1a2762c6b6a865e0dbbf4b9eedafbca64c04dd98b"
+  "hash": "8d9550be64733da62c96fff43689a5612272a25f198590218963f195c1e71c6f"
  },
  "/changes/": {
   "published": "2026-10-20",
   "modified": "2027-01-02",
-  "hash": "c0b763d3b965f56c4e641825bff930c9c6d74b8c4ad56ed63044a4a67cb66302"
+  "hash": "cbfdd2e9154bdfe0ab232c70813e12473f4ffc4d2c3c65d206246230fe54ea70"
  },
  "/compare/kling-3-0-vs-seedance-2-5/": {
   "published": "2026-11-20",
@@ -86,13 +86,13 @@
  },
  "/deals/": {
   "published": "2026-10-20",
-  "modified": "2027-01-01",
-  "hash": "1e27241430234c61e5150fb4f4abf5a80bab2d68aeb65d954d1847b6ea0df8f8"
+  "modified": "2027-01-02",
+  "hash": "cf96ec870d9752d7291645fa2e5ed83ecafbaf44206f3f9bf3c01fbb75c611c5"
  },
  "/deals/black-friday/": {
   "published": "2026-10-20",
-  "modified": "2027-01-01",
-  "hash": "210f6a0e0c6d984ea032f3c9116dab9853580fe26e3fc8df01d4d5e607d6f5f1"
+  "modified": "2027-01-02",
+  "hash": "163c01e58f1ffed04a482b8b41dd427a2e3ab56d05e3e6e07643aaa61dfbcca6"
  },
  "/guides/": {
   "published": "2026-10-31",
@@ -122,7 +122,7 @@
  "/guides/ai-video-project-budget/": {
   "published": "2026-10-31",
   "modified": "2027-01-02",
-  "hash": "28413862691a3eb889d92a915c8780c27c1f87f73370eb7105d1e081616ed421"
+  "hash": "378ff7d4807db881f14d302a9e1f20015931497df77215db0a3129f2c36ef819"
  },
  "/guides/best-ai-video-generator/": {
   "published": "2026-11-16",
@@ -346,8 +346,8 @@
  },
  "/models/seedance-2-6/": {
   "published": "2026-12-23",
-  "modified": "2027-01-01",
-  "hash": "40d7404174a74622cae2d3a142dad0f993a914623ffcd557eeea8565b17224d6"
+  "modified": "2027-01-02",
+  "hash": "0a725f2a629de71a5af41274e4d7cb33ec69c65f96ca041e562eb70928c5453d"
  },
  "/models/veo-3-1/": {
   "published": "2026-10-20",
@@ -382,7 +382,7 @@
  "/price-index/": {
   "published": "2026-11-20",
   "modified": "2027-01-02",
-  "hash": "9641887fc02f946fd82c1ecd8cd86e472ef2bf3e1985b33e3f994ce319083af8"
+  "hash": "f06800ac85bceb162752c2d7c270b5b639db83f5823f6d5e1b37c01f3f2c0059"
  },
  "/reports/": {
   "published": "2026-10-30",
