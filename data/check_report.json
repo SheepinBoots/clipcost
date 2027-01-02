@@ -1,13 +1,13 @@
 {
- "run": "2027-01-01T21:43:43Z",
+ "run": "2027-01-02T15:56:17Z",
  "sources": {
   "hf_plans": {
    "status": "fetched",
-   "chars": 16426
+   "chars": 16371
   },
   "hf_api": {
    "status": "fetched",
-   "chars": 21812
+   "chars": 26334
   },
   "hf_api_wan": {
    "status": "fetched",
@@ -63,7 +63,7 @@
   },
   "atlas": {
    "status": "fetched",
-   "chars": 3381264
+   "chars": 3179118
   },
   "krea": {
    "status": "fetched",
@@ -96,7 +96,7 @@
   },
   "google_ai_plans": {
    "status": "fetched",
-   "chars": 16715
+   "chars": 16972
   },
   "byteplus_video": {
    "status": "manual",
@@ -172,15 +172,15 @@
   },
   "kf_pricing": {
    "status": "fetched",
-   "chars": 38693
+   "chars": 38806
   },
   "kf_seedance": {
    "status": "fetched",
-   "chars": 38635
+   "chars": 38659
   },
   "loop_pricing": {
    "status": "fetched",
-   "chars": 29555
+   "chars": 28230
   },
   "mu_seed26_t2v": {
    "status": "fetched",
@@ -188,7 +188,7 @@
   },
   "mart_muse2": {
    "status": "fetched",
-   "chars": 7666
+   "chars": 21098
   },
   "genmagic_video": {
    "status": "fetched",
@@ -198,28 +198,29 @@
  "findings": [
   {
    "kind": "row",
-   "id": "r280",
-   "source": "mart_muse2",
-   "status": "missing",
-   "needle": "from ${N} per second",
-   "old": 0.0137,
-   "new": null,
-   "model": "muse-video-2",
-   "platform": "MartLLM",
-   "variant": "Text, image or reference to video"
+   "id": "r324",
+   "source": "genmagic_video",
+   "status": "changed",
+   "needle": "kwaivgi/kling-v4.5-preview 480p with audio ${N} per second",
+   "old": 0.08955,
+   "new": 0.07425,
+   "model": "kling-4-5",
+   "platform": "GenMagic",
+   "variant": "Kling 4.5 Preview, with audio",
+   "applied": true
   },
   {
    "kind": "row",
-   "id": "r280",
-   "source": "mart_muse2",
-   "status": "missing",
-   "needle": "MartLLM does not run this model",
-   "old": null,
-   "new": null,
-   "model": "muse-video-2",
-   "platform": "MartLLM",
-   "variant": "Text, image or reference to video",
-   "phrase": true
+   "id": "r325",
+   "source": "genmagic_video",
+   "status": "changed",
+   "needle": "kwaivgi/kling-v4.5-preview 1080p with audio ${N} per second",
+   "old": 0.33585,
+   "new": 0.27675,
+   "model": "kling-4-5",
+   "platform": "GenMagic",
+   "variant": "Kling 4.5 Preview, with audio",
+   "applied": true
   },
   {
    "kind": "typed_sale",
@@ -283,6 +284,90 @@
    "used_in": [
     "kling45_guide"
    ]
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "give us your opt-in consent. For non-essential cookies, you can opt-out of the sale, sharing, and targeted advertisement of your data. Click Cookie Preferences to"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "OUNT Your discount applies to eligible Premium plans. Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3 Up to 64% OFF Muse, up to 68% O"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "FF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 43% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "OUNT Your discount applies to eligible Premium plans. Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For i"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "ndividual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 43% Starter For first-time AI"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
+  },
+  {
+   "kind": "deal_candidate",
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli"
   }
  ],
  "deal_scan": {
@@ -292,7 +377,7 @@
     "vendor": "Higgsfield",
     "url": "https://higgsfield.ai/pricing",
     "status": "fetched",
-    "snippets": 19
+    "snippets": 21
    },
    {
     "id": "krea",
@@ -323,12 +408,12 @@
     "snippets": 0
    }
   ],
-  "candidates": 0
+  "candidates": 12
  },
  "counts": {
   "ok": 656,
-  "changed": 0,
-  "missing": 2,
+  "changed": 2,
+  "missing": 0,
   "skipped": 58
  }
 }

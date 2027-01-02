@@ -4875,5 +4875,29 @@
   "new_usd_per_second": 0.33585,
   "source_url": "https://genmagic.co/api/v1/models?category=video",
   "type": "price"
+ },
+ {
+  "date": "2027-01-02",
+  "row": "r324",
+  "model": "kling-4-5",
+  "platform": "GenMagic",
+  "variant": "Kling 4.5 Preview, with audio",
+  "resolution": "480p",
+  "old_usd_per_second": 0.08955,
+  "new_usd_per_second": 0.07425,
+  "source_url": "https://genmagic.co/api/v1/models?category=video",
+  "type": "price"
+ },
+ {
+  "date": "2027-01-02",
+  "row": "r325",
+  "model": "kling-4-5",
+  "platform": "GenMagic",
+  "variant": "Kling 4.5 Preview, with audio",
+  "resolution": "1080p",
+  "old_usd_per_second": 0.33585,
+  "new_usd_per_second": 0.27675,
+  "source_url": "https://genmagic.co/api/v1/models?category=video",
+  "type": "price"
  }
 ]

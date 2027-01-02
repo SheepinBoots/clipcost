@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "note": "Unconfirmed. These snippets are not published as deals.",
  "pages": [
   {
@@ -7,7 +7,7 @@
    "vendor": "Higgsfield",
    "url": "https://higgsfield.ai/pricing",
    "status": "fetched",
-   "snippets": 19
+   "snippets": 21
   },
   {
    "id": "krea",
@@ -38,5 +38,102 @@
    "snippets": 0
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "3f467b25901447b3",
+   "snippet": "give us your opt-in consent. For non-essential cookies, you can opt-out of the sale, sharing, and targeted advertisement of your data. Click Cookie Preferences to",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "ebc69644a7a27580",
+   "snippet": "OUNT Your discount applies to eligible Premium plans. Up to 50% OFF Seedance 2.6 Flash generation price until Jan 3 Up to 64% OFF Muse, up to 68% O",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "5f79045271e108d9",
+   "snippet": "FF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For individual creators & Ente",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "d8a6ac3406ff7c90",
+   "snippet": "rprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 43% Starter For first-time AI",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "0d83f927cbfabbcf",
+   "snippet": "month 540 images Nano Banana 3 36 videos Seedance 2.6 Flash 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "c5593ca55c6540e7",
+   "snippet": "/ month 2,400 images Nano Banana 3 34 videos Seedance 2.6 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "unconfirmed",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "7e316cea69e1e9d4",
+   "snippet": "/ month 6,000 images Nano Banana 3 86 videos Seedance 2.6 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "48eacb9793521c6d",
+   "snippet": "OUNT Your discount applies to eligible Premium plans. Up to 64% OFF Muse, up to 68% OFF Kling 4.5, up to 70% OFF Happy Wan generation price until Jan 3 All plans For i",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "7d6a30ed2c09b307",
+   "snippet": "ndividual creators & Enterprises Individual Seedance 2.5 Unlimited 30 days Business plans Monthly Annual Save up to 43% Starter For first-time AI",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "50154ea083fa3894",
+   "snippet": "its / month 540 images Nano Banana 3 18 videos Seedance 2.5 54 videos Happy Wan Unlimited models Unlimited Seedream 5.0 Lite Unlimited Flux.2 Pro 1K Nano Banana 3 GPT Im",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "3b54150b98e38e5e",
+   "snippet": "/ month 2,400 images Nano Banana 3 80 videos Seedance 2.5 240 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli",
+   "seen": "2027-01-02"
+  },
+  {
+   "status": "possible_end",
+   "vendor": "Higgsfield",
+   "url": "https://higgsfield.ai/pricing",
+   "sha": "5cc6beb33c2e9fe2",
+   "snippet": "/ month 6,000 images Nano Banana 3 200 videos Seedance 2.5 600 videos Happy Wan Unlimited models for 7 days Unlimited Nano Banana 3 2K Unlimited Seedream 5.0 Pro 2K Unli",
+   "seen": "2027-01-02"
+  }
+ ]
 }
